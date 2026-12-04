@@ -1,0 +1,109 @@
+# 4. A biztonsági életciklus és a szabványok rendszere
+
+@ sec-miert-eletciklus
+E: Mit mutatott a HSE „Out of Control” tanulmánya az irányítástechnikai eredetű balesetek okairól?
++ az okok közel fele (44%) a specifikációban keletkezett, és az üzembe helyezés utáni változtatások aránya is jelentős (20%) volt
+- az okok többsége az üzemeltetésben keletkezett
+- az okok mind hardverhibák voltak
+- a balesetek véletlenszerűek voltak
+= A tervezés és megvalósítás további 15%-ot adott; a biztonságot a fejlesztés legelején kell kezdeni, és a leszerelésig tartani.
+
+@ sec-iec61508
+E: Hány fázisból áll az IEC 61508 teljes biztonsági életciklusa?
++ 16 fázisból
+- 4 fázisból
+- 7 fázisból
+- 39 fázisból
+= Minden fázisnak meghatározott célja, bemenete, kimenete és ellenőrzési követelménye van.
+
+E: Mi az IEC 61508 szerepe a funkcionális biztonsági szabványok között?
++ alapszabvány (basic safety publication), amelyhez az ágazati szabványok igazodnak
+- csak a vasútra vonatkozik
+- csak a szoftverre vonatkozik
+- egy ajánlás nélküli irodalmi áttekintés
+= Hét részből áll; az 1–4. rész normatív, az 5–7. tájékoztató.
+
+@ sec-sil-fogalom
+E: Egy biztonsági funkció igénygyakorisága évi 3. Melyik üzemmódba tartozik, és mivel jellemezzük az integritását?
++ nagy igénybevételű üzemmódba; mérőszáma a PFH (a veszélyes meghibásodás átlagos gyakorisága óránként)
+- alacsony igénybevételű üzemmódba; mérőszáma a PFDavg
+- folyamatos üzemmódba; mérőszáma az MTTR
+- egyikbe sem
+= Alacsony igénybevételnél az igény legfeljebb évi egy, és a mérőszám a PFDavg.
+
+S: Egy alacsony igénybevételű biztonsági funkció PFDavg-értéke 5 · 10⁻⁴. Hányas SIL-tartományba esik?
+> 3 ± 0
+= 10⁻⁴ ≤ PFD < 10⁻³: SIL 3.
+
+T: Mi a SIL teljesítésének három pillére?
++ kvantitatív célérték a véletlenszerű hardvermeghibásodásokra
++ architekturális korlátok (HFT, SFF)
++ szisztematikus képesség
+- a beszállító mérete
+= A szoftverre csak a szisztematikus képesség alkalmazható, mert a szoftverhibáknak nincs véletlenszerű meghibásodási rátájuk.
+
+E: Miért vannak architekturális korlátok a SIL-ben?
++ hogy a SIL ne csak kedvező, gyakran optimista adatokon nyugvó számításból következzen
+- hogy drágább legyen a rendszer
+- hogy a szoftvert ne kelljen tesztelni
+- hogy ne kelljen PFD-t számolni
+= A hardver hibatűrése és a biztonságos meghibásodási hányad együtt korlátozza az elérhető legnagyobb SIL-t.
+
+@ sec-agazati-szabvanyok
+E: Mi az ASIL egy S2, E3, C3 paraméterű veszélyes eseményre (ISO 26262)?
++ ASIL B
+- ASIL A
+- ASIL C
+- ASIL D
+= A táblázat szerint 2 + 3 + 3 = 8 indexösszeghez ASIL B tartozik; S3, E2, C2 esetén ASIL A.
+
+P: Párosítsd az ISO 26262 paraméterét a jelentésével!
+~ S (súlyosság) :: a sérülés súlyossága, S0–S3
+~ E (kitettség) :: a működési helyzetnek való kitettség valószínűsége, E0–E4
+~ C (irányíthatóság) :: mennyire tudja a vezető vagy más érintett irányítani a helyzetet, C0–C3
+= A HARA minden veszélyes eseményt e három paraméterrel jellemez.
+
+T: Miben különbözik az ISO 26262 szemlélete az IEC 61508-étól?
++ tömeggyártás: a biztonságot a fejlesztésben kell igazolni, példányonkénti validálás nincs
++ a szabályozó és a biztonsági funkciók gyakran nem választhatók szét
++ a kockázatértékelés a közlekedési helyzet egészét és az irányíthatóságot is figyelembe veszi
+- az ISO 26262 nem foglalkozik a biztonsági kultúrával
+= Az ISO 26262 kiemelten foglalkozik a biztonsági menedzsmenttel és kultúrával.
+
+E: A KoboCella egyik funkciójánál S1, F2, P1 adódik az ISO 13849-1 kockázati gráfján. Mekkora a szükséges teljesítményszint (PLr)?
++ b
+- a
+- d
+- e
+= A PL a nagy igénybevételű üzemmód PFH-tartományaival definiált, öt fokozattal (a–e).
+
+P: Párosítsd az ágazatot az integritási szintjével!
+~ közúti jármű (ISO 26262) :: ASIL A–D
+~ gépipar (ISO 13849-1) :: PL a–e
+~ repülés (DO-178C, ARP4754B) :: DAL A–E
+~ orvostechnika (IEC 62304) :: A, B, C szoftverbiztonsági osztály
+= Az ágazati szintek hasonló logikájúak, de nem egyenértékűek.
+
+E: Miért nem lehet egy ASIL D-s komponenst automatikusan SIL 3-as folyamatipari védelmi funkcióba beépíteni?
++ mert a két szabvány más feltevésekre épül (tömeggyártás, járműkörnyezet, eltérő hardvermetrikák), és nincs köztük hivatalos megfeleltetés; a felhasználhatóságot az IEC 61511/61508 szerint kell igazolni
+- mert az ASIL D gyengébb a SIL 1-nél
+- mert a komponens túl kicsi
+- mert a folyamatiparban nincs elektronika
+= Az igazoláshoz meghibásodási adatok, a proof teszt módja és a szisztematikus képesség kell.
+
+@ sec-fsm
+T: Mit foglal magában a funkcionális biztonság menedzsmentje (FSM)?
++ a felelősségek és a kompetenciák rögzítését
++ biztonsági tervet
++ megerősítő intézkedéseket (verifikáció, audit, független értékelés)
++ konfiguráció- és változáskezelést, a tapasztalatok gyűjtését
+- a biztonsági adatok titokban tartását a hatóság elől
+= A menedzsment-követelmények a műszaki megoldással egyenrangúak.
+
+@ sec-jogszabalyok
+E: Mit ad az uniós termékszabályozásban a harmonizált szabványok alkalmazása?
++ a megfelelőség vélelmét
+- automatikus forgalomba hozatali engedélyt minden követelmény alól
+- adókedvezményt
+- semmit, mert a szabványok önkéntesek
+= Például a gépekről szóló (EU) 2023/1230 rendelet 2027. január 20-tól alkalmazandó.

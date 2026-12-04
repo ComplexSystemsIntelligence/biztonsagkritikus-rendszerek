@@ -1,0 +1,117 @@
+# 12. Markov-modellek és rendelkezésre állás
+
+@ sec-markov-miert
+T: Mely jelenségeket nem tudják kezelni a statikus logikai modellek, de a Markov-modell igen?
++ a javítást, amelytől a rendszer visszatér a működő állapotba
++ a meghibásodások sorrendjét (hideg tartalék, átkapcsoló)
++ az állapotfüggő igénybevételt
++ a periodikus tesztelést és a rejtett hibákat
+- a kétállapotú elemek logikai kapcsolatát
+= A Markov-modelleket az IEC 61165 szabványosítja.
+
+@ sec-markov-lanc
+E: Mit mond ki a Markov-tulajdonság?
++ a jövőbeli viselkedés csak a jelenlegi állapottól függ, attól nem, hogyan jutott ide a rendszer
+- a rendszer mindig visszatér a kezdőállapotba
+- minden átmenet egyformán valószínű
+- az állapotok száma mindig kettő
+= Homogén láncban minden állapotban az ott töltött idő exponenciális eloszlású.
+
+P: Párosítsd a kérdéstípust a számítási eszközzel!
+~ tranziens viselkedés :: p(t) = p(0)·e^(Qt), a Kolmogorov-egyenletek megoldása
+~ tartós viselkedés :: πQ = 0, Σπᵢ = 1 lineáris egyenletrendszer
+~ első elérési idő (MTTF) :: az elnyelő állapotos modell alapmátrixa, N = −Q_T⁻¹
+= Három kérdéstípus: tranziens, tartós és első elérési idő.
+
+@ sec-rendelkezesre-allas
+I+: A rendelkezésre állás mindig legalább akkora, mint a megbízhatóság: A(t) ≥ R(t).
+= A megbízhatóság a [0, t] alatt egyszer sem meghibásodó működést, a rendelkezésre állás a t időpontbeli működést fejezi ki, közbeni javítással.
+
+E: Mi a különbség a belső és az üzemi rendelkezésre állás között?
++ a belső csak a tényleges javítási időt veszi figyelembe, az üzemi a hiba felismerésének, a kiérkezésnek, az alkatrész-beszerzésnek és az adminisztrációnak az idejét is
+- a belső mindig kisebb
+- az üzemi csak a tervezett karbantartást veszi figyelembe
+- nincs különbség
+= Az üzemi rendelkezésre állás a valós működés jobb mérőszáma.
+
+@ sec-ket-allapot
+S: Egy berendezés meghibásodási rátája 2·10⁻⁴ 1/h, az átlagos javítási idő 12 h. Mekkora a tartós rendelkezésre állás? (öt tizedesre)
+> 0,99761 ± 0,00002
+= λ·MTTR = 2,4·10⁻³; U = 2,4·10⁻³/1,0024 ≈ 2,39·10⁻³; A ≈ 0,99761.
+
+S: Ugyanennél a berendezésnél hány óra az évi várható állásidő?
+> 21 ± 0,5 h
+= 2,39·10⁻³ · 8760 ≈ 21 h.
+
+E: Milyen időállandóval áll be egy javítható elem rendelkezésre állása a tartós értékére?
++ 1/(λ + μ), ami μ ≫ λ esetén közel az MTTR, tehát gyorsan
+- 1/λ, tehát az MTTF nagyságrendjében
+- soha nem áll be
+- λ·MTTR
+= A(t) = μ/(λ+μ) + λ/(λ+μ)·e^(−(λ+μ)t).
+
+@ sec-markov-redundancia
+S: Két azonos, javítható egység párhuzamosan működik (1oo2), λ = 10⁻³ 1/h, μ = 0,1 1/h, egy javítócsapat. Mekkora a rendszer MTTF-je órában?
+> 51 500 ± 50 h
+= MTTF = (3λ + μ)/(2λ²) = 0,103/(2·10⁻⁶) = 51 500 h; javítás nélkül 1,5/λ = 1500 h.
+
+E: Miért csökkenti drámaian a közös okú meghibásodás a javítható 1oo2 rendszer MTTF-jét?
++ mert a független kettős hiba csak a rövid javítási ablakban következhet be, a közös okú esemény viszont egyetlen lépésben, közvetlenül a rendszerhibába viszi a rendszert
+- mert a javítás lassabbá válik
+- mert a β növeli az egyes egységek rátáját
+- nem csökkenti
+= A szivattyúpéldában β = 5% mellett az MTTF harmincketted részére esik.
+
+E: Miért nem változtat a második javítócsapat az 1oo2 rendszer MTTF-jén?
++ mert az MTTF az első rendszerhibáig eltelt idő; a második csapat csak a már meghibásodott rendszert javítja gyorsabban
+- mert a második csapat lassabb
+- mert az MTTF nem függ a javítástól
+- változtat, megduplázza
+= A tartós rendelkezésre nem állást viszont felére csökkenti.
+
+@ sec-markov-tartalek
+T: Mi csökkenti a hideg tartalék MTTF-jét a valóságban az ideális 2/λ alá?
++ indulási hiba a bekapcsoláskor
++ a tartalék várakozás alatti, rejtett meghibásodása
+- a tartalék folyamatos működése
+- a javítócsapatok száma
+= Öt százalék indulási hibával és ötödnyi alvó rátával az MTTF már 1,79/λ.
+
+@ sec-markov-teszteles
+E: Hogyan írja le a többfázisú Markov-modell a periodikusan tesztelt biztonsági rendszert?
++ a próbák között közönséges Markov-láncként fejlődik, a próba pillanatában egy átrendezési mátrix a rejtett hibás állapotokat a javítás alatti vagy a hibátlan állapotba képezi le
+- egyetlen állandósult eloszlással
+- a próbákat figyelmen kívül hagyja
+- csak a diagnosztizált hibákat modellezi
+= A PFD(t) így fűrészfog alakú: a próba előtt a legnagyobb, utána visszaesik.
+
+E: Mennyire tér el a ReaktorVéd szelepeinek Markov-modellből számolt átlagos PFD-je (1,22·10⁻³) az IEC 61508-6 egyszerűsített képletétől (1,23·10⁻³)?
++ fél százaléknál kevésbé, és a képlet a biztonságos oldalon van
+- egy nagyságrenddel
+- a képlet optimistább
+- kétszeresen
+= A Markov-modell akkor nélkülözhetetlen, ha a feltevések (tökéletes próba, egyidejű tesztelés) nem teljesülnek.
+
+@ sec-nem-tokeletes-teszt
+S: Egy szelep proof tesztjének lefedettsége 80%, λ_DU = 2,5·10⁻⁶ 1/h, a próba évenkénti (T₁ = 8760 h), a nagyjavítás tízévenkénti (T_M = 87 600 h), az MTTR 8 h. Mekkora az átlagos PFD 10⁻² egységben? (két tizedesre)
+> 3,07 ± 0,03
+= 0,8·2,5·10⁻⁶·4388 + 0,2·2,5·10⁻⁶·43 800 = 8,78·10⁻³ + 2,19·10⁻² ≈ 3,07·10⁻².
+
+E: Melyik tag a nagyobb az előző feladatban, és miért?
++ a nem tesztelt hibák tagja, mert a tízéves nagyjavítási időköz miatt ezek tízszer tovább maradnak rejtve
+- a tesztelt hibák tagja, mert azok adják a hibák 80%-át
+- a kettő egyenlő
+- az MTTR tagja
+= Egy látszólag jó, 80–90%-os lefedettség is kétszeresére-háromszorosára növelheti a PFD-t.
+
+@ sec-markov-korlatai
+S: Hány állapota van egy hat különböző, kétállapotú elemből álló rendszer teljes Markov-modelljének?
+> 64 ± 0
+= 2⁶ = 64. Azonos elemeknél csak a hibás elemek száma számít: n + 1 = 7 állapot.
+
+T: Hogyan kezelhető a Markov-modellek állapotrobbanása?
++ a szimmetriák kihasználásával, azonos elemek összevonásával
++ a modell modulokra bontásával (statikus részek hibafával)
++ Petri-hálókkal és Monte Carlo-szimulációval
+- az állapotok véletlenszerű elhagyásával
+= A másik korlát az exponenciális tartózkodási idő feltevése; nem exponenciális időkhöz szemi-Markov-modell vagy szimuláció kell.

@@ -1,0 +1,101 @@
+# 6. FMEA, FMECA és FMEDA
+
+@ sec-fmea-alapgondolat
+T: Mely jellemzők írják le az FMEA alapgondolatát?
++ alulról felfelé halad: a meghibásodási módból követi a hatásokat
++ egyszeres hibákat vizsgál, a kombinációkat nem
++ elvi lehetőségeket vizsgál, nem csak a már előfordult hibákat
++ megelőző szemléletű
+- a hibák kombinációit teljes körűen elemzi
+= Az FMEA élő dokumentum, amelyet folyamatosan frissíteni kell (IEC 60812:2018, AIAG–VDA).
+
+E: Mi a különbség a meghibásodási mód és a meghibásodás hatása között egy villamos motor tekercsszigetelésénél?
++ a mód az, ahogyan az elem nem teljesíti a funkcióját (a szigetelés átüt, testzárlat); a hatás az, amit a magasabb szinten érzékelnek (a motor leáll, kiold a védelem)
+- a kettő ugyanaz
+- a hatás az ok, a mód a következmény
+- a mód a javítás költsége
+= Az ok a módot kiváltó jelenség, például túlmelegedés miatti szigetelésöregedés.
+
+@ sec-fmea-lepesei
+E: Mi az AIAG–VDA hét lépésének helyes sorrendje?
++ tervezés → struktúraelemzés → funkcióelemzés → meghibásodáselemzés → kockázatelemzés → optimalizálás → dokumentálás
+- meghibásodáselemzés → tervezés → struktúraelemzés → kockázatelemzés → funkcióelemzés → dokumentálás → optimalizálás
+- struktúraelemzés → kockázatelemzés → tervezés → optimalizálás → funkcióelemzés → meghibásodáselemzés → dokumentálás
+- dokumentálás → optimalizálás → kockázatelemzés → meghibásodáselemzés → funkcióelemzés → struktúraelemzés → tervezés
+= A struktúra- és funkcióelemzés előtérbe helyezése javítja a következetességet.
+
+@ sec-sod
+S: Két meghibásodási mód: (a) S = 9, O = 3, D = 3; (b) S = 3, O = 6, D = 6. Mekkora a (b) RPN-je?
+> 108 ± 0
+= (a) RPN = 81, (b) RPN = 108: az RPN a (b)-t teszi előre, holott az (a) súlyossága 9 (a felhasználóra veszélyes).
+
+E: Melyik meghibásodási módot kellene előbbre rangsorolni a fenti két mód közül?
++ az (a)-t, mert a súlyossága 9; a cselekvési prioritás a súlyosságot helyezi előtérbe
+- a (b)-t, mert nagyobb az RPN-je
+- mindkettőt egyformán
+- egyiket sem
+= A 9–10-es súlyosságú meghibásodásokra a prioritási számtól függetlenül célzott intézkedés szükséges.
+
+T: Miért kevéssé alkalmas az RPN a rangsorolásra?
++ sorrendi skálák szorzata, a három tényezőt egyenlően súlyozza
++ az értékek eloszlása nem egyenletes, sok szám nem fordulhat elő
++ a küszöbértékei önkényesek
+- túl pontos
+= Helyét az AIAG–VDA kézikönyvben a cselekvési prioritás (AP) vette át.
+
+P: Párosítsd a tényezőt a csökkentésének módjával!
+~ súlyosság (S) :: csak a terv megváltoztatásával
+~ előfordulás (O) :: megelőző intézkedéssel
+~ észlelés (D) :: észlelő intézkedéssel (teszt, vizsgálat, ellenőrzés)
+= A csapat egy skálát alkalmazzon következetesen az egész elemzésben.
+
+@ sec-fmeca
+S: A ReaktorVéd XV-101 szelepének veszélyes meghibásodási rátája 2,5 · 10⁻⁶ 1/h; a veszélyes meghibásodások 70%-a „nem zár” módban következik be, ilyenkor a funkció biztosan elvész (β = 1). Mekkora ennek a módnak a kritikussága egy évre (t = 8760 h)? (négy tizedesre)
+> 0,0153 ± 0,0002
+= Cₘ = λₚ · α · β · t = 2,5 · 10⁻⁶ · 0,7 · 1 · 8760 ≈ 0,0153.
+
+S: Ugyanennél a szelepnél a „lassan zár” mód aránya 30%, és a válaszidő-követelmény az esetek felében sérül (β = 0,5). Mekkora ennek a módnak a kritikussága egy évre? (négy tizedesre)
+> 0,0033 ± 0,0001
+= Cₘ = 2,5 · 10⁻⁶ · 0,3 · 0,5 · 8760 ≈ 0,0033.
+
+@ sec-fmeda
+S: Egy eszköz meghibásodási rátái: λ_S = 300 FIT, λ_DD = 450 FIT, λ_DU = 250 FIT. Mekkora a diagnosztikai lefedettség (DC) százalékban? (egy tizedesre)
+> 64,3 ± 0,1 százalék
+= DC = λ_DD/(λ_DD + λ_DU) = 450/700 ≈ 64,3%.
+
+S: Ugyanennél az eszköznél mekkora a biztonságos meghibásodási hányad (SFF) százalékban?
+> 75 ± 0,1 százalék
+= SFF = (λ_S + λ_DD)/(λ_S + λ_DD + λ_DU) = 750/1000 = 75%.
+
+E: Miért függ az FMEDA eredménye attól, milyen biztonsági funkcióban használjuk az eszközt?
++ mert a meghibásodási mód biztonságos vagy veszélyes jellege a funkció irányától (magas vagy alacsony határérték, energiával vagy energiamentesítéssel működő kioldás) és a hibajelzésre adott reakciótól függ
+- mert az alkatrészek rátája a funkciótól függ
+- mert az FMEDA csak egy funkcióra készülhet
+- nem függ
+= Az FMEDA eredménye a PFD-számítás és az architekturális korlátok bemenete.
+
+E: Mi az FMEDA célja?
++ az eszköz meghibásodási rátáját biztonságos és veszélyes, észlelt és rejtett részekre bontani
+- a gyártási költség becslése
+- a hibák kombinációinak elemzése
+- a felhasználói elégedettség mérése
+= Ez az FMEA kvantitatív változata a biztonsági funkciók eszközeire.
+
+@ sec-fmea-gyakorlat
+T: Mely meghibásodási módok jellemzők a szoftverelemekre a szoftver-FMEA-ban?
++ hibás érték
++ hiányzó vagy késve érkező kimenet
++ váratlan végrehajtás, hibás állapotátmenet
++ adatsérülés
+- anyagfáradás
+= A szoftver-FMEA másképp alkalmazandó, mint a hardveré.
+
+I-: Az FMEA kezeli a többszörös meghibásodásokat és a közös okú hibákat is.
+= Nem kezeli; ezekre a hibafa és a közös okú hibák modellezése való. Az FMEA és a hibafa egymás kiegészítői.
+
+E: Mi teszi értékessé az FMEA-t a kitöltésen túl?
++ a javító intézkedések bevezetése és nyomon követése (utógondozás)
+- a táblázat mérete
+- a színes formázás
+- az RPN-ek összege
+= Bármilyen alapos FMEA is kis értéket képvisel, ha nem követik intézkedések.

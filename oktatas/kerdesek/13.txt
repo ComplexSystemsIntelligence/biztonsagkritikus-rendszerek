@@ -1,0 +1,128 @@
+# 13. A biztonsági integritás igazolása: PFD, PFH és SIL
+
+@ sec-sil-menet
+T: Melyek a SIL-igazolás pillérei?
++ a számszerű célérték (PFD_avg vagy PFH)
++ az architekturális korlátok (hardveres hibatűrés)
++ a szisztematikus képesség
+- az eszköz beszerzési ára
+= A számítás feltevései (próbaidőköz, javítási idő, lefedettség) az üzemeltetés követelményeivé válnak.
+
+@ sec-meghibasodasi-kategoriak
+S: Egy távadó: λ_S = 3·10⁻⁷, λ_DD = 9·10⁻⁷, λ_DU = 3·10⁻⁷ 1/h. Mekkora a diagnosztikai lefedettség (DC) százalékban?
+> 75 ± 0,1 százalék
+= DC = λ_DD/λ_D = 9/12 = 75%.
+
+S: Ugyanennek a távadónak mekkora a biztonságos meghibásodási hányada (SFF) százalékban?
+> 80 ± 0,1 százalék
+= SFF = (λ_S + λ_DD)/λ = 12/15 = 80%.
+
+E: Melyik meghibásodási kategória határozza meg elsősorban a PFD-t?
++ a rejtett veszélyes (λ_DU), mert ezek csak a proof teszt vagy egy valódi igény idején derülnek ki
+- a biztonságos (λ_S)
+- a felfedett veszélyes (λ_DD)
+- mindhárom egyformán
+= A felfedett hibák csak a javítási idő alatt rontják a PFD-t.
+
+@ sec-pfd-szamitas
+S: Mekkora egy 1oo1 szelep átlagos PFD-je 10⁻² egységben, ha λ_DU = 2,5·10⁻⁶ 1/h, T₁ = 2 év (17 520 h), MTTR = 8 h? (két tizedesre)
+> 2,19 ± 0,02
+= PFD ≈ λ_DU(T₁/2 + MTTR) = 2,5·10⁻⁶ · 8768 ≈ 2,19·10⁻²: ez a SIL 1 tartomány.
+
+E: Miért adódik össze a biztonsági funkció alrendszereinek PFD-je?
++ mert a funkció akkor hibásodik meg, ha bármelyik alrendszere (érzékelők, logika, beavatkozók) meghibásodik: soros kapcsolat, kis valószínűségekkel
+- mert a funkció csak minden alrendszer egyidejű meghibásodásakor hibásodik meg
+- mert így szabályozza a jogszabály
+- nem adódik össze, hanem összeszorzódik
+= PFD_SIF ≈ PFD_érzékelők + PFD_logika + PFD_beavatkozók.
+
+E: A ReaktorVéd funkciójának PFD-je 1,369·10⁻³ (RRF = 731). Mi adja a PFD 90%-át?
++ a gyorszáró szelepek, ezen belül is a közös okú meghibásodásuk
+- a távadók független kettős hibája
+- a biztonsági PLC
+- a tápegységek
+= A szelepek közös okú tagja 1,097·10⁻³ a teljes 1,227·10⁻³-ból.
+
+P: Párosítsd a hibát a PFD-számításban a következményével!
+~ λ_D-vel számolunk T₁/2-vel :: nagyon pesszimista eredmény
+~ a közös okú tagot elhagyjuk :: a redundáns alrendszer PFD-jét nagyságrendileg alábecsüljük
+~ a redundáns csatornák átlagos PFD-jét összeszorozzuk :: optimista, mert az átlagok szorzata nem a szorzat átlaga
+~ tökéletes proof tesztet feltételezünk :: optimista, mert a próbák ritkán fednek fel minden hibát
+= A SIL a funkció tulajdonsága; egy eszköz legfeljebb alkalmas egy adott SIL-ű funkcióban való használatra.
+
+@ sec-architekturalis-korlatok
+E: Mit jelent a HFT = 1 hardveres hibatűrés?
++ két hiba okozhatja a funkció elvesztését (például egy 1oo2 alrendszer)
+- egy hiba elég a funkció elvesztéséhez
+- a rendszer egy évig hibamentes
+- az alrendszer diagnosztikája 100%-os
+= HFT = N: N + 1 hiba okozhatja a funkció elvesztését.
+
+E: Egy B típusú, 80%-os SFF-ű távadó HFT = 0 mellett az IEC 61508-2 1H útja szerint legfeljebb milyen SIL-ű funkcióban alkalmazható?
++ SIL 1
+- SIL 2
+- SIL 3
+- nem alkalmazható
+= B típus, 60–90% SFF, HFT = 0: SIL 1; HFT = 1-gyel SIL 2.
+
+P: Párosítsd az elemtípust a jellemzőjével!
+~ A típusú elem :: meghibásodási módjai jól ismertek, viselkedése hibás állapotban is meghatározható (szelep, relé)
+~ B típusú elem :: legalább egy meghibásodási módja nem jól ismert (mikroprocesszoros, okos távadó)
+~ 2H út :: üzemi tapasztalaton alapuló adatok, legalább 70%-os konfidenciaszinttel
+= Az IEC 61511-1:2016 a minimális HFT-t csak a SIL-hez és az igénymódhoz köti.
+
+@ sec-szisztematikus-kepesseg
+I-: A szisztematikus hibák meghibásodási rátával jól leírhatók, ezért a PFD-számítás ezeket is lefedi.
+= A szisztematikus hibák ellen a fejlesztési folyamat szigorúsága véd (szisztematikus képesség: 1S, 2S, 3S út; az IEC 61511-ben korábbi használat).
+
+@ sec-pst-ptc
+E: Mit ellenőriz a részleges löketpróba (PST)?
++ üzem közben, a szelepet csak részben megmozdítva, hogy nem ragadt-e be, így a rejtett hibák egy részét a teljes próbánál sokkal gyakrabban fedi fel
+- a zárás tömörségét az üzemi nyomáskülönbség mellett
+- a logikai egység szoftverét
+- a távadók kalibrációját
+= A PST lefedettségét (például 60%) gondos FMEDA-val kell igazolni.
+
+E: Mi történik a ReaktorVéd PFD-jével, ha a szelepek éves próbája csak a hibák 90%-át fedi fel, és a felújítás tízévenként van?
++ a PFD 2,69·10⁻³-ra nő, és nem teljesíti a LOPA 2·10⁻³-os követelményét
+- nem változik
+- felére csökken
+- 10⁻⁴ alá csökken
+= A havi PST (60% lefedettség) viszont 6,63·10⁻⁴-re csökkentené a PFD-t.
+
+@ sec-sil-erzekenyseg
+T: Mely változások elegendők ahhoz, hogy a ReaktorVéd funkciója ne teljesítse a követelményt?
++ kétéves próbaidőköz
++ kétszer rosszabb szelepadat
++ 90%-os próbalefedettség
+- a logikai egység 20%-kal jobb adata
+= A ReaktorVéd biztonsága a szelepeken múlik; az igazolásnak a szelepek kiválasztására és tesztelésére kell összpontosítania.
+
+@ sec-teves-leallas
+E: Miért fontosak a téves leállások a biztonság szempontjából is?
++ mert a leállások és az újraindítások maguk is veszélyes átmeneti állapotok, és a gyakori téves leállás a védelem kiiktatására ösztönöz
+- mert növelik a PFD-t
+- nem fontosak, csak költségesek
+- mert csökkentik a SIL-t
+= A hibabiztos kialakítás a téves leállások gyakoriságát növeli.
+
+E: Melyik kialakítás csökkentette legjobban a ReaktorVéd téves leállási gyakoriságát?
++ redundáns tápellátás és 2oo3 távadók (0,026/év, kb. 38 évente egy)
+- két egyszeres tápegység 1oo2 távadókkal (0,133/év)
+- egyetlen távadó
+- energiával működtetett szelepek
+= Az egyszeres tápegységekkel kb. hétévente egy téves leállás lenne, kétharmada a tápegységek miatt.
+
+@ sec-pfh
+E: Mi a meglepő tanulság a KoboCella kétcsatornás biztonságos megállításának PFH-számításában?
++ a PFH szinte teljes egészében a felfedett hibák közös okú hányadából (β_D·λ_DD) adódik
+- a rejtett hibák dominálnak
+- a diagnosztika nem számít
+- a független kettős hiba dominál
+= Nagy igénybevételnél a diagnosztika csak akkor véd, ha a hibafelismerés és a biztonságos állapot elérése gyorsabb a következő igénynél.
+
+P: Párosítsd az ISO 26262-5 hardvermetrikáját a jelentésével!
+~ SPFM :: az egypontos és maradó hibák elleni lefedettség
+~ LFM :: a látens (többpontos, rejtett) hibák elleni lefedettség
+~ PMHF :: a véletlenszerű hardvermeghibásodások miatti biztonsági célsértés valószínűségi mértéke
+= ASIL D-hez SPFM ≥ 99%, LFM ≥ 90%, PMHF < 10⁻⁸ 1/h a célérték.

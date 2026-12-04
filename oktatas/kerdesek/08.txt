@@ -1,0 +1,124 @@
+# 8. Megbízhatóság-elmélet és élettartam-adatok
+
+@ sec-elettartam
+P: Párosítsd a függvényt a jelentésével!
+~ F(t) :: annak valószínűsége, hogy az elem t időpontig meghibásodik
+~ R(t) :: annak valószínűsége, hogy az elem t időpontig hibamentesen működik
+~ h(t) :: a t-ig működő elem feltételes meghibásodási rátája
+~ H(t) :: a kumulált meghibásodási ráta, R(t) = e^(−H(t))
+= R(t) = 1 − F(t), f(t) = −R′(t), h(t) = f(t)/R(t).
+
+E: Mi a különbség f(t)·Δt és h(t)·Δt között?
++ f(t)·Δt az eredeti populációhoz, h(t)·Δt a t időpontig még működő példányokhoz viszonyít
+- a kettő ugyanaz
+- h(t)·Δt az eredeti populációhoz viszonyít
+- f(t) csak exponenciális eloszlásra értelmezett
+= A meghibásodási ráta feltételes mennyiség.
+
+E: Mit fejez ki az MTTF = ∫₀^∞ R(t) dt összefüggés?
++ az átlagos élettartam a megbízhatósági görbe alatti terület
+- az MTTF a sűrűségfüggvény maximuma
+- az MTTF a meghibásodási ráta integrálja
+- az MTTF mindig 1/λ
+= Parciális integrálással adódik az E[τ] = ∫ t f(t) dt definícióból.
+
+I+: A meghibásodási ráta egyértelműen meghatározza az élettartam eloszlását.
+= R(t) = exp(−∫₀ᵗ h(u) du), tehát elegendő h(t) alakját ismerni.
+
+@ sec-kadgorbe
+P: Párosítsd a kádgörbe szakaszát a meghibásodási ráta alakjával és ellenszerével!
+~ I. korai meghibásodások :: csökkenő ráta; beégetés, szűrés
+~ II. véletlen meghibásodások :: közel állandó ráta; a biztonsági számítások alapja
+~ III. elhasználódás :: növekvő ráta; megelőző csere
+= A szoftverre a kádgörbe nem értelmezhető.
+
+E: Mikor csökkenti a megelőző csere a meghibásodások számát?
++ csak növekvő meghibásodási ráta esetén
+- mindig
+- állandó ráta esetén
+- csökkenő ráta esetén
+= Állandó rátánál hatástalan, csökkenőnél kifejezetten káros: friss, nagyobb kockázatú példányt tesz a bejáratott helyére.
+
+@ sec-exponencialis
+S: Exponenciális eloszlásnál mekkora R(MTTF), vagyis annak valószínűsége, hogy az elem megéri az átlagos élettartamát? (három tizedesre)
+> 0,368 ± 0,002
+= R(1/λ) = e⁻¹ ≈ 0,368: az elemek csaknem kétharmada meghibásodik az átlagos élettartam eléréséig.
+
+S: Egy elem élettartama exponenciális, λ = 2·10⁻⁵ 1/h. Hány százalék a valószínűsége, hogy egy év (8760 h) alatt meghibásodik?
+> 16,1 ± 0,2 százalék
+= F(8760) = 1 − e^(−0,1752) ≈ 0,161; az MTTF = 1/λ = 50 000 h.
+
+S: Egy távadó veszélyes meghibásodási rátája 1000 FIT. Hány 10⁻⁶ 1/h ez?
+> 1 ± 0
+= 1 FIT = egy meghibásodás 10⁹ óránként, tehát 1000 FIT = 10⁻⁶ 1/h (átlagosan kb. 114 évenként egy veszélyes meghibásodás példányonként).
+
+E: Mit jelent az exponenciális eloszlás emlékezetnélkülisége?
++ egy t ideig hibátlanul működött elem további élettartama ugyanolyan eloszlású, mint egy újé
+- az elem nem emlékszik a meghibásodásaira
+- a meghibásodási ráta az idővel nő
+- az elem a javítás után új lesz
+= P(τ > t+s | τ > t) = P(τ > s); ez feltevés, amelyet ellenőrizni kell.
+
+@ sec-weibull
+P: Párosítsd a Weibull-alakparamétert a meghibásodási ráta viselkedésével!
+~ β < 1 :: csökkenő ráta, korai meghibásodások
+~ β = 1 :: állandó ráta, exponenciális eloszlás
+~ β > 1 :: növekvő ráta, elhasználódás
+= β ≈ 3,5 körül az alak a normális eloszláshoz hasonló.
+
+E: Mit jelent a Weibull-eloszlás η skálaparamétere?
++ a karakterisztikus élettartam: η idő alatt a populáció kb. 63,2%-a meghibásodik
+- az átlagos élettartam
+- a medián élettartam
+- a meghibásodási ráta
+= F(η) = 1 − e⁻¹ ≈ 0,632.
+
+S: KoboCella-csapágyak: β = 2,73, η = 10 170 h. Mekkora a B₁₀ élettartam órában? (±50 h)
+> 4460 ± 50 h
+= B₁₀ = η(−ln 0,9)^(1/β) ≈ 10 170 · 0,1054^0,366 ≈ 4460 h.
+
+@ sec-tovabbi-eloszlasok
+P: Párosítsd az eloszlást a tipikus alkalmazásával!
+~ lognormális :: javítási idők, repedésterjedés
+~ gammaeloszlás :: hidegtartalékos rendszerek
+~ exponenciális :: elektronika a hasznos élettartamban
+= A lognormális eloszlás meghibásodási rátája először nő, majd csökken.
+
+@ sec-javithato
+S: Egy rendszer MTTF-je 10 000 h, MTTR-je 10 h. Mekkora a stacionárius rendelkezésre állás? (négy tizedesre)
+> 0,9990 ± 0,0001
+= A = MTTF/(MTTF + MTTR) = 10 000/10 010 ≈ 0,9990.
+
+E: Mi a különbség a megbízhatóság és a rendelkezésre állás között?
++ a megbízhatóság a t időpontig folyamatosan, a rendelkezésre állás a t időpontban helyes működés valószínűsége
+- a kettő ugyanaz
+- a rendelkezésre állás mindig kisebb
+- a megbízhatóság csak javítható rendszerekre értelmezett
+= Javítható rendszernél a rendelkezésre állás stacionárius értékhez tart, a megbízhatóság nullához.
+
+I-: Egy 100 000 órás MTBF-ű eszköz garantáltan 100 000 órát működik.
+= Az MTBF a populáció átlagos jellemzője állandó ráta mellett; exponenciális eloszlásnál az eszközök 63%-a meghibásodik az MTBF előtt.
+
+@ sec-lambda-becsles
+S: ReaktorVéd: 250 távadó 4 év alatt (T = 8,76·10⁶ h) 3 veszélyes rejtett meghibásodást mutatott. Mekkora a λ_DU ML-becslése 10⁻⁷ 1/h egységben?
+> 3,4 ± 0,1
+= λ̂ = r/T = 3/8,76·10⁶ ≈ 3,4·10⁻⁷ 1/h; a 70%-os felső korlát 5,4·10⁻⁷ 1/h.
+
+S: 40 eszköz 5 év alatt egyetlen meghibásodást sem produkált. Mekkora a meghibásodási ráta 95%-os felső korlátja 10⁻⁶ 1/h egységben?
+> 1,7 ± 0,1
+= T = 40·5·8760 = 1,752·10⁶ h; λ_U = −ln 0,05/T ≈ 3/T ≈ 1,7·10⁻⁶ 1/h („hármas szabály”).
+
+@ sec-cenzura
+E: Miért torzít, ha a jobbról cenzúrázott egységeket egyszerűen elhagyjuk?
++ mert éppen a hosszabb élettartamúak maradnak ki, így az átlagos élettartamot alulbecsüljük
+- mert túlbecsüljük az élettartamot
+- nem torzít
+- mert a minta túl nagy lesz
+= A likelihoodban a cenzúrázott egységek a megbízhatósági függvénnyel járulnak hozzá.
+
+E: Hogyan járulnak hozzá az adatok a Weibull-likelihoodhoz cenzúrázott mintánál?
++ a meghibásodott egységek a sűrűségfüggvénnyel, a cenzúrázottak a megbízhatósági függvénnyel
+- mindegyik a sűrűségfüggvénnyel
+- a cenzúrázottakat kihagyjuk
+- mindegyik a megbízhatósági függvénnyel
+= L(β, η) = ∏ f(tᵢ) · ∏ R(tⱼ); nemparaméteres alternatíva a Kaplan–Meier-becslő.

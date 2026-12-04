@@ -1,0 +1,84 @@
+# 17. Biztonsági érvelés és igazolás
+
+@ sec-erveles-eredet
+E: Milyen szabályozási szemléletváltást javasolt a Piper Alpha-katasztrófa (1988) Cullen-vizsgálata?
++ az előíró jellegű szabályozás helyett célkitűzés-alapú szabályozást: az üzemeltető bizonyítsa, hogy azonosította a súlyos veszélyeket, és a kockázatokat a lehető legalacsonyabbra csökkentette
+- a platformok teljes betiltását
+- több részletes műszaki előírást
+- a biztonsági felelősség áthelyezését a hatóságra
+= A célkitűzés-alapú szabályozás a brit offshore iparban 1992-ben lépett életbe.
+
+T: Mit kapcsol össze a biztonsági érvelés?
++ az állításokat a rendszer biztonságáról
++ a bizonyítékokat (elemzések, tesztek, tanúsítványok, üzemi tapasztalat)
++ az érvelést, amely megmutatja, miért támasztják alá a bizonyítékok az állításokat
+- a marketinganyagokat
+= Az érvelés a leggyakrabban hiányzó elem.
+
+@ sec-gsn
+P: Párosítsd a GSN-elemet a ReaktorVéd-beli példájával!
+~ cél (állítás) :: a funkció PFD-je legfeljebb 2·10⁻³
+~ stratégia :: érvelés a SIL három pillére szerint
+~ megoldás (bizonyíték) :: a HAZOP-jelentés
+~ kontextus :: a reaktor üzemi hőmérséklet-tartománya
+= A GSN-t Tim Kelly dolgozta ki a York-i Egyetemen; ma a 3. változatú közösségi szabvány érvényes.
+
+E: Mi a baj a „A szoftvert alaposan tesztelték” állítással egy biztonsági érvelésben?
++ nem ellenőrizhető: nem mondja meg, mit, mi ellen és milyen kritérium szerint teszteltek
+- túl rövid
+- túl konkrét
+- semmi
+= Jobban: „minden biztonsági követelményt követelményalapú teszt ellenőriz, a tesztek 100%-os MC/DC-lefedettséget érnek el, és minden teszt sikeres”.
+
+E: Milyen rejtett feltevésre derült fény a ReaktorVéd érvelésének felépítése közben?
++ hogy a meghibásodási adatok érvényessége mellett a próbák lefedettsége is feltevés, amelyet üzem közben ellenőrizni kell
+- hogy a reaktor nem exoterm
+- hogy a PLC nem tanúsított
+- semmilyenre
+= Az érvelés felépítésének egyik fő haszna a rejtett feltevések felszínre hozása.
+
+@ sec-fuggetlen-ertekeles
+E: Miért fontos a független értékelés?
++ mert a fejlesztőcsapat óhatatlanul a saját feltevéseinek foglya; egy kívülálló könnyebben észreveszi a hiányzó veszélyeket és a gyenge pontokat
+- mert a fejlesztők nem értenek a biztonsághoz
+- mert a jogszabály tiltja a belső ellenőrzést
+- mert olcsóbb
+= Az IEC 61511 öt ponton írja elő vagy ajánlja a funkcionális biztonsági értékelést (FSA).
+
+@ sec-erveles-gyengesegei
+P: Párosítsd a biztonsági érvelés gyengeségét a leírásával!
+~ megerősítési torzítás :: csak a biztonságot alátámasztó bizonyítékokat keressük, a cáfolókat nem
+~ a bizonyíték és az állítás közti rés :: a teszt csak normál körülményeket fedett le, de tágabb állításra használják
+~ rejtett feltevés :: az érvelés egy ki nem mondott feltevésen múlik
+~ elavulás :: a rendszer vagy a környezet megváltozott, az érvelés nem
+= A GSN 3. változata bizonyossági pontokat (assurance claim points) is lehetővé tesz.
+
+E: Mi volt a Nimrod XV230 (2006) katasztrófájának fő tanulsága a biztonsági érvelésekről?
++ az érvelés papírmunkává, a megfelelés kipipálásává vált, és a dokumentáció mennyiségét összetévesztették a biztonság igazolásával
+- a biztonsági érvelés feleslegesen szigorú volt
+- az érvelést túl későn kezdték el
+- a gép nem rendelkezett biztonsági érveléssel
+= Haddon-Cave szerint mindenki azt feltételezte, hogy valaki más gondoskodik a valódi kockázatokról.
+
+@ sec-elo-erveles
+E: Miért nem elég a biztonsági érvelést az üzembe helyezés előtt elkészíteni?
++ mert a feltevései (meghibásodási ráták, próbák, igénygyakoriság, kezelői teljesítmény) üzem közben változhatnak, és csak a működő rendszer adataiból ellenőrizhetők
+- mert az üzembe helyezés előtt nincs idő rá
+- mert a hatóság csak az üzemeltetés során kéri
+- elég
+= Az élő érvelés a feltevéseket mérhető mutatókká alakítja.
+
+T: Mely mutatók tartoznak a ReaktorVéd G6 („a feltevések üzem közben teljesülnek”) állítása alá?
++ a proof tesztek és a részleges löketpróbák ütemterv szerinti teljesítése
++ a próbák során talált hibák száma és jellege
++ a valódi igények gyakorisága
++ a kiiktatások száma és időtartama
+- a termelés napi volumene
+= Ha egy feltevés sérül, az érintett állításokat felül kell vizsgálni.
+
+E: Milyen két nagy ága van a VészFék biztonsági érvelésének?
++ funkcionális biztonság (ISO 26262) és a rendeltetésszerű funkció biztonsága (ISO 21448, SOTIF)
+- hardver és dokumentáció
+- költség és ütemezés
+- kiberbiztonság és marketing
+= A SOTIF-ág a hiba nélküli, a funkció korlátaiból fakadó veszélyekre ad érvelést.

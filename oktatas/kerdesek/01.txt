@@ -1,0 +1,108 @@
+# 1. Miért hibáznak a rendszerek? Balesetek és balesetmodellek
+
+@ sec-balesetek-tanulsag
+E: Mi a balesetvizsgálat célja a mai felfogás szerint?
++ annak megértése, hogyan válhatott lehetővé a baleset, és hogyan akadályozható meg az ismétlődése
+- a bűnös megtalálása és megbüntetése
+- a biztosítási kár megállapítása
+- a sajtó tájékoztatása
+= Ezt a szemléletet követik a független vizsgálószervek, például az NTSB.
+
+@ sec-hat-baleset
+P: Párosítsd a balesetet a fő tanulságával!
+~ Therac-25 :: a szoftveres ellenőrzés kiváltotta a hardveres reteszelést
+~ Ariane 5, 501-es repülés :: újrahasznosított, hibátlan kód új környezetben túlcsordult
+~ Buncefield :: a papíron független védelmi réteg a gyakorlatban hatástalan volt
+~ Boeing 737 MAX :: egy rejtett automatizmus egyetlen érzékelő jelére támaszkodott
+= Mindegyik eset más mintázatra figyelmeztet.
+
+E: Miért nem védett a két inerciális referenciaegység az Ariane 5 balesete ellen?
++ mert ugyanazt a szoftvert futtatták, így ugyanaz a bemenet mindkettőben ugyanazt a kezeletlen kivételt váltotta ki (közös okú hiba)
+- mert az egyik egység ki volt kapcsolva
+- mert a két egység eltérő szoftvert futtatott
+- mert a rakéta túl gyors volt
+= Ellene az azonos egységek megtöbbszörözése nem véd, csak a diverzitás vagy a hiba okának megszüntetése.
+
+E: Mi okozta az Ariane 5 inerciális referenciarendszerének kiesését?
++ egy 64 bites lebegőpontos érték 16 bites előjeles egész számmá alakítása túlcsordult, és a kivétel kezeletlen maradt
+- egy érzékelő mechanikai törése
+- a kezelők téves parancsa
+- a hajtóanyag elfogyása
+= A kód az Ariane 4-ben hibátlanul működött, de az új repülési pálya nagyobb vízszintes sebességet adott.
+
+E: Mi volt a Boeing 737 MAX balesetek egyik kulcsoka?
++ az MCAS egyetlen állásszög-érzékelő hibás jele alapján ismételten lefelé trimmelte a gépet
+- a hajtóművek leállása
+- a pilóták alkoholfogyasztása
+- a rossz időjárás
+= A két balesetben összesen 346 ember halt meg.
+
+E: Mi volt a Buncefield-baleset tanulsága a védelmi rétegekről?
++ a papíron független rétegek közös gyengeséggel rendelkezhetnek (közös karbantartási gyakorlat, közös téves feltevés), ezért valósághű, rendszeres próbával (proof test) kell vizsgálni őket
+- egyetlen védelmi réteg mindig elég
+- a szintmérők soha nem akadnak meg
+- a gőzfelhők nem robbannak
+= A szintmérő megakadt, a független magasszint-kapcsoló pedig egy szerelési hiba miatt hatástalan volt.
+
+@ sec-kozos-mintazatok
+I-: A megbízhatóság és a biztonság ugyanazt jelenti: ha minden elem megbízható, a rendszer biztonságos.
+= A megbízhatóság a specifikáció szerinti működés, a biztonság a nem elfogadható kár elkerülése; megbízható elemekből is épülhet veszélyes rendszer.
+
+T: Mely közös mintázatok jellemzik a hat balesetet?
++ hiba a specifikációban vagy a követelményekben
++ a redundáns egységek közös okból esnek ki
++ a védelmi rétegek idővel erodálódnak
++ szervezeti nyomás és gyenge biztonsági kultúra
+- a balesetek mindig egyetlen alkatrészhibából fakadnak
+= Az alkatrészhiba, az emberi tévedés vagy a szoftverhiba közvetlen ok, de rendszerszintű okok teszik lehetővé a balesetet.
+
+@ sec-balesetmodellek
+P: Párosítsd a balesetmodellt a lényegével!
+~ Heinrich dominóelve :: a baleset egymás után dőlő okok egyetlen lánca
+~ energia–gát modell :: a kár nem kívánt energiaátadásból ered, amelyet gátak állítanak meg
+~ Reason sajtszelet-modellje :: aktív hibák és latens feltételek, a rétegek lyukai egy vonalba esnek
+~ STAMP :: a baleset irányítási probléma, a biztonság emergens tulajdonság
+= A balesetmodellek egymásra épülő rétegek, nem egymást felváltó divatok.
+
+E: Mi a különbség Reason fogalmai szerint az aktív hiba és a latens feltétel között?
++ az aktív hiba azonnali hatású, a frontvonalban elkövetett tévedés; a latens feltétel tervezési vagy szervezeti eredetű, rejtett gyengeség
+- a kettő ugyanaz
+- a latens feltétel mindig azonnal okoz balesetet
+- az aktív hiba mindig a vezetésé
+= Texas City: aktív hiba a kolonna túltöltése, latens feltétel az elavult lefúvató rendszer és a karbantartás csökkentése.
+
+E: Hogyan magyarázza a Rasmussen-modell, hogy egy üzem évekig baleset nélkül működik, majd hirtelen súlyos baleset történik?
++ a gazdasági nyomás és a kisebb erőfeszítésre való törekvés lassan csökkenti a biztonsági tartalékot; minden kis lépés elfogadottá válik, és a működés a határig sodródik, ahol egy kis zavar is elég
+- a balesetek teljesen véletlenszerűek
+- az üzem elöregszik, és egyszerre minden elromlik
+- a dolgozók szándékosan okozzák
+= Rasmussen (1997): a biztonságot nem lehet egyszer „beépíteni”, folyamatosan figyelni kell.
+
+E: Lehet-e baleset akkor, ha a rendszer minden eleme a specifikációja szerint működik?
++ igen: a STAMP szerint a baleset az elemek nem biztonságos kölcsönhatásából is fakadhat (például a Mars Polar Lander lábkinyitási jelét a szoftver talajérésnek vette)
+- nem, ha minden elem jó, a rendszer is az
+- csak ha az ember hibázik
+- csak hardverhibánál
+= A hiba ilyenkor a specifikációban van: a kölcsönhatást nem vették figyelembe.
+
+E: Mit jelent a Safety-II szemlélet (Hollnagel)?
++ a biztonság az a képesség, hogy a rendszer változó körülmények között is sikeresen működjön; a sikeres működésből is tanulni kell
+- a biztonság a nem kívánt események hiánya
+- a biztonság a balesetek számlálása
+- a biztonság csak a hardvertől függ
+= A Safety-I a ritka hibákból és balesetekből tanul.
+
+T: Mely két jellemző teszi Perrow szerint „normálissá” a baleseteket egyes rendszerekben?
++ a bonyolult (interaktív) komplexitás
++ a szoros csatolás
+- a lassú folyamatok
+- a kevés elem
+= Ilyen rendszerekben a váratlan kölcsönhatások gyorsan terjednek, és nehéz beavatkozni.
+
+@ sec-balesetek-mernok
+E: Milyen kérdéseket tesz fel a ReaktorVéd tervezőcsapata a Texas City- és Buncefield-baleset tanulságai alapján?
++ mennyi energiát tárolunk, és csökkenthető-e; mely védelmi rétegek valóban függetlenek; hogyan tartjuk fenn őket az üzemeltetés során
+- mennyibe kerül a reaktor
+- hány dolgozó kell
+- mikor lesz kész a projekt
+= A ReaktorVéd reaktorát exoterm reakció hőfejlődése teszi veszélyessé.

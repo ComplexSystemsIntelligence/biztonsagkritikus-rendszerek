@@ -1,0 +1,120 @@
+# 7. Rendszerelméleti veszélyelemzés: STAMP és STPA
+
+@ sec-miert-stpa
+T: Milyen jelenségeket kezelnek rosszul az alkatrészhiba-alapú módszerek (FMEA, hibafa, HAZOP)?
++ a szoftver meghibásodás nélkül, a hibás követelmény szerint pontosan működve okoz balesetet
++ a sok irányító egység bonyolult kölcsönhatásai
++ az ember felügyelő szerepe, aki az automatizálás állapotát értelmezi
+- egy szelep egyszeres meghibásodása
+= Ezek a módszerek az 1950–1970-es évek elektromechanikus rendszereire születtek.
+
+I-: A szoftver ugyanúgy meghibásodik, mint egy szelep, ezért az FMEA meghibásodási módjai jól leírják.
+= A szoftver pontosan azt teszi, amit a kód előír; a baj abból fakad, ha a követelmény nem vette figyelembe a helyzetet.
+
+@ sec-stamp
+P: Párosítsd a STAMP alapfogalmát a leírásával!
+~ biztonsági korlát :: feltétel, amelynek teljesülnie kell, hogy a rendszer ne kerüljön veszélyes állapotba
+~ hierarchikus irányítási struktúra :: a jogalkotótól az automatikus irányítókig rendeződő irányítók, lefelé parancsokkal, felfelé visszajelzéssel
+~ folyamatmodell :: az irányító képe az irányított folyamat állapotáról
+= A STAMP a rendszerelméletre és az irányításelméletre épül (Leveson, 2011).
+
+E: Mi a baleset oka a STAMP szerint?
++ egy biztonsági korlát nem érvényesült
+- mindig egy alkatrész meghibásodása
+- mindig emberi hiba
+- a véletlen
+= A biztonság emergens tulajdonság: a komponensek viselkedését korlátozó szabályokban jelenik meg.
+
+E: Mi a közös a Therac-25, a 737 MAX MCAS és az Uber-baleset mechanizmusában a STAMP szemszögéből?
++ az irányító folyamatmodellje eltért a valóságtól, ezért helyes algoritmus mellett is nem biztonságos döntést hozott
+- mindhárom esetben elektromos alkatrész ment tönkre
+- mindhárom kezelési hiba volt
+- egyik sem a folyamatmodellel függ össze
+= Az MCAS egyetlen hibás állásszög-érzékelő jele alapján túl nagynak „hitte” az állásszöget.
+
+@ sec-stpa-lepesek
+E: Melyik a helyes STPA-lépéssor?
++ veszteségek, veszélyek és korlátok → irányítási struktúra → nem biztonságos irányítási akciók → veszteségforgatókönyvek
+- irányítási struktúra → veszteségforgatókönyvek → veszteségek → nem biztonságos akciók
+- nem biztonságos akciók → veszteségek → irányítási struktúra → forgatókönyvek
+- forgatókönyvek → nem biztonságos akciók → irányítási struktúra → veszteségek
+= Az eredmény a biztonsági követelmények és tervmódosítások listája.
+
+E: Melyik megfogalmazás helyes rendszerszintű veszély?
++ a robotkar a szerelőhöz közel a biztonságos határnál nagyobb sebességgel mozog
+- a lézerszkenner meghibásodik
+- a robotkar meghibásodik
+- a szerelő figyelmetlen
+= A veszély a rendszer állapota, amelyet a tervező befolyásolni tud; az alkatrészhiba legfeljebb a negyedik lépés forgatókönyveinek egyik oka.
+
+T: Melyek az STPA nem biztonságos irányítási akcióinak (UCA) típusai?
++ az akció elmaradása veszélyhez vezet
++ az akció kiadása veszélyhez vezet
++ túl korán, túl későn vagy rossz sorrendben érkezik
++ túl korán áll le vagy túl sokáig tart
+- az akció túl drága
+= Minden UCA-t a kontextusával együtt kell megfogalmazni: az akció önmagában ritkán veszélyes.
+
+P: Melyik UCA-típusba tartozik a lift ajtajára vonatkozó példa?
+~ nem nyitja az ajtót, amikor a fülke a szinten áll, és tűz miatt menekülni kell :: elmaradás
+~ kinyitja az ajtót, amikor a fülke nincs a szinten :: kiadás
+~ kinyitja az ajtót, amikor a fülke még mozog :: rossz időben
+~ túl korán zárja az ajtót, amikor valaki még az ajtóban áll :: rossz ideig
+= A negyedik típus a folyamatos akciókra jellemző.
+
+E: Mi a jó UCA-megfogalmazás öt eleme?
++ az irányító, az akció típusa, maga az akció, a kontextus és a hivatkozás a veszélyre
+- a költség, a felelős, a határidő, a kockázat és a prioritás
+- az alkatrész, a mód, az ok, a hatás és az észlelés
+- a súlyosság, az előfordulás, az észlelés, a kategória és a szint
+= Például: „A biztonsági vezérlő nem aktiválja a sebességkorlátozást, amikor személy tartózkodik a figyelt zónában [H1].”
+
+E: Melyik STPA-lépés adja a tervezési követelményeket?
++ a negyedik (veszteségforgatókönyvek), mert ez tárja fel, miért következhet be egy UCA, illetve miért nem hajtódik végre a helyes akció
+- az első, mert ott határozzuk meg a veszteségeket
+- a második, mert ott rajzoljuk fel a struktúrát
+- a harmadik, mert az UCA-k már követelmények
+= Az UCA-k a „mit”, a forgatókönyvek a „miért” kérdésére felelnek; csak a „miért”-ből lesz tervmódosítás.
+
+@ sec-stpa-kobocella
+P: Párosítsd a KoboCella UCA-1-hez tartozó forgatókönyvet a levezetett követelménnyel!
+~ F-1: a szerelőt a munkadarab takarja a szkenner elől :: takarási elemzés a szkenner elhelyezésére
+~ F-2: a zónakonfigurációt karbantartáskor ellenőrzés nélkül módosították :: jelszavas, naplózott módosítás és ellenőrzőösszeg indításkor
+~ F-3: a robotvezérlő frissítés után késve alkalmazza a korlátozást :: független sebességmérés és validálás minden frissítés után
+~ F-4: a szkenner válaszideje és a fékút együtt túl nagy :: védőtávolság a legrosszabb esetű fékúttal és teljes válaszidővel
+= Az F-2 és az F-3 egyike sem alkatrész-meghibásodás, ezért hagyományos FMEA-ban nehezen jelenne meg.
+
+E: Milyen jellegű a KoboCella UCA-5 forgatókönyve (a szerelő a keze veszélyes helyzetében hagyja jóvá a következő lépést)?
++ a szerelő folyamatmodellje téves: kollaboratív üzemmódot feltételez, holott a robot nem kollaboratív üzemmódban van
+- a szerelő keze megsérült
+- a jóváhagyó gomb elektromosan meghibásodott
+- a szkenner nem működik
+= A követelmény: az üzemmód jól látható jelzése a munkaterületen.
+
+E: A VészFék „fékezés túl korán áll le” UCA-jának forgatókönyve megfelel az Uber-baleset egyik mechanizmusának. Melyiknek?
++ az osztályozás ingadozása miatt a rendszer minden átsorolásnál elvesztette az objektum mozgáselőzményét
+- a fékrendszer hidraulikája meghibásodott
+- a biztonsági vezető túl korán fékezett
+- a kamera lencséje bepárásodott
+= A levezetett követelmény: a követést és a fékezési döntést az osztályozástól függetlenül, a pálya és a mozgás alapján is meg kell hozni.
+
+@ sec-stpa-hely
+T: Mely állítások igazak az STPA és a hagyományos módszerek viszonyáról?
++ az STPA a koncepciós fázistól alkalmazható
++ az STPA erősen kezeli a szoftver- és követelményhibákat
++ az STPA nem ad kvantitatív eredményt; a PFD- vagy PMHF-igazoláshoz továbbra is hibafa vagy Markov-modell kell
+- az STPA kiváltja a hibafát és az FMEA-t
+= Az STPA megmondja, mit kell biztosítani; a kvantitatív módszerek, hogy mennyire jól sikerült.
+
+P: Párosítsd a módszert vagy szabványt a szerepével!
+~ CAST :: STAMP-alapú balesetvizsgálat
+~ STPA-Sec :: kiberbiztonsági veszélyek elemzése
+~ SAE J3187 :: az STPA autóipari alkalmazásának ajánlott gyakorlata
+= Az ISO 21448 (SOTIF) is a lehetséges módszerek között említi az STPA-t.
+
+E: Mi a tipikus hiba az STPA alkalmazásában?
++ táblázatkitöltéssé silányítják: mechanikusan beírnak négy UCA-t, és a forgatókönyveket elhagyják
+- túl sok veszteséget határoznak meg
+- a koncepciós fázisban alkalmazzák
+- az irányítási struktúrát funkcionálisan rajzolják fel
+= Így a módszer legértékesebb része, a negyedik lépés vész el.

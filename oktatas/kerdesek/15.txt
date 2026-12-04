@@ -1,0 +1,124 @@
+# 15. A szoftver biztonsága
+
+@ sec-szoftver-mas
+T: Miben különbözik a szoftver hibája a hardverétől?
++ a gyártás pillanatától minden példányban jelen van (szisztematikus)
++ a homogén redundancia nem véd ellene
++ nincs folytonosság: egyetlen bit eltérése teljesen más viselkedést okozhat
++ az állapottér a változók számával exponenciálisan nő
+- kopás és öregedés okozza
+= Dijkstra: a tesztelés a hibák jelenlétét mutathatja ki, a hiányukat nem.
+
+E: Mit mutatott ki Butler és Finelli a szoftverek megbízhatóságának igazolásáról?
++ egy 10⁻⁹ 1/h hibagyakoriság teszteléssel való igazolásához több mint százezer évnyi reprezentatív, hibamentes futtatás kellene
+- a szoftver megbízhatósága könnyen mérhető
+- tíz év tesztelés elég bármely szintre
+- a szoftver meghibásodási rátája állandó
+= Ezért a szabványok a szoftvernél folyamat- és termékkövetelményeket írnak elő, nem PFD-t.
+
+@ sec-ariane
+E: Mi volt az Ariane 5 501-es repülésének közvetlen szoftveres oka?
++ egy 64 bites lebegőpontos érték 16 bites egésszé alakítása túlcsordult, és a konverziót nem védték, mert az Ariane 4 pályáján ez nem fordulhatott elő
+- a fedélzeti számítógép memóriája megtelt
+- a földi irányítás rossz parancsot küldött
+- egy hardveralkatrész túlmelegedett
+= A tartalék rendszer ugyanazzal a szoftverrel ugyanígy leállt.
+
+T: Melyek az Ariane 5 általános tanulságai?
++ az újrafelhasználás nem mentesít az igazolás alól
++ a homogén redundancia nem véd a szoftverhiba ellen
++ a kivételkezelés feltevései (minden hiba hardverhiba) maguk is hibásak lehetnek
++ a szükségtelen funkciók szükségtelen kockázatot hordoznak
+- a szoftvert mindig újra kell írni
+= Az igazítási funkció a felszállás után már nem kellett, mégis negyven másodpercig futott.
+
+@ sec-therac
+T: Mi vezetett a Therac-25 baleseteihez?
++ az elődmodellek hardveres reteszeit elhagyták, a biztonságot teljesen a szoftverre bízták
++ versenyhelyzet a szoftverben a gyors kezelői módosításoknál
++ érthetetlen hibaüzenetek, amelyeket a kezelők megszoktak figyelmen kívül hagyni
+- a sugárforrás anyagfáradása
+= A szoftver nem helyettesítheti a független védelmeket.
+
+@ sec-737max
+E: Miért nem programozási hiba a Boeing 737 MAX MCAS-balesete?
++ mert a szoftver azt tette, amit a követelmények szerint kellett; a hiba a követelményekben, a rendszerszintű elemzésben, a változáskezelésben és az emberi teljesítményre vonatkozó feltevésekben volt
+- mert a szoftverben nem volt hiba, a pilóták hibáztak
+- mert a hardver hibásodott meg
+- programozási hiba volt
+= Az MCAS egyetlen hibás állásszög-érzékelő jele alapján ismételten lefelé trimmelte a gépet.
+
+@ sec-szoftver-szabvanyok
+P: Párosítsd az ágazati szoftverszabványt az ágazatával!
+~ IEC 62304 :: orvostechnikai szoftverek, A–C szoftverbiztonsági osztállyal
+~ DO-178C :: repülés, DAL A–E szintekkel
+~ EN 50716 :: vasút, 2023 óta az EN 50128 helyett
+~ ISO 26262-6 :: közúti járművek, ASIL-hez kötött módszerekkel
+= Az IEC 61508-3 az általános szabvány szoftverrésze.
+
+E: Mi a közös követelmény a szoftverszabványokban?
++ a kétirányú követhetőség: minden biztonsági követelményhez kód és teszt tartozik, és minden kódrészlet valamelyik követelményből ered
+- minden kódot formálisan bizonyítani kell
+- minden szoftvert két nyelven kell megírni
+- a szoftvert nem kell tesztelni, ha tanúsított eszközzel készült
+= A követés nélküli kód nem szándékolt funkciót rejthet.
+
+@ sec-particionalas
+P: Párosítsd a particionálás formáját a megvalósításával!
+~ térbeli particionálás :: memóriavédelmi egység és RTOS/hypervisor: egy partíció nem írhat a másik memóriájába
+~ időbeli particionálás :: rögzített időrés partíciónként: egy végtelen ciklus sem veheti el a biztonsági funkció idejét
+~ ARINC 653 :: a repülés integrált moduláris avionikájának particionálási szabványa
+= Így futhatnak különböző integritású szoftverek egy processzoron (freedom from interference).
+
+@ sec-kodolas
+E: Mit adhat az absztrakt interpretáción alapuló statikus elemzés?
++ matematikai bizonyosságot bizonyos hibaosztályok (például nullával osztás, túlcsordulás, tömbtúlindexelés) hiányáról
+- a követelmények helyességének bizonyítását
+- a teljes funkcionális helyesség bizonyítását minden esetben
+- futásidejű teljesítménymérést
+= A MISRA C:2025 kódolási irányelvek a nem definiált konstrukciókat zárják ki.
+
+@ sec-strukturalis-lefedettseg
+P: Párosítsd a strukturális lefedettséget azzal a DO-178C-szinttel, amelyhez megkövetelik!
+~ MC/DC :: DAL A
+~ döntési lefedettség :: DAL B
+~ utasításlefedettség :: DAL C
+= Az ISO 26262-6 az ASIL D egységtesztjénél erősen ajánlja az MC/DC-t.
+
+S: Hány teszt kell az A ∧ B ∧ C döntés MC/DC-lefedettségéhez?
+> 4 ± 0
+= (1,1,1) ⇒ 1, valamint (0,1,1), (1,0,1), (1,1,0) ⇒ 0; n feltételhez n + 1 teszt.
+
+E: A D = A ∧ (B ∨ C) reteszfeltételnél a programozó elfelejtette a C feltételt (D = A ∧ B). Melyik lefedettség veszi ezt észre?
++ az MC/DC, mert az A=1, B=0, C=1 teszt az elvárt 1 helyett 0-t ad
+- a döntési lefedettség, mert két teszt elég hozzá
+- az utasításlefedettség
+- egyik sem
+= A döntési lefedettséghez két teszt is elég volna, és egyik sem venné észre a hiányzó feltételt.
+
+I-: A 100%-os MC/DC-lefedettség bizonyítja, hogy a program helyes.
+= A strukturális lefedettség a tesztkészlet elégtelenségét mutatja ki, a kód helyességét nem bizonyítja; az (A ∧ B) ∨ C tévesztésnél mind a négy MC/DC-teszt átmegy.
+
+@ sec-formalis-modszerek
+E: Mi a formális módszerek fő korlátja?
++ a bizonyítás csak a specifikációhoz képest igazolja a helyességet; hibás specifikációnál nem segít
+- csak kis programokra alkalmazhatók elvben
+- soha nem alkalmazták iparban
+- nem adnak matematikai bizonyosságot
+= A párizsi 14-es metróvonal szoftverét a B-módszerrel fejlesztették.
+
+@ sec-meglevo-szoftver
+T: Milyen kérdéseket kell feltenni egy „tíz évig hibátlanul működött” szoftver SIL 3-as felhasználásakor?
++ ugyanabban a változatban futott-e?
++ hasonló volt-e az alkalmazás, a bemeneti tartomány és a környezet?
++ hogyan gyűjtötték és elemezték a meghibásodásokat?
++ mennyi az összes üzemóra, és milyen konfidenciával igazol hibagyakoriságot?
+- milyen színű a felhasználói felület?
+= Az üzemi tapasztalat (proven in use) csak dokumentált, összevethető körülmények mellett számít.
+
+E: Miért kell a fejlesztőeszközöket (fordítók, kódgenerátorok) is értékelni?
++ mert maguk is hibát vihetnek a termékbe vagy elrejthetik a hibákat
+- mert drágák
+- mert a licencük lejárhat
+- nem kell értékelni
+= Az ISO 26262-8 eszközbizalmi szintet rendel hozzájuk.

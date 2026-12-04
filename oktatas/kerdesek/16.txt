@@ -1,0 +1,107 @@
+# 16. Az ember a biztonságkritikus rendszerben
+
+@ sec-emberi-hiba
+E: Mit kérdez az újabb szemlélet, ha egy kezelő rossz szelepet zár el?
++ miért lehetett a két szelepet összetéveszteni (kinézet, címkézés, elhelyezés, munkakörülmények)
+- ki a felelős, és milyen fegyelmi jár neki
+- hogyan lehet a kezelőt automatizálással kiváltani
+- semmit, a hiba véletlen volt
+= Az újabb szemlélet szerint az emberi hiba többnyire a rendszer mélyebb problémáinak tünete.
+
+@ sec-srk-gems
+P: Párosítsd Rasmussen viselkedési szintjét a jellemzőjével!
+~ készségalapú :: begyakorolt, automatikus mozdulatsor, kevés tudatos figyelemmel
+~ szabályalapú :: ismerős helyzetben betanult szabály alkalmazása
+~ tudásalapú :: új helyzetben tudatos következtetés a mentális modell alapján
+= Reason hibatípusai erre a három szintre épülnek.
+
+P: Párosítsd Reason hibatípusát a példájával!
+~ csúszás :: jó szándék, rossz kivitelezés: rossz gombot nyom meg
+~ kihagyás :: egy lépés elmarad: elfelejti visszaállítani a kiiktatást
+~ tévedés :: jó szabály rossz helyzetben, vagy téves diagnózis
+~ szabályszegés :: szándékos eltérés az előírástól
+= Minden hibatípusra más intézkedés hat.
+
+E: Egy karbantartó szivattyúcsere után elfelejti kinyitni a nyomóoldali szelepet. Melyik intézkedés a leghatékonyabb?
++ ellenőrző lista, független ellenőrzés és retesz, amely zárt szelepnél megakadályozza a szivattyú indítását
+- a karbantartó ismételt elméleti képzése
+- fegyelmi eljárás
+- a szivattyú cseréjének gyakoribbá tétele
+= Ez kihagyás (készségalapú szint): a képzés itt keveset segít, hiszen a karbantartó tudja, mit kellene tennie.
+
+E: Miért nem elég egy tudásalapú tévedés után a kezelőt újra kiképezni?
++ mert az ok gyakran a rendszer nehezen érthető viselkedése, a hiányos vagy félrevezető információ; ezért a kijelzőket, a döntéstámogatást és az átláthatóságot is javítani kell
+- mert a képzés drága
+- mert a tudásalapú tévedés szándékos
+- elég
+= A tudásalapú tévedés ellen a mély megértés, a szimulátoros képzés és a jó kijelzők védenek.
+
+@ sec-helyzetismeret
+E: Melyek Endsley helyzetismereti modelljének szintjei?
++ észlelés, megértés, előrevetítés
+- érzékelés, döntés, végrehajtás
+- figyelem, emlékezet, cselekvés
+- tervezés, végrehajtás, ellenőrzés
+= A jó kijelző a feladathoz igazodik, és az eltérést mutatja a normál állapottól.
+
+@ sec-automatizalas
+T: Melyek Bainbridge „automatizálási iróniái”?
++ az embernek a nehezen automatizálható, legnehezebb helyzetek maradnak
++ a ritkán gyakorolt kézi készségek elsorvadnak
++ a kezelőnek a legrosszabb pillanatban, gyakran kevés információval kell átvennie az irányítást
+- az automatizálás mindig csökkenti a kezelő terhelését
+= Az Air France 447 katasztrófája ennek tragikus példája.
+
+E: Mi indította el az Air France 447 (2009) eseménysorát?
++ a Pitot-csöveket jégkristályok tömték el, a sebességek ellentmondásossá váltak, és a robotpilóta kikapcsolt
+- hajtóműleállás
+- villámcsapás a törzsbe
+- a fedélzeti számítógép szoftverhibája
+= A pilóták a kézi magaslégköri repülést és az átesés felismerését ritkán gyakorolták.
+
+@ sec-jarmuautomatizalas
+E: Miért veszélyesebb lehet egy 2. szintű vezetéstámogató rendszer, mint egy 1. szintű?
++ mert egyszerre kormányoz és gyorsít, a vezető aktív szerepe megszűnik, de felelőssége és beavatkozási kötelessége megmarad; a jól működő rendszer figyelemvesztést okoz
+- mert lassabban reagál
+- mert nem kell figyelnie a vezetőnek
+- nem veszélyesebb
+= A 3. szinttől a rendszer figyeli a környezetet; a vezető figyelmének ellenőrzése és a minimális kockázatú manőver alapkövetelmény.
+
+@ sec-riasztaskezeles
+S: Az ANSI/ISA-18.2 szerint a riasztásáradat határa: tíz percen belül hány riasztásnál több számít áradatnak?
+> 10 ± 0
+= Az ajánlott átlag egy kezelőre tízpercenként nagyjából egy riasztás.
+
+T: Melyek a riasztáskezelés fő elvei (EEMUA 191, ANSI/ISA-18.2)?
++ minden riasztás egyértelmű beavatkozást igényeljen, és legyen idő rá
++ a felesleges, ismétlődő és állandóan aktív riasztásokat racionalizálni kell
++ a prioritás a következmény súlyosságán és a rendelkezésre álló időn alapul
++ a riasztásokat üzem közben folyamatosan mérni és javítani kell
+- minden riasztás magas prioritású legyen
+= A riasztások nagy része alacsony, kis része magas prioritású legyen.
+
+@ sec-hra
+P: Párosítsd az emberi megbízhatósági módszert a jellemzőjével!
+~ THERP :: a feladatot elemi lépésekre bontja, táblázatos alapvalószínűségekkel (nukleáris ipar)
+~ HEART :: kilenc általános feladattípus névleges HEP-pel, hibát előidéző körülmények szorzóival
+~ SPAR-H :: diagnózis (0,01) és végrehajtás (0,001) névleges HEP-pel, nyolc befolyásoló tényezővel
+= Ugyanarra a feladatra az elemzők akár egy nagyságrenddel eltérő értéket is kaphatnak.
+
+S: HEART: a feladat névleges HEP-je 0,02; két hibát előidéző körülmény súlyozott szorzója 5, illetve 2. Mekkora a becsült HEP?
+> 0,2 ± 0,001
+= HEP = 0,02 · 5 · 2 = 0,2; a súlyozott szorzó (EPC − 1)·arány + 1.
+
+S: SPAR-H: a diagnózis névleges HEP-je 0,01; a rendelkezésre álló idő épphogy elegendő (szorzó 10), a stressz magas (2). Mekkora a diagnózis HEP-je?
+> 0,2 ± 0,001
+= 0,01 · 10 · 2 = 0,2.
+
+S: Egy kezelő elvégez egy kritikus lépést (N = 0,01), majd ugyanő ellenőrzi. THERP szerint nagy a függőség. Mekkora az ellenőrzés kudarcának feltételes valószínűsége? (három tizedesre)
+> 0,505 ± 0,001
+= Nagy függőségnél (1 + N)/2 ≈ 0,505; az együttes valószínűség ≈ 5·10⁻³, függetlenséggel 10⁻⁴ volna.
+
+E: Alátámasztja-e a SPAR-H a ReaktorVéd LOPA-jában a kezelői beavatkozás 0,1-es beszámítását?
++ igen: az együttes HEP ≈ 0,042, de csak megkülönböztethető riasztással, írásos, gyakorolt eljárással és állandó pultkezelővel
+- nem, a HEP 0,5 fölött van
+- igen, feltétel nélkül
+- a SPAR-H nem alkalmazható
+= Diagnózis: 0,01 · 2 · 2 = 0,04; végrehajtás magas stresszel 0,002.

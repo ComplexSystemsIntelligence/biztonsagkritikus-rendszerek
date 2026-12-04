@@ -1,0 +1,114 @@
+# 9. Rendszermegbízhatóság: blokkdiagramok és k-ból-n rendszerek
+
+@ sec-rbd-alapok
+T: Milyen feltevésekre épül a megbízhatósági blokkdiagram?
++ minden elem kétállapotú: működik vagy meghibásodott
++ az elemek meghibásodásai függetlenek
++ statikus logika: a meghibásodások sorrendje nem számít
+- az elemek degradációja is ábrázolható
+= A sorrendfüggő viselkedéshez Markov-modell, a közös okú hibákhoz külön modell kell.
+
+E: Két sorba kötött gyorszáró szelep a „zárás” funkcióra megbízhatósági szempontból hogyan kapcsolódik?
++ párhuzamosan, mert bármelyik zárása elég az áramlás megszüntetéséhez
+- sorosan, mert fizikailag sorba vannak kötve
+- 2oo3 szerint
+- sehogy, mert a szelepek nem modellezhetők
+= A blokkdiagram logikai kapcsolatot ábrázol, nem kapcsolási rajz. A „nyitás” funkcióra a két szelep soros.
+
+@ sec-strukturafuggveny
+I+: Független elemeknél a rendszer megbízhatósága a struktúrafüggvény várható értéke.
+= R = E[φ(x)], ahol xᵢ az i-edik elem kétértékű állapota.
+
+@ sec-soros-parhuzamos
+S: Egy soros rendszer 50 elemből áll, mindegyik megbízhatósága 0,999. Mekkora a rendszer megbízhatósága? (három tizedesre)
+> 0,951 ± 0,001
+= R = 0,999⁵⁰ ≈ 0,951; 0,99-es rendszercélhoz egy elemnek kb. 0,9998-as megbízhatóság kellene.
+
+@ sec-exp-rendszerek
+S: Két azonos, λ = 10⁻⁴ 1/h rátájú elem párhuzamosan van kötve (meleg tartalék). Mekkora a rendszer MTTF-je órában?
+> 15 000 ± 1 h
+= MTTF = (1/λ)(1 + 1/2) = 1,5/λ = 15 000 h.
+
+S: Ugyanennek a rendszernek mekkora a megbízhatósága 1000 óra után? (négy tizedesre)
+> 0,9909 ± 0,0002
+= R = 1 − (1 − e^(−0,1))² = 1 − 0,0952² ≈ 0,9909.
+
+E: Mi a redundancia valódi előnye exponenciális elemeknél?
++ a küldetés elején (λt ≪ 1) a meghibásodási valószínűség az egycsatornás érték n-edik hatványára csökken
+- az MTTF n-szeresére nő
+- a ráta n-ed részére csökken
+- a rendszer élettartama exponenciális marad
+= Az MTTF csak mérsékelten nő: két elemre 1,5/λ, háromra 1,83/λ.
+
+E: Mire épül az alkatrészszámláláson alapuló (parts count) megbízhatósági előrejelzés?
++ exponenciális elemekből álló soros rendszer rátája az elemek rátáinak összege
+- a párhuzamos rendszer MTTF-képletére
+- a Weibull-eloszlásra
+- a binomiális eloszlásra
+= R_s(t) = exp(−Σλᵢ t), MTTF_s = 1/Σλᵢ.
+
+@ sec-osszetett
+S: Egy R₃ = 0,95 megbízhatóságú elem sorba van kötve az R₁ = 0,8 és R₂ = 0,9 megbízhatóságú elemek párhuzamos kapcsolásával. Mekkora a rendszer megbízhatósága? (három tizedesre)
+> 0,931 ± 0,001
+= A párhuzamos rész 1 − 0,2·0,1 = 0,98; a rendszer 0,95·0,98 = 0,931.
+
+@ sec-koon
+S: Mekkora egy 2oo3 rendszer megbízhatósága p = 0,95 csatornamegbízhatóság mellett? (négy tizedesre)
+> 0,9928 ± 0,0003
+= R = 3p² − 2p³ = 2,7075 − 1,7148 ≈ 0,99275; az 1oo2 0,9975, az 1oo1 0,95.
+
+E: Mikor jobb egy 2oo3 rendszer az egycsatornásnál?
++ csak akkor, ha a csatornák megbízhatósága p > 0,5
+- mindig
+- soha
+- csak ha p < 0,5
+= Exponenciális csatornáknál MTTF₂ₒₒ₃ = 5/(6λ), kisebb, mint egyetlen csatornáé.
+
+@ sec-szavazo
+P: Párosítsd a szavazó architektúrát a jellemzőjével!
+~ 1oo2 :: egy veszélyes hibát tűr, de kétszeres a téves kioldás gyakorisága
+~ 2oo2 :: kevés téves kioldás, de rosszabb biztonság
+~ 2oo3 :: egyensúly a biztonság és a rendelkezésre állás között
+~ 1oo3 :: két veszélyes hibát tűr, sok téves kioldás
+= MooN: N csatornából legalább M-nek kell kioldást kérnie a funkció végrehajtásához.
+
+E: Miért túlságosan optimista a ReaktorVéd blokkdiagramjából számolt q_SIF ≈ 1,7·10⁻⁴?
++ mert figyelmen kívül hagyja a közös okú meghibásodásokat, és az átlagos PFD-k szorzata nem azonos a szorzat időátlagával egyszerre tesztelt csatornáknál
+- mert a logikai egység PFD-je túl nagy
+- mert a blokkdiagram minden elemet sorosnak vesz
+- nem optimista, hanem pesszimista
+= A pontos számítás a SIL-fejezet módszereivel (β-tényező, időátlag) történik.
+
+@ sec-nem-sp
+S: Hídkapcsolás, minden elem megbízhatósága p = 0,9. A kulcselem (E) szerinti dekompozícióval mekkora a rendszer megbízhatósága? (öt tizedesre)
+> 0,97848 ± 0,00002
+= R = 0,9 · 0,9801 + 0,1 · 0,9639 = 0,97848; zárt alakban 2p² + 2p³ − 5p⁴ + 2p⁵.
+
+P: Párosítsd a fogalmat a definíciójával!
+~ minimális út :: olyan elemhalmaz, amelynek működése biztosítja a rendszer működését, és egyetlen eleme sem hagyható el
+~ minimális vágat :: olyan elemhalmaz, amelynek meghibásodása a rendszer meghibásodását okozza, és egyetlen eleme sem hagyható el
+~ dekompozíció :: a teljes valószínűség tétele egy kulcselem állapota szerint (Shannon-kifejtés)
+= A hibafák bináris döntési diagramjai is a Shannon-kifejtésre épülnek.
+
+@ sec-tartalekolas
+E: Mekkora két azonos, λ rátájú elemből álló hidegtartalékos rendszer MTTF-je ideális átkapcsolóval?
++ 2/λ
+- 1,5/λ
+- 1/λ
+- 1/(2λ)
+= Élettartama két exponenciális összege (Erlang-eloszlás); a meleg tartalék 1,5/λ.
+
+T: Mi csökkenti a valóságban a hideg tartalék előnyét?
++ az átkapcsoló maga is meghibásodhat
++ a tartalék a várakozás alatt is öregedhet
++ bekapcsoláskor nem indul el (failure to start)
+- a tartalék folyamatosan működik
+= Pontos modellezésükhöz Markov-modell kell.
+
+@ sec-bizonytalan-adatok
+E: Miért ad szűkebb tartományt a Monte Carlo-szimuláció, mint a korlátokon alapuló intervallumbecslés?
++ mert az intervallumbecslés feltételezi, hogy minden komponens egyszerre a szélsőértékén van, ami nagyon valószínűtlen
+- mert kevesebb számítást igényel
+- mert csak a legrosszabb esetet nézi
+- mert nem veszi figyelembe a bizonytalanságot
+= A Monte Carlo a komponensek egyidejű, független ingadozását veszi figyelembe.

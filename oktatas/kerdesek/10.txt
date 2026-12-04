@@ -1,0 +1,157 @@
+# 10. Hibafa-elemzés
+
+@ sec-fta-lenyeg
+P: Párosítsd a módszert a jellegével!
+~ hibafa-elemzés :: deduktív, felülről lefelé: egy csúcseseményből halad az okai felé
+~ FMEA :: induktív, alulról felfelé: a meghibásodási módokból követi a hatásokat
+~ megbízhatósági blokkdiagram :: a helyes működés útjait írja le
+= A hibafát H. A. Watson dolgozta ki 1961–62-ben a Minuteman-rakéták indítóirányító rendszeréhez.
+
+@ sec-fta-lepesek
+E: Melyik csúcsesemény-megfogalmazás alkalmas elemzésre?
++ működési igény esetén a védelem nem állítja le a betáplálást 30 másodpercen belül
+- a védelem meghibásodik
+- a rendszer rossz
+- a szelep
+= A csúcseseménynek meg kell mondania, mi történik, hol és mikor.
+
+@ sec-fta-szabalyok
+P: Párosítsd a NUREG-0492 szerkesztési szabályát a tartalmával!
+~ az eseményt hibaként fogalmazzuk meg :: mi a hiba és mikor következik be („a szelep nem zár igénykor”)
+~ nincs csoda :: egy másik hiba nem állítja meg „véletlenül” a folyamatot
+~ teljes kapu :: egy kapu minden bemenetét definiáljuk, mielőtt bármelyiket tovább bontanánk
+~ nincs kapu–kapu kapcsolat :: a kapuk bemenetei mindig megnevezett események
+= Az ismétlődő eseményeket mindenütt ugyanazzal a névvel és azonosítóval kell jelölni.
+
+T: Melyek egy elemállapot-hiba lehetséges okai a hibafában?
++ primer hiba: az elem a tervezési határain belül hibásodik meg
++ szekunder hiba: a határain kívüli igénybevétel teszi tönkre
++ irányítási hiba: az elem hibátlan, de rossz jelet vagy tápot kap
+- a hibafa rajzolójának hibája
+= Az elemállapot-hiba alá rendszerint VAGY-kapu kerül ezzel a három okkal.
+
+@ sec-minimalis-vagatok
+E: Mit jelent a hibafában az elsőrendű minimális vágat?
++ egypontos hibát: egyetlen alapesemény elég a csúcseseményhez
+- a legvalószínűtlenebb kombinációt
+- a fa legfelső kapuját
+- két esemény együttes bekövetkezését
+= Biztonsági rendszerben ezek a legsúlyosabb gyenge pontok.
+
+E: A ReaktorVéd energiával működtetett változatában mely egypontos hibákat tárt fel a hibafa, amelyek a blokkdiagramon nem is látszottak?
++ a két tápegység kiesését, mert egyenként mindkét szelepet, illetve mindkét távadót megbénítják
+- a két szelep belső hibáját
+- a két távadó belső hibáját
+- semmilyet
+= A blokkdiagram csak a funkció elemeit mutatta, a közös tápellátást nem; az ismétlődő események megtörték a redundanciát.
+
+@ sec-mocus
+E: A TOP = (x₁ + x₂x₃)(x₂ + x₄) hibafára a MOCUS négy vágatot ad. Melyek a minimális vágatok?
++ {1,2}, {1,4}, {2,3}
+- {1,2}, {1,4}, {2,3}, {2,3,4}
+- {1}, {2}, {3}, {4}
+- {1,2,3,4}
+= A {2,3,4} tartalmazza a {2,3} vágatot, ezért nem minimális.
+
+P: Párosítsd a MOCUS-lépést a teendővel!
+~ ÉS-kapu :: bemeneteivel helyettesítjük ugyanabban a sorban
+~ VAGY-kapu :: a sort annyiszor másoljuk, ahány bemenete van
+~ ismétlődő esemény egy sorban :: töröljük (A ∩ A = A)
+~ másik sort tartalmazó sor :: töröljük (A ∪ (A ∩ B) = A)
+= A megmaradó sorok a minimális vágatok.
+
+@ sec-bdd
+E: Mire épül a bináris döntési diagram (BDD)?
++ a Boole-függvény Shannon-kifejtésére; az 1-es levélbe vezető utak diszjunkt eseményeket adnak, így a pontos valószínűség egyszerű összegzéssel számolható
+- a ritkaesemény-közelítésre
+- a minimális vágatok felsorolására
+- Monte Carlo-szimulációra
+= A BDD mérete erősen függ a változók sorrendjétől.
+
+@ sec-alapesemeny-modellek
+S: Egy rejtett veszélyes meghibásodás rátája λ_DU = 10⁻⁶ 1/h, a próbaidőköz T₁ = 8760 h. Mekkora az átlagos meghibásodási valószínűség 10⁻³ egységben (javítási idő nélkül)?
+> 4,38 ± 0,03
+= q̄ ≈ λT₁/2 = 10⁻⁶ · 4380 = 4,38·10⁻³.
+
+S: ReaktorVéd szelep: λ_DU = 2,5·10⁻⁶ 1/h, T₁ = 8760 h, MTTR = 8 h. Mekkora az alapesemény valószínűsége 10⁻² egységben? (három tizedesre)
+> 1,097 ± 0,002
+= q ≈ λ_DU(T₁/2 + MTTR) = 2,5·10⁻⁶ · 4388 ≈ 1,097·10⁻².
+
+P: Párosítsd az alapesemény jellegét a modelljével!
+~ igénykori meghibásodás :: rögzített q
+~ nem javítható elem t üzemidő után :: 1 − e^(−λt)
+~ azonnal feltárt, javítható meghibásodás :: λ·MTTR/(1 + λ·MTTR)
+~ rejtett meghibásodás T₁ időközű próbával :: közelítőleg λT₁/2
+= A biztonsági rendszerekben az utolsó a legfontosabb.
+
+@ sec-csucs-valoszinuseg
+E: Mi a három csúcsesemény-számítás sorrendje koherens fára?
++ ritkaesemény-közelítés ≥ minimálisvágat-felsőkorlát ≥ pontos érték
+- pontos érték ≥ ritkaesemény-közelítés ≥ felső korlát
+- mindhárom mindig egyenlő
+- felső korlát ≥ pontos érték ≥ ritkaesemény-közelítés
+= Kis valószínűségeknél a különbség elhanyagolható; a ReaktorVéd esetén 2,1734·10⁻³ és 2,1721·10⁻³.
+
+I-: Egy hibafa ÉS-kapujának két bemenete lehet két gyakoriság (például 1/év), és szorzatuk értelmes eredményt ad.
+= Legfeljebb egy bemenet lehet gyakoriság; a többinek feltételes valószínűségnek kell lennie. Két gyakoriság szorzata 1/év² dimenziójú, értelmetlen.
+
+E: Miért nem szabad két együtt tesztelt, rejtett hibájú redundáns elem átlagos valószínűségeit egyszerűen összeszorozni?
++ mert az együttes meghibásodás időátlaga λ²T₁²/3, nagyobb az átlagok szorzatánál, λ²T₁²/4-nél
+- mert az átlagok szorzata túl nagy
+- mert a két elem mindig együtt hibásodik meg
+- szabad, pontos eredményt ad
+= Az átlagok szorzata nem a szorzat átlaga: a naiv érték a helyesnek csak 75%-a.
+
+@ sec-fontossagi-mertekek
+P: Párosítsd a fontossági mértéket a kérdéssel, amelyre felel!
+~ Birnbaum :: mennyire kritikus az esemény: Q(qᵢ=1) − Q(qᵢ=0)
+~ Fussell–Vesely :: a kockázat mekkora hányadához járul hozzá az esemény
+~ RAW :: hányszorosára nő a kockázat, ha az elem biztosan meghibásodott
+~ RRW :: hányadára csökkenne a kockázat, ha az elem tökéletes volna
+= A RAW a megtartandó, az RRW a fejleszthető teljesítmény mértéke.
+
+E: A ReaktorVéd tápegységeinek RAW-értéke 460, RRW-je 1,85. Mit jelent ez a tervezőnek?
++ kiesésük esetén a funkció biztosan nem működik, és egyetlen tápegység tökéletessé tétele majdnem felére csökkentené a kockázatot
+- a tápegységek jelentéktelenek
+- a tápegységek a kockázat 1,85%-át adják
+- a tápegységeket ritkábban kell tesztelni
+= A Fussell–Vesely-fontosságuk 0,46: a kockázat 92%-át a két tápegység adja.
+
+@ sec-ccf-hibafa
+E: Hogyan építjük be a β-tényezős közös okú meghibásodást a hibafába?
++ minden elem eseményét VAGY-kapura cseréljük: egyik bemenete a független hiba, a másik a csoport közös okú eseménye, amely ismétlődő eseményként minden ágban megjelenik
+- a β-t hozzáadjuk a csúcsesemény valószínűségéhez
+- a redundáns elemeket elhagyjuk
+- a közös okú eseményt csak egy ágba írjuk
+= A közös okú esemény így elsőrendű minimális vágatként tűnik fel.
+
+E: Miért hozott a ReaktorVéd hibabiztos átalakítása csak két és félszeres javulást, nem tizenkétszerest?
++ mert a közös okú meghibásodásokat is figyelembe véve a kockázatot a szelepek közös okú hibája uralja
+- mert a tápegységek továbbra is egypontos hibák
+- mert a logika meghibásodott
+- mert a hibabiztos szelep rosszabb
+= Közös okok nélkül a csúcsesemény 1,73·10⁻⁴ lenne; β-val 1,335·10⁻³.
+
+@ sec-fta-bizonytalansag
+S: A szakértő szerint egy valószínűség 0,01 és 0,1 között van. Mekkora a természetes középérték lognormális feltevés mellett? (négy tizedesre)
+> 0,0316 ± 0,0002
+= A mértani közép √(0,01·0,1) ≈ 0,0316, nem a számtani 0,055.
+
+E: Miért hatástalan a próbaidőköz felezése a ReaktorVéd energiával működtetett változatában, és miért hatékony a hibabiztosban?
++ az elsőben a kockázatot a tápegységek uralják, amelyeken a próba nem segít; a másodikban a rejtett szelephibák, amelyeket a próba feltár
+- mert a próba drága
+- mert a hibabiztos változatban nincs próba
+- mindkét változatban egyformán hat
+= Ugyanaz az intézkedés az egyik tervben 4%-ot, a másikban 50%-ot hoz.
+
+@ sec-sikerfa
+I+: A hibafa sikerfájának minimális vágatai a hibafa minimális útjai, amelyek pontosan a megbízhatósági blokkdiagram útjai.
+= A sikerfa a De Morgan-azonosságokkal kapható; a három modell ugyanannak a struktúrafüggvénynek három nézete.
+
+@ sec-dinamikus-hibafa
+T: Mely kapuk tartoznak a dinamikus hibafához?
++ prioritásos ÉS (PAND)
++ tartalék (SPARE)
++ funkcionális függőség (FDEP)
+- kizáró VAGY
+= A dinamikus részfák Markov-láncra, Petri-hálóra vagy szimulációra vezethetők vissza.

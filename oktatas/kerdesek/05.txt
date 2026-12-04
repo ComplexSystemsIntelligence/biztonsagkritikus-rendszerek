@@ -1,0 +1,100 @@
+# 5. Veszélyazonosítás: a veszélylistáktól a HAZOP-ig
+
+@ sec-veszelyazonositas-elvek
+I-: Egy gondosan választott módszerrel bizonyítható, hogy a veszélyazonosítás teljes, vagyis minden veszélyt megtaláltunk.
+= A teljesség nem bizonyítható, csak valószínűsíthető: eltérő nézőpontú módszerekkel, multidiszciplináris csapattal, korai és ismételt elemzéssel.
+
+T: Melyek a veszélyazonosítás elvei?
++ csapatmunka (multidiszciplináris)
++ strukturált kreativitás
++ dokumentáltság (veszélynapló)
++ korai időzítés
+- egyetlen szakértő véleménye
+= Az eredmény a teljes életcikluson át vezetett veszélynapló (hazard log).
+
+@ sec-elozetes-modszerek
+E: Mi az ellenőrzőlista (veszélylista) erőssége és gyengesége?
++ gyors, és a korábbi tapasztalat nem vész el; de csak azt találja meg, ami a listán szerepel, új technológiánál és szokatlan kölcsönhatásoknál vak
+- lassú, de mindent megtalál
+- csak a szoftverre alkalmazható
+- semmilyen tapasztalatot nem hordoz
+= Az ISO 12100 B melléklete például a gépek jellemző veszélyeit sorolja fel.
+
+E: Mikor alkalmazzuk az előzetes veszélyelemzést (PHA)?
++ a koncepciós fázisban, amikor a tervnek még csak a fő elemei ismertek
+- a gyártás után
+- csak balesetek után
+- az üzemeltetés végén
+= A MIL-STD-882E a veszélylista (PHL) összeállításával kezdi.
+
+@ sec-hazop
+E: Mi a HAZOP alapgondolata?
++ a veszélyek a tervezési szándéktól való eltérésekből fakadnak; ezeket vezérszavak és paraméterek kombinációival rendszeresen előállítjuk
+- a veszélyek az alkatrészek meghibásodásából fakadnak
+- a veszélyeket statisztikailag becsüljük
+- a veszélyeket egy szakértő sorolja fel
+= Az ICI-nél fejlesztették ki az 1960-as években; alkalmazási útmutatója az IEC 61882.
+
+P: Párosítsd a HAZOP-eltérést a ReaktorVéd példájával!
+~ NINCS + hűtővízáramlás :: a hőmérséklet megfut, a reaktor felhasadhat
+~ KEVESEBB + hűtővízáramlás :: lassabb hőmérséklet-emelkedés, a következmény késleltetve
+~ TÖBB + hűtővízáramlás :: a reaktáns felhalmozódik, később hirtelen beinduló reakció
+~ FORDÍTOTT + áramlás :: a köpeny nem hűt (hibás bekötés csőcsere után)
+= A vezérszó és a folyamatparaméter kombinációja egy eltérés.
+
+E: Miért kell a HAZOP-ban a következményeket a védelmek figyelmen kívül hagyásával felmérni?
++ mert csak így derül ki a forgatókönyv valódi súlyossága és a védelmektől elvárt kockázatcsökkentés; különben egy hibás védelem rejtve marad
+- mert a védelmek mindig működnek
+- mert így rövidebb a jegyzőkönyv
+- mert a szabvány tiltja a védelmek említését
+= A HAZOP közvetlenül illeszkedik a LOPA-hoz.
+
+E: Milyen védelmet javasolt a ReaktorVéd csapata a TÖBB hűtővízáramlás eltérésre?
++ az adagolás reteszelését, ha a reaktor hőmérséklete 60 °C alatt van, hogy a reaktáns ne halmozódjon fel
+- a hűtés teljes kikapcsolását
+- a nyomásmérő eltávolítását
+- semmit, mert a több hűtés mindig biztonságos
+= A túlhűtés veszélyes lehet: a felhalmozódott reaktáns később egyszerre, nagy hőfejlődéssel reagálhat el.
+
+E: „A kezelő a hűtés bekapcsolása után kezdi az adagolást.” Melyik eljárási HAZOP-eltérés veszélyes?
++ MÁS SORRENDBEN: az adagolás a hűtés bekapcsolása előtt indul, így a reakció hűtés nélkül kezdődhet
+- KÉSŐN: a kezelő késve kezdi az adagolást
+- KORÁN: a hűtést túl korán kapcsolja be
+- egyik sem
+= A KÉSŐN eltérés legfeljebb termelési veszteség; javaslat a hűtővízáramláshoz kötött reteszelés.
+
+P: Párosítsd a HAZOP-változatot a vizsgált tárgyával!
+~ eljárási HAZOP :: üzemeltetési eljárások lépései (KIMARAD, KORÁN, KÉSŐN, MÁS SORRENDBEN)
+~ CHAZOP, szoftver-HAZOP :: adatfolyamok, jelek és állapotok (ROSSZ ÉRTÉK is)
+~ ember–gép HAZOP :: a kezelő és a rendszer közötti információcsere és beavatkozás
+= A vezérszavas gondolat a folyamatiparon túl is alkalmazható.
+
+T: Melyek a HAZOP korlátai?
++ időigényes, és erősen függ a vezető és a csapat tapasztalatától
++ egyes eltérésekre koncentrál, a többhibás kombinációkat kevésbé tárja fel
++ a koncepciós fázisban még nem alkalmazható, mert P&ID kell hozzá
+- semmilyen üzemeltethetőségi problémát nem tár fel
+= Komplex irányítási és szoftveres kölcsönhatásokban az STPA erősebb.
+
+@ sec-funkcioalapu
+E: Miért alkalmazható az FHA a koncepciós fázisban, a HAZOP pedig nem?
++ mert az FHA a funkciók listájából indul, amely már a koncepcióban ismert; a HAZOP a részletes tervből (P&ID, csomópontok) dolgozik
+- mert az FHA olcsóbb
+- mert a HAZOP csak repülésben használható
+- mert az FHA nem igényel csapatot
+= Az FHA a repülésben kialakult módszer, az ARP4761A első lépése.
+
+E: Mi a VészFék funkcionális veszélyelemzésének legfontosabb tanulsága?
++ ugyanannak a funkciónak két ellentétes meghibásodási állapota (elmaradó és indokolatlan működés) más-más súlyosságú, és más eszközökkel kezelendő
+- a vészfékezés mindig veszélytelen
+- csak az elmaradó fékezés veszélyes
+- a funkció egyetlen meghibásodási állapottal jellemezhető
+= Az indokolatlan fékezés ellen a funkcionális biztonság, az elmaradó ellen a teljesítőképesség növelése (SOTIF) segít.
+
+@ sec-modszervalasztas
+P: Párosítsd a módszert a tipikus alkalmazási fázisával!
+~ PHA :: koncepció
+~ HAZOP :: részletes tervezés (P&ID)
+~ FMEA, FMECA :: részletes tervezés, alkatrész-meghibásodás
+~ FHA, HARA :: koncepció, funkcióalapon
+= A módszerek egymásra épülnek; a komplex irányítási kölcsönhatásokat az STPA tárja fel.

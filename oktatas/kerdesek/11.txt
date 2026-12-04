@@ -1,0 +1,118 @@
+# 11. Eseményfa, rétegzett védelem és csokornyakkendő-modell
+
+@ sec-esemenyfa-alapok
+E: Milyen jellegű módszer az eseményfa-elemzés?
++ induktív, előre haladó: egy kezdő eseményből időrendben követi a védelmek sikerét és kudarcát a kimenetekig
+- deduktív, egy csúcseseményből halad az okok felé
+- a helyes működés útjait írja le
+- egy elem meghibásodási módjait sorolja fel
+= A fejléceket időrendi sorrendben kell felvenni; megállapodás szerint a felső ág a kedvező.
+
+S: Egy éghető folyadék szivárgásának gyakorisága évi 10⁻². Az azonnali gyújtás valószínűsége 0,1, a késleltetett gyújtásé (ha nincs azonnali) 0,3. Mekkora a késleltetett gyújtás (gőzfelhő-robbanás) gyakorisága 10⁻³/év egységben?
+> 2,7 ± 0,05
+= 10⁻² · 0,9 · 0,3 = 2,7·10⁻³/év; a jet tűz 10⁻³/év, a gyújtás nélküli kibocsátás 6,3·10⁻³/év, összegük 10⁻².
+
+S: ReaktorVéd: hűtésvesztés 0,1/év, exoterm fázis 0,5, a riasztás és a kezelő kudarca 0,1, a biztonsági funkció PFD-je 1,37·10⁻³. Mekkora a reaktorfelhasadás gyakorisága 10⁻⁶/év egységben?
+> 6,8 ± 0,1
+= 0,1 · 0,5 · 0,1 · 1,37·10⁻³ ≈ 6,8·10⁻⁶/év.
+
+@ sec-esemenyfa-fuggoseg
+S: Két fejléc közös tápellátásra épül. A tápellátás kiesésének valószínűsége 10⁻³, a fejlécek egyéb okú meghibásodásáé 10⁻² és 10⁻². Mekkora az együttes kudarc valószínűsége 10⁻³ egységben?
+> 1,1 ± 0,02
+= P ≈ 10⁻³ + 10⁻² · 10⁻² = 1,1·10⁻³; a függetlenségi feltevés (1,1·10⁻²)² ≈ 1,2·10⁻⁴-et adna, majdnem egy nagyságrenddel kevesebbet.
+
+E: Hogyan kell helyesen kezelni az eseményfa ágai közötti függőségeket?
++ minden fejléchez hibafát készítünk, és a sorozat valószínűségét az összekapcsolt hibafák minimális vágataiból számoljuk
+- a feltételes valószínűségeket egyszerűen összeszorozzuk
+- elhagyjuk a függő fejléceket
+- minden ágat függetlennek tekintünk
+= A nukleáris gyakorlatban ez a „kis eseményfa, nagy hibafa” megközelítés.
+
+E: Miért más a KoboCella eseményfájának számszerű jellege, mint a ReaktorVédé?
++ a kezdő esemény évente több százszor-ezerszer fordul elő, ezért a védelem nagy igénybevételű vagy folyamatos üzemmódban működik, és óránkénti meghibásodási gyakorisággal kell jellemezni
+- mert a robotcellában nincs kezdő esemény
+- mert a KoboCella védelmei mind passzívak
+- nem más
+= Évi ezer igénynél egy 10⁻³-as PFD-jű védelem évente egyszer hibázna.
+
+@ sec-lopa
+E: Mi a LOPA lényege?
++ egyetlen ágra szűkített, nagyságrendi becslésekkel dolgozó eseményfa, amely a független védelmi rétegek kockázatcsökkentését veti össze a tolerálható gyakorisággal
+- egy kvalitatív kockázati mátrix
+- egy hibafa-változat
+- egy Markov-modell
+= Az IEC 61511-3 F melléklete a SIL-meghatározás egyik elfogadott módszereként ismerteti.
+
+@ sec-ipl
+T: Melyik négy feltételt kell teljesítenie egy független védelmi rétegnek (IPL)?
++ hatásos
++ független
++ megbízható
++ auditálható
+- olcsó
+= A kezelői beavatkozás csak akkor IPL, ha független riasztás, legalább tíz perc és írásos, gyakorolt utasítás áll mögötte.
+
+E: Miért nem számítható be IPL-ként a BPCS szabályozókör, ha a kezdő esemény éppen ennek a meghibásodása?
++ mert nem független a kezdő eseménytől: a meghibásodott kör nem védhet a saját meghibásodása következményei ellen
+- mert a BPCS túl megbízható
+- mert a BPCS PFD-je túl kicsi
+- beszámítható
+= Csak egy másik, független érzékelővel, logikával és beavatkozóval rendelkező kör lehet IPL.
+
+S: ReaktorVéd LOPA: tolerálható gyakoriság 10⁻⁵/év; kezdő esemény 0,1/év; exoterm fázis 0,5; riasztás és kezelő 0,1. Legalább mekkora kockázatcsökkentési tényező (RRF) szükséges a biztonsági funkciótól?
+> 500 ± 1
+= A csökkentett gyakoriság SIF nélkül 5·10⁻³/év; PFD ≤ 10⁻⁵/5·10⁻³ = 2·10⁻³, RRF ≥ 500: SIL 2.
+
+S: Ha a ReaktorVéd hasadótárcsája igazoltan IPL-ként (PFD = 10⁻²) beszámítható volna, mekkora PFD-t kellene teljesítenie a biztonsági funkciónak?
+> 0,2 ± 0,001
+= 5·10⁻³ · 10⁻² = 5·10⁻⁵/év; PFD ≤ 10⁻⁵/5·10⁻⁵ = 0,2, RRF ≥ 5: SIL-besorolású funkció nem feltétlenül szükséges.
+
+P: Párosítsd a LOPA-elemet a ReaktorVéd-beli tartalmával!
+~ kezdő esemény :: a hűtővíz kiesése, 0,1/év
+~ feltételt teremtő tényező :: a reaktor exoterm fázisban van, 0,5
+~ IPL :: TAH-103 riasztás és kezelői beavatkozás, 0,1
+~ nem IPL :: RD-101 hasadótárcsa, mert kétfázisú méretezése nem igazolt
+= A TIC-103 szabályozás sem IPL, mert a kezdő esemény egyik oka.
+
+E: Mi a veszélye a feltételes módosítók (kezelő jelenléte, halálos kimenetel) beszámításának?
++ a biztonsági funkcióra jutó követelmény jelentősen enyhül, és ugyanaz a hatás könnyen kétszer is beszámítódik
+- a követelmény szigorúbb lesz
+- a LOPA kvalitatívvá válik
+- semmi
+= A ReaktorVédnél a PFD-követelmény 2·10⁻³-ról 8,9·10⁻³-ra enyhülne.
+
+E: Mi a Buncefield-baleset LOPA-tanulsága?
++ a két réteg (beragadó szintmérő, működésképtelen szintkapcsoló) rejtetten hibás volt, és sértette az auditálhatóság követelményét
+- a rétegek túl sokat teszteltek
+- a LOPA túl szigorú volt
+- a baleset nem volt megelőzhető
+= Egy réteg csak akkor számítható be, ha működőképességét rendszeresen, értő módon igazolják.
+
+@ sec-csokornyakkendo
+P: Párosítsd a csokornyakkendő-diagram részét a logikai megfelelőjével!
+~ bal oldal (okok és megelőző gátak) :: hibafa VAGY-kapuval a csúcs alatt
+~ jobb oldal (következmények és enyhítő gátak) :: eseményfa a következménycsökkentő gátakkal mint fejlécekkel
+~ eszkalációs tényező :: olyan feltétel, amely egy gátat gyengít vagy hatástalanít
+= A csokornyakkendő nem új modell, hanem a két fa szemléletes összekapcsolása.
+
+E: Hová kerül a „kezelők képzése” a csokornyakkendő-diagramon?
++ tevékenységként az eszkalációs tényezők kezelései közé, mert a gátak fenntartását szolgálja
+- önálló megelőző gátként
+- következménycsökkentő gátként
+- okként
+= A gát teljes, önállóan hatásos védelem: érzékel, dönt és beavatkozik.
+
+@ sec-modellek-kapcsolata
+P: Párosítsd a modellt a fő kérdésével!
+~ megbízhatósági blokkdiagram :: mikor működik a funkció?
+~ hibafa :: mi okozza a csúcseseményt?
+~ eseményfa :: mi lesz a kezdő esemény után?
+~ Markov-modell :: hogyan változik a rendszer időben?
+= A modellek egymásba alakíthatók; ugyanannak a rendszernek különböző nézetei.
+
+E: A blokkdiagram soros kapcsolata a hibafában milyen kapunak felel meg (a meghibásodások szintjén)?
++ VAGY-kapunak
+- ÉS-kapunak
+- TILTÓ kapunak
+- k az n-ből kapunak
+= Soros rendszer bármely elemének meghibásodása elég; a párhuzamos kapcsolat ÉS-kapu.

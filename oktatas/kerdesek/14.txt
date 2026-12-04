@@ -1,0 +1,125 @@
+# 14. Biztonságos architektúrák és tervezési elvek
+
+@ sec-inherens-biztonsag
+E: Mi a kockázatcsökkentés hierarchiájának helyes sorrendje a leghatékonyabbtól?
++ inherens → passzív → aktív → eljárási
+- eljárási → aktív → passzív → inherens
+- aktív → inherens → eljárási → passzív
+- passzív → eljárási → inherens → aktív
+= A felső szintek kevesebb elem működésén múlnak, ezért megbízhatóbbak.
+
+P: Párosítsd Kletz inherens biztonsági elvét a példájával!
+~ minimalizálás :: kevesebb veszélyes anyag, kisebb tárolt mennyiség
+~ helyettesítés :: vizes oldószer a gyúlékony helyett
+~ mérséklés :: alacsonyabb hőmérséklet és nyomás, hígítás
+~ egyszerűsítés :: a hibás összeszerelés lehetetlenné tétele
+= „Ami nincs, az nem is szivároghat el.”
+
+E: Mikor érvényesíthető olcsón az inherens biztonság?
++ a tervezés korai szakaszában
+- az üzembe helyezés után
+- a leszerelés előtt
+- bármikor ugyanannyiba kerül
+= Később a változtatás egyre drágább, és aktív védelmekkel kell kompenzálni a koncepció hiányait.
+
+@ sec-hibaviselkedes
+P: Párosítsd a hibaviselkedési stratégiát a példájával!
+~ hibabiztos :: vasúti jelző, amely áramkimaradáskor tilosat mutat
+~ hibára elnémuló :: ABS-hiba esetén a fék blokkolásgátló nélkül, de működik
+~ csökkentett működésű :: motorvezérlés vészüzemben korlátozott nyomatékkal (limp home)
+~ hibatűrő :: repülésvezérlés, amely a hiba után is teljes funkcióval működik
+= A választás attól függ, létezik-e biztonságos állapot, és ki a tartalék.
+
+E: Miért nem lehet egy repülőgép repülésvezérlő rendszere hibabiztos?
++ mert repülés közben nincs biztonságos állapot, amelybe leállhatna; az irányíthatóságot a leszállásig fenn kell tartani
+- mert túl drága lenne
+- mert a jogszabály tiltja
+- lehet hibabiztos
+= Ezért hibatűrő, többszörös és diverz redundanciával készül.
+
+@ sec-redundancia
+P: Párosítsd a redundancia formáját a példájával!
+~ hardveres :: több fizikai csatorna (érzékelő, számítóegység, beavatkozó)
+~ információs :: ellenőrző összeg, hibajavító kód, sorszám és időbélyeg
+~ időbeli :: a számítás kétszeri elvégzése az átmeneti hibák ellen
+~ szoftveres :: N-verziós programozás, helyreállító blokkok
+= A hardveres redundancia lehet statikus (szavazás) vagy dinamikus (átkapcsolás).
+
+S: Lamport, Shostak és Pease eredménye szerint legalább hány csatorna kell egyetlen bizánci hiba tolerálásához?
+> 4 ± 0
+= f bizánci hiba tolerálásához legalább 3f + 1 csatorna kell; f = 1-re ez 4.
+
+@ sec-diverzitas
+E: Milyen hibák ellen nem véd egy TMR-rendszer, amelynek csatornái azonos szoftvert futtatnak?
++ a szoftver tervezési hibái és a közös okú hardverhibák ellen
+- a független véletlenszerű hardverhibák ellen
+- egy csatorna átmeneti hibája ellen
+- egy csatorna meghibásodása ellen
+= A homogén redundancia a szisztematikus hibák ellen nem véd: ha a hiba a tervben van, minden csatornában ott van.
+
+E: Mit mutatott ki Knight és Leveson 1986-os kísérlete az N-verziós programozásról?
++ a függetlenül fejlesztett szoftverváltozatok hibái nem függetlenek: a fejlesztők gyakran ugyanott hibáznak
+- a szoftveres diverzitás tökéletes védelmet ad
+- az N-verziós programozás olcsóbb
+- a változatok sosem hibáznak egyszerre
+= A szoftveres diverzitás hatékonysága ezért korlátozott.
+
+@ sec-diagnosztika
+P: Párosítsd a diagnosztikai megoldást a működésével!
+~ élő nulla és vonalfelügyelet :: 4–20 mA-es hurokban a 3,6 mA alatti áram szakadást jelez
+~ ablakos watchdog :: azt is ellenőrzi, hogy a program nem jelentkezik túl korán
+~ logikai programfutás-felügyelet :: a program a helyes sorrendben járja-e be az ellenőrzőpontokat
+~ plauzibilitás-ellenőrzés :: a mért érték fizikailag lehetséges-e
+= Az IEC 61508-2 A melléklete minden megoldáshoz megadja az elérhető lefedettséget (60%, 90%, 99%).
+
+E: Mit tesz a diagnosztika a PFD szempontjából?
++ a rejtett hibákat felfedett hibákká alakítja, így csökkenti a λ_DU-t
+- növeli a biztonságos hibák rátáját
+- csökkenti a λ_S-t
+- semmit
+= Ezzel a PFD vagy a PFH csökken.
+
+@ sec-diagnosztika-idozites
+E: Egy távadó hibáját óránként egyszer futó teszt ismeri fel, a folyamatbiztonsági idő 2 perc. Tekinthető-e ez diagnosztikának a PFD-számításban?
++ nem, mert a felismerés ideje sokkal hosszabb a folyamatbiztonsági időnél; a hibát rejtettnek kell tekinteni
+- igen, minden teszt diagnosztika
+- igen, ha a teszt automatikus
+- csak SIL 3 esetén
+= A felismerési és reakcióidőnek a hibatűrési időkereten (FTTI) vagy a folyamatbiztonsági időn belül kell maradnia.
+
+@ sec-ccf-vedekezes
+P: Párosítsd a közös okú hibák elleni intézkedést a csoportjával!
+~ külön kábelút és külön tápellátás a két szelepnek :: szétválasztás
+~ golyóscsap és pillangószelep a két ágban :: diverzitás
+~ eltolt időpontú karbantartás, eltérő személyekkel :: függetlenség a folyamatokban
+= A közös okú meghibásodás gyakran uralja a redundáns rendszerek kockázatát.
+
+T: Melyek a közös okú meghibásodások tipikus forrásai?
++ a több csatornát egyszerre érő környezeti hatás (hőmérséklet, rezgés, EMC)
++ közös támogató rendszerek (tápellátás, műszerlevegő)
++ azonos tervezési vagy szoftverhiba
++ ugyanaz a hibás kalibrálás minden csatornán
+- a csatornák eltérő gyártója
+= Az eltérő gyártó éppen diverzitás, amely a közös okok ellen véd.
+
+@ sec-egas
+P: Párosítsd az E-Gas felügyeleti koncepció szintjét a feladatával!
+~ 1. szint :: a teljes motorvezérlési funkció, a nyomaték kiszámítása
+~ 2. szint :: egyszerűsített, diverz módon számított megengedett nyomaték összevetése a tényleges nyomatékkal
+~ 3. szint :: független felügyelő modul kérdés–válasz kommunikációval ellenőrzi a fő processzort
+= Elvek: diverz felügyelet, független hardveres felügyelő, független lekapcsolási út.
+
+@ sec-fekrendszer
+E: Miért nem elegendő az 1E+2P (egy elektronikus és két pneumatikus kör) fékrendszer az automatizált vezetéshez?
++ mert hibabiztos: elektronikus hiba esetén a pneumatikus tartalékot a vezető működteti, akit az automatizált jármű nem feltételezhet
+- mert túl sok pneumatikus kör van benne
+- mert nem felel meg a jogszabályoknak
+- elegendő
+= Automatizált vezetéshez hibatűrő, kétszeres elektronikus vezérlésű fék kell.
+
+E: Miért hibára elnémuló a VészFék vészfékező asszisztens?
++ mert a vezető kiegészítője (2. szintig): hiba esetén a funkció kikapcsol, jelez, és a vezető a hagyományos fékkel fékez
+- mert nincs biztonságos állapota
+- mert hibatűrő
+- mert a jogszabály ezt írja elő minden fékre
+= Amíg a vezető a tartalék, az automatizált funkció lehet hibára elnémuló.

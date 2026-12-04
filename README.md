@@ -24,6 +24,7 @@ Nyílt hozzáférésű tankönyv a biztonságkritikus rendszerek tervezéséről
 | Gyakorlati útmutató – PDF | [biztonsagkritikus-rendszerek-gyakorlat.pdf](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/biztonsagkritikus-rendszerek-gyakorlat.pdf) |
 | Böngészős alkalmazások (9) | [gyakorlat/alkalmazasok/](gyakorlat/alkalmazasok/README.md) – telepítés nélkül, internetkapcsolat nélkül is |
 | Colab-notebookok (7) | [gyakorlat/notebookok/](gyakorlat/notebookok/README.md) – egy kattintással futtathatók |
+| Órai anyagok: diasorok (18) és önellenőrző tesztek | <https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/> – leírás: [oktatas/](oktatas/README.md) |
 
 <p><a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/"><img src="kezikonyv/abrak/gen/borito.png" width="230" alt="A kézikönyv borítója"></a>&nbsp;&nbsp;&nbsp;<a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/"><img src="gyakorlat/abrak/gen/borito.png" width="230" alt="A gyakorlati útmutató borítója"></a></p>
 

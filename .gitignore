@@ -24,3 +24,7 @@ __pycache__/
 # rendszer
 .DS_Store
 Thumbs.db
+
+# órai anyagok: a diasorok az oktatas-anyagok ágon vannak
+oktatas/diasorok/
+oktatas/.cache/

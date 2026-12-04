@@ -1,0 +1,114 @@
+# 2. Fogalmak: veszély, kockázat, biztonság, megbízhatóság
+
+@ sec-veszely-kar
+P: Párosítsd az alagútszellőztetés példájában a fogalmat a jelentésével!
+~ veszély :: a mérgező szén-monoxid (a járművek kipufogógáza)
+~ veszélyes helyzet :: az alagútban emberek tartózkodnak, a szellőztetés kiesett
+~ veszélyes esemény :: a koncentráció az ártalmas szint fölé nő, miközben nem tudják elhagyni az alagutat
+~ kár :: mérgezés, haláleset
+= ISO/IEC Guide 51:2014 fogalomlánca.
+
+T: Melyek a kockázatcsökkentés beavatkozási pontjai a veszélytől a kárig vezető úton?
++ a veszély elkerülése
++ a veszélyes esemény megelőzése
++ a következmények csökkentése
+- a kár utólagos elhallgatása
+= A veszély a rendszer tulajdonsága; önmagában nem okoz kárt, ehhez expozíció kell.
+
+@ sec-kockazat-fogalom
+S: Egy tárolótelepen két forgatókönyv: F₁ = 0,1/év, C₁ = 2 millió Ft; F₂ = 10⁻⁴/év, C₂ = 5 milliárd Ft. Mekkora a várható éves kár millió Ft-ban?
+> 0,7 ± 0,005 millió Ft/év
+= R = 0,1 · 2 · 10⁶ + 10⁻⁴ · 5 · 10⁹ = 2 · 10⁵ + 5 · 10⁵ = 7 · 10⁵ Ft/év.
+
+E: Mi a figyelemre méltó a fenti két forgatókönyv várható kárában?
++ a ritka, katasztrofális forgatókönyv adja a várható kár nagyobb részét, holott ezerszer ritkább
+- a gyakori kis kár mindig a nagyobb
+- a két forgatókönyv várható kára azonos
+- a katasztrofális forgatókönyv elhanyagolható
+= A várható kár mellett a súlyosság önmagában is szempont lehet (kockázatkerülés).
+
+@ sec-biztonsag-fogalom
+E: Mi a biztonság az ISO/IEC Guide 51 szerint?
++ nem tolerálható kockázattól való mentesség
+- a kockázat teljes hiánya
+- a megbízhatóság maximuma
+- a balesetek hiánya az elmúlt évben
+= Kockázatmentes rendszer nem létezik; a biztonság mindig egy elfogadott maradó kockázathoz viszonyítva értelmezhető.
+
+P: Párosítsd a kockázati szintet a jelentésével!
+~ eredeti kockázat :: amelyet a rendszer védelmi intézkedések nélkül jelentene
+~ tolerálható kockázat :: a cél, amelyet a társadalom adott körülmények között elfogad
+~ maradó kockázat :: amely a kockázatcsökkentő intézkedések után megmarad
+= Sikeres kockázatkezelésnél a maradó kockázat legfeljebb a tolerálható szint.
+
+E: Mi a különbség az alapfolyamat-irányító rendszer (BPCS) és a biztonsági műszerezett rendszer (SIS) hibáinak jellege között?
++ a BPCS folyamatosan aktív, hibái hamar kiderülnek; a SIS passzív, egy eleme meghibásodhat rejtve a következő igényig
+- a BPCS soha nem hibásodik meg
+- a SIS hibái mindig azonnal kiderülnek
+- a kettő ugyanaz a rendszer
+= Ezért kell a SIS-t rendszeresen, a valós működést utánzó bizonyító erejű vizsgálattal (proof test) ellenőrizni.
+
+@ sec-uzembiztonsag
+T: Melyek az üzembiztonság (dependability) tulajdonságai Avižienis és munkatársai szerint?
++ rendelkezésre állás és megbízhatóság
++ biztonság
++ integritás és karbantarthatóság
+- olcsóság
+= Az üzembiztonság a rendszer azon képessége, hogy olyan szolgáltatást nyújtson, amelyben jogosan meg lehet bízni.
+
+S: Egy rendszer meghibásodásai közötti átlagos idő 2000 óra, az átlagos javítási idő 10 óra. Mekkora a hosszú távú rendelkezésre állás? (három tizedesre)
+> 0,995 ± 0,001
+= A = 2000/(2000 + 10) ≈ 0,995.
+
+S: Ugyanennél a rendszernél exponenciális élettartammal mekkora a valószínűsége, hogy 5000 órán át meghibásodás nélkül működik? (három tizedesre)
+> 0,082 ± 0,002
+= R(5000) = e^(−5000/2000) ≈ 0,082: a nagy rendelkezésre állás ellenére a rendszer 92% eséllyel meghibásodik, csak gyorsan javítják.
+
+@ sec-hibalanc
+P: Párosítsd a fogalmat a meghatározásával!
+~ hibaok (fault) :: a hiba megállapított vagy feltételezett oka
+~ hiba (error) :: hibás belső állapot, amely meghibásodáshoz vezethet
+~ meghibásodás (failure) :: a szolgáltatás eltér a helyes szolgáltatástól
+= A lánc rekurzív: az alsóbb szint meghibásodása a felsőbb szint hibaoka.
+
+@ sec-meghibasodas-osztalyok
+E: Miért nem lehet a szoftver biztonsági integritását meghibásodási rátával igazolni?
++ mert a szoftverhibák szisztematikusak: determinisztikusan, meghatározott bemeneteknél, minden példányban azonosan jelentkeznek
+- mert a szoftver soha nem hibásodik meg
+- mert a szoftver meghibásodási rátája végtelen
+- mert a szabvány nem ismeri a szoftvert
+= A szoftver integritását a fejlesztési folyamat szigorúsága biztosítja.
+
+S: Egy nyomástávadó veszélyes meghibásodási rátája λ_D = 2 · 10⁻⁶ 1/h, ebből a diagnosztika 1,2 · 10⁻⁶ 1/h-t fed fel. Mekkora a diagnosztikai lefedettség százalékban?
+> 60 ± 0 százalék
+= DC = 1,2/2,0 = 60%; a λ_DU = 0,8 · 10⁻⁶ 1/h.
+
+E: Melyik meghibásodásfajta a legkritikusabb egy védelmi rendszerben?
++ a veszélyes, rejtett (λ_DU): csendben megfosztja a rendszert a védelemtől, csak igénykor vagy proof teszten derül ki
+- a biztonságos, észlelt
+- a biztonságos, rejtett
+- a veszélyes, észlelt
+= A közös okú meghibásodás a másik fő gyengeség.
+
+E: Mi a közös okú meghibásodás (CCF)?
++ két vagy több elem meghibásodása, amely egyetlen közös okra vezethető vissza (közös táp, azonos tervezési hiba, közös környezet vagy karbantartási hiba)
+- két elem egymástól független meghibásodása
+- egy elem többszöri meghibásodása
+- a meghibásodás továbbterjedése a szomszéd elemre
+= A kaszkád meghibásodásnál az egyik meghibásodás váltja ki a következőt.
+
+@ sec-hibakezeles
+P: Párosítsd a hibakezelési eszközt a módszerével!
+~ hibamegelőzés :: gondos specifikáció, bevált tervezési elvek, minőségbiztosítás
+~ hibatűrés :: redundancia, diagnosztika, hibaelszigetelés
+~ hibaeltávolítás :: felülvizsgálat, analízis, teszt
+~ hibaelőrejelzés :: a hibaokok számának és következményeinek becslése
+= Egyik sem tökéletes: a tesztelés csak a hibák jelenlétét mutathatja ki, a hiányukat nem.
+
+@ sec-fogalmak-esetek
+E: Milyen két veszélyt jelent a VészFék vészfékező asszisztens?
++ indokolatlan fékezés (ráfutás hátulról) és elmaradó fékezés (frontális ütközés)
+- csak az elmaradó fékezés
+- csak a túl erős fékezés
+- semmilyet, mert biztonsági funkció
+= Az előbbi jellemzően meghibásodás vagy téves érzékelés, az utóbbi gyakran az érzékelés teljesítőképességének korlátja (például ködben).

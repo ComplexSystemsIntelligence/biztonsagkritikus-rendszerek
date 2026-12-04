@@ -1,0 +1,101 @@
+# 18. Új kihívások: rendeltetésszerű funkció, mesterséges intelligencia és kiberbiztonság
+
+@ sec-sotif
+E: Miben különbözik a fantomfékezés oka egy hibás radar okozta téves fékezéstől?
++ a fantomfékezésnél semmi sem hibásodik meg: az érzékelés teljesítőképessége egy kiváltó feltétel (híd, fémlemez) mellett nem elegendő; ez a SOTIF (ISO 21448), a meghibásodás pedig az ISO 26262 tárgya
+- a kettő ugyanaz
+- a fantomfékezés mindig szoftverhiba
+- a hibás radar a SOTIF tárgya
+= A SOTIF a funkcionális elégtelenségekből és a kiváltó feltételekből eredő veszélyekkel foglalkozik.
+
+E: Mely forgatókönyv-területeket kell a SOTIF szerint elfogadhatóan kicsire csökkenteni?
++ a nem biztonságos ismert és különösen a nem biztonságos ismeretlen forgatókönyvekét
+- a biztonságos ismert forgatókönyvekét
+- a biztonságos ismeretlen forgatókönyvekét
+- mind a négy területet egyformán
+= Az ismeretlen területet elemzéssel, szimulációval, célzott teszteléssel és terepi adatokkal kell ismertté tenni.
+
+E: Mi a működési tervezési tartomány (ODD)?
++ azoknak a körülményeknek a köre (úttípus, sebesség, időjárás, napszak), amelyekre a rendszert tervezték; az igazolás csak ezen belül érvényes
+- a jármű maximális sebessége
+- a szoftver memóriatartománya
+- az érzékelők látótere
+= A rendszernek fel kell ismernie, ha elhagyja az ODD-t.
+
+@ sec-mennyi-teszt
+S: Egy automatizált rendszer hibagyakoriságára 10⁻⁷ 1/h felső korlátot szeretnénk igazolni 90%-os konfidenciával, hibamentes üzemi tapasztalatból. Hány millió üzemóra kell? (egy tizedesre)
+> 23 ± 0,1
+= t = −ln(1 − 0,9)/10⁻⁷ = 2,30·10⁷ h: több mint 2600 év egyetlen rendszerre.
+
+E: Kalra és Paddock (2016) számítása szerint nagyságrendileg hány mérföld baleset nélküli vezetés kellene annak 95%-os konfidenciájú kimutatásához, hogy egy automatizált jármű halálozási gyakorisága nem rosszabb az emberi vezetőénél?
++ mintegy 275 millió mérföld
+- mintegy 275 ezer mérföld
+- mintegy 2,75 millió mérföld
+- mintegy 275 milliárd mérföld
+= t = 3,0/1,09·10⁻⁸ mérföld⁻¹ ≈ 2,75·10⁸ mérföld; a ritka eseményekre vonatkozó állítás pusztán üzemi tapasztalattal nem igazolható.
+
+@ sec-gepi-tanulas
+T: Melyek a gépi tanulási komponensek biztonságának fő kihívásai?
++ az adat a specifikáció
++ eloszláseltolódás
++ a robusztusság hiánya (adverzariális bemenetek)
++ átláthatatlanság
+- a túl egyszerű belső működés
+= Salay és társai szerint az ISO 26262 szoftvermódszereinek jelentős része nem vagy csak részben alkalmazható rájuk.
+
+E: Miért nem elég egy gépi tanulási modell tesztadatokon mért 99,9%-os pontossága a biztonsági igazoláshoz?
++ mert a pontosság átlag a tesztadatok eloszlásán: nem mond semmit a ritka, veszélyes helyzetekről, az eloszláson kívüli bemenetekről és arról, hogy a tévedések veszélyesek-e
+- mert a 99,9% túl alacsony
+- mert a tesztadatok mindig hibásak
+- elég
+= A biztonsági követelményeket a veszélyes hibákra és az ODD forgatókönyveire kell megfogalmazni.
+
+P: Párosítsd az útmutatót vagy szabványt a tárgyával!
+~ AMLAS :: a York-i Egyetem módszertana, hat lépés biztonsági érvelési mintákkal
+~ ISO/PAS 8800 :: a közúti járművek MI-alapú rendszerelemeinek biztonsága
+~ ISO/IEC TR 5469 :: a mesterséges intelligencia és a funkcionális biztonság általános kapcsolata
+= Mindhárom az ML-komponensek igazolásának kihívására született.
+
+@ sec-simplex
+E: Mi a Simplex-architektúra lényege?
++ a nagy teljesítményű, nehezen igazolható vezérlő mellé egy egyszerű, igazolható biztonsági vezérlő és egy döntési logika kerül, amely átkapcsol, ha a rendszer a biztonságos tartomány határához közelít
+- három azonos vezérlő szavaz
+- a gépi tanulási komponenst kétszer futtatják
+- a rendszer csak egyetlen, egyszerű vezérlőt használ
+= Ugyanez a minta az E-Gas felügyeletben és a ReaktorVéd független biztonsági funkciójában.
+
+@ sec-kiberbiztonsag
+E: Mi a Triton (Trisis) támadás (2017) legfontosabb tanulsága a biztonsági mérnök számára?
++ a biztonsági funkció, az utolsó műszaki védelmi réteg maga is célpont lehet, és egy sikeres támadás egyszerre iktathatja ki a védelmet és idézheti elő a veszélyes helyzetet
+- a vezérlők nem észlelték a támadást
+- a támadás a vállalati levelezést érintette
+- a biztonsági PLC-k nem programozhatók át
+= A támadás azért derült ki, mert a vezérlők hibát észleltek, és leállították az üzemet.
+
+E: Mi az IEC 62443 zóna- és csatornamodelljének alapgondolata?
++ a rendszert azonos biztonsági követelményű zónákra osztjuk, a köztük lévő kommunikációt ellenőrzött csatornákra korlátozzuk, és minden zónához célzott biztonsági szintet rendelünk
+- minden eszköz azonos hálózatra kerül
+- a biztonsági funkciót a vállalati hálózatra kötjük
+- a kiberbiztonságot a SIL határozza meg
+= A ReaktorVéd biztonsági funkciója külön zónában van, ahonnan csak állapotadat megy ki, befelé nincs írási út.
+
+P: Párosítsd a helyzetet a biztonság és a kiberbiztonság kapcsolatával!
+~ a kezelői állomás néhány hibás jelszó után zárol :: a kiberbiztonsági intézkedés vészhelyzetben ronthatja a biztonságot
+~ egy kötelező frissítés újravalidálás nélkül :: megváltoztathatja a biztonsági funkció viselkedését
+~ a biztonsági funkció külön, írásvédett zónában :: a kettő összehangoltan erősíti egymást
+= A kiberbiztonságot külön, de a funkcionális biztonsággal összehangoltan kell kezelni.
+
+@ sec-uj-szabalyozas
+P: Párosítsd az uniós rendeletet a tárgyával!
+~ (EU) 2023/1230 :: gépek; 2027. január 20-tól váltja fel a gépi irányelvet
+~ (EU) 2024/1689 :: mesterséges intelligencia, kockázatalapú szabályozás
+~ (EU) 2024/2847 :: digitális elemeket tartalmazó termékek kiberrezilienciája
+= Egy MI-alapú biztonsági alkatrészt tartalmazó, hálózatba kapcsolt gépre egyszerre mindhárom vonatkozhat.
+
+@ sec-mi-eszkoz
+T: Melyek a nagy nyelvi modellek felelős használatának elvei a biztonsági elemzésben?
++ a modell ötletgyűjtő partner, nem döntéshozó
++ minden állítását ellenőrizni kell, különösen a számokat, a szabványhivatkozásokat és a jogi állításokat
++ a kimenet csak szakértői ellenőrzés és elfogadás után kerülhet a jegyzőkönyvbe
+- a modell kimenete közvetlenül beépíthető a biztonsági érvelésbe
+= Ezek az elvek az automatizálás iróniáiból következnek: a túlzott bizalom itt is veszélyes.

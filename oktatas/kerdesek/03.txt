@@ -1,0 +1,102 @@
+# 3. Kockázatértékelés és a kockázat elfogadhatósága
+
+@ sec-kockazatkezeles-folyamat
+E: Mi a különbség a kockázatelemzés és a kockázatértékelés között?
++ a kockázatelemzés a veszélyek azonosítása és a kockázat becslése (mekkora?); a kockázatértékelés ezt a kockázatkiértékeléssel egészíti ki (tolerálható-e?)
+- a kettő ugyanaz
+- a kockázatértékelés a kockázat csökkentése
+- a kockázatelemzés csak pénzügyi
+= ISO 31000, IEC 31010; a folyamat iteratív.
+
+P: Párosítsd a fogalmat a meghatározásával!
+~ kockázatbecslés :: a kockázat mértékének meghatározása gyakoriság- és következményelemzéssel
+~ kockázatkiértékelés :: a becsült kockázat összevetése a kritériumokkal
+~ kockázatkezelés (treatment) :: intézkedések kiválasztása és végrehajtása a kockázat módosítására
+= Ha a kockázat nem tolerálható, a csökkentő intézkedések után az elemzést meg kell ismételni.
+
+@ sec-elfogadhatosag
+P: Párosítsd a HSE-modell (R2P2) tartományát a teendővel!
+~ nem tolerálható tartomány :: a kockázatot mértékétől függetlenül csökkenteni kell
+~ tolerálható tartomány :: akkor vállalható, ha ALARP-igazolással kimutatható, hogy minden ésszerű intézkedést megtettek
+~ általánosan elfogadható tartomány :: nincs szükség részletes ALARP-igazolásra, de figyelni kell
+= ALARP: As Low As Reasonably Practicable.
+
+E: Egy új technológia egyéni kockázata egy lakosra évi 5 · 10⁻⁵. Melyik tartományba esik a HSE-modell szerint?
++ a lakosságra vonatkozó 10⁻⁴ és 10⁻⁶ közötti tolerálható tartományba; ALARP-igazolás kell
+- a nem tolerálható tartományba
+- az általánosan elfogadható tartományba
+- egyikbe sem
+= A munkavállalóra a nem tolerálható határ évi 10⁻³, a lakosságra 10⁻⁴; az általánosan elfogadható határ 10⁻⁶.
+
+E: Mit jelent az ALARP-elv?
++ a tolerálható tartományban a kockázatot addig kell csökkenteni, amíg a további csökkentés költsége durva aránytalanságban nem állna a haszonnal
+- a kockázatot nullára kell csökkenteni
+- a kockázatot a legolcsóbb módon kell kezelni
+- a kockázatot nem kell csökkenteni, ha tolerálható
+= A bizonyítás a tervezőt és az üzemeltetőt terheli.
+
+P: Párosítsd a kritériumrendszert az elvével!
+~ ALARP :: annyira csökkentsük, amennyire ésszerűen megvalósítható
+~ GAMAB :: az új rendszer összességében legalább olyan biztonságos legyen, mint a kiváltott
+~ MEM :: a legalacsonyabb természetes halálozási arány ne nőjön érzékelhetően
+= A három elv más kérdésre felel, de hasonló nagyságrendű kritériumokhoz vezet.
+
+S: A MEM-elv szerint a fiatal korosztály természetes halálozása nagyjából évi 2 · 10⁻⁴, és egyetlen rendszer ennek legfeljebb 5%-át teheti ki. Mekkora ez az egyéni kockázat évente?
+> 0,00001 ± 0,000001
+= 0,05 · 2 · 10⁻⁴ = 10⁻⁵ évente.
+
+E: Hogyan számítjuk az egyéni kockázatot (IRPA)?
++ IRPA = Σ Fᵢ · P_h,i · P_j,i: a forgatókönyvek gyakorisága, a halálos kimenetel és a jelenlét valószínűsége szorzatainak összege
+- az áldozatok számának és a lakosság számának hányadosaként
+- a legnagyobb forgatókönyv gyakoriságaként
+- a kár pénzbeli értékeként
+= Egy kezelő jelenléte a reaktorcsarnokban például 25%.
+
+S: Egy forgatókönyv gyakorisága évi 10⁻³, a halálos kimenetel valószínűsége 0,1, a kezelő jelenlétének valószínűsége 0,25. Mekkora a kezelő egyéni kockázata ebből a forgatókönyvből?
+> 0,000025 ± 0,000001
+= 10⁻³ · 0,1 · 0,25 = 2,5 · 10⁻⁵ évente.
+
+E: Mit ábrázol az F–N görbe?
++ annak gyakoriságát (F), hogy egy évben N vagy annál több áldozatot követelő baleset történik, logaritmikus tengelyeken
+- az egyéni kockázatot a távolság függvényében
+- a kár pénzbeli értékét az idő függvényében
+- a meghibásodási rátát
+= A kockázatkerülő kritériumok (α > 1) a sok áldozatot követelő eseményeket szigorúbban korlátozzák.
+
+@ sec-kockazati-matrix
+E: Miért vezethet rangsorhibához a kockázati mátrix?
++ mert cellái a kockázatot durván közelítik: közel azonos kvantitatív kockázatú események a cellahatárok miatt eltérő színt kaphatnak, sőt a sorrend meg is fordulhat
+- mert túl sok cellája van
+- mert csak pénzügyi kockázatra alkalmas
+- mert a színek nem nyomtathatók
+= A mátrix hasznos szűrő- és kommunikációs eszköz, de kvantitatív döntésekre korlátozottan alkalmas.
+
+T: Melyek a kockázati mátrix felépítésének lépései?
++ a gyakorisági kategóriák meghatározása
++ a súlyossági kategóriák meghatározása
++ a kockázati szintek hozzárendelése az iso-kockázati görbék szerint
++ kalibráció ismert veszélyhelyzetekkel
+- a színek kiválasztása tetszés szerint
+= Például a MIL-STD-882E fokozatai.
+
+@ sec-szukseges-csokkentes
+S: Egy veszélyes esemény gyakorisága védelem nélkül évi 0,2, a tolerálható gyakoriság évi 10⁻⁴. Egy mechanikus biztonsági szelep PFD-je 10⁻². Mekkora a biztonsági funkcióra jutó szükséges kockázatcsökkentés (RRF)?
+> 20 ± 0
+= RRF = 0,2 · 10⁻² / 10⁻⁴ = 20, tehát PFD_SIF ≤ 0,05 (SIL 1 tartomány).
+
+P: Sorold be az intézkedési hierarchiába!
+~ a robot sebességének korlátozása 250 mm/s-ra a gyártó által :: inherensen biztonságos tervezés
+~ fényfüggöny, amely belépéskor megállítja a robotot :: műszaki védőintézkedés
+~ figyelmeztető sárga csík a padlón :: tájékoztatás
+= A sorrend egyben a hatékonyság sorrendje.
+
+@ sec-bizonytalansag
+E: Melyik az episztemikus (ismereti) bizonytalanság példája?
++ hogy mekkora valójában a szelepek meghibásodási rátája
+- hogy egy adott évben hányszor esik ki a hűtés
+- hogy egy kocka melyik oldalára esik
+- hogy egy adott napon milyen az időjárás
+= Az episztemikus bizonytalanság több adattal csökkenthető; az aleatorikus a jelenség természetes változékonysága.
+
+I+: A jó kockázatértékelés a bizonytalanságot nem rejti el, hanem érzékenységvizsgálattal, tartománybecsléssel és Monte Carlo-elemzéssel kimutatja.
+= Egyetlen pontbecslés hamis biztonságérzetet adhat.
