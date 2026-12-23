@@ -1,0 +1,17 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  uca/.style={draw=pePiros, fill=pePirosH, rounded corners=2pt, line width=0.7pt, font=\scriptsize, align=left, text width=56mm, inner sep=4pt, minimum height=16mm}]
+  \node[sotetdoboz=44mm, minimum height=14mm] (a) at (0,0) {irányítási akció\\ {\mdseries\scriptsize biztonsági vezérlő: sebességkorlátozás}};
+  \node[uca, anchor=south east] (u1) at (-2.6,1.2) {\textbf{1. nem adja ki}\\ nem korlátoz, amikor személy van\\ a figyelt zónában};
+  \node[uca, anchor=south west] (u2) at (2.6,1.2) {\textbf{2. kiadja, amikor nem kellene}\\ korlátoz, pedig nincs személy a zónában\\ (téves leállás, a kezelők megkerülik)};
+  \node[uca, anchor=north east] (u3) at (-2.6,-1.2) {\textbf{3. rossz időben vagy sorrendben}\\ a korlátozás csak akkor lép életbe,\\ amikor a szerelő már a pályán van};
+  \node[uca, anchor=north west] (u4) at (2.6,-1.2) {\textbf{4. túl rövid vagy túl hosszú ideig}\\ a korlátozás megszűnik, mielőtt\\ a személy elhagyta a zónát};
+  \draw[nyilv] (a.north) -- (0,1.0) -| (u1.south);
+  \draw[nyilv] (0,1.0) -| (u2.south);
+  \draw[nyilv] (a.south) -- (0,-1.0) -| (u3.north);
+  \draw[nyilv] (0,-1.0) -| (u4.north);
+  \node[font=\scriptsize, text=peSzurke, align=center] at (0,-3.6) {mindegyik csak egy meghatározott \textbf{kontextusban} veszélyes, és mindegyik egy rendszerszintű veszélyre hivatkozik};
+\end{tikzpicture}
+\end{document}

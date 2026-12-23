@@ -2,7 +2,15 @@
 
 ![](../abrak/gen/terkep-09.svg){width=100%}
 
-Az előző fejezet egyetlen elem élettartamát írta le. A valódi rendszerek sok elemből állnak, és a rendszer megbízhatósága attól függ, hogyan kapcsolódnak egymáshoz az elemek *a működés logikája szerint*. A megbízhatósági blokkdiagram (*reliability block diagram*, RBD) ennek a logikának a legszemléletesebb leírása. Ebben a fejezetben megismerjük a blokkdiagram és a struktúrafüggvény fogalmát, a soros és párhuzamos rendszerek összefüggéseit, a redundáns rendszerek legfontosabb családját, a k-ból-n (koon) rendszereket, a nem soros-párhuzamos rendszerek kezelését, a hideg és meleg tartalékolást, végül a bizonytalan komponensadatok hatását a rendszer megbízhatóságára.
+::: {.nyito title="United 232: három független rendszer, egyetlen ok (1989)"}
+1989\. július 19-én a United Airlines 232-es járatának DC-10-es gépén, utazómagasságban, a farokrészbe épített 2-es hajtómű ventilátortárcsája darabokra tört. A szerteszét repülő darabok átszakították a gép mindhárom hidraulikus rendszerét, amelyek a kormányfelületeket mozgatták [@ntsb1990]. A DC-10-et úgy tervezték, hogy egy vagy két hidraulikus rendszer elvesztése után is kormányozható maradjon; mindhárom elvesztésére nem volt sem eljárás, sem tartalék [@ntsb1990].
+
+A személyzet, egy utasként utazó oktatópilótával kiegészülve, a két megmaradt hajtómű tolóerejének különbségével irányította a gépet, és eljutott a Sioux City-i repülőtérig. A leszállásnál a gép összetört és kigyulladt. A fedélzeten tartózkodó 296 ember közül 184-en túlélték a balesetet [@ntsb1990]. A vizsgálat szerint a ventilátortárcsában egy gyártáskor keletkezett, rejtett anyaghiba indított el egy fáradásos repedést.
+:::
+
+A DC-10 hidraulikája egy megbízhatósági mérnök szemével mintaszerű volt: három független, párhuzamos rendszer, amelyek közül egy is elég a kormányzáshoz. Ha egy rendszer egy repülés alatt $10^{-2}$ valószínűséggel esik ki, mindhárom egyszerre $10^{-6}$ valószínűséggel. A számítás azonban egy feltevésen nyugodott: hogy a három rendszer **függetlenül** hibásodik meg. A farokrészben, ahol mindhárom rendszer vezetékei egymás közelében futottak, egyetlen esemény mindhármat elérte. Ebben a fejezetben megtanulod, hogyan írja le a megbízhatósági blokkdiagram a redundanciát, és azt is, hogyan kell beépíteni a modellbe azt, ami Sioux City fölött történt.
+
+Az előző fejezet egyetlen elem élettartamát írta le. A valódi rendszerek sok elemből állnak, és a rendszer megbízhatósága attól függ, hogyan kapcsolódnak egymáshoz az elemek *a működés logikája szerint*. A megbízhatósági blokkdiagram (RBD, *reliability block diagram*) ennek a logikának a legszemléletesebb leírása. Ebben a fejezetben megismered a blokkdiagram és a struktúrafüggvény fogalmát, a soros és párhuzamos rendszerek összefüggéseit, a redundáns rendszerek legfontosabb családját, a k-ból-n (koon) rendszereket, a nem soros-párhuzamos rendszerek kezelését, a közös okú meghibásodás modellezését, a hideg és meleg tartalékolást, végül a bizonytalan komponensadatok hatását a rendszer megbízhatóságára.
 
 ::: {.cel}
 A fejezet végére képes leszel
@@ -44,7 +52,7 @@ Ha az elemek függetlenek, és az $i$-edik elem megbízhatósága $p_i = P(x_i =
 
 A [-@fig-rbd-alapok]. ábra az alapvető struktúrákat és megbízhatóságukat mutatja.
 
-![Az alapvető blokkdiagram-struktúrák és megbízhatóságuk független elemek esetén.](../abrak/gen/rbd-alapok.svg){#fig-rbd-alapok width=100%}
+![Az alapvető blokkdiagram-struktúrák és megbízhatóságuk független elemek esetén. A soros struktúrában minden blokknak működnie kell, a párhuzamosban elég egynek, a k-ból-n struktúrában legalább $k$-nak.](../abrak/gen/rbd-alapok.svg){#fig-rbd-alapok width=100%}
 
 A **soros rendszer** akkor működik, ha minden eleme működik; megbízhatósága az elemek megbízhatóságának szorzata, ezért az elemek számának növelésével csökken. A **párhuzamos rendszer** akkor hibásodik meg, ha minden eleme meghibásodott; meghibásodási valószínűsége az elemek meghibásodási valószínűségeinek szorzata, ezért az elemek számával nő a megbízhatósága.
 
@@ -107,7 +115,7 @@ $$ {#eq-koon-esetek}
 
 A [-@fig-koon]. ábra ezeket hasonlítja össze. Egy meglepő tanulság: a 2oo3 rendszer csak akkor jobb az egycsatornásnál, ha $p > 0{,}5$. Hosszú időre nézve (amikor $p$ kicsi) rosszabb is lehet. Exponenciális csatornáknál a 2oo3 rendszer átlagos élettartama $\text{MTTF}_{2\text{oo}3} = 5/(6\lambda)$, *kisebb*, mint egyetlen csatornáé. A 2oo3 előnye tehát nem a hosszú élettartam, hanem az, hogy rövid (például a proof tesztek közötti) időtartamra nagy megbízhatóságot ad, és közben a téves működésekkel szemben is tűrőképes.
 
-![A k-ból-n rendszerek megbízhatósága a csatornamegbízhatóság függvényében.](../abrak/gen/koon-gorbek.svg){#fig-koon width=82%}
+![A k-ból-n rendszerek megbízhatósága a csatornamegbízhatóság függvényében. A görbék a $p = 0{,}5$ pontban metszik egymást: e fölött a redundancia javít, e alatt ront, ezért a 2oo3 csak jó csatornák esetén előnyös.](../abrak/gen/koon-gorbek.svg){#fig-koon width=82%}
 
 ::: {.kitekintes title="Mit jelent a „hibakombinációk száma”?"}
 A 2014-es jegyzet a redundáns rendszereket a lehetséges hibakombinációk leszámlálásával tárgyalta (hányféleképpen hibásodhat meg egy 1oo3 rendszer úgy, hogy még működik). A leszámlálás jó kombinatorikai gyakorlat, de önmagában nem ad megbízhatóságot: a kombinációk valószínűsége különböző, és a rendszer megbízhatóságához éppen a valószínűségekkel súlyozott összeg kell. Ezt adja a binomiális modell ([-@eq-koon]. egyenlet), a kombinációk száma pedig a binomiális együtthatókban jelenik meg.
@@ -181,6 +189,24 @@ Azonos elemekre a zárt alak $R = 2p^2 + 2p^3 - 5p^4 + 2p^5$, amely ugyanezt adj
 
 **Minimális utak és vágatok.** Egy **út** (*path set*) olyan elemhalmaz, amelynek működése biztosítja a rendszer működését; **minimális**, ha egyetlen eleme sem hagyható el. Egy **vágat** (*cut set*) olyan elemhalmaz, amelynek meghibásodása a rendszer meghibásodását okozza; **minimális**, ha egyetlen eleme sem hagyható el. A híd minimális útjai: {A,B}, {C,D}, {A,E,D}, {C,E,B}; minimális vágatai: {A,C}, {B,D}, {A,E,D}, {C,E,B}. A rendszer megbízhatósága a minimális utak uniójának valószínűsége, amely a szita-formulával (inklúzió–exklúzió) pontosan, korlátokkal közelítőleg számolható. A minimális vágatok a hibafa-elemzés központi fogalmai; a [-@sec-hibafa]. fejezet részletesen tárgyalja őket.
 
+## A közös okú meghibásodás a blokkdiagramban {#sec-rbd-kozos-ok}
+
+A blokkdiagram második feltevése, a függetlenség, a redundáns rendszereknél a leggyakrabban és a legsúlyosabb következménnyel sérül. A United 232 hidraulikája, az Ariane 5 két inerciális egysége és Fukushima tizenhárom generátora mind ugyanazt mutatja: a párhuzamos ágak egy közös ok miatt egyszerre esnek ki ([-@sec-kozos-ok]. szakasz).
+
+A legegyszerűbb és a szabványokban (IEC 61508-6) is használt modell a **béta-modell**. Eszerint egy csatorna meghibásodási valószínűségének (vagy rátájának) $\beta$ hányada közös okú, és ilyenkor az összes csatorna egyszerre esik ki; a maradék $(1-\beta)$ hányad független. A blokkdiagramon ez úgy jelenik meg, hogy a párhuzamos ágak után egy soros „közös ok” blokk következik ([-@fig-rbd-kozos-ok]. ábra).
+
+![A közös okú meghibásodás a blokkdiagramban a United 232 hidraulikáján. a) A független párhuzamos ágak feltevése. b) A béta-modell: a csatornák független része párhuzamos, a közös okú rész egyetlen soros blokk, amely mindhárom ágat egyszerre elviszi. A rendszer meghibásodási valószínűségét a soros blokk uralja.](../abrak/gen/rbd-kozos-ok.svg){#fig-rbd-kozos-ok width=100%}
+
+Ha egy csatorna meghibásodási valószínűsége $Q$, akkor $n$ párhuzamos csatornára
+
+$$
+Q_{\text{rendszer}} \approx \big((1-\beta)\,Q\big)^{n} + \beta\, Q .
+$$ {#eq-beta-rbd}
+
+Számszerűen $Q = 10^{-2}$ és $\beta = 10\%$ mellett két csatornára $Q_{\text{rendszer}} \approx 1{,}1\cdot10^{-3}$, a naiv $10^{-4}$ helyett, vagyis közel tizenegyszer akkora. Három csatornára $Q_{\text{rendszer}} \approx 1{,}0\cdot10^{-3}$, a naiv $10^{-6}$ helyett, ezerszer akkora. A harmadik csatorna szinte semmit sem javít, mert a rendszer megbízhatóságát már nem a független meghibásodások, hanem a közös ok határozza meg.
+
+Ebből egy fontos tervezési szabály következik: a redundancia hozzáadása egy ponton túl nem éri meg, és a figyelmet a $\beta$ csökkentésére kell fordítani. Ennek eszközei a **térbeli elválasztás** (a redundáns ágak vezetékei és berendezései különböző útvonalon, egymástól távol fussanak), a **diverzitás** (eltérő technológiájú, eltérő gyártótól származó csatornák) és a **közös okok kiküszöbölése** (közös táp, közös karbantartási eljárás, közös szoftver). A $\beta$ becslésére az IEC 61508-6 egy pontozásos eljárást ad, amelyet a [-@sec-sil]. fejezet tárgyal.
+
 ## Meleg és hideg tartalékolás {#sec-tartalekolas}
 
 A párhuzamos redundancia kétféleképpen valósítható meg:
@@ -194,7 +220,7 @@ $$
 R_{\text{hideg}}(t) = e^{-\lambda t}(1 + \lambda t), \qquad \text{MTTF}_{\text{hideg}} = \frac{2}{\lambda} .
 $$ {#eq-hideg-tartalek}
 
-Ez jobb, mint a meleg tartalék $1{,}5/\lambda$ értéke ([-@fig-tartalek]. ábra). A valóságban azonban az átkapcsoló maga is meghibásodhat, a hideg tartalék a várakozás alatt is öregedhet (például a szigetelés vagy a kenőanyag), és a bekapcsoláskor nem indul el (*failure to start*). Ezek a hatások a hideg tartalék előnyét gyakran eltüntetik. Pontos modellezésükre a Markov-modell alkalmas ([-@sec-markov]. fejezet).
+Ez jobb, mint a meleg tartalék $1{,}5/\lambda$ értéke ([-@fig-tartalek]. ábra). A valóságban azonban az átkapcsoló maga is meghibásodhat, a hideg tartalék a várakozás alatt is öregedhet (például a szigetelés vagy a kenőanyag), és a bekapcsoláskor nem indul el (*failure to start*). Fukushima dízelgenerátorai hideg tartalékok voltak: elindultak, de a víz egy közös okként mindegyiket elérte. Ezek a hatások a hideg tartalék előnyét gyakran eltüntetik. Pontos modellezésükre a Markov-modell alkalmas ([-@sec-markov]. fejezet).
 
 ![Egy elem, a meleg tartalékos és az ideális hideg tartalékos rendszer megbízhatósága ($\lambda = 10^{-4}\,\text{h}^{-1}$).](../abrak/gen/meleg-hideg-tartalek.svg){#fig-tartalek width=84%}
 
@@ -225,12 +251,17 @@ A Monte Carlo-módszer előnye, hogy tetszőleges bonyolultságú rendszerre és
 
 ## Erősségek és korlátok {#sec-rbd-korlatai}
 
+A blokkdiagram az első eszköz, amelyet egy rendszer megbízhatóságának becslésére érdemes elővenni, de tudnod kell, hol ér véget a hatóköre.
+
 **Előnyök:** a megbízhatósági blokkdiagram lehetővé teszi a tervezési koncepciók korai összevetését; könnyebben áttekinthető, mint a legtöbb más logikai modell; az elemek elrendezése tükrözheti a rendszerbeli szerepüket; könnyen átalakítható hibafává és eseményfává ([-@sec-esemenyfa]. fejezet).
 
-**Korlátok:** a rendszert részeire kell bontani, és minden rész megbízhatóságát meg kell becsülni, ami nagy rendszereknél erőforrásigényes; a komponensadatok gyakran hiányosak, szubjektívek és eltérő konfidenciájúak; nem minden rendszer modellezhető soros-párhuzamos struktúrával; a függetlenségi és a kétállapotú feltevés sokszor sérül; a sorrendfüggő és javítható viselkedés nem ábrázolható.
+**Korlátok:** a rendszert részeire kell bontani, és minden rész megbízhatóságát meg kell becsülni, ami nagy rendszereknél erőforrásigényes; a komponensadatok gyakran hiányosak, szubjektívek és eltérő konfidenciájúak; nem minden rendszer modellezhető soros-párhuzamos struktúrával; a függetlenségi és a kétállapotú feltevés sokszor sérül, és a közös okot külön, például béta-modellel kell beépíteni; a sorrendfüggő és javítható viselkedés nem ábrázolható.
 
-::: {.labor}
-A gyakorlati útmutató 7. laborjában egy böngészős blokkdiagram-szerkesztővel építhetsz soros, párhuzamos és k-ból-n struktúrákat, és megnézheted, hogyan változik a rendszer megbízhatósága és MTTF-je az idő függvényében. A hozzá tartozó Colab-notebook a hídkapcsolást állapotfelsorolással, dekompozícióval és Monte Carlo-szimulációval is kiszámolja, és megmutatja a közös okú meghibásodások hatását az 1oo2 struktúrára.
+::: {.eszkoz}
+- **Gyakorlat és alkalmazás:** a [7. gyakorlat: Blokkdiagramok](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/laborok/07-rbd.html) böngészős [blokkdiagram-szerkesztőjével](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/alkalmazasok/rbd.html) soros, párhuzamos és k-ból-n struktúrákat építhetsz, és megnézheted, hogyan változik a rendszer megbízhatósága és MTTF-je az idő függvényében.
+- **Notebook:** a [07_rbd_hid_mc](https://colab.research.google.com/github/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/blob/main/gyakorlat/notebookok/07_rbd_hid_mc.ipynb) Colab-notebook a hídkapcsolást állapotfelsorolással, dekompozícióval és Monte Carlo-szimulációval is kiszámolja, és megmutatja a közös okú meghibásodás hatását az 1oo2 struktúrára.
+- **Diasor és teszt:** [9. diasor (PDF)](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/diasorok/09-rbd.pdf) és [9. önellenőrző teszt](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/tesztek/09.html).
+- **Továbbvezetés:** a struktúrafüggvények és a koherens rendszerek elméletét Rausand, Barros és Høyland [@rausand2020] 4–6. fejezete, a blokkdiagramok szabványos jelöléseit az IEC 61078 [@iec61078], a megbízhatósági és rendelkezésre állási modellek széles körét Trivedi és Bobbio könyve [@trivedi2017] tárgyalja.
 :::
 
 ::: {.osszefoglalo}
@@ -239,6 +270,7 @@ A gyakorlati útmutató 7. laborjában egy böngészős blokkdiagram-szerkesztő
 - A k-ból-n rendszer megbízhatósága binomiális összeg; a 2oo3 csak $p > 0{,}5$ fölött jobb az egycsatornásnál, és MTTF-je kisebb.
 - A biztonsági rendszerek szavazó architektúrái a veszélyes és a biztonságos meghibásodásokkal szembeni tűrés között egyensúlyoznak.
 - A nem soros-párhuzamos rendszerek állapotfelsorolással, dekompozícióval vagy minimális utakkal és vágatokkal kezelhetők.
+- A közös okú meghibásodás a béta-modellel a párhuzamos ágakkal sorba kötött blokként építhető be; nagy redundanciánál a közös ok uralja a rendszer meghibásodási valószínűségét.
 - A hideg tartalék elvben jobb a melegnél, de az átkapcsoló és az indulási hibák ezt az előnyt csökkentik.
 - A komponensadatok bizonytalansága intervallumbecsléssel (konzervatív) vagy Monte Carlo-szimulációval (reálisabb) vihető át a rendszer szintjére.
 :::
@@ -257,10 +289,4 @@ A gyakorlati útmutató 7. laborjában egy böngészős blokkdiagram-szerkesztő
 4. A „zárás” (az áramlás megszüntetése) funkcióra bármelyik szelep zárása elegendő, ezért párhuzamosak. A „nyitás” (az áramlás biztosítása) funkcióra mindkét szelepnek nyitva kell lennie, ezért erre a funkcióra sorosak; ez a téves leállások szempontjából fontos.
 5. Mert a korlátokon alapuló becslés feltételezi, hogy minden komponens egyszerre a szélsőértékén van, ami nagyon valószínűtlen. A Monte Carlo-szimuláció a komponensek egyidejű, egymástól független ingadozását veszi figyelembe, így a rendszer megbízhatóságának valószínű tartományát adja.
 :::
-:::
-
-::: {.forras}
-- Rausand, M., Barros, A., Høyland, A. (2020): *System Reliability Theory*, 4–6. fejezet – struktúrafüggvények, koherens rendszerek, k-ból-n rendszerek [@rausand2020].
-- IEC 61078:2016 – a megbízhatósági blokkdiagramok szabványa [@iec61078].
-- Trivedi, K. S., Bobbio, A. (2017): *Reliability and Availability Engineering.* Cambridge University Press [@trivedi2017].
 :::

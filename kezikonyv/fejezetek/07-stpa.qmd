@@ -2,7 +2,15 @@
 
 ![](../abrak/gen/terkep-07.svg){width=100%}
 
-Az FMEA és a hibafa alapfeltevése, hogy a balesetek alkatrészhibákból vagy azok kombinációiból fakadnak. A szoftverintenzív, automatizált, emberrel együttműködő rendszerekben azonban egyre gyakoribbak azok a balesetek, amelyekben egyetlen alkatrész sem hibásodik meg. A baleset a komponensek nem biztonságos kölcsönhatásából, hibás követelményekből vagy az ember és az automatizálás félreértéséből fakad. Az [-@sec-balesetek]. fejezetben bemutatott Mars Polar Lander, a Boeing 737 MAX vagy az Uber-baleset is ilyen. Erre a kihívásra adott választ Nancy Leveson STAMP-modellje és az erre épülő veszélyelemzési módszer, az STPA. Ez a fejezet a módszert a KoboCella kollaboratív robotcelláján vezeti végig.
+::: {.nyito title="Air France 447: amikor a gép és a pilóták mást hittek (2009)"}
+2009\. június 1-jén éjjel az Air France Rio de Janeiróból Párizsba tartó Airbus A330-asa az Atlanti-óceán felett egy jégkristályokban gazdag felhőzónába repült. A sebességmérő Pitot-csöveket a jégkristályok átmenetileg eltömítették, és a mért sebességértékek ellentmondásossá váltak. A repülésvezérlő rendszer erre úgy reagált, ahogyan tervezték: a robotpilóta kikapcsolt, és a vezérlés „alternatív” üzemmódba váltott, amelyben a gép már nem védi automatikusan a repülési burkolat határait [@bea2012].
+
+A jegesedés alig több mint egy percig tartott, és egyetlen alkatrész sem ment tönkre. A kormányt átvevő pilóta azonban nagy amplitúdójú és tartósan orrfelhúzó kormánymozdulatokat tett. A gép emelkedni kezdett, a sebessége csökkent, és a pilóták a sebességadatok elvesztése és a helyzet között nem teremtettek kapcsolatot: nem alkalmazták a megbízhatatlan sebességjelzésre előírt eljárást [@bea2012]. A gép átesett, és több mint három percen át átesett állapotban, orral felfelé zuhant az óceánba. A fedélzeten tartózkodó 228 ember mindegyike meghalt. A vizsgálat azt is feltárta, hogy a repülésirányítási segédkijelző (*flight director*) a megbízhatatlan adatok alapján az orr felhúzását sugallta, és hogy az átesésre figyelmeztető jelzés a nagyon kis mért sebességeknél elhallgatott, ami a pilóták számára tovább zavarta a helyzet értelmezését [@bea2012].
+:::
+
+Az Air France 447 balesete a STAMP tankönyvi példája. Nem az alkatrészek hibásodtak meg, hanem az irányítás: a gép automatikája, a kijelzők és a két pilóta mind egy-egy **folyamatmodell** alapján döntött, és ezek a modellek eltértek egymástól és a valóságtól. A gép „tudta”, hogy a sebességadat megbízhatatlan, és ezért visszaadta a vezérlést; a pilóták nem tudták, mit jelent ez, és mit kellene tenniük. A visszacsatolás (a kijelzők és a figyelmeztetések) éppen akkor volt a legkevésbé megbízható, amikor a legnagyobb szükség volt rá.
+
+Az FMEA és a hibafa alapfeltevése az, hogy a balesetek alkatrészhibákból vagy azok kombinációiból fakadnak. A szoftverintenzív, automatizált, emberrel együttműködő rendszerekben azonban egyre gyakoribbak azok a balesetek, amelyekben egyetlen alkatrész sem hibásodik meg, vagy a meghibásodás átmeneti és ártalmatlan, és a baj a komponensek nem biztonságos kölcsönhatásából, hibás követelményekből vagy az ember és az automatizálás félreértéséből fakad. Az [-@sec-balesetek]. fejezetben bemutatott Mars Polar Lander, a Boeing 737 MAX és az Uber-baleset is ilyen. Erre a kihívásra adott választ Nancy Leveson STAMP-modellje és az erre épülő veszélyelemzési módszer, az STPA. A modell alapgondolatát már ismered az [-@sec-stamp-bevezetes]. szakaszból; ez a fejezet a módszert részletesen, a KoboCella kollaboratív robotcelláján vezeti végig.
 
 ::: {.cel}
 A fejezet végére képes leszel
@@ -26,31 +34,31 @@ Az alkatrészhiba-alapú módszerek ezeket a jelenségeket rosszul kezelik. Az F
 
 ## A STAMP modell {#sec-stamp}
 
-A STAMP (*Systems-Theoretic Accident Model and Processes*) a rendszerelméletre és az irányításelméletre épül [@leveson2011]. Három alapfogalma van.
+A cím rövidítése a rendszerelméleti balesetmodellre és folyamatokra (STAMP, *Systems-Theoretic Accident Model and Processes*) utal. A modell a rendszerelméletre és az irányításelméletre épül [@leveson2011], és három alapfogalma van.
 
 **Biztonsági korlátok.** A biztonság a rendszer emergens tulajdonsága: nem az egyes komponensekben, hanem a komponensek viselkedését korlátozó szabályokban jelenik meg. A biztonsági korlát (*safety constraint*) olyan feltétel, amelynek teljesülnie kell ahhoz, hogy a rendszer ne kerüljön veszélyes állapotba („a robot sebessége 250 mm/s alatt legyen, ha ember van a közelében”).
 
 **Hierarchikus irányítási struktúra.** A biztonsági korlátokat irányítók érvényesítik, amelyek hierarchiába rendeződnek: a jogalkotótól és a hatóságtól a vállalatvezetésen, a mérnöki szervezeten és a kezelőn át az automatikus irányítókig. Minden szint irányítja az alatta lévőt (követelményekkel, utasításokkal, irányító parancsokkal), és visszajelzést kap tőle (jelentésekkel, mérésekkel).
 
-**Folyamatmodell.** Minden irányító, ember és gép egyaránt, a döntéseit a saját **folyamatmodellje** alapján hozza: az irányított folyamat állapotáról alkotott képe alapján ([-@fig-iranyitasi-hurok]. ábra). Egy emberi kezelő folyamatmodellje a mentális modellje, egy szoftveré a belső változói. A balesetek jelentős része abból fakad, hogy a folyamatmodell eltér a valóságtól: a Therac-25 szoftvere más beállítást „hitt”, mint ami valójában volt; a 737 MAX MCAS-funkciója a hibás érzékelőjel miatt túl nagynak „hitte” az állásszöget; az Uber szoftvere a gyalogost minden átsorolásnál új objektumnak „hitte”.
+**Folyamatmodell.** Minden irányító, ember és gép egyaránt, a döntéseit a saját **folyamatmodellje** alapján hozza: az irányított folyamat állapotáról alkotott képe alapján ([-@fig-iranyitasi-hurok]. ábra). Egy emberi kezelő folyamatmodellje a mentális modellje, egy szoftveré a belső változói. A balesetek jelentős része abból fakad, hogy a folyamatmodell eltér a valóságtól: a Therac-25 szoftvere más beállítást „hitt”, mint ami valójában volt; a 737 MAX MCAS-funkciója a hibás érzékelőjel miatt túl nagynak „hitte” az állásszöget; az Uber szoftvere a gyalogost minden átsorolásnál új objektumnak „hitte”; az Air France 447 pilótái nem ismerték fel, hogy a gép átesett állapotban van.
 
-![Az általános irányítási hurok a STAMP szerint, a lehetséges hibaforrásokkal. Az irányító döntéseit a folyamatmodellje alapján hozza, amely a visszacsatolásból frissül.](../abrak/gen/iranyitasi-hurok.svg){#fig-iranyitasi-hurok width=92%}
+![Az általános irányítási hurok a STAMP szerint, a lehetséges hibaforrásokkal. Az irányító döntéseit a folyamatmodellje alapján hozza, amely a visszacsatolásból frissül. Az Air France 447-en mindkét irányító (az automatika és a pilóták) hurkában a visszacsatolás volt a gyenge pont.](../abrak/gen/iranyitasi-hurok.svg){#fig-iranyitasi-hurok width=92%}
 
 A STAMP szerint a baleset oka mindig az, hogy egy biztonsági korlát nem érvényesült. Ennek lehetséges okai az irányítási hurok elemeihez köthetők: az irányító nem ad ki szükséges parancsot, vagy nem biztonságos parancsot ad; a parancsot rosszkor vagy rossz ideig adja; a parancs nem hajtódik végre; a visszacsatolás hiányzik, késik vagy hibás, és ezért a folyamatmodell téves.
 
 ## Az STPA lépései {#sec-stpa-lepesek}
 
-Az STPA (*System-Theoretic Process Analysis*) a STAMP-ra épülő veszélyelemzési módszer. Részletes leírása az MIT kutatóinak *STPA Handbook* című, ingyenesen elérhető kézikönyvében található [@leveson2018]. A módszer négy lépésből áll ([-@fig-stpa-lepesek]. ábra).
+Az STPA (rendszerelméleti folyamatelemzés, *System-Theoretic Process Analysis*) a STAMP-ra épülő veszélyelemzési módszer. Részletes leírása az MIT kutatóinak *STPA Handbook* című, ingyenesen elérhető kézikönyvében található [@leveson2018]. A módszer négy lépésből áll ([-@fig-stpa-lepesek]. ábra).
 
-![Az STPA négy lépése. Az eredmény a biztonsági követelmények és tervmódosítások listája.](../abrak/gen/stpa-lepesek.svg){#fig-stpa-lepesek width=100%}
+![Az STPA négy lépése. Az első kettő a rendszer megértése (mit akarunk megelőzni, ki mit irányít), a harmadik és a negyedik a tulajdonképpeni elemzés (mely akciók lehetnek nem biztonságosak, és miért). Az eredmény a biztonsági követelmények és tervmódosítások listája.](../abrak/gen/stpa-lepesek.svg){#fig-stpa-lepesek width=100%}
 
 ### 1. lépés: az elemzés céljának meghatározása {#sec-stpa-1}
 
 Az első lépés meghatározza, mit akarunk megelőzni.
 
-- **Veszteségek** (*losses*, L): az érintettek számára elfogadhatatlan kimenetelek, például emberi sérülés vagy halál, környezeti kár, a küldetés vagy a termelés elvesztése, a hírnév sérülése.
-- **Rendszerszintű veszélyek** (*system-level hazards*, H): olyan rendszerállapotok vagy feltételek, amelyek a környezet legrosszabb esetű körülményeivel együtt veszteséghez vezetnek. Fontos, hogy a veszély a *rendszer* állapota legyen (amit a tervező befolyásolni tud), ne a környezeté, és ne egy alkatrész meghibásodása. A „robotkar meghibásodik” nem rendszerszintű veszély, a „a robotkar a szerelőhöz közel a biztonságos határnál nagyobb sebességgel mozog” az.
-- **Rendszerszintű biztonsági korlátok** (*system-level constraints*, SC): a veszélyek fordítottjai, vagyis azok a feltételek, amelyeknek teljesülniük kell a veszélyek megelőzéséhez, illetve a veszteség csökkentéséhez, ha a veszély mégis bekövetkezik.
+- **Veszteségek** (L, *losses*): az érintettek számára elfogadhatatlan kimenetelek, például emberi sérülés vagy halál, környezeti kár, a küldetés vagy a termelés elvesztése, a hírnév sérülése.
+- **Rendszerszintű veszélyek** (H, *system-level hazards*): olyan rendszerállapotok vagy feltételek, amelyek a környezet legrosszabb esetű körülményeivel együtt veszteséghez vezetnek. Fontos, hogy a veszély a *rendszer* állapota legyen (amit a tervező befolyásolni tud), ne a környezeté, és ne egy alkatrész meghibásodása. A „robotkar meghibásodik” nem rendszerszintű veszély, a „a robotkar a szerelőhöz közel a biztonságos határnál nagyobb sebességgel mozog” az.
+- **Rendszerszintű biztonsági korlátok** (SC, *system-level constraints*): a veszélyek fordítottjai, vagyis azok a feltételek, amelyeknek teljesülniük kell a veszélyek megelőzéséhez, illetve a veszteség csökkentéséhez, ha a veszély mégis bekövetkezik.
 
 Minden veszélyhez hozzárendeljük, mely veszteség(ek)hez vezethet, így a nyomon követhetőség a teljes elemzésen át biztosított.
 
@@ -60,18 +68,22 @@ A második lépés a rendszer **irányítási struktúrájának** felrajzolása:
 
 ### 3. lépés: nem biztonságos irányítási akciók {#sec-stpa-3}
 
-A harmadik lépés minden irányítási akcióra megvizsgálja, milyen körülmények között lehet **nem biztonságos** (*unsafe control action*, UCA). Az STPA négy típust különböztet meg:
+A harmadik lépés minden irányítási akcióra megvizsgálja, milyen körülmények között lehet **nem biztonságos** (UCA, *unsafe control action*). Az STPA négy típust különböztet meg ([-@fig-uca-tipusok]. ábra):
+
+![Az UCA négy típusa egyetlen irányítási akción, a KoboCella sebességkorlátozásán. Figyeld meg, hogy a második típus is veszélyes lehet: a téves leállások arra csábítják a kezelőket, hogy megkerüljék a védelmet. A négy típus a HAZOP vezérszavainak rendszerelméleti rokona.](../abrak/gen/uca-negy-tipus.svg){#fig-uca-tipusok width=100%}
 
 1. az akció **elmaradása** veszélyhez vezet (*not providing causes hazard*);
 2. az akció **kiadása** veszélyhez vezet (*providing causes hazard*);
 3. az akció **túl korán, túl későn vagy rossz sorrendben** érkezik (*too early, too late, out of order*);
 4. az akció **túl korán áll le vagy túl sokáig tart** (folyamatos akcióknál; *stopped too soon, applied too long*).
 
-Minden UCA-t a **kontextusával** együtt kell megfogalmazni: egy akció önmagában ritkán veszélyes, csak bizonyos helyzetben. A jó UCA-megfogalmazás öt eleme: az irányító, az akció típusa, maga az akció, a kontextus és a hivatkozás a veszélyre. Például: „*A biztonsági vezérlő nem* aktiválja *a sebességkorlátozást*, amikor *személy tartózkodik a figyelt zónában* [H1].”
+A négy típus valójában vezérszó-készlet, amely a HAZOP vezérszavaihoz ([-@sec-hazop]. szakasz) hasonlóan arra kényszerít, hogy minden akciót minden irányból végiggondolj. Minden UCA-t a **kontextusával** együtt kell megfogalmazni: egy akció önmagában ritkán veszélyes, csak bizonyos helyzetben. A jó UCA-megfogalmazás öt eleme: az irányító, az akció típusa, maga az akció, a kontextus és a hivatkozás a veszélyre. Például: „*A biztonsági vezérlő nem* aktiválja *a sebességkorlátozást*, amikor *személy tartózkodik a figyelt zónában* [H1].”
 
 ### 4. lépés: veszteségforgatókönyvek {#sec-stpa-4}
 
 A negyedik lépés azt vizsgálja, *miért* következhet be egy UCA, illetve miért nem hajtódhat végre egy helyes akció. Két forgatókönyv-típus van:
+
+Az Air France 447 az (a) típusú forgatókönyv tiszta példája: a pilóták az orr felhúzását (egy nem biztonságos akciót) a téves folyamatmodelljük miatt adták ki, amelyet a megbízhatatlan visszacsatolás (sebességjelzés, segédkijelző, elhallgató figyelmeztetés) táplált.
 
 - **(a) Miért adja ki az irányító a nem biztonságos akciót?** Az irányítási algoritmus hibás vagy hiányos; a folyamatmodell téves (az irányító rosszul ismeri a folyamat állapotát), mert a visszacsatolás hiányzik, késik, pontatlan, vagy rosszul értelmezik; az irányító más irányítóktól ellentmondó parancsokat kap.
 - **(b) Miért nem hajtódik végre a helyes akció, vagy miért nem éri el a hatását?** A beavatkozó szerv hibás vagy lassú; az irányított folyamat másképp viselkedik, mint feltételezték; zavarás vagy más irányító akciója hatástalanítja.
@@ -160,9 +172,9 @@ Az STPA nem váltja ki a hagyományos módszereket, hanem kiegészíti őket. A 
 
 : Az STPA és a hagyományos módszerek összevetése {#tbl-stpa-osszevetes}
 
-Az STPA különösen akkor ajánlott, ha a rendszer szoftverintenzív, sok irányítóból áll, ember és automatizálás együttműködésén alapul, vagy új, kevéssé ismert technológiát alkalmaz. Mivel a koncepciós fázisban is elvégezhető (a részletes terv ismerete nélkül), korán befolyásolhatja az architektúrát. A kvantitatív igazoláshoz (PFD, PMHF) viszont továbbra is a III. rész módszerei kellenek: az STPA megmondja, *mit* kell biztosítani, a hibafa és a Markov-modell pedig azt, hogy *mennyire megbízhatóan* sikerült.
+Az STPA különösen akkor ajánlott, ha a rendszer olyan, mint az Air France 447: szoftverintenzív, sok irányítóból áll, és ember és automatizálás együttműködésén alapul. Általánosabban: akkor ajánlott, ha a rendszer ilyen, vagy új, kevéssé ismert technológiát alkalmaz. Mivel a koncepciós fázisban is elvégezhető (a részletes terv ismerete nélkül), korán befolyásolhatja az architektúrát. A kvantitatív igazoláshoz (PFD, PMHF) viszont továbbra is a III. rész módszerei kellenek: az STPA megmondja, *mit* kell biztosítani, a hibafa és a Markov-modell pedig azt, hogy *mennyire megbízhatóan* sikerült.
 
-A módszernek több változata és kiterjesztése is van. A **CAST** (*Causal Analysis based on STAMP*) a STAMP-ra épülő balesetvizsgálati módszer; az **STPA-Sec** a kiberbiztonsági veszélyek elemzésére alkalmazza ugyanezt a szemléletet. Az autóiparban a SAE J3187 ajánlott gyakorlat (2022) írja le az STPA alkalmazását, és a rendeltetésszerű funkció biztonságát szabályozó ISO 21448 is a lehetséges módszerek között említi.
+A módszernek több változata és kiterjesztése is van. A **CAST** (*Causal Analysis based on STAMP*, ok-okozati elemzés a STAMP alapján) a STAMP-ra épülő balesetvizsgálati módszer; az **STPA-Sec** a kiberbiztonsági veszélyek elemzésére alkalmazza ugyanezt a szemléletet. Az autóiparban az amerikai járműmérnöki társaság (SAE) J3187 ajánlott gyakorlata (2022) írja le az STPA alkalmazását, és a rendeltetésszerű funkció biztonságát szabályozó ISO 21448 is a lehetséges módszerek között említi.
 
 ::: {.hiba title="Az STPA mint ellenőrzőlista"}
 Az STPA-t néha táblázatkitöltési gyakorlatként alkalmazzák: minden akcióhoz mechanikusan beírnak négy UCA-t, és a forgatókönyveket elhagyják. Így a módszer legértékesebb része, a negyedik lépés vész el, ahol a valódi okok és a tervezési követelmények születnek. Az UCA-k csak a „mit”, a forgatókönyvek a „miért” kérdésére felelnek, és csak a „miért”-ből lesz tervmódosítás.
@@ -174,8 +186,10 @@ Az STPA-t néha táblázatkitöltési gyakorlatként alkalmazzák: minden akció
 
 **Korlátok:** a módszer viszonylag új, a szabványosítása és az iparági gyakorlata még formálódik; nagy rendszereknél az irányítási struktúra és a forgatókönyvek száma gyorsan nő; az eredmény minősége, akárcsak a HAZOP-nál, a csapat tudásán múlik; nem ad számszerű kockázati mérőszámot.
 
-::: {.labor}
-A gyakorlati útmutató 5. laborjában egy böngészős STPA-munkalappal dolgozol: felrajzolod egy egyszerű rendszer irányítási struktúráját, kitöltöd az UCA-táblázatot, és minden UCA-hoz legalább két forgatókönyvet és egy követelményt rendelsz. A feladat a VészFék és a KoboCella közül választható.
+::: {.eszkoz}
+- **Gyakorlat és alkalmazás:** az [5. gyakorlat: STPA](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/laborok/05-stpa.html) böngészős [STPA-munkalapján](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/alkalmazasok/stpa.html) felrajzolod egy rendszer irányítási struktúráját, kitöltöd az UCA-táblázatot, és minden UCA-hoz forgatókönyvet és követelményt rendelsz; a mintamegoldás a VészFékre készült.
+- **Kézikönyv:** az MIT kutatóinak ingyenesen letölthető *STPA Handbook*-ja [@leveson2018] sok további kidolgozott példát tartalmaz; a robotcella biomechanikai határértékeit az ISO/TS 15066 adja [@isots15066].
+- **Diasor és teszt:** [7. diasor (PDF)](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/diasorok/07-stpa.pdf) és [7. önellenőrző teszt](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/tesztek/07.html).
 :::
 
 ::: {.osszefoglalo}
@@ -191,17 +205,13 @@ A gyakorlati útmutató 5. laborjában egy böngészős STPA-munkalappal dolgozo
 2. Sorold fel az UCA négy típusát, és adj mindegyikre példát egy lift ajtajának „ajtó nyitása” akciójára!
 3. Mi a folyamatmodell, és miért fontos a STAMP-ban? Mutasd be egy példán, hogyan vezethet baleshez a téves folyamatmodell!
 4. Melyik STPA-lépés adja a tervezési követelményeket, és miért?
+5. Fogalmazz meg egy UCA-t és egy hozzá tartozó (a) típusú forgatókönyvet az Air France 447 pilótáinak „orr felhúzása” akciójára!
 
 ::: {.megoldas}
 1. Mert alkatrészhiba, nem a rendszer állapota; ráadásul a szkenner meghibásodása nem feltétlenül vezet veszélyhez (lehet biztonságos meghibásodás is). A helyes veszély: „a robotkar a szerelőhöz közel a biztonságos határnál nagyobb sebességgel mozog”. A szkenner meghibásodása ennek egy lehetséges oka a negyedik lépés forgatókönyveiben.
 2. *Nem adja ki:* nem nyitja az ajtót, amikor a fülke a szinten áll, és tűz miatt menekülni kell. *Kiadja:* kinyitja az ajtót, amikor a fülke nincs a szinten. *Rossz időben:* túl korán nyit, amikor a fülke még mozog. *Rossz ideig:* túl korán zárja, amikor valaki még az ajtóban áll.
 3. A folyamatmodell az irányító képe az irányított folyamat állapotáról (embernél a mentális modell, szoftvernél a belső változók). Az irányító ez alapján dönt, ezért ha a modell eltér a valóságtól, helyes algoritmus mellett is nem biztonságos döntést hoz. Példa: a 737 MAX MCAS-funkciója egyetlen hibás állásszög-érzékelő jele alapján túl nagynak „hitte” az állásszöget, és ismételten lefelé trimmelte a gépet.
 4. A negyedik lépés (veszteségforgatókönyvek), mert ez tárja fel, *miért* következhet be egy nem biztonságos akció, illetve miért nem hajtódik végre a helyes akció. A konkrét okokra (takarás, konfigurációmódosítás, késleltetés, üzemmód-tévesztés) adható tervezési válasz.
+5. UCA: a pilóta az orr felhúzását adja ki, amikor a gép nagy állásszögön, átesés közelében vagy átesett állapotban repül [H: a gép elveszíti a felhajtóerőt]. Forgatókönyv (a): a pilóta folyamatmodellje téves (azt hiszi, a gép túl gyors vagy süllyed, és emelkedni kell), mert a sebességjelzés megbízhatatlan, a segédkijelző az orr felhúzását sugallja, és az átesésre figyelmeztető jelzés kis sebességnél elhallgat. Követelmények: egyértelmű jelzés a megbízhatatlan sebességadatról és a teendőkről, a segédkijelző letiltása megbízhatatlan adatoknál, az átesésjelzés logikájának felülvizsgálata, kézi repülési gyakorlat nagy magasságban.
 :::
-:::
-
-::: {.forras}
-- Leveson, N. G. (2011): *Engineering a Safer World.* MIT Press – a STAMP és az STPA elméleti alapjai, nyílt hozzáféréssel [@leveson2011].
-- Leveson, N. G., Thomas, J. P. (2018): *STPA Handbook* – lépésenkénti útmutató sok példával, ingyenesen letölthető [@leveson2018].
-- ISO/TS 15066:2016 – a kollaboratív robotok biomechanikai határértékei [@isots15066].
 :::

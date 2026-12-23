@@ -2,7 +2,15 @@
 
 ![](../abrak/gen/terkep-08.svg){width=100%}
 
-A III. rész a biztonság számszerűsítésének eszközeit tárgyalja. Ennek alapja a megbízhatóság-elmélet: annak matematikai leírása, hogyan hibásodnak meg az alkatrészek az idő függvényében. Ebben a fejezetben az élettartamot valószínűségi változóként kezeljük, levezetjük a megbízhatósági függvényt, a meghibásodási rátát és az átlagos élettartamot, majd megismerjük a gyakorlatban legfontosabb eloszlásokat (exponenciális, Weibull, lognormális). A fejezet második fele azt mutatja meg, hogyan becsülhetők ezek a jellemzők valós, gyakran hiányos (cenzúrázott) adatokból, és milyen bizonytalansággal. A következő fejezetek (blokkdiagram, hibafa, Markov-modell, PFD-számítás) mind erre az alapra épülnek. A valószínűségszámítási előismereteket az [-@sec-valoszinuseg]. függelék foglalja össze.
+::: {.nyito title="A Comet: a fáradás, amelyet a próbák nem mutattak meg (1954)"}
+A de Havilland Comet volt a világ első sugárhajtású utasszállító repülőgépe. 1952. május 2-án állt forgalomba, és a brit repülőgépipart egy csapásra a világ élére emelte [@cohen1955]. 1954. január 10-én a BOAC 781-es járata, a G-ALYP lajstromjelű Comet Rómából Londonba tartva Elba szigete közelében darabjaira hullott a levegőben; a fedélzeten tartózkodó 35 ember meghalt. A gépeket átvizsgálták, és március végén újra repültek. Április 8-án egy másik Comet, a G-ALYY Nápoly közelében ugyanígy a tengerbe zuhant. A légialkalmassági bizonyítványt visszavonták [@faacomet].
+
+A brit Királyi Repülési Kutatóintézet (RAE) Farnborough-ban egy teljes Comet-törzset egy hatalmas víztartályba merített, és vízzel újra meg újra a repülés közbeni túlnyomásig töltötte, minden töltés egy repülést szimulált. A törzs körülbelül 3060 „repülés” után, a levegőben és a tartályban töltött ciklusokat összeadva, egy ablaknyílás sarkából kiinduló fáradásos repedés mentén felszakadt [@faacomet]. Az Elba melletti roncsból kiemelt tetőrészen, az iránykereső antenna ablakának sarkánál ugyanennek a fáradásnak a nyomait találták meg. A vizsgálóbíróság megállapította, hogy a baleset oka a túlnyomásos utastér fáradás okozta szerkezeti tönkremenetele volt [@cohen1955]. A törzs fáradási élettartama jóval rövidebb volt annál, amit a korábbi próbák mutattak [@faacomet].
+:::
+
+A Comet tragédiája a megbízhatóság-elmélet alapkérdését teszi fel: mennyi ideig fog működni egy szerkezet, és honnan tudjuk? Egyetlen próbadarab élettartama nem mond eleget, mert az élettartam **valószínűségi változó**: azonos tervű, azonos anyagú darabok is eltérő ideig bírják. A fáradás ráadásul olyan meghibásodási mechanizmus, amelynek a kockázata az idővel **nő**: egy fiatal szerkezet ritkán, egy sokat repült egyre gyakrabban hibásodik meg. Ezt a kettőt (a szórást és az idővel változó kockázatot) kell matematikailag leírnod, mielőtt bármit kiszámolnál egy biztonsági funkció integritásáról.
+
+A III. rész a biztonság számszerűsítésének eszközeit tárgyalja, és ennek alapja a megbízhatóság-elmélet. Ebben a fejezetben az élettartamot valószínűségi változóként kezeljük, levezetjük a megbízhatósági függvényt, a meghibásodási rátát és az átlagos élettartamot, majd megismered a gyakorlatban legfontosabb eloszlásokat (exponenciális, Weibull, lognormális). A fejezet második fele azt mutatja meg, hogyan becsülhetők ezek a jellemzők valós, gyakran hiányos (cenzúrázott) adatokból, és milyen bizonytalansággal. A következő fejezetek (blokkdiagram, hibafa, Markov-modell, PFD-számítás) mind erre az alapra épülnek. A valószínűségszámítási előismereteket az [-@sec-valoszinuseg]. függelék foglalja össze.
 
 ::: {.cel}
 A fejezet végére képes leszel
@@ -76,13 +84,33 @@ ahol $H(t)$ a **kumulált meghibásodási ráta**. Ez az összefüggés azt muta
 
 ## A kádgörbe {#sec-kadgorbe}
 
-Sok alkatrész-populáció meghibásodási rátája az élettartam során a [-@fig-kadgorbe]. ábrán látható „kádgörbe” alakot követi.
+Sok alkatrész-populáció meghibásodási rátája az élettartam során a [-@fig-kadgorbe]. ábrán látható „kádgörbe” alakot követi. A név a görbe formájából ered: a meghibásodási ráta az elején magas, aztán leesik és sokáig alacsony marad, végül ismét megemelkedik, mint egy fürdőkád keresztmetszete.
 
-![A kádgörbe: a meghibásodási ráta tipikus időbeli alakja három szakasszal.](../abrak/gen/kadgorbe.svg){#fig-kadgorbe width=92%}
+![A kádgörbe: a meghibásodási ráta tipikus időbeli alakja három szakasszal. A korai szakaszban a gyenge példányok esnek ki, a középső szakaszban a véletlen külső igénybevételek dominálnak, a végén az elhasználódás.](../abrak/gen/kadgorbe.svg){#fig-kadgorbe width=92%}
 
 - **I. Korai meghibásodások szakasza** (csökkenő ráta). A gyártási hibás, gyenge példányok gyorsan kiesnek, így a ráta csökken. Tipikus okok: nem megfelelő minőségszabályozás vagy gyártási eljárás, gyenge minőségű anyag, szerelési hibák, nem megfelelő hibakeresés, rossz kezelés vagy csomagolás. Ellenszer: beégetés (*burn-in*), környezeti igénybevételi szűrés, szigorú átvételi vizsgálat.
 - **II. Véletlen meghibásodások szakasza** (közel állandó ráta). A meghibásodások véletlenszerű, külső igénybevételek (túlterhelés, feszültségtüske, ütés) következményei, amelyek az elem korától függetlenek. Ez a hasznos élettartam szakasza; a biztonsági számítások többsége erre vonatkozik.
 - **III. Elhasználódás szakasza** (növekvő ráta). Visszafordíthatatlan fizikai és kémiai folyamatok (kopás, fáradás, korrózió, öregedés) miatt a ráta nő. Tipikus okok: elégtelen karbantartás, súrlódás okozta kopás, anyagfáradás, korrózió, rossz felülvizsgálati gyakorlat. Ellenszer: megelőző csere a ráta meredek növekedése előtt.
+
+::: {.pelda title="Egy frekvenciaváltó kádgörbéje"}
+Egy szivattyúhajtás frekvenciaváltójának meghibásodási rátáját három mechanizmus összegeként modellezzük (a paraméterek szemléltető, de a szakirodalomban szokásos nagyságrendű értékek):
+
+- **korai meghibásodások** (gyártási hibás forrasztások, gyenge alkatrészek): Weibull-ráta $\beta_1 = 0{,}5$ alakparaméterrel, $\eta_1 = 6{,}25\cdot10^{7}$ h skálaparaméterrel;
+- **véletlen meghibásodások** (feszültségtüskék, túlterhelés): állandó ráta, $\lambda_0 = 2\cdot10^{-6}\,\text{h}^{-1}$;
+- **elhasználódás** (az elektrolitkondenzátorok kiszáradása): Weibull-ráta $\beta_3 = 4$, $\eta_3 = 120\,000$ h.
+
+A teljes meghibásodási ráta a három tag összege (a [-@sec-weibull]. szakasz jelöléseivel):
+
+$$
+h(t) = \frac{\beta_1}{\eta_1}\left(\frac{t}{\eta_1}\right)^{\beta_1-1} + \lambda_0 + \frac{\beta_3}{\eta_3}\left(\frac{t}{\eta_3}\right)^{\beta_3-1}.
+$$
+
+Az eredményt a [-@fig-kadgorbe-pelda]. ábra mutatja. A korai tag 1000 óráig a véletlen szint fölött van: 100 óránál a teljes ráta $8{,}3\cdot10^{-6}\,\text{h}^{-1}$, négyszerese a hasznos élettartam szintjének. 1000 és mintegy 47 000 óra (5,4 év) között a véletlen meghibásodások dominálnak, a teljes ráta $2{,}6$ és $4{,}3\cdot10^{-6}\,\text{h}^{-1}$ között marad. Utána az elhasználódás veszi át a vezetést: 80 000 óránál (9,1 év) a ráta már $1{,}2\cdot10^{-5}\,\text{h}^{-1}$, a hasznos élettartam szintjének hatszorosa.
+
+![Egy frekvenciaváltó modellezett kádgörbéje három meghibásodási mechanizmus összegeként (szemléltető paraméterekkel). Mindkét tengely logaritmikus. A szaggatott vonalak az egyes tagok, a vastag vonal az összeg; a függőleges vonalak a beégetés és a tervezett csere idejét jelölik.](../abrak/gen/kadgorbe-pelda.svg){#fig-kadgorbe-pelda width=100%}
+
+Mit kezdesz ezzel a tudással? Egy 500 órás beégetés a korai meghibásodásra hajlamos példányok nagy részét kiszűri: a modell szerint a darabok 0,28%-a hibásodik meg ennyi idő alatt a korai mechanizmus miatt, és ezek a gyárban esnek ki, nem a reaktor mellett. Az elhasználódás ellen tervezett csere véd: ha a frekvenciaváltót 47 000 óránál cseréled, a darabok 13,5%-a addig meghibásodik, de ennek csak kisebb része (2,3%) az elhasználódás miatt. Ha 100 000 óráig hagyod üzemben, a darabok 51%-a meghibásodik, ebből 38% az elhasználódás miatt. A kádgörbe alakja tehát közvetlenül a karbantartási stratégiát határozza meg.
+:::
 
 A kádgörbe szemléletes modell, de nem minden alkatrészre érvényes. Az elektronikus alkatrészek többségénél a III. szakasz jóval a hasznos élettartam után kezdődne, a II. szakasz dominál. A mechanikus alkatrészeknél (csapágyak, tömítések, szelepek) viszont gyakran nincs valódi állandó szakasz, az elhasználódás már korán megjelenik. A szoftverre a kádgörbe egyáltalán nem értelmezhető, mert a szoftver nem öregszik ([-@sec-szoftver]. fejezet).
 
@@ -158,7 +186,7 @@ A gyakorlatban hasznos a $B_p$ élettartam: az az idő, amely alatt a populáci�
 
 ## Javítható rendszerek jellemzői {#sec-javithato}
 
-A javítható (helyreállítható) rendszerek meghibásodás után javítással újra üzembe állnak. Élettörténetük működési és javítási szakaszok váltakozása. Ennek jellemzésére a következő, gyakran összekevert mennyiségek szolgálnak:
+A javítható (helyreállítható) rendszerek meghibásodás után javítással újra üzembe állnak. Élettörténetük működési és javítási szakaszok váltakozása, ahogyan a [-@sec-ido-felosztas]. szakasz [-@fig-ido-felosztas]. ábrája megmutatta. Ennek jellemzésére a következő, gyakran összekevert mennyiségek szolgálnak:
 
 - **MTTF** (*mean time to failure*): az átlagos hibamentes működési idő (javítható rendszernél: két meghibásodás között, ha a javítás „újszerű” állapotot állít helyre);
 - **MTTFF** (*mean time to first failure*): az első meghibásodásig eltelt átlagos idő; redundáns rendszereknél eltérhet az MTTF-től;
@@ -173,7 +201,11 @@ $$
 A = \frac{\text{MTTF}}{\text{MTTF} + \text{MTTR}} .
 $$ {#eq-rendelkezesre-allas}
 
-Ezt a [-@sec-markov]. fejezetben Markov-modellből is levezetjük. Fontos ismét hangsúlyozni: a megbízhatóság a $t$ időpontig *folyamatosan* helyes működést, a rendelkezésre állás a $t$ *időpontban* helyes működést fejezi ki.
+Fontos ismét hangsúlyozni: a megbízhatóság a $t$ időpontig *folyamatosan* helyes működést, a rendelkezésre állás a $t$ *időpontban* helyes működést fejezi ki. A különbséget a [-@fig-rendelkezesre-allas-ido]. ábra teszi szemléletessé egy olyan elemre, amelynek MTTF-je 2000 óra, MTTR-je 10 óra. A megbízhatóság az idővel nullához tart: 2000 óra után csak 37% az esélye, hogy az elem addig egyszer sem hibásodott meg. A rendelkezésre állás viszont néhány tíz óra alatt beáll 0,995-re, és ott is marad, mert minden meghibásodás után gyorsan megjavítják.
+
+![A megbízhatóság és a rendelkezésre állás időbeli alakulása egy javítható elemre ($\text{MTTF} = 2000$ h, $\text{MTTR} = 10$ h, logaritmikus időtengely). A megbízhatóság az első meghibásodásig eltelt időről szól, és nullához tart; a rendelkezésre állás a javítások miatt egy magas, állandó értékhez tart.](../abrak/gen/rendelkezesre-allas-ido.svg){#fig-rendelkezesre-allas-ido width=92%}
+
+A rendelkezésre állás időfüggését, $A(t)$-t, és a tartós érték levezetését a [-@sec-markov]. fejezet adja meg Markov-modellből.
 
 ## Megbízhatósági adatok és becslésük {#sec-adatbecsles}
 
@@ -223,7 +255,7 @@ a 90%-os felső korlát $7{,}6\cdot 10^{-7}\,\text{h}^{-1}$. A gyártói FMEDA $
 
 Az élettartam-vizsgálatok és a terepi megfigyelések ritkán érnek véget úgy, hogy minden példány meghibásodott. Gyakori, hogy néhány egység a megfigyelés végén még működik, vagy más okból (például megelőző csere miatt) kikerül a megfigyelésből. Ezeknek az egységeknek nem ismerjük az élettartamát, csak azt, hogy *nagyobb* egy bizonyos értéknél. Az ilyen adatot **jobbról cenzúrázottnak** nevezzük ([-@fig-cenzura]. ábra).
 
-![Cenzúrázott élettartam-adatok: kilenc egység meghibásodott, három a megfigyelés végén még működik.](../abrak/gen/cenzurazott-adatok.svg){#fig-cenzura width=92%}
+![Cenzúrázott élettartam-adatok: kilenc egység meghibásodott, három a megfigyelés végén még működik. A cenzúrázott egységekről csak annyit tudunk, hogy az élettartamuk hosszabb a megfigyelt időnél, és ez is információ.](../abrak/gen/cenzurazott-adatok.svg){#fig-cenzura width=92%}
 
 A cenzúrázott adatok elhagyása vagy meghibásodásként kezelése egyaránt súlyos torzítást okoz: az előbbi a legjobb egységeket hagyja ki (az élettartamot alulbecsüli), az utóbbi meghibásodást tételez fel ott, ahol nem volt. A helyes kezeléshez két módszercsalád áll rendelkezésre:
 
@@ -254,18 +286,26 @@ A becslés grafikus ellenőrzésére a **Weibull-papír** szolgál ([-@fig-weibu
 
 ![A csapágyadatok Weibull-papíron. A pontok a meghibásodott egységek medián rangjai; a vonalak a két becslési módszer eredményei.](../abrak/gen/weibull-papir.svg){#fig-weibull-papir width=80%}
 
+::: {.kitekintes title="Élettartam-adatok elemzése a survml csomaggal"}
+A kutatócsoportunk által fejlesztett, nyílt forráskódú *survml* Python-csomag [@survml] (`pip install survml`) a fejezet módszereinek nagy részét egy helyen adja. A Kaplan–Meier-becslővel és a Nelson–Aalen-féle kumulatív rátával cenzúrázott adatokból, eloszlásfeltevés nélkül rajzolhatod meg a megbízhatósági függvényt és a kumulatív meghibásodási rátát; a kumulatív ráta görbületéből már ránézésre látszik, hogy csökkenő, állandó vagy növekvő a meghibásodási ráta, vagyis a kádgörbe melyik szakaszában vagy. A csomag Weibull-, exponenciális, lognormális és loglogisztikus élettartam-modelleket illeszt cenzúrázott adatokra, és lokális Weibull-modellekből álló keverékmodelljei (amelyekben a likelihood a cenzúrázást is kezeli) alkalmasak arra, hogy egy populációban elkülönítsd például a korai meghibásodásra hajlamos alpopulációt a többitől. A csomag egy gyorsított élettartam-vizsgálat kondenzátoradatait is tartalmazza, amelyeken az egész folyamat kipróbálható. A dokumentáció és egy nyílt hozzáférésű könyv a [complexsystemsintelligence.github.io/survml](https://complexsystemsintelligence.github.io/survml) oldalon érhető el.
+:::
+
 ::: {.hiba title="Az MTBF mint garantált élettartam"}
 Gyakori félreértés, hogy egy „100 000 órás MTBF-ű” eszköz 100 000 órát (11 évet) működik. Az MTBF egy *populáció* átlagos jellemzője a hasznos élettartam alatt, állandó meghibásodási rátát feltételezve. Exponenciális eloszlásnál az eszközök 63%-a meghibásodik az MTBF eltelte előtt, és az elhasználódás (amelyet az MTBF nem tartalmaz) a valóságban jóval korábban jelentkezhet. Egy 5 éves tervezett élettartamú eszköznél az MTBF csak arról tájékoztat, hogy e 5 év alatt egy nagy populációban mekkora gyakorisággal várhatók véletlen meghibásodások.
 :::
 
-::: {.labor}
-A gyakorlati útmutató 6. laborjában egy interaktív alkalmazással vizsgálhatod az exponenciális, a Weibull- és a lognormális eloszlás függvényeit, és csúszkákkal figyelheted meg, hogyan változik a kádgörbe. A hozzá tartozó Colab-notebook a fejezet két esetét (terepi $\lambda$-becslés, Weibull-illesztés cenzúrázott adatokra) számolja végig, és bootstrap-módszerrel konfidenciaintervallumot is ad a Weibull-paraméterekre.
+::: {.eszkoz}
+- **Gyakorlat és alkalmazás:** a [6. gyakorlat: Megbízhatóság](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/laborok/06-megbizhatosag.html) [eloszlás-alkalmazásában](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/alkalmazasok/eloszlasok.html) csúszkákkal vizsgálhatod az exponenciális, a Weibull- és a lognormális eloszlás függvényeit és a kádgörbét.
+- **Notebook:** a [06_megbizhatosag_weibull](https://colab.research.google.com/github/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/blob/main/gyakorlat/notebookok/06_megbizhatosag_weibull.ipynb) Colab-notebook a fejezet két esetét (terepi $\lambda$-becslés, Weibull-illesztés cenzúrázott adatokra) számolja végig, bootstrap-konfidenciaintervallummal.
+- **survml:** a [survml](https://complexsystemsintelligence.github.io/survml) csomag Kaplan–Meier-, Nelson–Aalen- és keverékmodelljeivel saját élettartam-adatokat elemezhetsz.
+- **Diasor és teszt:** [8. diasor (PDF)](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/diasorok/08-megbizhatosag.pdf) és [8. önellenőrző teszt](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/tesztek/08.html).
+- **Továbbvezetés:** a megbízhatóság-elmélet átfogó tankönyve Rausand, Barros és Høyland műve [@rausand2020], az élettartam-adatok statisztikai elemzéséé Meeker és Escobar könyve [@meeker1998]; mérnöki szemléletű áttekintést Modarres és szerzőtársai adnak [@modarres2016].
 :::
 
 ::: {.osszefoglalo}
 - Az élettartam valószínűségi változó; jellemző függvényei az $F(t)$, $R(t)=1-F(t)$, $f(t)$, valamint a feltételes meghibásodási ráta $h(t)=f(t)/R(t)$. Az $R(t) = \exp(-\int_0^t h)$ összefüggés miatt a ráta egyértelműen meghatározza az eloszlást.
 - Az átlagos élettartam a megbízhatósági görbe alatti terület: $\text{MTTF} = \int_0^\infty R(t)\,\mathrm{d}t$.
-- A kádgörbe három szakasza: korai (csökkenő), véletlen (állandó) és elhasználódásos (növekvő) meghibásodások. Megelőző csere csak növekvő ráta esetén hasznos.
+- A kádgörbe három szakasza: korai (csökkenő), véletlen (állandó) és elhasználódásos (növekvő) meghibásodások; a teljes ráta gyakran több mechanizmus rátájának összege. A korai szakasz ellen beégetés, az elhasználódás ellen tervezett csere véd; megelőző csere csak növekvő ráta esetén hasznos.
 - Az exponenciális eloszlás emlékezetnélküli, $\text{MTTF}=1/\lambda$; a Weibull-eloszlás alakparamétere a kádgörbe mindhárom szakaszát leírja.
 - Javítható rendszereknél $A = \text{MTTF}/(\text{MTTF} + \text{MTTR})$; az MTBF nem garantált élettartam.
 - A terepi adatokból becsült ráta mellé konfidenciakorlátot kell adni; a cenzúrázott adatokat a likelihoodban a megbízhatósági függvénnyel kell figyelembe venni.
@@ -277,6 +317,7 @@ A gyakorlati útmutató 6. laborjában egy interaktív alkalmazással vizsgálha
 3. Egy Weibull-eloszlású alkatrésznél $\beta = 0{,}7$. Érdemes-e megelőzően cserélni? Miért?
 4. Egy 40 eszközből álló populáció 5 év alatt egyetlen meghibásodást sem produkált. Adj 95%-os felső korlátot a meghibásodási rátára!
 5. Miért torzít, ha a cenzúrázott egységeket egyszerűen elhagyjuk az elemzésből?
+6. Miért nem volt elég a Comet törzsének fáradási élettartamáról egyetlen próbadarabbal dönteni?
 
 ::: {.megoldas}
 1. $h(t) = f(t)/R(t) = \lambda e^{-\lambda t} / e^{-\lambda t} = \lambda$.
@@ -284,11 +325,6 @@ A gyakorlati útmutató 6. laborjában egy interaktív alkalmazással vizsgálha
 3. Nem érdemes. $\beta < 1$ csökkenő meghibásodási rátát jelent (korai meghibásodások): az új alkatrész nagyobb eséllyel hibásodik meg, mint a már bejáratott. A megelőző csere növelné a meghibásodások számát; helyette a beégetés vagy a gyártási minőség javítása segít.
 4. $T = 40 \cdot 5 \cdot 8760 = 1{,}752\cdot10^6$ óra, $\lambda_U = -\ln 0{,}05 / T \approx 3{,}0/1{,}752\cdot10^6 \approx 1{,}7\cdot10^{-6}\,\text{h}^{-1}$.
 5. Mert a cenzúrázott egységek éppen a hosszabb élettartamúak (a megfigyelés végéig kitartottak). Elhagyásuk a mintát a rövidebb élettartamok felé torzítja, így az átlagos élettartamot alulbecsüljük, a meghibásodási rátát túlbecsüljük.
+6. Mert az élettartam valószínűségi változó: azonos tervű szerkezetek fáradási élettartama nagy szórást mutat, és a próbadarab élettartama a populáció eloszlásának csak egyetlen mintája. A biztonságos üzemidőt az eloszlás alsó tartományához (nem az átlagához) kell igazítani, ehhez pedig több mintára vagy megalapozott szórásfeltevésre, és a próbákban valósághű terhelési ciklusokra van szükség.
 :::
-:::
-
-::: {.forras}
-- Rausand, M., Barros, A., Høyland, A. (2020): *System Reliability Theory.* 3. kiadás, Wiley – a megbízhatóság-elmélet átfogó tankönyve [@rausand2020].
-- Meeker, W. Q., Escobar, L. A. (1998): *Statistical Methods for Reliability Data.* Wiley – az élettartam-adatok statisztikai elemzésének alapműve [@meeker1998].
-- Modarres, M., Kaminskiy, M., Krivtsov, V. (2016): *Reliability Engineering and Risk Analysis.* 3. kiadás, CRC Press [@modarres2016].
 :::

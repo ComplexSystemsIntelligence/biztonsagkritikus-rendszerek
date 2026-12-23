@@ -1,0 +1,21 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  kapu/.style={draw=peKek, fill=white, line width=0.8pt, minimum width=14mm, minimum height=9mm, font=\scriptsize\bfseries, align=center},
+  esem/.style={fa esemeny=26mm},
+  magy/.style={font=\scriptsize, align=left, text width=44mm, anchor=north}]
+  \foreach \x/\k/\t/\a/\b/\m [count=\i] in {
+     0/PAND/{a funkció elvész}/{az átkapcsoló\\ elromlik}/{a fő egység\\ elromlik}/{csak akkor baj, ha az átkapcsoló \textbf{előbb} hibásodik meg, mint a fő egység: a sorrend számít},
+     5.2/SPARE/{a szivattyúzás leáll}/{fő szivattyú}/{hideg tartalék}/{a tartalék csak a fő egység kiesése után kezd működni (és öregedni); a Boole-algebra ezt nem tudja kifejezni},
+     10.4/FDEP/{a vezérlés elvész}/{a közös táp\\ kiesik (kiváltó)}/{a tőle függő\\ elemek}/{a kiváltó esemény a tőle függő elemeket \textbf{funkcionálisan} is meghibásítja}} {
+    \node[esem] (t\i) at (\x,1.6) {\t};
+    \node[kapu] (k\i) at (\x,0.35) {\k};
+    \draw[fael] (t\i.south) -- (k\i.north);
+    \node[fa esemeny=22mm, font=\scriptsize] (a\i) at (\x-1.25,-1.1) {\a};
+    \node[fa esemeny=22mm, font=\scriptsize] (b\i) at (\x+1.25,-1.1) {\b};
+    \draw[fael] (k\i.south) -- ++(0,-0.25) -| (a\i.north);
+    \draw[fael] (k\i.south) -- ++(0,-0.25) -| (b\i.north);
+    \node[magy] at (\x,-1.85) {\m};}
+\end{tikzpicture}
+\end{document}

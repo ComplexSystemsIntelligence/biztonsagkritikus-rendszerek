@@ -1,0 +1,38 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % a) hibafa
+  \node[panelcim] at (-1.6,2.3) {a) hibafa};
+  \node[fa csucs=30mm] (t) at (0,1.5) {a funkció elvész};
+  \node[es kapu] (g) at (0,0.35) {};
+  \draw[fael] (t.south) -- (g.output);
+  \node[fa alap] (a) at (-0.9,-1.0) {A};
+  \node[fa alap] (b) at (0.9,-1.0) {B};
+  \draw[fael] (a.north) |- ++(0,0.3) -| (g.input 1);
+  \draw[fael] (b.north) |- ++(0,0.3) -| (g.input 2);
+  \node[font=\scriptsize, text=peSzurke, align=center] at (0,-1.85) {A hibás \textbf{és} B hibás};
+  % b) sikerfa
+  \begin{scope}[shift={(5.0,0)}]
+  \node[panelcim] at (-1.6,2.3) {b) sikerfa};
+  \node[zolddoboz=30mm, font=\footnotesize\bfseries, minimum height=9mm] (t2) at (0,1.5) {a funkció működik};
+  \node[vagy kapu, draw=peZold] (g2) at (0,0.35) {};
+  \draw[fael, draw=peZold] (t2.south) -- (g2.output);
+  \node[fa alap, draw=peZold] (a2) at (-0.9,-1.0) {$\bar{\text{A}}$};
+  \node[fa alap, draw=peZold] (b2) at (0.9,-1.0) {$\bar{\text{B}}$};
+  \draw[fael, draw=peZold] (a2.north) |- ++(0,0.3) -| (g2.input 1);
+  \draw[fael, draw=peZold] (b2.north) |- ++(0,0.3) -| (g2.input 2);
+  \node[font=\scriptsize, text=peSzurke, align=center] at (0,-1.85) {A működik \textbf{vagy} B működik};
+  \end{scope}
+  % c) blokkdiagram
+  \begin{scope}[shift={(9.6,0)}]
+  \node[panelcim] at (-1.6,2.3) {c) blokkdiagram};
+  \node[csatlakozo] (be) at (-1.5,0.1) {}; \node[csatlakozo] (ki) at (1.5,0.1) {};
+  \node[blokk] (ra) at (0,0.75) {A}; \node[blokk] (rb) at (0,-0.55) {B};
+  \draw[rbdel] (-2.0,0.1) -- (be) |- (ra.west); \draw[rbdel] (be) |- (rb.west);
+  \draw[rbdel] (ra.east) -| (ki) -- (2.0,0.1); \draw[rbdel] (rb.east) -| (ki);
+  \node[font=\scriptsize, text=peSzurke, align=center] at (0,-1.85) {párhuzamos kapcsolás};
+  \end{scope}
+  \node[font=\scriptsize, text=peSotet, align=center] at (4.8,-2.6) {ugyanaz a struktúrafüggvény: $\phi = 1-(1-x_A)(1-x_B)$};
+\end{tikzpicture}
+\end{document}

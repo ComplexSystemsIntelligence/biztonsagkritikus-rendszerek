@@ -1,0 +1,38 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  fej/.style={font=\scriptsize\bfseries, align=center, text width=24mm, text=peSotet},
+  ki/.style={font=\scriptsize, anchor=west, align=left},
+  ag/.style={draw=peSzurke, line width=0.7pt},
+  agp/.style={draw=pePiros, line width=1.8pt}]
+  % fejlécek
+  \node[fej] at (0.6,2.6) {kezdő esemény};
+  \foreach \x/\t in {3.0/{hűtés},5.6/{gázmosó},8.2/{fáklya},10.8/{vízfüggöny}} \node[fej] at (\x,2.6) {\t};
+  \node[fej, text width=30mm] at (14.3,2.6) {kimenet};
+  \draw[peSzurke!50] (-0.6,2.15) -- (15.9,2.15);
+  \node[font=\scriptsize, text=peSzurke, align=center, text width=24mm] at (0.6,-4.0) {víz kerül a MIC-tartályba};
+  \foreach \x/\t in {3.0/{lassítja a reakciót},5.6/{semlegesíti a gőzt},8.2/{elégeti a gőzt},10.8/{lemossa a felhőt}} \node[font=\scriptsize, text=peSzurke, align=center, text width=24mm] at (\x,-4.0) {\t};
+  % kezdő esemény
+  \draw[agp] (-0.5,0) -- (3.0,0);
+  % 1. hűtés
+  \draw[ag] (3.0,0) -- (3.0,1.6) -- (14.0,1.6); \node[ki] at (14.0,1.6) {a reakció kezelhető};
+  \draw[agp] (3.0,0) -- (3.0,-0.6) -- (5.6,-0.6);
+  % 2. gázmosó
+  \draw[ag] (5.6,-0.6) -- (5.6,0.75) -- (14.0,0.75); \node[ki] at (14.0,0.75) {nincs kibocsátás};
+  \draw[agp] (5.6,-0.6) -- (5.6,-1.2) -- (8.2,-1.2);
+  % 3. fáklya
+  \draw[ag] (8.2,-1.2) -- (8.2,-0.1) -- (14.0,-0.1); \node[ki] at (14.0,-0.1) {nincs kibocsátás};
+  \draw[agp] (8.2,-1.2) -- (8.2,-1.8) -- (10.8,-1.8);
+  % 4. vízfüggöny
+  \draw[ag] (10.8,-1.8) -- (10.8,-0.95) -- (14.0,-0.95); \node[ki] at (14.0,-0.95) {korlátozott kibocsátás};
+  \draw[agp] (10.8,-1.8) -- (10.8,-2.65) -- (14.0,-2.65); \node[ki, text=pePiros, font=\scriptsize\bfseries] at (14.0,-2.65) {több tonna MIC\\ a város fölé};
+  % állapotcímkék a piros szakaszok alatt
+  \node[font=\scriptsize, text=pePiros, align=center, anchor=north] at (4.3,-0.68) {kikapcsolva};
+  \node[font=\scriptsize, text=pePiros, align=center, anchor=north] at (6.9,-1.28) {nem működött};
+  \node[font=\scriptsize, text=pePiros, align=center, anchor=north] at (9.5,-1.88) {karbantartás miatt\\ üzemen kívül};
+  \node[font=\scriptsize, text=pePiros, align=center, anchor=north] at (12.4,-2.73) {nem ért fel a kibocsátás\\ magasságáig};
+  \node[font=\scriptsize, text=peZold!70!black, anchor=south] at (4.3,1.6) {siker (felső ág)};
+  \node[font=\scriptsize, text=pePiros, anchor=south] at (1.5,0.02) {a tényleges út};
+\end{tikzpicture}
+\end{document}

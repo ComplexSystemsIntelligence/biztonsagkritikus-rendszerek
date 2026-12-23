@@ -2,7 +2,15 @@
 
 ![](../abrak/gen/terkep-10.svg){width=100%}
 
-A blokkdiagram a helyes működés útjait írja le. A biztonsági elemzésben gyakran a fordított kérdés a természetesebb: *milyen meghibásodás-kombinációk vezetnek egy adott nemkívánatos eseményhez?* A hibafa-elemzés (*fault tree analysis*, FTA) erre a kérdésre ad szisztematikus, grafikus és matematikailag pontos választ. A hibafa egy kiválasztott csúcseseményből indul ki, és logikai kapukon keresztül, lépésről lépésre bontja le azokat az okokat, amelyek együtt vagy külön-külön előidézhetik. Ebben a fejezetben megismerjük a hibafa szimbólumait és szerkesztési szabályait, a minimális vágatok meghatározását, a csúcsesemény valószínűségének kiszámítását, a fontossági mértékeket, a közös okú meghibásodások modellezését és a bizonytalanság kezelését. A ReaktorVéd példáján azt is látni fogjuk, hogy egy hibafa hogyan vezet közvetlenül jobb tervezési döntéshez.
+::: {.nyito title="Minuteman: hogyan bizonyítod, hogy egy rakéta nem indul el magától? (1961–1962)"}
+Az 1960-as évek elején az amerikai légierő a Minuteman interkontinentális ballisztikus rakéták telepítésére készült. A rakéták földalatti silókban álltak, és egy irányítóközpontból, néhány perc alatt kellett őket indíthatónak tartani. A légierő Ballisztikus Rendszerek Részlege egy kérdéssel fordult a Bell Telephone Laboratories mérnökeihez: hogyan lehet bizonyítani, hogy az indítóirányító rendszer egyetlen rakétát sem indít el szándék nélkül, akár alkatrészhibák, akár emberi tévedések, akár ezek kombinációi miatt [@ericson1999]?
+
+Ezt a kérdést nem lehetett kísérlettel eldönteni: egy nem szándékolt indítást nem lehet kipróbálni, és a keresett esemény olyan ritka, hogy semmilyen tesztsorozat nem mutatná ki. H. A. Watson és munkatársa, A. Mearns ezért egy új gondolatmenetet dolgozott ki. A nemkívánatos eseményből (a nem szándékolt indításból) indultak ki, és logikai kapukkal lépésről lépésre lebontották, milyen meghibásodások és tévedések milyen kombinációja vezethet hozzá, egészen addig, amíg olyan eseményekhez nem értek, amelyek valószínűsége már becsülhető volt. A módszert a Bell Labs 1962-es *Launch Control Safety Study* című jelentése írta le először [@bell1962]. A Boeing mérnökei felismerték az értékét, és a Minuteman II egész rendszerére kiterjesztették; a módszer az 1965-ös seattle-i rendszerbiztonsági szimpóziumon vált szélesebb körben ismertté [@ericson1999].
+:::
+
+A Minuteman-kérdés minden biztonságkritikus rendszer kérdése: hogyan mutasd meg, hogy egy nagyon ritka, de katasztrofális esemény elég valószínűtlen, ha kipróbálni nem lehet? A válasz a **hibafa**: egy logikai modell, amely a nemkívánatos eseményt visszavezeti azokra az okokra, amelyekről már van tudásod.
+
+A blokkdiagram a helyes működés útjait írja le. A biztonsági elemzésben gyakran a fordított kérdés a természetesebb: *milyen meghibásodás-kombinációk vezetnek egy adott nemkívánatos eseményhez?* A hibafa-elemzés (FTA, *fault tree analysis*) erre a kérdésre ad szisztematikus, grafikus és matematikailag pontos választ. A hibafa egy kiválasztott csúcseseményből indul ki, és logikai kapukon keresztül, lépésről lépésre bontja le azokat az okokat, amelyek együtt vagy külön-külön előidézhetik. Ebben a fejezetben megismered a hibafa szimbólumait és szerkesztési szabályait, a minimális vágatok meghatározását, a csúcsesemény valószínűségének kiszámítását, a fontossági mértékeket, a közös okú meghibásodások modellezését és a bizonytalanság kezelését. A ReaktorVéd példáján azt is látni fogod, hogy egy hibafa hogyan vezet közvetlenül jobb tervezési döntéshez.
 
 ::: {.cel}
 A fejezet végére képes leszel
@@ -18,7 +26,7 @@ A fejezet végére képes leszel
 
 ## A hibafa lényege és helye a biztonsági elemzésben {#sec-fta-lenyeg}
 
-A hibafa-elemzést 1961–62-ben H. A. Watson dolgozta ki a Bell Telephone Laboratories-nál, az amerikai légierő Minuteman interkontinentális rakétáinak indítóirányító rendszeréhez. A módszert a Boeing fejlesztette tovább és vitte át a repülőgép-tervezésbe, a nukleáris ipar pedig az 1970-es évek valószínűségi biztonsági elemzéseiben tette általánossá [@ericson1999]. Az Egyesült Államok Nukleáris Szabályozó Hatóságának 1981-es *Fault Tree Handbook*-ja (NUREG-0492) máig a szakterület alapműve [@vesely1981], amelyet a NASA 2002-ben űrtechnikai alkalmazásokkal bővített ki [@stamatelatos2002]. A módszer nemzetközi szabványa az IEC 61025 [@iec61025].
+A Minuteman-tanulmány után a módszert a Boeing fejlesztette tovább és vitte át a repülőgép-tervezésbe, a nukleáris ipar pedig az 1970-es évek valószínűségi biztonsági elemzéseiben tette általánossá [@ericson1999]. Az Egyesült Államok Nukleáris Szabályozó Hatóságának (NRC, *Nuclear Regulatory Commission*) 1981-es *Fault Tree Handbook*-ja (NUREG-0492) máig a szakterület alapműve [@vesely1981], amelyet a NASA 2002-ben űrtechnikai alkalmazásokkal bővített ki [@stamatelatos2002]. A módszer nemzetközi szabványa az IEC 61025 [@iec61025].
 
 A hibafa **deduktív, felülről lefelé haladó** módszer: egy meghatározott rendszerszintű eseményből indul, és az okai felé halad. Ebben különbözik az FMEA-tól, amely **induktív**: az egyes elemek meghibásodási módjaiból indul, és azok következményeit követi a rendszer szintjéig ([-@sec-fmea]. fejezet). A két módszer kiegészíti egymást. Az FMEA jó abban, hogy semmilyen meghibásodási mód ne maradjon ki, a hibafa pedig abban, hogy a *kombinációkat*, a többszörös meghibásodásokat és a közös okokat feltárja. Ezért a szabványok sokszor mindkettőt előírják. Az ISO 26262 például a hardvertervezés biztonsági elemzésére ASIL C és D esetén mind az induktív, mind a deduktív elemzést erősen ajánlja [@iso26262], a repülésben az ARP4761A a hibafát a rendszerbiztonsági értékelés egyik alapeszközeként kezeli [@arp4761a], a folyamatiparban pedig a biztonsági funkciók PFD-értékének ellenőrzésére is használják ([-@sec-sil]. fejezet).
 
@@ -260,15 +268,32 @@ Tegyük fel, hogy az energiával működtetett változat minden alapeseményéne
 Két dolog figyelemre méltó. Az átlag nagyobb a pontbecslésnél ($2{,}17\cdot10^{-3}$), mert a lognormális eloszlás jobbra ferde: ha a pontbecsléseket mediánként értelmezzük, a csúcsesemény várható értéke magasabb a pontbecslésből számolt értéknél. Másrészt már a medián is meghaladja a LOPA által megkövetelt $2\cdot10^{-3}$-os célt, a 95%-os percentilis pedig annak két és félszerese. A bizonytalanság figyelembevétele tehát még erősebben alátámasztja, hogy ez a változat nem fogadható el.
 :::
 
-## A sikerfa és a hibafa kapcsolata {#sec-sikerfa}
+## A hibafa rokonai és kiterjesztései {#sec-hibafa-rokonai}
 
-Minden hibafának van **duális** párja, a sikerfa, amely a csúcsesemény *be nem következését* írja le. A sikerfát úgy kapjuk, hogy minden eseményt a komplementerére cserélünk, az ÉS-kapukat VAGY-kapura és fordítva (De Morgan-azonosságok). A sikerfa minimális vágatai a hibafa **minimális útjai**: azok az elemhalmazok, amelyek hibátlan működése garantálja a funkciót. A ReaktorVéd hibabiztos változatában (közös okok nélkül) egy minimális út például: {TT1 működik, logika működik, V1 zár}. A minimális utak pontosan a megbízhatósági blokkdiagram útjai, vagyis a hibafa, a sikerfa és a blokkdiagram ugyanannak a struktúrafüggvénynek három nézete ([-@sec-strukturafuggveny]. szakasz). A hibafa előnye, hogy a meghibásodások *okait* is ábrázolja (tápellátás, vezérlési hibák, közös okok), és nem csak a funkció elemeit.
+A hibafa nem áll egyedül: ugyanazt a logikát más nézőpontból írja le a sikerfa és a blokkdiagram, és ahol a statikus logika kevés, ott a dinamikus hibafa lép a helyére. Ebben a szakaszban azt nézzük meg, hogyan függnek össze ezek a modellek, és mikor melyikre van szükséged.
 
-## Dinamikus hibafák {#sec-dinamikus-hibafa}
+### Sikerfa és minimális utak {#sec-sikerfa}
 
-A klasszikus (statikus) hibafa nem tud különbséget tenni aközött, hogy két esemény milyen sorrendben következik be. Sok rendszerben azonban éppen a sorrend számít: egy hideg tartalék csak akkor kapcsolódik be, ha a fő egység már kiesett; egy átkapcsoló csak akkor okoz bajt, ha *előbb* hibásodik meg, mint a fő egység; egy közös hálózati kapcsoló kiesése funkcionálisan magával rántja a tőle függő elemeket. Ezek kezelésére Dugan és munkatársai 1992-ben vezették be a **dinamikus hibafát** új kapukkal [@dugan1992]: prioritásos ÉS (PAND), tartalék (SPARE, hideg, meleg és forró tartalékkal), funkcionális függőség (FDEP) és kényszerített sorrend (SEQ).
+Minden hibafának van **duális** párja, a sikerfa, amely a csúcsesemény *be nem következését* írja le. A sikerfát úgy kapod, hogy minden eseményt a komplementerére cserélsz, az ÉS-kapukat VAGY-kapura és fordítva (De Morgan-azonosságok). A [-@fig-harom-nezet]. ábra egy kétcsatornás redundáns funkción mutatja ezt: a hibafában a funkció akkor vész el, ha A *és* B hibás; a sikerfában a funkció akkor működik, ha A *vagy* B működik; a blokkdiagramon ugyanez két párhuzamos ág.
 
-A dinamikus hibafa már nem oldható meg Boole-algebrával: a dinamikus részfákat Markov-láncra ([-@sec-markov]. fejezet), stochasztikus Petri-hálóra vagy szimulációra kell visszavezetni, a statikus részeket pedig továbbra is BDD-vel lehet számolni [@ruijters2015]. A gyakorlatban érdemes a fát modulokra bontani, és csak ott használni dinamikus kapukat, ahol a sorrend valóban számít.
+![Ugyanannak a redundáns funkciónak három nézete. a) A hibafa a meghibásodás logikáját, b) a sikerfa a működés logikáját, c) a blokkdiagram a működés útjait mutatja. Mindhárom ugyanazt a struktúrafüggvényt írja le; a De Morgan-azonosságok fordítják egymásba őket.](../abrak/gen/harom-nezet.svg){#fig-harom-nezet width=100%}
+
+A sikerfa minimális vágatai a hibafa **minimális útjai**: azok az elemhalmazok, amelyek hibátlan működése garantálja a funkciót. A ReaktorVéd hibabiztos változatában (közös okok nélkül) egy minimális út például: {TT1 működik, logika működik, V1 zár}. A minimális utak pontosan a megbízhatósági blokkdiagram útjai, vagyis a hibafa, a sikerfa és a blokkdiagram ugyanannak a struktúrafüggvénynek három nézete ([-@sec-strukturafuggveny]. szakasz).
+
+Melyiket válaszd? Ha a funkció elemeit és a redundanciát akarod áttekinteni, a blokkdiagram a legszemléletesebb. Ha egy konkrét nemkívánatos esemény okait akarod feltárni, a hibafa a jobb, mert a meghibásodások *okait* is ábrázolja (tápellátás, vezérlési hibák, emberi tévedés, közös okok, külső események), nem csak a funkció elemeit. A hibafába olyan események is beépíthetők, amelyeknek nincs helyük egy blokkdiagramon, például „a kezelő a riasztás után nem avatkozik be”.
+
+### Dinamikus hibafák {#sec-dinamikus-hibafa}
+
+A klasszikus (statikus) hibafa nem tud különbséget tenni aközött, hogy két esemény milyen sorrendben következik be. Sok rendszerben azonban éppen a sorrend számít: egy hideg tartalék csak akkor kapcsolódik be, ha a fő egység már kiesett; egy átkapcsoló csak akkor okoz bajt, ha *előbb* hibásodik meg, mint a fő egység; egy közös hálózati kapcsoló kiesése funkcionálisan magával rántja a tőle függő elemeket. Ezek kezelésére Dugan és munkatársai 1992-ben vezették be a **dinamikus hibafát** új kapukkal [@dugan1992] ([-@fig-dinamikus-kapuk]. ábra):
+
+- **prioritásos ÉS** (PAND, *priority AND*): a kimenet akkor következik be, ha a bemenetek egy meghatározott sorrendben következnek be;
+- **tartalék** (SPARE): a tartalék elem csak a fő elem kiesése után lép működésbe, és hideg, meleg vagy forró tartalék lehet aszerint, hogy várakozás közben is öregszik-e;
+- **funkcionális függőség** (FDEP, *functional dependency*): egy kiváltó esemény (például a közös táp kiesése) a tőle függő elemeket is működésképtelenné teszi;
+- **kényszerített sorrend** (SEQ, *sequence enforcing*): az események csak egy meghatározott sorrendben következhetnek be.
+
+![A dinamikus hibafa három leggyakoribb kapuja. A PAND a meghibásodások sorrendjét, a SPARE a tartalék bekapcsolását, az FDEP a funkcionális függőséget fejezi ki. Egyik sem írható le pusztán ÉS- és VAGY-kapukkal.](../abrak/gen/dinamikus-kapuk.svg){#fig-dinamikus-kapuk width=100%}
+
+A dinamikus hibafa már nem oldható meg Boole-algebrával: a dinamikus részfákat Markov-láncra ([-@sec-markov]. fejezet), sztochasztikus Petri-hálóra vagy szimulációra kell visszavezetni, a statikus részeket pedig továbbra is bináris döntési diagrammal lehet számolni [@ruijters2015]. A gyakorlatban érdemes a fát modulokra bontani, és csak ott használni dinamikus kapukat, ahol a sorrend valóban számít. A [-@sec-markov]. fejezetben látni fogod, hogy egy hideg tartalékos rendszer Markov-modellje mindössze három állapotból áll, tehát a dinamikus kapuk mögött sokszor egyszerű számítás van.
 
 ::: {.eset eset="B" title="VészFék: két csúcsesemény, ellentétes követelmények"}
 A vészfékező asszisztensnek legalább két hibafára van szüksége ([-@sec-veszelyazonositas]. fejezet). Az egyik csúcsesemény az **indokolatlan erős fékezés** (amely hátulról ütközést okozhat), a másik a **fékezés elmaradása** veszélyes helyzetben. A két fa ellentétes irányba húz. Ha az érzékelést két független csatornára (radar és kamera) építjük, és bármelyik csatorna jelzésére fékezünk (1oo2), a fékezés elmaradásának fája két független csatorna egyidejű hibáját igényli, az indokolatlan fékezés fája viszont bármelyik csatorna téves jelzésétől bekövetkezik. Ha mindkét csatorna egyetértése kell (2oo2), a helyzet fordított. A két fa együttes elemzése mutatja meg, hogy a döntési logika és a csatornák diagnosztikája hogyan hangolható össze. Az ISO 26262 szerint ezek a hibafák a véletlen hardverhibák és a rendszerszintű hibák elemzésére valók; ha a fékezés azért marad el, mert a köd korlátozza az érzékelést, és semmi sem hibásodott meg, az a rendeltetésszerű funkció biztonságának (ISO 21448) tárgya ([-@sec-uj-kihivasok]. fejezet).
@@ -276,12 +301,17 @@ A vészfékező asszisztensnek legalább két hibafára van szüksége ([-@sec-v
 
 ## Erősségek és korlátok {#sec-fta-korlatai}
 
+A hibafa a biztonsági mérnök egyik legerősebb eszköze, de nem csodaszer.
+
 **Előnyök:** a hibafa egy konkrét, súlyos nemkívánatos eseményre összpontosít; feltárja a többszörös meghibásodásokat, a közös függőségeket és az egypontos hibákat; ötvözi a hardvert, a szoftvert, az emberi hibát és a külső eseményeket; szemléletes, ezért a tervezők és a döntéshozók közötti kommunikációt is segíti; kvantitatív eredménye a biztonsági követelmények igazolására is alkalmas; a fontossági mértékek pedig közvetlenül megmutatják, hol a leghatékonyabb a beavatkozás.
 
 **Korlátok:** a hibafa csak azokat az okokat tartalmazza, amelyekre az elemzők gondoltak, ezért teljessége sosem garantált; minden csúcseseményhez külön fa kell; a statikus fa nem ábrázolja a sorrendet és az időbeli viselkedést; a kétállapotú elemek feltevése a fokozatos leromlást nem írja le; a függetlenségi feltevés sérülését (közös okok) külön kell modellezni; a kvantitatív eredmény érzékeny a gyakran bizonytalan alapadatokra; nagy rendszereknél a fa mérete és a vágatok száma kezelhetetlenné válhat. A komplex, szoftverintenzív rendszerekben, ahol a balesetek gyakran hibátlan elemek nem szándékolt kölcsönhatásából fakadnak, a hibafát rendszerelméleti módszerekkel (STPA, [-@sec-stpa]. fejezet) érdemes kiegészíteni.
 
-::: {.labor}
-A gyakorlati útmutató 8. laborjában egy böngészős hibafa-szerkesztővel építheted fel a ReaktorVéd hibafáját; az alkalmazás kiszámolja a minimális vágatokat, a csúcsesemény valószínűségét és a fontossági mértékeket, és a házeseményekkel válthatsz az energiával és az energiamentesítéssel működtetett változat között. A hozzá tartozó Colab-notebook a MOCUS-eljárást és a bináris döntési diagramot is lépésenként megvalósítja, és Monte Carlo-szimulációval elvégzi a bizonytalanságelemzést.
+::: {.eszkoz}
+- **Gyakorlat és alkalmazás:** a [8. gyakorlat: Hibafa](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/laborok/08-hibafa.html) böngészős [hibafa-szerkesztőjével](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/alkalmazasok/hibafa.html) felépítheted a ReaktorVéd hibafáját; az alkalmazás kiszámolja a minimális vágatokat, a csúcsesemény valószínűségét és a fontossági mértékeket, és a házeseményekkel válthatsz az energiával és az energiamentesítéssel működtetett változat között.
+- **Notebook:** a [08_hibafa](https://colab.research.google.com/github/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/blob/main/gyakorlat/notebookok/08_hibafa.ipynb) Colab-notebook a MOCUS-eljárást és a bináris döntési diagramot is lépésenként megvalósítja, és Monte Carlo-szimulációval elvégzi a bizonytalanságelemzést.
+- **Diasor és teszt:** [10. diasor (PDF)](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/diasorok/10-hibafa.pdf) és [10. önellenőrző teszt](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/tesztek/10.html).
+- **Továbbvezetés:** a szerkesztési szabályok és a klasszikus elmélet alapműve a NUREG-0492 [@vesely1981], korszerű gyakorlati kézikönyv a NASA *Fault Tree Handbook*-ja [@stamatelatos2002]; a minimális vágatok és a fontossági mértékek elméletét Rausand, Barros és Høyland [@rausand2020], a közös okú meghibásodások kezelését a NUREG/CR-4780 [@mosleh1988] tárgyalja.
 :::
 
 ::: {.osszefoglalo}
@@ -311,13 +341,4 @@ A gyakorlati útmutató 8. laborjában egy böngészős hibafa-szerkesztővel é
 5. Közös okok nélkül $q^2 = 4\cdot10^{-4}$. A β-tényezős modellel $[(1-\beta)q]^2 + \beta q = (0{,}019)^2 + 0{,}001 = 3{,}61\cdot10^{-4} + 10^{-3} = 1{,}36\cdot10^{-3}$, vagyis több mint háromszoros.
 6. Mert a kockázat 92%-át a tápegységek igénykori kiesése adja, amelyre a próbaidőköz nem hat. A próba csak a szelepek és a távadók rejtett hibáit fedi fel, azok pedig együtt is csak a kockázat kis részét adják. Előbb a domináns vágatokat kell megszüntetni.
 :::
-:::
-
-::: {.forras}
-- Vesely, W. E. et al. (1981): *Fault Tree Handbook* (NUREG-0492). U.S. NRC – a szerkesztési szabályok és a klasszikus elmélet alapműve [@vesely1981].
-- Stamatelatos, M. et al. (2002): *Fault Tree Handbook with Aerospace Applications.* NASA – korszerű, gyakorlati kézikönyv, dinamikus kapukkal [@stamatelatos2002].
-- IEC 61025:2006 – a hibafa-elemzés nemzetközi szabványa [@iec61025].
-- Rausand, M., Barros, A., Høyland, A. (2020): *System Reliability Theory*, 4. és 6. fejezet – hibafák, minimális vágatok, fontossági mértékek [@rausand2020].
-- Ruijters, E., Stoelinga, M. (2015): Fault tree analysis: A survey of the state-of-the-art. *Computer Science Review* – a statikus és dinamikus hibafák modern módszereinek áttekintése [@ruijters2015].
-- Mosleh, A. et al. (1988): *Procedures for Treating Common Cause Failures in Safety and Reliability Studies* (NUREG/CR-4780) [@mosleh1988].
 :::
