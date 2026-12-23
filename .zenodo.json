@@ -2,11 +2,12 @@
   "title": "Biztonságkritikus rendszerek: kockázat, megbízhatóság és funkcionális biztonság a veszélyazonosítástól a biztonsági érvelésig",
   "upload_type": "publication",
   "publication_type": "book",
-  "description": "<p>Nyílt hozzáférésű magyar nyelvű kézikönyv és gyakorlati útmutató a biztonságkritikus rendszerek tervezéséről és igazolásáról. A kézikönyv tizennyolc fejezetben tárgyalja a balesetmodelleket, a kockázatértékelést, a veszélyazonosítást (HAZOP, FMEA, FMEDA, STPA), a kvantitatív megbízhatósági és biztonsági modelleket (blokkdiagram, hibafa, eseményfa, LOPA, Markov-modellek, PFD/PFH, SIL), a biztonságos architektúrákat, a szoftver és az ember szerepét, a biztonsági érvelést, valamint a rendeltetésszerű funkció biztonságát, a gépi tanulás és a kiberbiztonság kérdéseit. A gyakorlati útmutató kilenc böngészős alkalmazást, hét Google Colab-notebookot és mintapromptokat tartalmaz.</p><p>An open-access Hungarian textbook and practice guide on the design and assurance of safety-critical systems.</p>",
+  "description": "<p>Nyílt hozzáférésű magyar nyelvű kézikönyv és gyakorlati útmutató a biztonságkritikus rendszerek tervezéséről és igazolásáról. A kézikönyv tizennyolc fejezete egy-egy valós balesettel indul, és tárgyalja a balesetmodelleket, a kockázatértékelést, a veszélyazonosítást (HAZOP, FMEA, FMEDA, STPA), a kvantitatív megbízhatósági és biztonsági modelleket (blokkdiagram, hibafa, eseményfa, LOPA, Markov-modellek, PFD/PFH, SIL), a biztonságos architektúrákat, a szoftver és az ember szerepét, a biztonsági érvelést, a rendeltetésszerű funkció biztonságát és a kiberbiztonságot, végül a mesterséges intelligenciát a biztonságkritikus rendszerekben, az ISO/IEC 42001 szabvány, az EU mesterséges intelligenciáról szóló rendelete és a funkcionális biztonsági szabványok összefüggésében. A gyakorlati útmutató tizenkét gyakorlatot tartalmaz mintamegoldásokkal, kilenc böngészős alkalmazással, hét Google Colab-notebookkal és mintapromptokkal; fejezetenként órai diasor és önellenőrző teszt is tartozik hozzá.</p><p>An open-access Hungarian textbook and practice guide on the design and assurance of safety-critical systems, from accident models and hazard analysis through quantitative reliability and SIL verification to safety cases, SOTIF, cybersecurity and artificial intelligence (ISO/IEC 42001, EU AI Act) alongside functional safety standards.</p>",
   "creators": [
     {
       "name": "Abonyi, János",
-      "affiliation": "Pannon Egyetem / University of Pannonia"
+      "affiliation": "Pannon Egyetem / University of Pannonia",
+      "orcid": "0000-0001-8593-1493"
     }
   ],
   "language": "hun",
@@ -22,7 +23,9 @@
     "IEC 61508",
     "biztonságkritikus rendszerek",
     "funkcionális biztonság",
-    "tankönyv"
+    "tankönyv",
+    "artificial intelligence",
+    "ISO/IEC 42001"
   ],
   "related_identifiers": [
     {

@@ -6,13 +6,14 @@ abstract: >-
   rendszerek tervezéséről és igazolásáról: balesetmodellek, kockázatértékelés, HAZOP, FMEA,
   STPA, megbízhatósági blokkdiagramok, hibafa, eseményfa és LOPA, Markov-modellek, PFD/PFH és
   SIL-igazolás, biztonságos architektúrák, szoftverbiztonság, emberi tényezők, biztonsági
-  érvelés, SOTIF, gépi tanulás és kiberbiztonság. Böngészős alkalmazásokkal és Colab-notebookokkal.
+  érvelés, SOTIF, kiberbiztonság és mesterséges intelligencia (ISO/IEC 42001, MI-rendelet). Böngészős alkalmazásokkal és Colab-notebookokkal.
 authors:
   - family-names: Abonyi
     given-names: János
     email: "janos@abonyilab.com"
+    orcid: "https://orcid.org/0000-0001-8593-1493"
     affiliation: "Pannon Egyetem / University of Pannonia"
-version: "1.0.0"
+version: "1.1.0"
 doi: "10.5281/zenodo.24413011"
 identifiers:
   - type: doi
@@ -21,7 +22,7 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.24413012"
     description: "Az 1.0.0 kiadás DOI-azonosítója"
-date-released: "2026-11-21"
+date-released: "2026-12-23"
 license: CC-BY-NC-SA-4.0
 repository-code: "https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek"
 url: "https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/"
@@ -40,6 +41,7 @@ preferred-citation:
   authors:
     - family-names: Abonyi
       given-names: János
+      orcid: "https://orcid.org/0000-0001-8593-1493"
       affiliation: "Pannon Egyetem / University of Pannonia"
   year: 2026
   doi: "10.5281/zenodo.24413011"
