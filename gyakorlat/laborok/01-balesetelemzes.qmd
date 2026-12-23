@@ -11,6 +11,14 @@ A gyakorlat végére képes leszel
 
 **Háttér:** [a kézikönyv 1. fejezete](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/01-balesetek.html) (balesetmodellek) és [7. fejezete](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/07-stpa.html) (STAMP és STPA).
 
+## A probléma
+
+A gyakorlat egy valódi baleset rendszerszintű elemzése. A feladatot bármelyik választható jelentésen elvégezheted; a mintamegoldás a buncefieldi olajtároló 2005-ös robbanását dolgozza fel, mert ennél a balesetnél a műszaki, a karbantartási és a szervezeti hibák különösen jól szétválaszthatók ([-@fig-gy-buncefield]. ábra). A 912-es tartályt éjszaka egy távvezetékről töltötték. Két szintvédelem volt rajta: az automatikus szintmérő (ATG) riasztásai, amelyek alapján a kezelők a töltést felügyelték, és egy független magasszint-kapcsoló (IHLS), amelynek túltöltésnél le kellett volna állítania a betáplálást. Egyik sem működött, a tartály túltelt, és a kiömlő benzinből képződő gőzfelhő felrobbant [@buncefield2008; @hsebuncefield2011].
+
+![A buncefieldi 912-es tartály és védelmei. Két, egymástól függetlennek szánt szintvédelem volt a tartályon; mindkettő rejtett hibával működött, és a kezelők ezt nem tudták.](../abrak/gen/buncefield-tartaly.svg){#fig-gy-buncefield width=100%}
+
+A kérdés tehát nem az, *mi* romlott el (ezt a jelentés megmondja), hanem az, hogy *miért* maradhatott fenn hónapokig két rejtett hiba egy olyan rendszerben, amelynek a biztonsága éppen ezen a két védelmen múlt.
+
 ## Választható jelentések
 
 Válassz egyet az alábbi, nyilvánosan elérhető vizsgálati jelentések közül (vagy egy hasonló terjedelmű másikat, a gyakorlatvezetővel egyeztetve):
@@ -35,6 +43,51 @@ Válassz egyet az alábbi, nyilvánosan elérhető vizsgálati jelentések köz�
 
 *„Az alábbi irányítási struktúrát rajzoltam fel a balesethez: […]. Milyen visszacsatolások hiányoznak belőle? Melyik szinten látsz olyan irányítási műveletet, amelynek nincs megfelelő visszacsatolása?”*
 :::
+
+## Mintamegoldás: Buncefield
+
+Az alábbi megoldás azt mutatja meg, hogyan néz ki egy jó elemzés, és milyen gondolatmenetet érdemes követni. A tényeket a vizsgálóbizottság és az illetékes hatóságok jelentéséből vettük [@buncefield2008; @hsebuncefield2011; @ichemebuncefield]; a saját megoldásodban minden állítás mellé a jelentés megfelelő bekezdését is írd oda.
+
+**1. Eseménysor (részlet).** A táblázat a formátumot mutatja; a teljes megoldásban legalább tíz esemény kell.
+
+| Időpont | Esemény | Szereplő |
+|:--|:--|:--|
+| 2005. augusztus | a 912-es tartály karbantartása; utána az ATG szintmérő többször megakad | karbantartó vállalkozó |
+| december 10., este | a tartály töltése megkezdődik a távvezetékről | irányítóterem |
+| december 11., hajnal | az ATG szintkijelzése megakad, a mért érték nem változik, a töltés folytatódik | ATG |
+| hajnal | a szintmérőre épülő riasztások nem szólalnak meg, mert a mért szint nem emelkedik | ATG, kezelők |
+| hajnal | a szint eléri a független kapcsolót, amely nem old ki | IHLS |
+| hajnal | a benzin a tető szellőzőin át kiömlik, gőzfelhő képződik | – |
+| reggel | a gőzfelhő meggyullad és felrobban; a tűz 23 tartályra terjed át | – |
+
+: Az eseménysor formátuma a buncefieldi baleseten {#tbl-gy-esemenysor tbl-colwidths="[22,56,22]"}
+
+**2. Sajtszelet-modell.** A frontvonalbeli aktív hibák helyett itt főleg látens feltételeket találsz, és ez a legfontosabb felismerés:
+
+- *műszaki réteg:* az ATG a karbantartás óta ismételten megakadt; a kezelőfelület a töltés felügyeletéhez kevés információt adott egyszerre [@ichemebuncefield];
+- *karbantartási réteg:* az IHLS próbájához használt kart a próba után lakattal kellett volna üzemi helyzetben rögzíteni; ennek jelentőségét senki sem értette, így a kapcsoló működésképtelen maradt [@hsebuncefield2011];
+- *beszállítói réteg:* a kapcsoló szállítója a lakat kritikus szerepét nem közölte sem a telepítővel, sem a karbantartóval, sem az üzemeltetővel [@hsebuncefield2011];
+- *szervezeti réteg:* sem az üzem vezetése, sem a karbantartó vállalkozók nem reagáltak hatékonyan a szintmérő nyilvánvaló megbízhatatlanságára; a változáskezelés (a kapcsoló cseréje) hiányos volt [@hsebuncefield2011; @ichemebuncefield].
+
+A „lyukak” egy része hónapokig fennállt (a szintmérő hibája augusztus óta, a kapcsolóé egy korábbi próba óta). Ez a Reason-modell lényege: a balesetet nem a hajnali események okozták, hanem a hónapok óta nyitott lyukak, amelyeken a hajnali események átjutottak.
+
+**3–4. Irányítási struktúra és nem biztonságos irányítás.** Egy négyszintű struktúra: a hatóság az üzemeltető biztonsági jelentését értékeli; a vállalati vezetés erőforrásokat és eljárásokat ad az üzemnek; az üzem vezetése és a karbantartó vállalkozó a berendezések állapotáért felel; a kezelők a töltést irányítják a szintmérő visszacsatolása alapján. Három nem biztonságos irányítási művelet kontextussal:
+
+- *kezelői szint:* a töltés folytatása, amikor a tartály tényleges szintje ismeretlen volt; a folyamatmodell hibás volt, mert a visszacsatolás (a szintkijelzés) megakadt, és ezt semmi sem jelezte;
+- *karbantartói szint:* a kapcsoló üzembe visszaadása rögzítetlen karral; a folyamatmodellből hiányzott, hogy a kar helyzete a működés feltétele, mert ez az információ a beszállítótól nem érkezett meg;
+- *vezetői szint:* a szintmérő ismétlődő hibáinak elfogadása rendkívüli intézkedés nélkül; a visszacsatolás (hibajelentések) megvolt, de a döntéshozó nem értelmezte biztonsági kockázatként.
+
+**5. Összevetés.** A sajtszelet-modell megmutatja, *melyik* védelmen és *mióta* volt lyuk. A STAMP azt mutatja meg, *miért* nem zárták be a lyukakat: melyik irányító melyik visszacsatolás nélkül döntött, és hol szakadt meg az információ a beszállító, a karbantartó és az üzemeltető között. Fordítva: a sajtszelet-modell szemléletesebben mutatja, hogy a két védelem papíron független volt, a gyakorlatban viszont ugyanaz a szervezeti gyengeség érintette mindkettőt.
+
+**6. Követelmények (minta).**
+
+1. *Műszaki:* a szintmérőnek érzékelnie és riasztania kell, ha a mért szint töltés közben egy beállított időn belül nem változik; ezt a próba során szimulált megakadással kell igazolni.
+2. *Karbantartási:* a független szintkapcsoló próbája után a karbantartó a kar üzemi helyzetét rögzíti és fényképpel dokumentálja; ezt a próbajegyzőkönyv és egy második személy aláírása igazolja.
+3. *Beszállítói:* minden biztonsági eszközhöz a szállító biztonsági kézikönyvet ad, amely a próba és a visszaállítás kritikus lépéseit is tartalmazza; ezt a beszerzés átvételi ellenőrzése igazolja.
+4. *Emberi tényezői:* a töltés felügyeletéhez a kezelőnek egyszerre kell látnia a tartály szintjét, a töltési sebességet és a várható teltségi időt; ezt a kezelőfelület ergonómiai felülvizsgálata igazolja.
+5. *Szervezeti:* a biztonsági funkciók ismétlődő hibáit (három hónapon belül kettő) a vezetés kötelezően kivizsgálja, és az eredményt a biztonsági érvelés mutatói között követi; ezt a negyedéves vezetői átvizsgálás jegyzőkönyve igazolja.
+
+**Megvitatandó kérdések.** Mennyiben volt a két védelem valóban független? Mit jelent ez a [9. gyakorlat](09-lopa.qmd) LOPA-elemzésére nézve? Hogyan jelenne meg a 2. követelmény a [kézikönyv 13. fejezetének](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/13-sil.html) PFD-számításában?
 
 ## Ellenőrző szempontok
 

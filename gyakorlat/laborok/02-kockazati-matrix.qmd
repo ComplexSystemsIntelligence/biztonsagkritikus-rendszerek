@@ -10,6 +10,12 @@ A gyakorlat végére képes leszel
 
 **Háttér:** [a kézikönyv 3. fejezete](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/03-kockazatertekeles.html).
 
+## A probléma
+
+A ReaktorVéd üzem ([-@fig-gy-reaktorved]. ábra) vezetése egy kockázati mátrixszal szeretné rangsorolni az üzem veszélyes forgatókönyveit: a reaktor felhasadását a biztonsági funkcióval és anélkül, egy mérgező gőz kis szivárgását, egy tüzet a betöltőnyílásnál és egy kezelői megcsúszást a rámpán. A kérdés az, hogy a mátrix színei ugyanazt a sorrendet adják-e, mint a gyakoriság és a következmény szorzata, és hol tévedhet a mátrix.
+
+![A ReaktorVéd félszakaszos reaktorának egyszerűsített folyamatábrája. A gyakorlat forgatókönyvei ezen az üzemen játszódnak.](../abrak/gen/reaktorved-folyamatabra.svg){#fig-gy-reaktorved width=100%}
+
 ## Alkalmazás: kockázati mátrix tervező
 
 ```{=html}
@@ -36,6 +42,32 @@ A notebook a kézikönyv IRPA-példáját reprodukálja (egy kezelő egyéni koc
 
 *„Magyarázd el egy vezetőnek közérthetően, miért nem szabad a kockázati mátrix színeit összeadni vagy átlagolni több forgatókönyvre! Maximum öt mondatban.”*
 :::
+
+## Mintamegoldás
+
+Az alkalmazás alapbeállításai (tizedes gyakorisági és súlyossági kategóriák, a magas szint küszöbe 8, a közepesé 6) mellett a ReaktorVéd példa a következő képet adja:
+
+| Forgatókönyv | Cella (F/S) | Mátrix | Kockázat (f·c) |
+|:--|:--:|:--:|--:|
+| reaktor felhasadása SIF nélkül | 3/4 | M | $4{,}5\cdot10^{-3}$ |
+| kezelői megcsúszás a rámpán | 5/2 | M | $3{,}0\cdot10^{-4}$ |
+| tűz a betöltőnyílásnál | 2/4 | M | $1{,}0\cdot10^{-5}$ |
+| reaktor felhasadása SIF-fel | 1/4 | L | $6{,}1\cdot10^{-6}$ |
+| mérgező gőz kis szivárgása | 4/1 | L | $1{,}0\cdot10^{-6}$ |
+
+: A ReaktorVéd forgatókönyvei a kockázati mátrixban (az alkalmazás alapbeállításaival) {#tbl-gy-matrix-reaktor tbl-colwidths="[42,16,14,28]"}
+
+**1. Kalibrálás.** A biztonsági funkció a felhasadás gyakoriságát $5\cdot10^{-3}$-ról $6{,}8\cdot10^{-6}$/évre, a kvantitatív kockázatot több mint hétszázad részére csökkenti; a mátrixban ebből mindössze egy színváltás lesz (M-ről L-re). Ugyanakkor a SIF nélküli felhasadás ugyanazt a közepes színt kapja, mint a betöltőnyílás tüze, pedig a kockázata 450-szer nagyobb.
+
+**2. Rangsorhiba.** A Cox-példában az A forgatókönyv magas színt kap ($1{,}2\cdot10^{-3}$), a B csak közepeset, pedig a kockázata nyolcszor nagyobb ($9{,}8\cdot10^{-3}$). Az ok: A egy kategóriával súlyosabb, de a gyakorisága a kategória alsó szélén van, B pedig mindkét tengelyen a kategória felső szélén. Egy olyan színezés, amely a cellák *felső* sarkának kockázatát veszi alapul, megszünteti ezt az ellentmondást, de máshol felülértékel: a kategória alján lévő forgatókönyvek is a legrosszabb esetet kapják. A mátrix felbontása határt szab annak, mennyire lehet pontos.
+
+**3. Tartományösszevonás.** A Cox-példa C forgatókönyve ugyanabba a cellába esik, mint B, de a kockázata 80-szor kisebb. A döntéshozatalban ez azt jelenti, hogy egy erőforrás-elosztás, amely a színek alapján rangsorol, a két forgatókönyvre ugyanakkora figyelmet fordítana.
+
+**4. Tervezés (egy jó megoldás vázlata).** A gyakorisági kategóriák határai legyenek tizedes hatványok $10^{-6}$-tól $10^{-1}$/évig, a súlyossági kategóriák pedig kötődjenek a következményhez (elsősegély, munkaidő-kieséses sérülés, maradandó sérülés, egy haláleset, több haláleset). A tolerálhatatlan zóna határa az „egy haláleset” oszlopban a $10^{-5}$/éves vállalati kritériumnál legyen, és ettől lefelé és balra egy-egy kategóriánként haladjon (izokockázati átló); a több halálesetes oszlopban a kockázatkerülés miatt egy kategóriával szigorúbb. A határokat írásban kell indokolni.
+
+**Notebook.** A kezelő egyéni kockázata $4{,}3\cdot10^{-6}$/év. Ez a munkavállalókra vonatkozó brit határok között az ALARP-tartományba esik: nem tolerálhatatlan, de nem is elhanyagolható, ezért igazolni kell, hogy további csökkentése aránytalan volna ([a kézikönyv 3. fejezete](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/03-kockazatertekeles.html)). Az F–N görbét a notebookban mindenhol a kritériumvonal alatt kell látnod; ahol közel kerül hozzá, ott érdemes a forgatókönyvet a LOPA-ban részletesebben megvizsgálni.
+
+**Megvitatandó kérdések.** Mire jó mégis a mátrix, ha ennyi korlátja van? (Gyors szűrésre és kommunikációra, ha a kategóriák kalibráltak.) Mikor kell feltétlenül kvantitatív elemzésre váltani?
 
 ## Ellenőrző szempontok
 

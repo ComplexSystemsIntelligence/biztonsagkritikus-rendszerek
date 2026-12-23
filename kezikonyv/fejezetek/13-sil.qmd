@@ -155,9 +155,9 @@ A PST hatása a [-@sec-nem-tokeletes-teszt]. szakasz gondolatmenetével számolh
 ::: {.eset eset="A" title="ReaktorVéd: mit tesz a próba minősége?"}
 Ha a szelepek éves próbája csak a hibák 90%-át fedi fel (például mert a próba nem ellenőrzi a zárás tömörségét az üzemi nyomáskülönbség mellett), és a szelepeket tízévenként újítják fel, a funkció PFD-je $2{,}69\cdot10^{-3}$-ra nő ([-@fig-pfd-hozzajarulas]. ábra). Ez *nem teljesíti* a LOPA követelményét. Egy apró eljárási részlet tehát érvénytelenítheti a SIL-igazolást.
 
-Ha viszont havonta részleges löketpróbát végeznek, amely a szelephibák 60%-át felfedi, a szelepek közös okú tagja $1{,}097\cdot10^{-3}$-ról $4{,}95\cdot10^{-4}$-re, a független tag $1{,}30\cdot10^{-4}$-ről $2{,}6\cdot10^{-5}$-re csökken. A funkció PFD-je $6{,}63\cdot10^{-4}$, $\text{RRF} = 1508$: kétszeres tartalék a követelményhez képest. A számításokat numerikus időátlagolással is ellenőriztük; az eltérés a képletektől 1–3%.
+Ha viszont havonta részleges löketpróbát végeznek, amely a szelephibák 60%-át felfedi, a szelepek közös okú tagja $1{,}097\cdot10^{-3}$-ról $4{,}95\cdot10^{-4}$-re, a független tag $1{,}30\cdot10^{-4}$-ről $2{,}6\cdot10^{-5}$-re csökken. A funkció PFD-je $6{,}63\cdot10^{-4}$, $\text{RRF} = 1508$: a követelményhez (RRF ≥ 500) képest háromszoros tartalék. A számításokat numerikus időátlagolással is ellenőriztük; az eltérés a képletektől 1–3%.
 
-![A ReaktorVéd biztonsági funkciójának PFD-összetevői három tesztelési stratégia mellett. A nem tökéletes próba a követelmény fölé viszi a PFD-t, a részleges löketpróba kétszeres tartalékot ad.](../abrak/gen/pfd-hozzajarulas.svg){#fig-pfd-hozzajarulas width=100%}
+![A ReaktorVéd biztonsági funkciójának PFD-összetevői három tesztelési stratégia mellett. A nem tökéletes próba a követelmény fölé viszi a PFD-t, a részleges löketpróba háromszoros tartalékot ad.](../abrak/gen/pfd-hozzajarulas.svg){#fig-pfd-hozzajarulas width=100%}
 
 A PST lefedettségét azonban igazolni kell: függ a szelep és a működtető típusától, a meghibásodási módoktól és a próba kivitelezésétől. A 60% egy gondos FMEDA-val alátámasztandó feltevés, nem általános érték.
 :::

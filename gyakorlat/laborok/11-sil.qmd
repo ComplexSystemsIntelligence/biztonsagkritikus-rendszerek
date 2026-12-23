@@ -11,6 +11,12 @@ A gyakorlat végére képes leszel
 
 **Háttér:** [a kézikönyv 13. fejezete](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/13-sil.html).
 
+## A probléma
+
+A ReaktorVéd biztonsági funkciója ([-@fig-gy-bpcs-sis]. ábra) a reaktor hőmérsékletét két távadóval méri (1oo2), egy tanúsított biztonsági PLC-vel dönt, és két sorba kötött gyorszáró szeleppel zárja el a B reaktáns betáplálását (1oo2). A LOPA szerint a funkciónak $\text{PFD} \le 2\cdot10^{-3}$-t (RRF ≥ 500, SIL 2) kell elérnie. A kérdések: teljesül-e a követelmény, mennyire érzékeny az eredmény a próbák minőségére és gyakoriságára, és mennyibe kerül a biztonság a téves leállások nyelvén?
+
+![Az alapfolyamat-irányító rendszer (BPCS) és a biztonsági műszeres rendszer (SIS) a ReaktorVéd üzemben. A biztonsági funkciónak saját érzékelői, logikája és beavatkozói vannak.](../abrak/gen/bpcs-sis.svg){#fig-gy-bpcs-sis width=100%}
+
 ## Alkalmazás: PFD- és SIL-kalkulátor
 
 ```{=html}
@@ -36,6 +42,22 @@ A notebook a képleteket reprodukálja, tornádódiagramot rajzol, és Monte Car
 ::: {.prompt title="Mintaprompt"}
 *„Egy biztonsági funkció PFD-számítását végeztem: [adatok, architektúrák, eredmény]. Készíts listát azokról a feltevésekről, amelyekre a számítás épül (például a próba lefedettsége, a javítási idő, a közös okú tényezők, az adatok forrása), és mindegyikhez javasolj egy üzem közben mérhető mutatót! Szabványpontra csak akkor hivatkozz, ha biztos vagy benne.”*
 :::
+
+## Mintamegoldás
+
+**1. Alapeset.** A távadók PFD-je $9{,}17\cdot10^{-5}$, a logikáé $5\cdot10^{-5}$, a szelepeké $1{,}227\cdot10^{-3}$ (ebből a közös okú tag $1{,}097\cdot10^{-3}$); a funkcióé $1{,}369\cdot10^{-3}$, RRF = 731. A követelmény teljesül, de a PFD 90%-át a szelepek adják, és azon belül a közös okú meghibásodás. A téves leállási gyakoriság egyszeres tápegységekkel 0,133/év (MTTF~S~ = 7,5 év).
+
+**2. A próba minősége.** 90%-os próbalefedettséggel és tízévenkénti nagyjavítással a szelepek PFD-je $2{,}55\cdot10^{-3}$-ra, a funkcióé $2{,}69\cdot10^{-3}$-ra nő (RRF = 371): a követelmény *nem* teljesül. Havi részleges löketpróbával (60%-os lefedettség) a funkció PFD-je $6{,}63\cdot10^{-4}$, RRF = 1508: háromszoros tartalék ([-@fig-gy-pfd-hozzajarulas]. ábra). Egy „apró” részlet, a próba módja tehát eldöntheti, hogy az igazolás érvényes-e.
+
+![A ReaktorVéd biztonsági funkciójának PFD-összetevői három tesztelési stratégia mellett. A nem tökéletes próba a követelmény fölé viszi a PFD-t, a részleges löketpróba háromszoros tartalékot ad.](../abrak/gen/pfd-hozzajarulas.svg){#fig-gy-pfd-hozzajarulas width=100%}
+
+**3. 2oo3 távadók.** A PFD alig változik ($9{,}94\cdot10^{-5}$ az 1oo2 $9{,}17\cdot10^{-5}$ értéke helyett), mert a távadók PFD-jét már 1oo2-ben is a közös okú tag uralja. A téves leállások viszont jelentősen csökkennek: redundáns tápellátással 0,046/évről 0,026/évre (MTTF~S~ 21,9 évről 38 évre). A 2oo3 tehát nem a biztonságot, hanem a rendelkezésre állást javítja.
+
+**4. Redundáns tápellátás.** A $8\cdot10^{-10}$/h egyéb téves leállási rátával a téves leállási gyakoriság 0,046/év, MTTF~S~ = 21,9 év; a domináns tagok ezután a szelepek, a távadók és a logika saját biztonságos meghibásodásai.
+
+**5. A követendő feltevések.** A tornádódiagram szerint a próbaidőköz, a szelepek meghibásodási rátája és közös okú tényezője, valamint a próba lefedettsége bármelyike önmagában a követelmény fölé viheti a PFD-t. A biztonsági érvelésben ezért mutatót kell rendelni (1) a proof tesztek ütemtervszerű teljesítéséhez, (2) a próbákon talált szelephibák számához és jellegéhez, (3) a közös okú hibára utaló eseményekhez (például ugyanabban a hónapban két szelep hibája), (4) a próbaeljárás tényleges lefedettségéhez és (5) a kiiktatások időtartamához.
+
+**Megvitatandó kérdés.** Miért kevés az, ha a SIL-számítás „megfelelt” eredményt ad? (Mert a számítás feltevései az üzemeltetés követelményeivé válnak; ha azok nem teljesülnek, az igazolás érvényét veszti.)
 
 ## Ellenőrző szempontok
 

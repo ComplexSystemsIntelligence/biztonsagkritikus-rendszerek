@@ -10,6 +10,12 @@ A gyakorlat végére képes leszel
 
 **Háttér:** [a kézikönyv 6. fejezete](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/06-fmea.html).
 
+## A probléma
+
+A VészFék vészfékező asszisztens radarérzékelője ([-@fig-gy-veszfek-radar]. ábra) méri az előtte lévő akadályok távolságát és sebességét, és objektumlistát küld a vészfékezésről döntő vezérlőnek. A tervezési FMEA azt vizsgálja, hogyan hibásodhat meg az érzékelő egyes része, milyen hatással, és mekkora a kockázat. A radar meghibásodása kétféle veszélyt okozhat: elmaradó fékezést és indokolatlan erős fékezést. A gyakorlat azt is megmutatja, miért vezethet félre a hagyományos kockázati prioritásszám (RPN).
+
+![A VészFék radarérzékelője és környezete. A piros mezők jellegzetes meghibásodási módokat jelölnek; a hatásuk a vezérlőn át a fékezésben jelentkezik.](../abrak/gen/veszfek-radar.svg){#fig-gy-veszfek-radar width=100%}
+
 ## Alkalmazás: FMEA-munkalap
 
 ```{=html}
@@ -36,6 +42,33 @@ A notebook a TT-101 távadó FMEDA-ját számolja végig (DC = 60%, SFF = 73,3%)
 
 *„Magyarázd el, miért lehet egy alacsony RPN-ű, de 10-es súlyosságú meghibásodási mód fontosabb, mint egy 300-as RPN-ű, 4-es súlyosságú! Hivatkozz az AIAG–VDA módszertan elveire, de konkrét táblázatértéket ne idézz fejből.”*
 :::
+
+## Mintamegoldás
+
+**1. RPN és cselekvési prioritás.** Az alkalmazás radarpéldájában az értékek:
+
+| Meghibásodási mód | S | O | D | RPN | AP |
+|:--|:--:|:--:|:--:|--:|:--:|
+| téves (szellem-) célpont | 10 | 4 | 6 | 240 | H |
+| a burkolatfűtés kiesik | 3 | 7 | 8 | 168 | L |
+| nem észleli az akadályt | 8 | 4 | 4 | 128 | M |
+| a mért távolság eltolódik | 7 | 3 | 3 | 63 | M |
+| a konzol eltörik | 9 | 2 | 3 | 54 | M |
+| késve érkező adat | 7 | 2 | 2 | 28 | M |
+
+: A radarpélda RPN- és AP-értékei {#tbl-gy-fmea-rpn tbl-colwidths="[40,10,10,10,14,16]"}
+
+Két ellentmondást érdemes megtalálni. A burkolatfűtés kiesése az RPN szerint a második legfontosabb (168), az AP szerint a legkevésbé fontos (L), mert a hatása csak kényelmetlenség (S = 3); a nagy szorzatot a gyakori ok és a gyenge észlelés adja. A konzol törése ezzel szemben 54-es RPN-nel a lista alján van, pedig a hatása súlyos (S = 9); az AP közepes prioritást ad neki. Az AP-táblázat a súlyosságot teszi az első helyre, az RPN egyformán súlyozza a három tényezőt.
+
+**2. Saját FMEA (vázlat a kamerára).** A jó megoldás legalább nyolc módot tartalmaz, például: a lencse szennyeződik vagy bepárásodik; a kamera az alacsony naptól elvakul; a képérzékelő pixelhibái; az objektumfelismerés téves osztályozása; a kalibráció elállítódik (a kamera elfordul); a képkocka késik vagy kimarad; a kamera tápellátása kiesik; a szoftverfrissítés után megváltozik a felismerés viselkedése. Mindegyikhez kell megelőző intézkedés (például fűtött ablak, kalibrációs ellenőrzés gyártáskor) és észlelő intézkedés (például vakulásdiagnosztika, a radar és a kamera eredményének összevetése).
+
+**3. Intézkedések sorrendje.** A téves célpontnál a súlyosság csak tervezési változtatással csökkenthető: ha az erős fékezéshez a kamera megerősítése is kell, a hatás (S) enyhébb lesz, mert egyetlen érzékelő tévedése legfeljebb figyelmeztetést okoz. Az előfordulás a többutas visszaverődés elleni jelfeldolgozással, az észlelés a szimulációs tesztek bővítésével csökkenthető. A sorrend: először S, aztán O, végül D, mert az észlelés javítása csak azt mondja meg, hogy a hiba ott van, megszüntetni nem szünteti meg.
+
+**4. Az RPN-küszöb.** Az RPN ezer lehetséges kombinációból csak 120 különböző értéket vehet fel, és az eloszlása erősen ferde; egy „RPN > 100” küszöb ezért egyszerre enged át súlyos, de ritka hibákat (a konzol törése) és jelöl meg ártalmatlanokat (a fűtés kiesése).
+
+**Notebook.** A TT-101 távadó FMEDA-ja szerint DC = 60%, SFF = 73,3% ([a kézikönyv 6. fejezete](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/06-fmea.html)). A két távadó eltérésfigyelése a rejtett veszélyes hibák egy részét felfedetté teszi, ezért a DC és az SFF nő; ennek a [11. gyakorlat](11-sil.qmd) PFD-számításában lesz jelentősége.
+
+**Megvitatandó kérdés.** Mikor lehet indokolt mégis az RPN használata? (Például egy belső, azonos súlyosságú hibák közötti rangsoroláshoz, ha a csapat tudja, hogy a szorzat csak sorrendet ad, nem kockázatot.)
 
 ## Ellenőrző szempontok
 

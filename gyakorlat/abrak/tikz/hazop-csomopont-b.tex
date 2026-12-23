@@ -1,0 +1,52 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.append style={font=\scriptsize},
+  cso/.style={draw=peSotet, line width=1.1pt},
+  jel/.style={draw=peSzurke, line width=0.6pt, dash pattern=on 2pt off 1.5pt},
+  muszer/.style={circle, draw=peSotet, fill=white, line width=0.7pt, minimum size=9mm, inner sep=0pt, font=\tiny\bfseries, align=center},
+  sismuszer/.style={muszer, draw=peZold, fill=peZoldH}]
+  % tároló
+  \draw[cso, fill=peHalvany] (-0.2,0) rectangle (1.6,2.2);
+  \node[align=center, font=\scriptsize\bfseries] at (0.7,1.1) {B reaktáns\\ tároló};
+  % reaktor
+  \draw[cso, fill=peHalvany] (13.0,-0.4) rectangle (15.0,2.6);
+  \node[align=center, font=\scriptsize\bfseries] at (14.0,1.1) {R-101\\ reaktor};
+  % vezeték
+  \draw[cso] (1.6,1.6) -- (13.0,1.6);
+  % szivattyú
+  \node[circle, draw=peSotet, fill=white, line width=0.8pt, minimum size=7mm] (p) at (3.0,1.6) {};
+  \draw[peSotet, line width=0.6pt] (2.7,1.48) -- (3.25,1.85) (2.7,1.72) -- (3.25,1.35);
+  \node[anchor=north] at (3.0,1.15) {P-101};
+  % áramlásmérő
+  \node[muszer] (ft) at (5.0,2.85) {FT\\102};
+  \draw[peSotet, line width=0.6pt] (5.0,1.6) -- (ft.south);
+  % szabályozószelep
+  \fill[white] (6.55,1.4) -- (7.05,1.8) -- (7.05,1.4) -- (6.55,1.8) -- cycle;
+  \draw[peSotet, line width=0.7pt] (6.55,1.4) -- (7.05,1.8) -- (7.05,1.4) -- (6.55,1.8) -- cycle;
+  \draw[peSotet, line width=0.6pt] (6.8,1.6) -- (6.8,2.0); \draw[peSotet, line width=0.6pt] (6.6,2.0) arc (180:0:0.2) -- cycle;
+  \node[anchor=north] at (6.8,1.15) {FV-102};
+  \node[muszer] (fic) at (6.8,3.7) {FIC\\102};
+  \draw[jel] (ft.east) -| (fic.south west);
+  \draw[jel] (fic.south) -- (6.8,2.2);
+  \node[muszer, draw=peKiemel] (fah) at (8.6,3.7) {FAH\\102};
+  \draw[jel] (fic.east) -- (fah.west);
+  % gyorszáró szelepek
+  \foreach \x/\n in {9.8/XV-101,11.4/XV-102} {
+    \fill[white] (\x-0.25,1.4) -- (\x+0.25,1.8) -- (\x+0.25,1.4) -- (\x-0.25,1.8) -- cycle;
+    \draw[peSotet, line width=0.7pt] (\x-0.25,1.4) -- (\x+0.25,1.8) -- (\x+0.25,1.4) -- (\x-0.25,1.8) -- cycle;
+    \draw[peZold, line width=0.7pt] (\x,1.6) -- (\x,2.15); \draw[peZold, fill=peZoldH, line width=0.7pt] (\x-0.18,2.15) rectangle (\x+0.18,2.4);
+    \node[anchor=north, text=peZold] at (\x,1.15) {\textbf{\n}};
+  }
+  \node[sismuszer] (sif) at (10.6,3.7) {SIF};
+  \draw[jel, draw=peZold] (sif.south) -- ++(0,-0.6) -| (9.8,2.4);
+  \draw[jel, draw=peZold] (sif.south) -- ++(0,-0.6) -| (11.4,2.4);
+  \draw[jel, draw=peZold] (sif.east) -| (14.0,2.6);
+  \node[anchor=south, text=peZold] at (12.6,3.75) {TT-101/102};
+  % csomóponthatár
+  \draw[peKiemel, line width=1.2pt, dashed, rounded corners=4pt] (1.9,0.6) rectangle (12.6,4.5);
+  \node[anchor=north west, text=peKiemel, font=\scriptsize\bfseries] at (1.95,0.55) {2. csomópont: a B reaktáns adagolása};
+  % szándék
+  \node[kiemeltdoboz, text width=105mm, align=left, font=\scriptsize] at (7.25,-1.15) {\textbf{Tervezési szándék:} a B reaktáns 0,8–1,0 m\textsuperscript{3}/h áramlással, 20–30 °C-on, a reakcióhőmérséklet (70 ± 3 °C) elérése \emph{után}, legfeljebb a recept szerinti összmennyiségig kerüljön a reaktorba. A vezeték visszacsapó szelepet nem tartalmaz.};
+\end{tikzpicture}
+\end{document}

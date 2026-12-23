@@ -1,0 +1,47 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.append style={font=\scriptsize},
+  cso/.style={draw=peSotet, line width=1.1pt},
+  jel/.style={draw=peSzurke, line width=0.6pt, dash pattern=on 2pt off 1.5pt},
+  muszer/.style={circle, draw=peSotet, fill=white, line width=0.7pt, minimum size=9mm, inner sep=0pt, font=\tiny\bfseries, align=center},
+  hiba/.style={pirosdoboz, font=\tiny, text width=28mm, align=left, inner sep=2pt}]
+  % gyűjtőtér
+  \draw[peSzurke, line width=1pt] (-0.9,0) -- (-0.9,0.9) (5.9,0) -- (5.9,0.9);
+  \draw[peSzurke, line width=1pt] (-0.9,0) -- (5.9,0);
+  \node[text=peSzurke, anchor=north west] at (-0.85,-0.05) {kármentő gyűjtőtér};
+  % tartály
+  \draw[cso, fill=peHalvany] (0,0.4) rectangle (5,4.4);
+  \fill[peKiemelH] (0.05,0.45) rectangle (4.95,3.9);
+  \draw[peKiemel, line width=0.8pt] (0.05,3.9) -- (4.95,3.9);
+  \node[font=\footnotesize\bfseries, text=peSotet] at (2.5,2.3) {912-es tartály};
+  \node[text=peSotet] at (2.5,1.8) {benzin, úszótetős};
+  % betáplálás
+  \draw[cso] (-3.4,3.0) -- (0,3.0);
+  \node[anchor=east, align=right] at (-3.45,3.0) {betáplálás\\ távvezetékről};
+  \fill[white] (-2.35,2.8) -- (-1.85,3.2) -- (-1.85,2.8) -- (-2.35,3.2) -- cycle;
+  \draw[peSotet, line width=0.7pt] (-2.35,2.8) -- (-1.85,3.2) -- (-1.85,2.8) -- (-2.35,3.2) -- cycle;
+  \node[anchor=north] at (-2.1,2.75) {betápláló szelep};
+  % ATG
+  \node[muszer] (lt) at (1.2,5.4) {ATG};
+  \draw[peSotet, line width=0.7pt] (1.2,4.95) -- (1.2,3.9);
+  % IHLS
+  \node[muszer, draw=peZold, fill=peZoldH] (ls) at (3.8,5.4) {IHLS};
+  \draw[peZold, line width=0.7pt] (3.8,4.95) -- (3.8,4.1);
+  \fill[peZold] (3.65,4.0) rectangle (3.95,4.15);
+  % irányítóterem
+  \node[doboz, text width=30mm, align=center, minimum height=10mm] (it) at (-2.2,6.7) {irányítóterem\\ (riasztások)};
+  \draw[jel] (lt.north) |- (it.east);
+  \draw[jel, draw=peZold] (ls.north) |- ([yshift=-3mm]it.east);
+  \draw[jel, draw=peZold, -{Stealth[length=1.6mm]}] ([yshift=3mm]ls.east) -- ++(1.2,0) |- (6.9,7.4) -| (-4.2,3.6) -| (-2.1,3.25);
+  \node[text=peZold, anchor=south] at (2.6,7.4) {leállítás: a betápláló szelep zárása};
+  % hibák: számozott jelölők és jelmagyarázat
+  \tikzset{szam/.style={circle, fill=pePiros, text=white, font=\tiny\bfseries, inner sep=1pt, minimum size=4mm}}
+  \node[szam] at (0.55,5.75) {1};
+  \node[szam] at (4.35,5.75) {2};
+  \node[szam] at (4.6,4.75) {3};
+  \node[hiba, anchor=north west] (h1) at (6.5,6.0) {\textbf{1.} az ATG megakadt, és a szintet állandónak mutatta};
+  \node[hiba, anchor=north west] (h2) at (6.5,5.0) {\textbf{2.} az IHLS tesztkarja a próba után nem üzemi helyzetben maradt};
+  \node[hiba, anchor=north west] (h3) at (6.5,4.0) {\textbf{3.} a tartály túltelt, a kiömlő benzinből gőzfelhő képződött};
+\end{tikzpicture}
+\end{document}

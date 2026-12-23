@@ -10,6 +10,12 @@ A gyakorlat végére képes leszel
 
 **Háttér:** [a kézikönyv 7. fejezete](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/07-stpa.html).
 
+## A probléma
+
+A KoboCella kollaboratív robotcellájában ([-@fig-gy-kobocella]. ábra) a szerelő és a robot közös munkatérben dolgozik. A biztonsági vezérlő a lézerszkenner jelei alapján korlátozza a robot sebességét, és szükség esetén biztonságosan megállítja; a szerelő a kezelőpanelen hagyja jóvá a következő lépést, és indítja újra a cellát. A veszélyek nagy része nem alkatrész-meghibásodásból, hanem az irányítók (a biztonsági vezérlő és a szerelő) hibás folyamatmodelljéből fakad. Ezért ezt a rendszert STPA-val elemezzük.
+
+![A KoboCella irányítási struktúrája. Lefelé az irányítási akciók, felfelé a visszacsatolások; a zöld elemek a biztonsági funkcióhoz, a lila elemek a szerelőhöz tartoznak.](../abrak/gen/kobocella-iranyitasi-struktura.svg){#fig-gy-kobocella width=100%}
+
 ## Alkalmazás: STPA-munkalap
 
 ```{=html}
@@ -33,6 +39,30 @@ Válaszd a VészFék vagy a KoboCella esetet (a példák betölthetők), és eg�
 
 *„Az alábbi UCA-hoz írtam két okozati forgatókönyvet: […]. A négy jellegzetes forgatókönyvcsoport közül melyik hiányzik? Javasolj egyet abból a csoportból, és fogalmazz meg hozzá egy ellenőrizhető követelményt!”*
 :::
+
+## Mintamegoldás
+
+A sebességkorlátozás és a jóváhagyás UCA-elemzését és négy forgatókönyvét a [kézikönyv 7. fejezete](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/07-stpa.html) részletesen tárgyalja; a gyakorlatban egy harmadik akciót, az **újraindítást** érdemes hozzá venni, mert ezt a hallgatók többsége kihagyja.
+
+**Veszteségek és veszélyek.** L1: a szerelő sérülése; L2: a berendezés vagy a munkadarab károsodása; L3: a termelés kiesése. H1: a robotkar a szerelőhöz közel a biztonságos határnál nagyobb sebességgel mozog [L1]; H2: a robot a szerelő testére a biomechanikai határértéknél nagyobb erőt fejt ki [L1]; H3: a megfogó a munkadarabot ellenőrizetlenül engedi el [L1, L2]; H4: a cella indokolatlanul leáll, vagy nem indítható újra [L3].
+
+**Az újraindítás UCA-i.**
+
+| Akció | Nem adja ki | Kiadja | Rossz időben vagy sorrendben | Rossz ideig |
+|:--|:--|:--|:--|:--|
+| szerelő vagy kezelő: újraindítás | (nem veszélyes; a cella áll) [H4] | UCA-7: újraindít, miközben valaki még a figyelt zónában van [H1] | UCA-8: újraindít, mielőtt a biztonsági vezérlő a zónát üresnek látja, egy áthidalt állapotból [H1] | nem értelmezhető (pillanatszerű akció) |
+
+: Az újraindítás UCA-elemzése (mintamegoldás) {#tbl-gy-uca-ujrainditas tbl-colwidths="[22,20,22,24,12]"}
+
+**Okozati forgatókönyvek és követelmények.**
+
+- *F-5 (hiányos visszacsatolás):* a kezelőpanel a cellán kívül, olyan helyen van, ahonnan a teljes munkatér nem látható; a kezelő nem látja a cella túloldalán dolgozó karbantartót. → *K-5:* az újraindító nyomógomb helyéről a teljes veszélyes terület belátható legyen, vagy az újraindításhoz minden zónában külön nyugtázás kelljen.
+- *F-6 (hibás folyamatmodell):* karbantartás után a szkenner egy zónáját ideiglenesen kiiktatták, és a kezelő úgy tudja, hogy a cella teljes védelemmel indul. → *K-6:* kiiktatott zóna mellett az újraindítás csak a karbantartási üzemmódban, csökkentett sebességgel lehetséges, és a kiiktatást a panel folyamatosan jelzi.
+- *F-7 (a beavatkozás nem hat):* a robotvezérlő egy szoftverhiba miatt az újraindítás után a korábbi, nem korlátozott sebességprofillal indul. → *K-7:* az újraindítás utáni első mozgást a biztonsági vezérlő független sebességméréssel felügyeli.
+
+**Ami a jó megoldásban látszik.** A veszélyek rendszerállapotok (H1: „a robot gyorsan mozog, miközben a szerelő közel van”), nem meghibásodások; minden UCA mellett ott a kontextus; a forgatókönyvek között van karbantartási és szoftveres eredetű is, és a követelmények közvetlenül a forgatókönyvekből következnek.
+
+**Megvitatandó kérdés.** Melyik forgatókönyvet találná meg egy FMEA? (Az F-7 egy részét, ha a szoftverhibát meghibásodási módként felveszik; az F-5 és az F-6 nem alkatrészhiba, ezért nem.)
 
 ## Ellenőrző szempontok
 

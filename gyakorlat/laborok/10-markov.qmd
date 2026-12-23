@@ -10,6 +10,12 @@ A gyakorlat végére képes leszel
 
 **Háttér:** [a kézikönyv 12. fejezete](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/12-markov.html).
 
+## A probléma
+
+Két hűtővízszivattyú párhuzamosan működik (1oo2); mindkettő meghibásodási rátája $\lambda = 10^{-4}\,\text{h}^{-1}$, az átlagos javítási idő 8 óra, egy javítócsapat dolgozik ([-@fig-gy-markov]. ábra). A szivattyúk közös okú meghibásodását a β-tényezős modell írja le ($\beta = 5\%$). A kérdések: mekkora a rendszer tartós rendelkezésre nem állása és átlagos meghibásodásig eltelt ideje, mennyit ér a javítás, mennyit ront a közös ok, és mikor jobb a hideg tartalék a melegnél?
+
+![A javítható 1oo2 rendszer Markov-modellje közös okú meghibásodással. Az állapotok a hibás egységek számát jelölik; a türkiz nyíl a közös okú átmenet.](../abrak/gen/markov-1oo2.svg){#fig-gy-markov width=88%}
+
 ## Alkalmazás: Markov-szerkesztő
 
 ```{=html}
@@ -32,6 +38,26 @@ A gyakorlat végére képes leszel
 ::: {.prompt title="Mintaprompt"}
 *„Egy 2oo3 szavazású, javítható rendszer Markov-modelljét írtam fel: [állapotok és átmenetek]. Ellenőrizd, hogy az intenzitásmátrix sorösszegei nullák-e, hogy minden fizikailag lehetséges átmenetet felvettem-e, és hogy a közös okú meghibásodást helyesen modelleztem-e! A megoldást ne számold ki.”*
 :::
+
+## Mintamegoldás
+
+**1. Egyetlen javítható elem.** A rendelkezésre állás $1/(\lambda + \mu)$ időállandóval áll be a tartós értékére; mivel a javítás sokkal gyorsabb a meghibásodásnál, az időállandó közel az MTTR. A szivattyú adataival az időállandó mintegy 8 óra, a tartós rendelkezésre állás 0,99920.
+
+**2. Az 1oo2 rendszer.** A kézikönyv értékei: $\beta = 5\%$ mellett $U = 4{,}1\cdot10^{-5}$, $\text{MTTF} = 1{,}94\cdot10^{5}$ óra. A közös okú átmenet nullázásával $U = 1{,}28\cdot10^{-6}$ és $\text{MTTF} = 6{,}27\cdot10^{6}$ óra: az MTTF 32-szeresére nő. Javítás nélkül az MTTF csak $1{,}5/\lambda = 15\,000$ óra volna. A redundancia ereje tehát a gyors javításban rejlik, és a közös ok ennek nagy részét elveszi.
+
+**3. Két javítócsapat.** A „rendszerhiba → egy jó” átmenet $2\mu$ rátája a tartós rendelkezésre nem állást csaknem felére csökkenti, de az MTTF-et nem változtatja, mert az MTTF az *első* rendszerhibáig tart, és a második csapat csak a rendszerhiba után dolgozik. A közös okú átmenet csökkentése viszont mindkét mutatót javítja, mert éppen a rendszerhiba leggyakoribb útját szűkíti.
+
+**4. Hideg tartalék.** Indulási hibával ($p$) és a tartalék rejtett meghibásodásával ($\lambda_d = r\lambda$) a hideg tartalék MTTF-je
+
+$$
+\text{MTTF} = \frac{2 - p + r}{\lambda\,(1 + r)} .
+$$
+
+Rejtett hiba nélkül ($r = 0$) az $\text{MTTF} = (2 - p)/\lambda$, amely $p > 0{,}5$ esetén lesz kisebb a meleg tartalék $1{,}5/\lambda$ értékénél. A rejtett hiba ezt a határt lejjebb viszi: $r = 0{,}2$ mellett már $p > 0{,}4$ elég. A gyakorlatban ennél jóval kisebb indulási hibák is számítanak, mert a hideg tartalék előnye a melegével szemben gyorsan olvad: $p = 0{,}05$ és $r = 0{,}2$ mellett az MTTF $1{,}79/\lambda$ ([a kézikönyv 12. fejezete](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/12-markov.html)).
+
+**Notebook.** A többfázisú modell a gyorszáró szelepek PFD-jének fűrészfog-görbéjét adja: évenkénti tökéletes próbánál az időátlag $1{,}22\cdot10^{-3}$, az IEC 61508-6 képlete $1{,}23\cdot10^{-3}$. A nem tökéletes próba (90%-os lefedettség, tízévenkénti nagyjavítás) mellett a fűrészfog alapvonala évről évre emelkedik.
+
+**Megvitatandó kérdés.** Mikor érdemes Markov-modellt használni a képletek helyett? (Ha a képletek feltevései sérülnek: eltolt próbák, nem tökéletes próba, állapotfüggő javítás, korlátozott javítási erőforrások.)
 
 ## Ellenőrző szempontok
 

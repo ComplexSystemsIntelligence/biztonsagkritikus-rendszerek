@@ -11,6 +11,10 @@ A projektfeladat végére képes leszel
 
 **Háttér:** a kézikönyv egésze, különösen a [14.](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/14-architekturak.html), [15.](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/15-szoftver.html), [16.](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/16-ember.html), [17.](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/17-biztonsagi-erveles.html) és [18. fejezet](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/18-uj-kihivasok.html).
 
+## A probléma
+
+A projektfeladat egy teljes biztonsági életciklus végigjárása egyetlen rendszeren, a rendszer határainak kijelölésétől a biztonsági érvelésig. A választható rendszerek közös vonása, hogy mindegyikben van egy jól körülhatárolható veszély (az ember és a gép közös tere, a túladagolás, a vonat és a közúti forgalom találkozása, a túlnyomás), egy vagy több biztonsági funkció, és olyan szempont (szoftver, ember, kiberbiztonság, gépi tanulás), amelyet a meghibásodásokra épülő módszerek önmagukban nem fednek le. A mintamegoldás az első rendszert, egy automatizált raktári szállítójárművet dolgoz fel.
+
 ## Választható rendszerek
 
 - automatizált raktári szállítójármű (AMR) emberekkel közös térben;
@@ -32,7 +36,7 @@ A projekt hét lépésből áll ([-@fig-projekt]. ábra). A lépések egymásra 
 | 3. kockázat és integritás | kockázatértékelés; LOPA, HARA vagy PL~r~ alapján a biztonsági funkciók integritási követelménye | 3., 4., 11. fejezet |
 | 4. architektúra | hibaviselkedési stratégia, redundancia, diagnosztika, közös okok elleni intézkedések | 14. fejezet |
 | 5. kvantitatív igazolás | hibafa vagy blokkdiagram, szükség esetén Markov-modell; PFD vagy PFH, érzékenység | 8–13. fejezet |
-| 6. szoftver, ember, kiberbiztonság, MI | a releváns szempontok elemzése és intézkedései | 15., 16., 18. fejezet |
+| 6. szoftver, ember, kiberbiztonság, MI | a releváns szempontok elemzése és intézkedései | 15–18. fejezet |
 | 7. biztonsági érvelés | GSN-váz a fő állításokkal, bizonyítékokkal és feltevésekkel; az üzemeltetési mutatók | 17. fejezet |
 
 : A projektfeladat lépései és elvárt eredményei {#tbl-projekt}
@@ -54,6 +58,20 @@ A projekt hét lépésből áll ([-@fig-projekt]. ábra). A lépések egymásra 
 ::: {.prompt title="7. lépés: biztonsági érvelés"}
 *„Az alábbi GSN-vázat készítettem a biztonsági érvelésemhez: […]. Keress benne rejtett feltevéseket, a bizonyíték és az állítás közötti réseket, és olyan állításokat, amelyek nem ellenőrizhetők! Mindegyikre javasolj pontosabb megfogalmazást.”*
 :::
+
+## Mintamegoldás: automatizált raktári szállítójármű (vázlat)
+
+A vázlat azt mutatja, milyen mélységű és szerkezetű eredményt várunk az egyes lépésekben. A számok *szemléltetők*: a saját projektedben mindegyiket forrásból vagy számításból kell igazolnod.
+
+1. **Rendszer és határok.** Egy autonóm mobil robot (AMR) rakodólapokat szállít egy raktárban, ahol gyalogos dolgozók és targoncák is közlekednek. Funkciók: navigáció, akadályfelismerés, sebességszabályozás, vészmegállás. Üzemállapotok: szállítás, dokkolás, töltés, kézi mozgatás. Feltevés: a raktár padlója sík, a gyalogosok képzettek, a látogatók a kijelölt útvonalon járnak.
+2. **Veszélyazonosítás.** Előzetes veszélyelemzéssel (PHA) és STPA-val. Fő veszélyek: H1: a jármű a gyalogoshoz közel a biztonságos határnál nagyobb sebességgel halad; H2: a jármű elüti a gyalogost a szűk kereszteződésben; H3: a rakomány leesik. Egy jellegzetes UCA: a jármű nem lassít, amikor egy gyalogos a rakomány mögül lép ki (takarás a lézerszkenner látóterében).
+3. **Kockázat és integritás.** A gépekre vonatkozó szabályok szerint a személyfelismerő és a sebességkorlátozó funkcióra a kockázati gráf szemléltető besorolással (súlyos sérülés, gyakori jelenlét, bizonyos feltételek mellett lehetséges elkerülés) a PL~r~ = d szintet adja.
+4. **Architektúra.** Kétcsatornás biztonsági lézerszkenner és biztonsági vezérlő (3. kategória), a sebesség független mérése a kerekeken, hibabiztos fékek (energiamentesítésre fékeznek). A közös okok ellen: két csatorna külön tápellátással, a szkenner zónakonfigurációjának naplózott, jelszóval védett módosítása.
+5. **Kvantitatív igazolás.** A biztonsági funkció PFH-ja a csatornánkénti MTTF~D~, a diagnosztikai lefedettség és a közös ok elleni intézkedések pontszáma alapján számolható; a PL d határa $10^{-6}\,\text{h}^{-1}$. Az érzékenységvizsgálat mutassa meg, hogy a PFH-t a közös okú hiba vagy a diagnosztika gyengesége uralja-e.
+6. **Szoftver, ember, kiberbiztonság, MI.** A navigációs szoftver nem része a biztonsági funkciónak (a biztonsági burok független tőle); a gyalogosok viselkedése a forgatókönyvekben szerepel; a flottairányítás vezeték nélküli kapcsolata nem adhat ki a biztonsági funkciót gyengítő parancsot (zónák és csatornák). Ha a jármű kamerás, gépi tanulásos személyfelismerést is használ, az csak a termelékenységet javíthatja a tanúsított biztonsági burkon belül.
+7. **Biztonsági érvelés.** A legfelső állítás: a jármű a raktár meghatározott működési tartományában elfogadhatóan biztonságos. Ágak: meghibásodások (PL d igazolás), funkcionális elégtelenségek (takarás, visszaverődő felületek, kiváltó feltételek), támadások (vezeték nélküli kapcsolat), üzem közbeni feltevések. Mutatók: a szkenner tisztításának és próbájának teljesítése, a vészmegállások és a közeli események száma, a zónakonfiguráció módosításai.
+
+**Megvitatandó kérdés.** Melyik lépésnél volt a legnagyobb a bizonytalanság, és hogyan jelenik meg ez a biztonsági érvelés feltevései között?
 
 ## Ellenőrző szempontok
 

@@ -10,6 +10,14 @@ A gyakorlat végére képes leszel
 
 **Háttér:** [a kézikönyv 9. fejezete](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/09-rbd.html).
 
+## A probléma
+
+Két rendszert vizsgálunk blokkdiagrammal. Az első egy ötelemes hídkapcsolás ([-@fig-gy-hid]. ábra), amelyet nem lehet soros és párhuzamos részekre bontani, ezért a hagyományos képletek nem működnek rá. A második a ReaktorVéd biztonsági funkciója ([-@fig-gy-reaktorved-rbd]. ábra): két távadó, egy biztonsági PLC és két sorba kötött gyorszáró szelep. A kérdés mindkét esetben az, mennyire megbízható a rendszer, és melyik elem javítása éri meg a legjobban.
+
+![Ötelemes hídkapcsolás. Az E elem két úton is szerepel, ezért a rendszer nem írható fel soros–párhuzamos kifejezéssel.](../abrak/gen/hid-halozat.svg){#fig-gy-hid width=70%}
+
+![A ReaktorVéd biztonsági funkciójának blokkdiagramja: 1oo2 érzékelés, 1oo1 logika és 1oo2 beavatkozás.](../abrak/gen/reaktorved-rbd.svg){#fig-gy-reaktorved-rbd width=100%}
+
 ## Alkalmazás: blokkdiagram
 
 ```{=html}
@@ -32,6 +40,26 @@ A gyakorlat végére képes leszel
 ::: {.prompt title="Mintaprompt"}
 *„Egy 2oo3 szavazású érzékelőrendszer megbízhatóságát számoltam binomiális képlettel: […]. Ellenőrizd a levezetést, és magyarázd el, miért lehet a 2oo3 hosszú távon rosszabb, mint egyetlen érzékelő! Ne a végeredményt add meg, hanem a gondolatmenet hibáit jelöld.”*
 :::
+
+## Mintamegoldás
+
+**1. k-ból-n struktúrák.** Azonos, $\lambda$ rátájú elemekkel $\text{MTTF}_{1\text{oo}1} = 1/\lambda$, $\text{MTTF}_{1\text{oo}2} = 1{,}5/\lambda$ és $\text{MTTF}_{2\text{oo}3} = 5/(6\lambda) \approx 0{,}83/\lambda$. A 2oo3 MTTF-je tehát *kisebb* egyetlen elemnél, mert hosszú távon három elemből kettő hamarabb hibásodik meg, mint egyetlen elem. A 2oo3 előnye a rövid időtartamokban (például két proof teszt között) mutatkozik meg: amíg egy elem megbízhatósága 0,5 fölött van, a 2oo3 jobb az egycsatornásnál, és közben a téves működésekkel szemben is tűrőképes.
+
+**2. Hídkapcsolás.** $t_0 = 1053{,}6$ óránál minden elem megbízhatósága 0,9. Az E elem állapota szerint feltételezve:
+
+$$
+R = p_E\,\bigl[1-(1-p_A)(1-p_B)\bigr]\bigl[1-(1-p_C)(1-p_D)\bigr] + (1-p_E)\bigl[1-(1-p_A p_C)(1-p_B p_D)\bigr] = 0{,}9\cdot0{,}9801 + 0{,}1\cdot0{,}9639 = 0{,}97848 .
+$$
+
+A Birnbaum-fontosság $I^B_i = R(p_i = 1) - R(p_i = 0)$: a négy külső elemé egyaránt 0,106, az E elemé csak 0,016. A külső elemek a legfontosabbak, mert mindegyik két útnak is része; az E csak akkor számít, ha a két ág egy-egy eleme egyszerre hibás.
+
+**3. Kétszer szereplő elem.** Ha az E elem két kifejezésrészben is szerepel, a képlet úgy kezeli, mintha két független elem volna, és a megbízhatóságát kétszer számolja be. Az eredmény ezért túl optimista. A helyes kezelés a feltételezés (ahogy a fenti képlet teszi) vagy a minimális utak és vágatok használata.
+
+**4. ReaktorVéd.** A naiv, közös ok nélküli számítás szerint ($T_1 = 1$ év) a távadók 1oo2 hozzájárulása $(4\cdot10^{-7}\cdot4380)^2 \approx 3{,}1\cdot10^{-6}$, a logikáé $5\cdot10^{-5}$, a szelepeké $(2{,}5\cdot10^{-6}\cdot4380)^2 \approx 1{,}2\cdot10^{-4}$; összesen $1{,}7\cdot10^{-4}$. A szelepek javítása éri meg a legjobban. Vigyázat: a blokkdiagram nem kezeli a közös okú meghibásodást, ezért a valódi PFD ennél csaknem egy nagyságrenddel nagyobb ([a kézikönyv 13. fejezete](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/13-sil.html)).
+
+**Notebook.** A Monte Carlo-szimuláció a hídkapcsolás analitikus eredményét a mintavételi hibán belül visszaadja; a közös okú hibák beépítése után a redundáns ágak előnye látványosan csökken.
+
+**Megvitatandó kérdés.** Miért ad a blokkdiagram optimista eredményt egy biztonsági funkcióra? (Mert feltételezi az elemek függetlenségét, és nem kezeli az időátlagolást a próbák között.)
 
 ## Ellenőrző szempontok
 

@@ -10,7 +10,9 @@ A gyakorlat végére képes leszel
 
 **Háttér:** [a kézikönyv 5. fejezete](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/05-veszelyazonositas.html) (a ReaktorVéd folyamatábrája és a hűtőkör HAZOP-részlete).
 
-## A csomópont
+## A probléma: a 2. csomópont
+
+![A HAZOP-gyakorlat csomópontja: a B reaktáns adagolása a tárolótól a reaktorig. A szaggatott keret a csomópont határa; a zöld elemek a biztonsági funkcióhoz tartoznak.](../abrak/gen/hazop-csomopont-b.svg){#fig-gy-hazop-csomopont width=100%}
 
 **2. csomópont: a B reaktáns adagolása** a tárolótartálytól a P-101 szivattyún és a két sorba kötött gyorszáró szelepen (XV-101, XV-102) át a reaktorig, a FIC-102 áramlásszabályozóval. **Tervezési szándék:** a B reaktáns 0,8–1,0 m³/h áramlással, 20–30 °C-on, a reakcióhőmérséklet (70 ± 3 °C) elérése után, legfeljebb a recept szerinti összmennyiségig kerüljön a reaktorba.
 
@@ -40,6 +42,32 @@ Ellenőrizd a jegyzőkönyvedet: szerepel-e benne a következő négy, gyakran k
 (1) **KORÁN:** az adagolás a reakcióhőmérséklet elérése előtt indul, a B nem reagál, felhalmozódik, majd egyszerre reagál el (a kézikönyv hűtőkörös HAZOP-jának harmadik sorához hasonló „rejtett” veszély). (2) **FORDÍTOTT áramlás:** a szivattyú leállásakor a reaktor tartalma visszaáramolhat a B tárolótartályba, ahol nem kívánt reakció indulhat; visszacsapó szelep vagy reteszelés kell. (3) **MÁS MINT összetétel:** rossz anyag vagy szennyezett B kerül a reaktorba (címkézés, mintavétel, betöltési eljárás). (4) **TÖBB mennyiség:** a teljes adagolt mennyiség meghaladja a receptet, mert a mennyiségmérés hibás vagy a szakaszt kétszer indítják; adagoltmennyiség-felügyelet és szakaszos reteszelés kell.
 :::
 :::
+
+## Mintamegoldás
+
+A jegyzőkönyv legfontosabb sorai, a vizsgált kombinációk mindegyikére egy-egy. A következmények a védelmek figyelmen kívül hagyásával értendők.
+
+| Vezérszó + paraméter | Okok | Következmények | Meglévő védelmek | Javaslat |
+|:--|:--|:--|:--|:--|
+| NINCS áramlás | P-101 leáll; XV-101/102 zárva ragad; üres tároló | a reakció nem fut végig, termékminőség | FT-102 jelzése | nincs biztonsági következmény; minőségi kérdés |
+| TÖBB áramlás | FIC-102 hiba; FV-102 nyitva ragad; kezelői alapjelhiba | a B felhalmozódik, a hőfejlődés meghaladja a hűtést: megfutó reakció | FAH-102; SIF | szűkítőperem az adagolóágban (inherens); LOPA |
+| KEVESEBB áramlás | részben elzárt szelep, szivattyúkopás | hosszabb szakasz, minőség | FT-102 | nincs biztonsági következmény |
+| FORDÍTOTT áramlás | P-101 leáll, a reaktor nyomása visszanyom | a reaktor tartalma a B tárolóba jut, ott nem kívánt reakció | nincs | visszacsapó szelep vagy reteszelés a szivattyú leállására |
+| TÖBB hőmérséklet | a B tároló napsütésnek vagy fűtésnek kitett | gyorsabb kezdeti reakció | nincs | hőmérsékletmérés a tárolón, adagolás tiltása 30 °C felett |
+| KEVESEBB hőmérséklet | hideg tároló télen | lassabb reakció, felhalmozódás | nincs | az adagolás csak a reaktor 67 °C fölötti hőmérsékletén |
+| MÁS MINT összetétel | rossz anyag, szennyezett B | ismeretlen reakció, gázfejlődés | betöltési eljárás | mintavétel és azonosítás betöltés előtt |
+| KORÁN (adagolás) | kezelői hiba, receptlépés átugrása | a B hidegen felhalmozódik, majd egyszerre reagál el | nincs | reteszelés: az adagolás csak a reakcióhőmérséklet elérése után indulhat |
+| TÖBB mennyiség | hibás mennyiségmérés; a szakasz kétszeri indítása | túladagolás, megfutó reakció | nincs | adagoltmennyiség-számláló és szakaszonkénti reteszelés |
+
+: A 2. csomópont HAZOP-jegyzőkönyvének kulcssorai (mintamegoldás) {#tbl-gy-hazop-minta tbl-colwidths="[16,22,24,16,22]"}
+
+**Súlyos forgatókönyvek a LOPA-hoz.** A TÖBB áramlás, a KORÁN adagolás és a TÖBB mennyiség vezethet megfutó reakcióhoz; ezek kerülnek a [9. gyakorlat](09-lopa.qmd) elemzésébe. A FORDÍTOTT áramlás a tárolóban okozhat bajt; ez külön forgatókönyv a tároló csomópontjában.
+
+**A védelmek függetlensége.** A FIC-102 nem véd a saját meghibásodása ellen: ha a szabályozó a kezdő esemény oka, nem lehet egyben védelmi réteg is. Az FAH-102 riasztás ugyanarra az FT-102 távadóra épül, mint a szabályozó, ezért a távadó hibájából eredő forgatókönyvben nem független; a szelep beragadásából eredőben viszont az lehet. A biztonsági funkció (TT-101/102 → XV-101/102) független a BPCS-től, mert saját érzékelői, logikája és beavatkozói vannak; a [kézikönyv 11. fejezetének](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/11-esemenyfa.html) LOPA-ja ezért számíthatja be.
+
+**Inherens javaslatok.** A szűkítőperem fizikailag korlátozza a legnagyobb áramlást, így a TÖBB áramlás forgatókönyv súlyossága csökken; egy kisebb, szakaszonként feltöltött adagolótartály a TÖBB mennyiség forgatókönyvet szünteti meg, mert több B nem is juthat a reaktorba, mint amennyi a tartályban van.
+
+**Megvitatandó kérdés.** Melyik forgatókönyvet a legnehezebb észrevenni, és miért? (A KORÁN adagolást: rövid távon semmi sem történik, a veszély késleltetve jelentkezik.)
 
 ## Ellenőrző szempontok
 

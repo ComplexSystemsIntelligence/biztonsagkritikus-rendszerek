@@ -10,6 +10,12 @@ A gyakorlat végére képes leszel
 
 **Háttér:** [a kézikönyv 11. fejezete](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/11-esemenyfa.html); a forgatókönyvek a [3. gyakorlat](03-hazop.qmd) HAZOP-jegyzőkönyvéből származnak.
 
+## A probléma
+
+A ReaktorVéd egyik súlyos HAZOP-forgatókönyve a hűtővíz kiesése az exoterm fázisban ([-@fig-gy-esemenyfa]. ábra): ha a hűtés leáll, a reakció megfuthat, a reaktor felhasadhat, és a közelben tartózkodó kezelő halálosan megsérülhet. A vállalati kritérium szerint az ilyen kimenetel tolerálható gyakorisága $10^{-5}$/év. A kérdés: mely meglévő védelmek számíthatók be független védelmi rétegként, és mekkora kockázatcsökkentést kell a biztonsági funkciónak biztosítania? A gyakorlat második példája egy benzintartály túltöltése, amely a buncefieldi baleset ([1. gyakorlat](01-balesetelemzes.qmd)) mintájára épül.
+
+![A ReaktorVéd hűtésvesztési forgatókönyvének eseményfája. A LOPA ennek az eseményfának egyszerűsített, nagyságrendi változata.](../abrak/gen/esemenyfa-reaktorved.svg){#fig-gy-esemenyfa width=100%}
+
 ## Alkalmazás: LOPA és eseményfa
 
 ```{=html}
@@ -29,6 +35,18 @@ A gyakorlat végére képes leszel
 ::: {.prompt title="Mintapromptok"}
 *„LOPA-t végzek az alábbi forgatókönyvre: […]. A független védelmi rétegként beszámított védelmek: […]. Vizsgáld meg mindegyiket a négy IPL-kritérium (hatásos, független, megbízható, auditálható) szerint, és kérdezz rá azokra az információkra, amelyek a döntéshez hiányoznak! A CCPS-irodalom tipikus értékeit csak tájékoztatásul említsd, és jelöld, ha bizonytalan vagy.”*
 :::
+
+## Mintamegoldás
+
+**1. ReaktorVéd.** A kezdő esemény gyakorisága 0,1/év, a feltétel (exoterm fázis) valószínűsége 0,5, így a veszélyes helyzet évi 0,05 gyakorisággal áll elő. Független védelmi rétegként csak a TAH-103 riasztás és a kezelői beavatkozás számítható be ($\text{PFD} = 0{,}1$), így a maradó gyakoriság $5\cdot10^{-3}$/év. A tolerálható $10^{-5}$/évhez a biztonsági funkciónak $\text{PFD} \le 2\cdot10^{-3}$-t, azaz $\text{RRF} \ge 500$-at kell elérnie: ez SIL 2. A TIC-103 szabályozás nem számítható be, mert a kezdő esemény egyik oka (nem független); az RD-101 hasadótárcsa sem, mert a kétfázisú kiáramlásra való méretezése nem igazolt (nem igazoltan hatásos és nem megbízható).
+
+**2. Ha a hasadótárcsa beszámítható.** Igazolt kétfázisú méretezéssel a tárcsa $\text{PFD} = 0{,}01$-gyel beszámítható; a maradó gyakoriság $5\cdot10^{-5}$/év, a szükséges kockázatcsökkentés RRF = 5, vagyis biztonsági funkcióra SIL-követelményként nem lenne szükség. Ez a döntés azonban új kérdéseket vet fel: hová jut a lefúvatott, mérgező reakcióelegy (felfogótartály, gázmosó), mi a következménye magának a lefúvatásnak, és ki igazolja a tárcsa állapotát üzem közben? A kockázat nem tűnik el, hanem egy másik forgatókönyvbe kerül át.
+
+**3. Feltételes módosítók.** A kezelő jelenléte (0,25) és a sérülés halálos kimenetele (0,9) együtt 0,225-ös szorzót ad; a szükséges RRF 500-ról mintegy 113-ra enyhül, ami még mindig SIL 2. Sok vállalat mégis tiltja a módosítók használatát, mert a bizonytalanságuk nagy, könnyen kétszer számolnak velük (a tolerálható gyakoriság megállapításánál és a LOPA-ban is), és a következményt nem csökkentik, csak a valószínűségét becsülik másként.
+
+**4. Benzintartály.** A kezdő esemény 0,1/év, a töltés az év 30%-ában folyik, így 0,03/év. Egyik meglévő réteg sem számítható be: a szintriasztás *nem független*, mert ugyanarra a szintmérőre épül, amelynek a hibája a kezdő esemény; a független szintkapcsoló *nem auditálható*, mert a próbája és a visszaállítása nem ellenőrzött (Buncefieldben pontosan ez történt); a felfogó gát *nem hatásos*, mert a gőzfelhő kialakulását nem akadályozza meg. A szükséges RRF így 3000, ami SIL 3; a gyújtási valószínűség (0,3) beszámításával 900, SIL 2. A tanulság: a papíron három rétegből a valóságban egy sem működik, ha a kritériumokat komolyan vesszük.
+
+**Megvitatandó kérdés.** Mi történik a LOPA eredményével, ha az üzemeltető évek múlva a riasztás beállítását megváltoztatja? (Az IPL-kritériumok üzem közbeni teljesülését a biztonsági érvelésnek kell követnie; [a kézikönyv 17. fejezete](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/17-biztonsagi-erveles.html).)
 
 ## Ellenőrző szempontok
 

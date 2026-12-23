@@ -10,6 +10,12 @@ A gyakorlat végére képes leszel
 
 **Háttér:** [a kézikönyv 8. fejezete](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/08-megbizhatosag.html) és az [A függelék](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fuggelek/a-valoszinuseg.html).
 
+## A probléma
+
+Két kérdésre keresünk választ terepi adatokból. Az első: mekkora a ReaktorVéd hőmérséklet-távadóinak meghibásodási rátája, ha egy nagy állomány néhány éves üzemi tapasztalata áll rendelkezésre, és csak néhány meghibásodás történt? A második: milyen eloszlás írja le a KoboCella robotjának csapágyait, amelyek közül néhány már meghibásodott, a többi még működik? Mindkét esetben **cenzurált** adatokkal dolgozunk: nem minden elem élettartamát ismerjük, csak azt, hogy egy adott ideig működött ([-@fig-gy-cenzura]. ábra).
+
+![Cenzurált élettartam-adatok. A teli körök meghibásodások, az üres körök a megfigyelés végén még működő elemek; az utóbbiakról csak annyit tudunk, hogy az élettartamuk hosszabb a megfigyelt időnél.](../abrak/gen/cenzurazott-adatok.svg){#fig-gy-cenzura width=100%}
+
 ## Alkalmazás: élettartam-eloszlások
 
 ```{=html}
@@ -33,6 +39,18 @@ A notebook a kézikönyv két esetét számolja végig: a távadók terepi adata
 ::: {.prompt title="Mintaprompt"}
 *„Weibull-elemzést végeztem 12 csapágy adatán, amelyek közül három cenzúrázott. A ML-becslés β = 2,73, η = 10 170 h, a rangregresszió β = 3,19, η = 9460 h. Magyarázd el, miért térhet el a két módszer eredménye, és melyiket mikor érdemes előnyben részesíteni! Hivatkozz megbízható forrásra, ha tudsz, és jelöld, ha bizonytalan vagy.”*
 :::
+
+## Mintamegoldás
+
+**1. Weibull-alakparaméter.** A B10-élettartam (amikor az elemek 10%-a meghibásodott) $B_{10} = \eta\,(-\ln 0{,}9)^{1/\beta} = \eta \cdot 0{,}105^{1/\beta}$. $\beta = 0{,}5$ esetén $B_{10} \approx 0{,}011\,\eta$, a ráta csökkenő (korai meghibásodások); $\beta = 1$ esetén $B_{10} \approx 0{,}105\,\eta$, a ráta állandó; $\beta = 3{,}5$ esetén $B_{10} \approx 0{,}53\,\eta$, a ráta erősen növekvő (elhasználódás). Megelőző csere csak $\beta > 1$ esetén értelmes, mert csak akkor kockázatosabb egy régi elem egy újnál.
+
+**2. Az exponenciális eloszlás.** $R(\text{MTTF}) = e^{-\lambda/\lambda} = e^{-1} \approx 0{,}368$ minden $\lambda$-ra: az elemek mintegy 63%-a az MTTF előtt meghibásodik. Az MTTF tehát nem „garantált élettartam”, hanem egy átlag, amelyet a többség nem ér meg.
+
+**3. Kádgörbe és beégetés.** A kézikönyv frekvenciaváltós példájának paramétereivel ($\beta_1 = 0{,}5$, $\eta_1 = 6{,}25\cdot10^{7}$ óra, $\lambda_0 = 2\cdot10^{-6}\,\text{h}^{-1}$) a korai meghibásodások rátája 1000 óránál éri el a véletlen meghibásodásokét; tízezer óránál már csak harmadakkora. Egy 500 órás beégetés a korai mechanizmus miatt meghibásodó darabok 0,28%-át szűri ki a gyárban ([a kézikönyv 8. fejezete](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/08-megbizhatosag.html)). A beégetés ellen szól a költség, az átfutási idő, és hogy a jó darabok élettartamából is elhasznál egy keveset.
+
+**Notebook.** A távadók pontbecslése $\hat\lambda = 3{,}42\cdot10^{-7}\,\text{h}^{-1}$, a 70%-os felső konfidenciakorlát $5{,}44\cdot10^{-7}\,\text{h}^{-1}$, csaknem a pontbecslés másfélszerese. A SIL-igazolásban (IEC 61508 2H útja) a felső korláttal kell számolni, mert kevés meghibásodásból a pontbecslés nagyon bizonytalan. A csapágyakra $\hat\beta = 2{,}73$, $\hat\eta = 10\,170$ óra; a $\beta > 1$ elhasználódást jelez, tehát a megelőző csere indokolt. A B10-élettartam ezekkel a paraméterekkel $10\,170 \cdot 0{,}105^{1/2{,}73} \approx 4460$ óra. A bootstrap-intervallum ($\beta$: 1,83–4,87) azt mutatja, hogy az alakparaméter bizonytalan, de a 90%-os intervallum egésze 1 fölött van: az elhasználódás megállapítása szilárd, a pontos csereidőköz kevésbé. A rangregresszió ($\beta = 3{,}19$, $\eta = 9460$ óra) eltérése a maximum likelihood becsléstől szintén a kis mintára figyelmeztet.
+
+**Megvitatandó kérdés.** Mit jelent a csereidőköz megválasztására, hogy a $\beta$ bizonytalan? (Érdemes több forgatókönyvvel számolni, és a csereidőközt a bizonytalanság óvatos oldalán megválasztani, a terepi adatok gyűjtését pedig folytatni.)
 
 ## Ellenőrző szempontok
 
