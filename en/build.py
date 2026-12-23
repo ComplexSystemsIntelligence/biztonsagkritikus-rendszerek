@@ -48,6 +48,7 @@ def url_en(s):
     s = re.sub(rf"https://colab\.research\.google\.com/github/ComplexSystemsIntelligence/{REPO}/blob/main/",
                f"https://colab.research.google.com/github/ComplexSystemsIntelligence/{REPO}/blob/gh-pages/en/", s)
     s = re.sub(re.escape(WEB) + r"(?!en/)(?!index\.html\?hu)", WEB + "en/", s)
+    s = re.sub(re.escape(WEB[:-1]) + r"(?=[\"'])", WEB + "en", s)
     s = re.sub(rf"(?<=[\"'/(\s{{]){REPO}(?:-kezikonyv)?(?=\.(?:pdf|epub)\b)", SLUG, s)
     s = re.sub(rf"{REPO}-gyakorlat(?=\.(?:pdf|epub)\b)", SLUG + "-practice", s)
     s = re.sub(rf"(output-file: ){REPO}(-kezikonyv)?\s*$", rf"\g<1>{SLUG}", s, flags=re.M)
@@ -62,14 +63,17 @@ def nevcsere(s, f):
     ved = []
     s = re.sub(rf"https://github\.com/ComplexSystemsIntelligence/{REPO}/(?:blob|tree|raw)/main/[^\s\"')>\]]*", lambda m: ved.append(m.group(0)) or f"\0{len(ved) - 1}\0", s)
     s = _nevcsere(s, f)
-    return re.sub("\0(\\d+)\0", lambda m: ved[int(m.group(1))], s)
+    s = re.sub("\0(\\d+)\0", lambda m: ved[int(m.group(1))], s)
+    if f.endswith("/_quarto.yml"):  # a „forrás” hivatkozás az angol szövegek mappájára mutasson
+        s = re.sub(r"(?m)^(\s*repo-subdir:).*$", rf"\g<1> en/text/{f.split('/')[0]}", s)
+    return s
 
 
 def _nevcsere(s, f):
     s = url_en(s)
     if f.endswith((".qmd", ".md", ".txt")) or f.startswith("landing/"):
         # folyó szövegben csak a hivatkozásokban, útvonalakban
-        minta = r"\]\([^)\n]*\)|url\([^)\n]*\)|(?:src|href|demo|app)=\"[^\"\n]*\"|https?://[^\s\"'<>)]+|`[^`\n]*[/.][^`\n]*`|`[\w-]+`|\breferences/[\w-]+\.md|^(?:%include|\{\{<).*$"
+        minta = r"\]\([^)\n]*\)|url\([^)\n]*\)|(?:src|href|demo|app)=\"[^\"\n]*\"|https?://[^\s\"'<>)]+|`[^`\n]*[/.][^`\n]*`|`[\w-]+`|\breferences/[\w-]+\.md|\b[\w-]+\.(?:xlsx|ipynb|docx|csv)\b|^(?:%include|\{\{<).*$"
         s = re.sub(minta, lambda m: utnev(m.group(0)), s, flags=re.M)
         for h in CFG.get("rename_words", []):  # nevek, amelyek a folyó szövegben is az angol alakjukban szerepeljenek
             s = re.sub(rf"(?<![\w-]){re.escape(h)}(?![\w-])", UT[h], s)
