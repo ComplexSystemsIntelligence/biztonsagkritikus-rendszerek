@@ -2,17 +2,35 @@
 \usepackage{peabra}
 \begin{document}
 \begin{tikzpicture}
-\begin{axis}[width=10cm, height=7cm, xmode=log, ymode=log, xmin=1, xmax=1000, ymin=1e-9, ymax=1e-2,
-  xlabel={áldozatok száma, $N$}, ylabel={$N$ vagy több áldozatot követelő\\balesetek gyakorisága, $F$ [1/év]},
-  ylabel style={align=center}, grid=major, grid style={peSzurkeH}, axis line style={peSotet},
-  tick label style={font=\footnotesize}, label style={font=\footnotesize}, legend style={font=\scriptsize, draw=none, fill=white, fill opacity=0.85, at={(0.98,0.98)}, anchor=north east}]
-  \addplot[name path=fels, pePiros, line width=1.4pt, domain=1:1000, samples=50] {1e-3/x^2};
-  \addlegendentry{kritérium: $F=10^{-3}/N^{2}$}
-  \addplot[peZold, line width=1.0pt, szaggatott, domain=1:1000, samples=50] {1e-5/x^2};
-  \addlegendentry{elhanyagolható: $F=10^{-5}/N^{2}$}
-  \addplot[peKek, line width=1.6pt, const plot] coordinates {(1,2e-5) (3,2e-5) (3,6e-6) (10,6e-6) (10,1.2e-6) (40,1.2e-6) (40,2e-7) (120,2e-7) (120,1e-8) (300,1e-8)};
-  \addlegendentry{a vizsgált üzem F--N görbéje}
-  \node[font=\scriptsize, text=pePiros, rotate=-31, anchor=south] at (axis cs:5,4e-5) {nem tolerálható};
+\begin{axis}[name=ax, width=110mm, height=82mm, xmode=log, ymode=log, xmin=1, xmax=1000, ymin=1e-9, ymax=1e-2,
+  xlabel={áldozatok száma, $N$}, ylabel={gyakoriság, $F$ [1/év]},
+  grid=major, grid style={white, line width=0.4pt}, axis line style={peSotet}, axis on top,
+  tick label style={font=\scriptsize}, label style={font=\footnotesize}]
+  % tartományok (log-log skálán a kritériumvonalak egyenesek)
+  \fill[pePirosH] (axis cs:1,1e-2) -- (axis cs:1000,1e-2) -- (axis cs:1000,1e-9) -- (axis cs:1,1e-3) -- cycle;
+  \fill[peSargaH] (axis cs:1,1e-3) -- (axis cs:1000,1e-9) -- (axis cs:100,1e-9) -- (axis cs:1,1e-5) -- cycle;
+  \fill[peZoldH] (axis cs:1,1e-5) -- (axis cs:100,1e-9) -- (axis cs:1,1e-9) -- cycle;
+  \addplot[pePiros, line width=1.3pt, domain=1:1000, samples=2] {1e-3/x^2};
+  \addplot[peZold!80!black, line width=1.0pt, szaggatott, domain=1:100, samples=2] {1e-5/x^2};
+  % az üzem görbéje
+  \addplot[peKek, line width=1.8pt, const plot] coordinates {(1,2e-5) (3,6e-6) (10,1.2e-6) (40,5e-8) (120,5e-9) (300,5e-9)};
+  % egy pont leolvasása
+  \draw[peSotet, line width=0.5pt, szaggatott] (axis cs:10,1e-9) -- (axis cs:10,6e-6) -- (axis cs:1,6e-6);
+  \fill[peSotet] (axis cs:10,6e-6) circle (1.4pt);
+  % sértés
+  \fill[pePiros, opacity=0.45] (axis cs:28.87,6.25e-7) -- (axis cs:28.87,1.2e-6) -- (axis cs:40,1.2e-6) -- (axis cs:40,6.25e-7) -- cycle;
+  \draw[pePiros, line width=0.6pt] (axis cs:34,6.2e-7) -- (axis cs:34,1.6e-7) -- (axis cs:30,1.6e-7);
+  \node[font=\scriptsize, text=pePiros, anchor=east, align=right, fill=white, inner sep=2pt] at (axis cs:30,1.6e-7) {itt sérül a kritérium:\\ a 29--40 áldozatos\\ balesetek túl gyakoriak};
 \end{axis}
+% jelmagyarázat a tengely mellett
+\begin{scope}[shift={($(ax.north east)+(0.5,-0.2)$)}, every node/.style={font=\scriptsize, anchor=west, align=left}]
+  \fill[pePirosH, draw=peSzurke, line width=0.3pt] (0,-0.15) rectangle ++(0.3,0.3); \node at (0.4,0) {nem tolerálható};
+  \fill[peSargaH, draw=peSzurke, line width=0.3pt] (0,-0.75) rectangle ++(0.3,0.3); \node at (0.4,-0.6) {tolerálható, ha ALARP};
+  \fill[peZoldH, draw=peSzurke, line width=0.3pt] (0,-1.35) rectangle ++(0.3,0.3); \node at (0.4,-1.2) {elhanyagolható};
+  \draw[pePiros, line width=1.3pt] (0,-1.9) -- ++(0.3,0); \node at (0.4,-1.9) {kritériumvonal: $F=10^{-3}/N^{2}$};
+  \draw[peZold!80!black, line width=1pt, szaggatott] (0,-2.4) -- ++(0.3,0); \node at (0.4,-2.4) {elhanyagolhatóság: $F=10^{-5}/N^{2}$};
+  \draw[peKek, line width=1.8pt] (0,-2.9) -- ++(0.3,0); \node at (0.4,-2.9) {a vizsgált üzem F--N görbéje};
+  \fill[peSotet] (0.15,-3.5) circle (1.4pt); \node[text width=48mm] at (0.4,-3.75) {példa a leolvasásra: évente $6\cdot10^{-6}$\\ gyakorisággal történik 10 vagy\\ több áldozatot követelő baleset};
+\end{scope}
 \end{tikzpicture}
 \end{document}

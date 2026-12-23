@@ -1,0 +1,25 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  pl/.style={font=\scriptsize, text=peSzoveg, align=center, text width=37mm, anchor=south},
+  lab/.style={font=\scriptsize, text=peSzurke, above}]
+  \node[doboz=34mm, minimum height=15mm] (f) at (0,0) {\textbf{hibaok} (\emph{fault})\\[1pt]\footnotesize szunnyadhat, amíg\\ valami nem aktiválja};
+  \node[kiemeltdoboz=34mm, minimum height=15mm] (e) at (5.2,0) {\textbf{hiba} (\emph{error})\\[1pt]\footnotesize hibás belső állapot};
+  \node[pirosdoboz=34mm, minimum height=15mm] (m) at (10.4,0) {\textbf{meghibásodás} (\emph{failure})\\[1pt]\footnotesize a szolgáltatás eltér\\ a helyestől};
+  \draw[nyil] (f) -- node[lab] {aktiválás} (e);
+  \draw[nyil] (e) -- node[lab] {terjedés} (m);
+  % példa
+  \node[pl] at (0,0.95) {\emph{példa:} forrasztási repedés\\ a hőmérséklet-távadóban};
+  \node[pl] at (5.2,0.95) {rezgés hatására szakadozik a jel, a mért érték 20 °C-kal kevesebb};
+  \node[pl] at (10.4,0.95) {a távadó nem jelzi a túlhőmérsékletet};
+  % hibatűrés ága
+  \node[zolddoboz=40mm, font=\scriptsize] (d) at (5.2,-3.4) {diagnosztika észleli\\ (például tartományfigyelés),\\ a rendszer biztonságos állapotba áll};
+  \draw[nyil, draw=peZold] (e.south) -- ++(0,-0.95) -- (d.north);
+  \node[font=\scriptsize, text=peZold, anchor=west] at (5.35,-2.4) {hibatűrés: a hiba nem jut ki};
+  % rekurzió
+  \node[doboz=34mm, minimum height=9mm, font=\scriptsize] (f2) at (0,-4.7) {\textbf{hibaok} a következő szinten:\\ a biztonsági funkció bemenete};
+  \draw[nyil, draw=peKek] (m.east) -- ++(0.6,0) |- (f2.east);
+  \node[font=\scriptsize, text=peKek, align=right, anchor=east] at (11.0,-5.15) {az alacsonyabb szint meghibásodása a magasabb szint hibaoka};
+\end{tikzpicture}
+\end{document}

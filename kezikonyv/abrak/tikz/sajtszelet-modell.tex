@@ -2,25 +2,31 @@
 \usepackage{peabra}
 \begin{document}
 \begin{tikzpicture}[x=1cm,y=1cm]
-  \def\szelet#1#2#3{% x, cím, lyukak (y-koordináták)
+  % szelet: x, cím, lyukak (y/sugár), lyukszín
+  \def\szelet#1#2#3{%
     \begin{scope}[shift={(#1,0)}]
       \fill[peSargaH, draw=peSarga, line width=0.7pt] (0,0) -- (0.9,0.55) -- (0.9,4.25) -- (0,3.7) -- cycle;
-      \foreach \y/\r in {#3} \fill[white, draw=peSarga!70!black, line width=0.4pt] (0.45,\y+0.27) ellipse (0.13 and \r);
-      \node[font=\scriptsize, text width=24mm, align=center, anchor=north] at (0.45,-0.12) {#2};
+      \foreach \y/\r/\c in {#3} \fill[white, draw=\c, line width=0.7pt] (0.45,\y+0.27) ellipse (0.13 and \r);
+      \node[font=\scriptsize, text width=22mm, align=center, anchor=north] at (0.45,-0.15) {#2};
     \end{scope}}
-  \szelet{0}{szervezeti döntések,\\biztonsági kultúra}{2.9/0.22, 1.2/0.17, 2.0/0.12}
-  \szelet{2.6}{tervezési\\megoldások}{2.0/0.25, 3.1/0.14}
-  \szelet{5.2}{alapfolyamat-\\irányítás}{2.0/0.22, 0.9/0.16}
-  \szelet{7.8}{riasztás, kezelői\\beavatkozás}{2.0/0.2, 3.0/0.15}
-  \szelet{10.4}{biztonsági\\műszerezett rendszer}{2.0/0.18, 1.1/0.13}
+  \szelet{0}{szervezeti döntések,\\biztonsági kultúra}{3.1/0.2/peSarga!70!black, 2.0/0.22/peSarga!70!black, 0.9/0.15/peSarga!70!black}
+  \szelet{2.5}{tervezési\\megoldások}{2.0/0.24/peSarga!70!black, 0.8/0.14/peSarga!70!black}
+  \szelet{5.0}{alapfolyamat-\\irányítás}{2.0/0.2/peSarga!70!black, 3.0/0.16/peSarga!70!black}
+  \szelet{7.5}{riasztás, kezelői\\beavatkozás}{2.0/0.22/pePiros, 0.9/0.14/peSarga!70!black}
+  \szelet{10.0}{biztonsági\\műszeres rendszer}{2.0/0.19/peSarga!70!black, 3.2/0.13/peSarga!70!black}
   % veszély és baleset
-  \node[pirosdoboz=20mm, font=\scriptsize\bfseries] (v) at (-1.7,2.27) {veszély\\(energia,\\anyag)};
-  \node[pirosdoboz=18mm, font=\scriptsize\bfseries, fill=pePiros, text=white] (b) at (13.4,2.27) {baleset,\\kár};
-  \draw[-{Stealth[length=3mm]}, draw=pePiros, line width=1.6pt] (v.east) -- (b.west);
-  % feliratok
-  \node[font=\scriptsize, text=peSzurke, align=left, anchor=west] at (-0.2,5.0) {\textbf{latens feltételek:} évekig rejtve maradó, szervezeti és tervezési eredetű gyengeségek};
-  \node[font=\scriptsize, text=peSzurke, align=left, anchor=west] at (6.6,-1.55) {\textbf{aktív hibák:} a baleset közvetlen előzményei};
-  \draw[peSzurke, line width=0.4pt, -{Stealth[length=1.6mm]}] (1.2,4.85) -- (0.5,3.25);
-  \draw[peSzurke, line width=0.4pt, -{Stealth[length=1.6mm]}] (8.4,-1.35) -- (8.25,0.2);
+  \node[pirosdoboz=19mm, minimum height=21mm, font=\scriptsize\bfseries] (v) at (-1.9,2.8) {veszély\\(energia,\\anyag)};
+  \node[pirosdoboz=17mm, minimum height=10mm, font=\scriptsize\bfseries, fill=pePiros, text=white] (b) at (13.1,2.27) {baleset,\\kár};
+  \draw[-{Stealth[length=3mm]}, draw=pePiros, line width=1.6pt] (v.east |- 0,2.27) -- (b.west);
+  % a megállított pálya
+  \draw[draw=peSzurke, line width=1.2pt, szaggatott] (v.east |- 0,3.37) -- (2.95,3.37);
+  \node[font=\small\bfseries, text=peZold] at (2.98,3.37) {$\times$};
+  % csoportfeliratok
+  \draw[decorate, decoration={brace, amplitude=4pt}, peSzurke, line width=0.6pt] (0,4.75) -- (5.9,4.75);
+  \node[font=\scriptsize, text=peSzoveg, align=center, anchor=south] at (2.95,4.9) {\textbf{latens feltételek:} évekig rejtve maradó\\ szervezeti és tervezési gyengeségek};
+  \draw[decorate, decoration={brace, amplitude=4pt}, peSzurke, line width=0.6pt] (7.5,4.75) -- (8.4,4.75);
+  \node[font=\scriptsize, text=pePiros, align=center, anchor=south] at (7.95,4.9) {\textbf{aktív hiba:}\\ a frontvonalban};
+  \draw[decorate, decoration={brace, amplitude=4pt}, peSzurke, line width=0.6pt] (10.0,4.75) -- (10.9,4.75);
+  \node[font=\scriptsize, text=peSzoveg, align=center, anchor=south] at (10.45,4.9) {rejtett\\ meghibásodás};
 \end{tikzpicture}
 \end{document}

@@ -9,7 +9,8 @@
   \node[ag] (a) at (-6.2,-1.6) {Tulajdonságok};
   \node[ag] (f) at (0,-1.6) {Fenyegetések};
   \node[ag] (e) at (6.2,-1.6) {Eszközök};
-  \foreach \x in {a,f,e} \draw[nyilv] (g.south) -- (\x.north);
+  \draw[peSzurke, line width=0.6pt] (g.south) -- ++(0,-0.3) coordinate (gk);
+  \foreach \x in {a,f,e} \draw[nyilv] (gk) -| (\x.north);
   \node[lv] at (-8.4,-2.15) {\textbf{rendelkezésre állás} -- kész a működésre\\
     \textbf{megbízhatóság} -- folyamatos helyes működés\\
     \textbf{biztonság} -- nincs katasztrofális következmény\\

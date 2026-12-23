@@ -13,7 +13,7 @@
   \draw[nyil] (0,0) -- (5.3,0) node[anchor=north east, font=\scriptsize] at (5.3,-0.1) {következmény súlyossága (log)};
   \draw[nyil] (0,0) -- (0,5.3) node[anchor=south east, rotate=90, font=\scriptsize] at (-0.1,5.3) {gyakoriság (log)};
   \node[font=\scriptsize\bfseries, text=pePiros] at (3.6,3.8) {nem tolerálható};
-  \node[font=\scriptsize\bfseries, text=peSarga!70!black, rotate=-22] at (2.5,1.55) {ALARP-tartomány};
+  \node[font=\scriptsize\bfseries, text=peSarga!70!black, rotate=-22] at (2.5,1.55) {tolerálható, ha ALARP};
   \node[font=\scriptsize\bfseries, text=peZold, rotate=-16] at (1.2,0.7) {elfogadható};
   \node[font=\tiny, text=peSzurke, align=left, anchor=west] at (0.1,4.75) {iso-kockázati görbe: $F\cdot C^{\alpha}=\text{áll.}$};
   \end{scope}
@@ -33,6 +33,9 @@
     \node[font=\tiny, anchor=east] at (-0.05,\j+0.5) {\t};
   \draw[pePiros, line width=1pt, opacity=0.8] (0,4.2) .. controls (1.5,2.3) and (2.6,1.5) .. (5,1.0);
   \draw[peZold!70!black, line width=1pt, opacity=0.8] (0,2.6) .. controls (1,1.4) and (2,0.9) .. (5,0.35);
+  \foreach \x/\c/\t in {-1.0/peZoldH/elfogadható, 1.15/peSargaH/{tolerálható, ha ALARP}, 4.35/pePirosH/{nem tolerálható}} {
+    \fill[\c, draw=peSzurke, line width=0.3pt] (\x-0.3,-1.15) rectangle ++(0.28,0.28);
+    \node[font=\scriptsize, anchor=west] at (\x+0.02,-1.01) {\t};}
   \end{scope}
 \end{tikzpicture}
 \end{document}

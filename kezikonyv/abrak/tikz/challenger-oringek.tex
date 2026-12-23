@@ -1,0 +1,66 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+% Adatok: a Challenger előtti 23 repülés indítási hőmérséklete (°F) és a hőterhelést
+% (eróziót, átfúvást vagy túlhevülést) szenvedett O-gyűrűk száma a hat közül.
+% Forrás: Presidential Commission (1986), Vol. 1, 129--131. és 146. o.; Dalal et al. (1989).
+% A kétszer előforduló pontokat függőlegesen kissé eltoltuk (dy), hogy mind látsszon.
+\begin{document}
+\begin{tikzpicture}
+\pgfplotsset{oring/.style={width=82mm, height=58mm, xmin=-3, xmax=29, ymin=-0.35, ymax=3.1,
+   xlabel={indítási hőmérséklet (°C)}, ylabel={hőterhelt O-gyűrűk száma},
+   ytick={0,1,2,3}, xtick={0,5,10,15,20,25}, tick label style={font=\scriptsize},
+   label style={font=\footnotesize}, axis line style={peSzurke}, tick style={peSzurke},
+   title style={font=\footnotesize\bfseries, text=peSotet, align=center},
+   every axis plot/.append style={only marks, mark=*, mark size=2.3pt}}}
+\begin{axis}[oring, name=bal, title={a) amit az indítás előtti este\\ a táblázatok mutattak: csak az incidensek}]
+  \fill[pePirosH] (axis cs:-0.6,-0.35) rectangle (axis cs:2.2,3.1);
+  \addplot[pePiros, mark options={fill=pePiros, draw=white}] table[x expr=(\thisrow{F}-32)*5/9, y expr=\thisrow{n}+\thisrow{dy}] {
+F n dy
+53 2 0
+57 1 0
+58 1 0
+63 1 0
+70 1 0
+70 1 0.14
+75 2 0
+};
+  \node[font=\scriptsize, text=pePiros, align=center, anchor=south] at (axis cs:0.8,2.25) {a Challenger\\indítása};
+\end{axis}
+\begin{axis}[oring, at={(bal.east)}, anchor=west, xshift=16mm, ylabel={},
+   title={b) ugyanez minden repüléssel:\\ a nulla incidensűek is}]
+  \fill[pePirosH] (axis cs:-0.6,-0.35) rectangle (axis cs:2.2,3.1);
+  \draw[peSzurke, szaggatott, line width=0.6pt] (axis cs:11.67,-0.35) -- (axis cs:11.67,3.1);
+  \node[font=\scriptsize, text=peSzurke, align=left, anchor=north west] at (axis cs:11.9,3.0) {a korábbi leghidegebb\\indítás (12 °C)};
+  \addplot[peKek, mark options={fill=peKek, draw=white}] table[x expr=(\thisrow{F}-32)*5/9, y expr=\thisrow{n}+\thisrow{dy}] {
+F n dy
+66 0 0
+67 0 0
+67 0 0.14
+67 0 0.28
+68 0 0
+69 0 0
+70 0 0
+70 0 0.14
+72 0 0
+73 0 0
+75 0 0
+76 0 0
+76 0 0.14
+78 0 0
+79 0 0
+81 0 0
+};
+  \addplot[pePiros, mark options={fill=pePiros, draw=white}] table[x expr=(\thisrow{F}-32)*5/9, y expr=\thisrow{n}+\thisrow{dy}] {
+F n dy
+53 2 0
+57 1 0
+58 1 0
+63 1 0
+70 1 0
+70 1 0.14
+75 2 0
+};
+  \node[font=\scriptsize, text=pePiros, align=center, anchor=south] at (axis cs:0.8,2.25) {a Challenger\\indítása};
+\end{axis}
+\end{tikzpicture}
+\end{document}

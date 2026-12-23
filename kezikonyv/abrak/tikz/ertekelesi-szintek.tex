@@ -1,0 +1,17 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  lepcso/.style={rounded corners=2pt, align=center, inner sep=4pt, font=\scriptsize, minimum height=13mm},
+  oldal/.style={font=\scriptsize, align=left, anchor=west, text width=52mm}]
+  \node[lepcso, fill=peHalvany, draw=peKek, text width=120mm] (k1) at (0,0) {\textbf{kvalitatív szűrés} \quad szóbeli kategóriák (ritka, súlyos), veszélylisták, kockázati mátrix\\ \emph{minden azonosított forgatókönyv}};
+  \node[lepcso, fill=peKiemelH, draw=peKiemel, text width=86mm] (k2) at (0,-1.8) {\textbf{félkvantitatív értékelés} \quad nagyságrendi kategóriák, kalibrált mátrix, LOPA\\ \emph{a sárga és piros cellák forgatókönyvei}};
+  \node[lepcso, fill=peSotet, draw=peSotet, text=white, text width=52mm] (k3) at (0,-3.6) {\textbf{kvantitatív kockázatelemzés (QRA)}\\ hibafa, eseményfa, hatásmodellek\\ \emph{a nagy vagy bizonytalan kockázatok}};
+  \draw[nyil] (k1.south) -- (k2.north);
+  \draw[nyil] (k2.south) -- (k3.north);
+  \draw[nyilv] (7.0,0.6) -- (7.0,-4.2);
+  \node[font=\scriptsize, text=peSzurke, rotate=-90, anchor=south] at (7.15,-1.8) {nő a ráfordítás és a pontosság};
+  \draw[nyilv] (-7.0,0.6) -- (-7.0,-4.2);
+  \node[font=\scriptsize, text=peSzurke, rotate=90, anchor=south] at (-7.15,-1.8) {csökken a vizsgált forgatókönyvek száma};
+\end{tikzpicture}
+\end{document}

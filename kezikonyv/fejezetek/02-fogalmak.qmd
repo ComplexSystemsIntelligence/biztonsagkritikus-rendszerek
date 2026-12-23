@@ -2,21 +2,32 @@
 
 ![](../abrak/gen/terkep-02.svg){width=100%}
 
-A biztonságtechnikában a pontos szóhasználat nem formalitás. Ha a tervező „veszélyről” beszél, a menedzser „kockázatról”, a szabvány pedig „veszélyes eseményről”, és mindhárman mást értenek rajta, akkor a kockázatértékelés eredménye értelmezhetetlen lesz. Ebben a fejezetben a könyv fogalmi alapjait rakjuk le a nemzetközi szabványok (ISO/IEC Guide 51, IEC 61508-4, IEC 60050-192) és az üzembiztonság-kutatás alapművének számító taxonómia [@avizienis2004] szerint. Először a veszélytől a kárig vezető utat írjuk le, majd a kockázat és a biztonság fogalmát, végül a meghibásodások osztályozását, amelyre a III. rész kvantitatív módszerei épülnek.
+::: {.nyito title="Fukushima Daiichi: a leállás sikerült, a hűtés nem (2011)"}
+2011\. március 11-én délután a japán Tóhoku partjainál 9-es erősségű földrengés történt. A Fukushima Daiichi atomerőmű három működő reaktora pontosan úgy reagált, ahogyan tervezték: a szabályozórudak beestek, a láncreakció leállt. Az erőmű elveszítette a külső villamos hálózatot, de a tartalék dízelgenerátorok elindultak, és ellátták a hűtőrendszereket [@iaea2011].
+
+A rengés után mintegy háromnegyed órával megérkezett a cunami. A hullámok magassága az erőmű területén meghaladta a 14 métert, miközben a tervezés során legfeljebb 5,7 méteres cunamival számoltak [@iaea2011; @iaea2015]. A víz elárasztotta a turbinaépületek alagsorát, ahol a dízelgenerátorok, a kapcsolóberendezések és az akkumulátorok többsége állt. A tizenhárom tartalék generátorból egy maradt üzemképes, az is az 5–6. blokkot látta el. Az 1–3. blokk elveszítette a villamos energiát, a műszereit és a hűtését. A leállított reaktorokban azonban a hasadási termékek bomlása továbbra is hőt termelt, és ezt a maradványhőt nem volt ami elvigye. Napokon belül mindhárom reaktorzóna nagyrészt megolvadt, és hidrogénrobbanások rongálták meg a reaktorépületeket [@iaea2015].
+
+A biztonsági funkció, a reaktor leállítása, hibátlanul működött. A veszély mégis megmaradt, mert a leállítás csak a láncreakciót szüntette meg, a maradványhőt nem. A sokszoros redundancia (tizenhárom generátor) sem segített, mert egyetlen közös ok, a víz, mindegyiket elérte. A cunamiveszélyt ismerték, a kockázatát viszont alábecsülték.
+:::
+
+A Fukushima-baleset azért áll ennek a fejezetnek az elején, mert szinte minden fogalmat megmutat, amelyről szó lesz: a **veszélyt** (a maradványhő), a **veszélyes eseményt** (a hűtés elvesztése), a **kárt**, a **kockázatot** (a cunami gyakorisága és következménye), a **biztonsági funkciót** (a leállítás és a hűtés), a **megbízhatóság** és a **biztonság** különbségét, és a **közös okú meghibásodást**. Ha ezeket a fogalmakat pontosan használod, egy ilyen történetet szét tudsz szedni elemeire, és meg tudod mondani, hol lehetett volna beavatkozni.
+
+A biztonságtechnikában a pontos szóhasználat nem formalitás. Ha a tervező „veszélyről” beszél, a menedzser „kockázatról”, a szabvány pedig „veszélyes eseményről”, és mindhárman mást értenek rajta, akkor a kockázatértékelés eredménye értelmezhetetlen lesz. Ebben a fejezetben a könyv fogalmi alapjait rakjuk le a nemzetközi szabványok (ISO/IEC Guide 51, IEC 61508-4, IEC 60050-192) [@isoguide51; @iec61508; @iec60050] és az üzembiztonság-kutatás alapművének számító taxonómia [@avizienis2004] szerint. Először a veszélytől a kárig vezető utat írjuk le, aztán a kockázat és a biztonság fogalmát, a megbízhatóságot és a rendelkezésre állást, végül a meghibásodások osztályozását, amelyre a III. rész kvantitatív módszerei épülnek.
 
 ::: {.cel}
 A fejezet végére képes leszel
 
 - pontosan definiálni és megkülönböztetni a veszély, a veszélyes helyzet, a veszélyes esemény, a kár és a kockázat fogalmát;
+- a kockázatot kockázati térképen és kockázati mátrixon ábrázolni, és megmutatni rajta az elfogadható, a tolerálható és a nem tolerálható tartományt;
 - elmagyarázni, mit jelent a biztonság, a funkcionális biztonság és a biztonsági funkció;
-- leírni az üzembiztonság (dependability) tulajdonságait, fenyegetéseit és eszközeit;
+- az idő felosztásával értelmezni az MTTF, az MTTR és az MTBF fogalmát, és megkülönböztetni a megbízhatóságot a rendelkezésre állástól;
 - a hibaok–hiba–meghibásodás láncot több rendszerszinten alkalmazni;
-- osztályozni a meghibásodásokat (véletlenszerű és szisztematikus, biztonságos és veszélyes, észlelt és rejtett, közös okú).
+- osztályozni a meghibásodásokat (véletlenszerű és szisztematikus, biztonságos és veszélyes, észlelt és rejtett, közös okú), és megmondani, melyik osztály hogyan jelenik meg a későbbi modellekben.
 :::
 
 ## A veszélytől a kárig {#sec-veszely-kar}
 
-A biztonsági szabványok fogalomrendszerének közös alapja az ISO/IEC Guide 51:2014 [@isoguide51], amely a szabványírók számára rögzíti a biztonsággal kapcsolatos alapfogalmakat. A definíciók láncot alkotnak ([-@fig-veszely-kar]. ábra).
+A biztonsági szabványok fogalomrendszerének közös alapja az ISO/IEC Guide 51:2014 [@isoguide51], amely a szabványírók számára rögzíti a biztonsággal kapcsolatos alapfogalmakat. A definíciók egy láncot alkotnak, amely a kár forrásától a kárig vezet ([-@fig-veszely-kar]. ábra).
 
 ::: {.fogalom title="Kár, veszély, veszélyes helyzet, veszélyes esemény"}
 - **Kár** (*harm*): sérülés vagy az emberi egészség károsodása, illetve vagyontárgyak vagy a környezet károsodása.
@@ -25,13 +36,15 @@ A biztonsági szabványok fogalomrendszerének közös alapja az ISO/IEC Guide 5
 - **Veszélyes esemény** (*hazardous event*): olyan esemény, amely kárt okozhat.
 :::
 
-![A veszélytől a kárig vezető út és a három beavatkozási pont: a veszély elkerülése, a veszélyes esemény megelőzése és a következmények csökkentése.](../abrak/gen/veszely-kar-lanc.svg){#fig-veszely-kar width=100%}
+![A veszélytől a kárig vezető út és a három beavatkozási pont. A zöld sávok azt mutatják, hol lehet megszakítani a láncot: a veszély elkerülésével, a veszélyes esemény megelőzésével és a következmények csökkentésével. A felső kapcsok jelzik, hogy a kockázat a lánc két végét köti össze: a bekövetkezés gyakoriságát és a kár súlyosságát.](../abrak/gen/veszely-kar-lanc.svg){#fig-veszely-kar width=100%}
 
-A veszély a rendszer tulajdonsága: a reaktorban tárolt reakcióhő, a jármű mozgási energiája, a robotkar tömege és sebessége. A veszély önmagában nem okoz kárt; ehhez az kell, hogy valaki vagy valami ki legyen téve neki (veszélyes helyzet), és bekövetkezzen egy esemény, amely a veszélyt kárrá alakítja. A műszaki rendszerekben tipikus veszélyhelyzet az, amikor egy anyag vagy berendezés a környezeténél magasabb energiaszinten van, és a működés eltér a tervezett állapottól.
+A veszély a rendszer tulajdonsága: a reaktorban tárolt reakcióhő, a jármű mozgási energiája, a robotkar tömege és sebessége, egy leállított atomreaktor maradványhője. A veszély önmagában nem okoz kárt. Ehhez az kell, hogy valaki vagy valami ki legyen téve neki (veszélyes helyzet), és bekövetkezzen egy esemény, amely a veszélyt kárrá alakítja. Az [-@sec-energia-gat]. szakaszban megismert energia–gát modell nyelvén: a veszély az energiaforrás, a veszélyes helyzet az, hogy a védendő érték az energia útjában van, a veszélyes esemény pedig az, hogy az energia átjut a gátakon.
 
-A lánc három pontján lehet beavatkozni. A leghatékonyabb a **veszély elkerülése vagy csökkentése**: kevesebb veszélyes anyag, kisebb nyomás, kisebb sebesség. Ha a veszély nem szüntethető meg, a **veszélyes esemény megelőzése** következik, például egy védelmi funkcióval, amely leállítja a folyamatot, mielőtt a veszély kárrá alakulna. Végül a **következmények csökkentése**: kármentő, védőburkolat, légzsák, vészhelyzeti terv. Ez a sorrend a kockázatcsökkentés hierarchiájának alapja, amelyre a [-@sec-kockazatertekeles]. fejezetben visszatérünk.
+Fukushimában a veszély a reaktorzóna maradványhője volt, a veszélyes helyzet az, hogy ezt a hőt csak villamos energiával működő szivattyúk tudták elvinni, a veszélyes esemény a hűtés elvesztése, a kár pedig a zóna megolvadása, a radioaktív kibocsátás és a környező lakosság kitelepítése.
 
-A veszélyeket a hatásuk és eredetük szerint is csoportosíthatjuk ([-@tbl-veszelykategoriak]. táblázat). A könyv elsősorban a műszaki rendszerek belső veszélyeivel foglalkozik, de a természeti és a szándékos (biztonsági, *security*) veszélyek a kockázatértékelésnél külső hatásként jelennek meg.
+A lánc három pontján lehet beavatkozni. A leghatékonyabb a **veszély elkerülése vagy csökkentése**: kevesebb veszélyes anyag, kisebb nyomás, kisebb sebesség. Ha a veszély nem szüntethető meg, a **veszélyes esemény megelőzése** következik, például egy védelmi funkcióval, amely leállítja a folyamatot, mielőtt a veszély kárrá alakulna. Végül a **következmények csökkentése**: kármentő, védőburkolat, légzsák, vészhelyzeti terv. Ez a sorrend a kockázatcsökkentés hierarchiájának alapja, amelyre a [-@sec-kockazatertekeles]. fejezetben visszatérünk, és amely Haddon ellenstratégiáinak sorrendjével is egybevág.
+
+A veszélyeket eredetük szerint is csoportosíthatod ([-@tbl-veszelykategoriak]. táblázat). A könyv elsősorban a műszaki rendszerek belső veszélyeivel foglalkozik, de a természeti és a szándékos (biztonsági, *security*) veszélyek a kockázatértékelésnél külső hatásként jelennek meg. Fukushima megmutatta, mennyire fontosak: a belső veszélyt egy külső, természeti esemény tette kárrá.
 
 | Eredet | Példa veszélyre | Tipikus veszélyes esemény | Lehetséges kár |
 |:--|:--|:--|:--|
@@ -46,8 +59,13 @@ A veszélyeket a hatásuk és eredetük szerint is csoportosíthatjuk ([-@tbl-ve
 
 ## Kockázat {#sec-kockazat-fogalom}
 
+A kockázat a könyv egyik leggyakrabban használt szava, ezért érdemes nagyon pontosan meghatározni. A kiindulópont mindig egy **nemkívánatos esemény**, a fenti fogalmak szerint egy veszélyes esemény és az általa okozott kár. Két kérdést teszel fel róla: milyen gyakran következik be, és mekkora kárt okoz, ha bekövetkezik?
+
 ::: {.fogalom title="Kockázat"}
-**Kockázat** (*risk*): a kár bekövetkezése valószínűségének és a kár súlyosságának együttese [@isoguide51].
+**Kockázat** (*risk*): a kár bekövetkezése valószínűségének és a kár súlyosságának együttese [@isoguide51]. Egy adott nemkívánatos eseményre vonatkoztatva két összetevője:
+
+- a **gyakoriság** $F$ (vagy egy adott időszakra vonatkozó valószínűség): hányszor következik be az esemény egy év alatt;
+- a **súlyosság** $C$ (*consequence*): mekkora kárt okoz, ha bekövetkezik (sérültek, halálesetek száma, környezeti vagy anyagi kár).
 :::
 
 A definíció szándékosan nem mondja meg, hogyan kell a két összetevőt „összekombinálni”. A legegyszerűbb, a mérnöki gyakorlatban gyakran használt forma a szorzat, a várható kár:
@@ -62,6 +80,8 @@ $$
 R = \sum_{i=1}^{n} F_i \, C_i .
 $$ {#eq-kockazat-osszeg}
 
+Fontos, hogy a gyakoriság mindig egy időtartamhoz tartozik. Az „évi $10^{-2}$” és az „élettartam alatt $10^{-2}$” teljesen más kockázatot jelent. Egy ötvenéves üzemidejű erőműben az évi $10^{-2}$ gyakoriságú esemény az élettartam alatt nagyjából 40% valószínűséggel bekövetkezik.
+
 ::: {.pelda title="Várható kár két forgatókönyvből"}
 Egy tárolótelepen két veszélyes forgatókönyvet azonosítottak. A kisebb tömítetlenség becsült gyakorisága $F_1 = 0{,}1/\text{év}$, kára $C_1 = 2$ millió Ft; a tartály katasztrofális meghibásodásáé $F_2 = 10^{-4}/\text{év}$, kára $C_2 = 5$ milliárd Ft. A várható éves kár
 
@@ -69,13 +89,31 @@ $$
 R = 0{,}1 \cdot 2 \cdot 10^6 + 10^{-4} \cdot 5 \cdot 10^9 = 2 \cdot 10^5 + 5 \cdot 10^5 = 7 \cdot 10^5~\text{Ft/év}.
 $$
 
-A két forgatókönyv várható kára azonos nagyságrendű, mégsem egyenértékűek: a második ritka, de katasztrofális esemény, amely a vállalat létét is veszélyeztetheti, és emberéleteket követelhet. Az ilyen esetekben a várható érték önmagában nem elég a döntéshez. A [-@sec-kockazatertekeles]. fejezet ezért a kockázat elfogadhatóságát a gyakoriság és a súlyosság kétdimenziós terében vizsgálja.
+A két forgatókönyv várható kára azonos nagyságrendű, mégsem egyenértékűek: a második ritka, de katasztrofális esemény, amely a vállalat létét is veszélyeztetheti, és emberéleteket követelhet. Az ilyen esetekben a várható érték önmagában nem elég a döntéshez. Ezért ábrázoljuk a kockázatot a gyakoriság és a súlyosság kétdimenziós terében, ahogy a következő szakasz mutatja.
 :::
 
-A kockázat fogalmát árnyalja, hogy kit érint. Az **egyéni kockázat** (*individual risk*) annak a valószínűsége, hogy egy meghatározott személy egy év alatt meghal (vagy megsérül) a vizsgált tevékenység miatt. A **társadalmi kockázat** (*societal risk*) azt fejezi ki, milyen gyakorisággal következnek be adott számú áldozatot követelő balesetek. A kettő különbözik: egy ritkán lakott környezetben álló üzem egyéni kockázata nagy lehet a kerítés mellett, a társadalmi kockázata mégis kicsi, és fordítva. Mindkettő mérőszámaival a [-@sec-kockazatertekeles]. fejezet foglalkozik.
+### A kockázat ábrázolása: kockázati térkép és kockázati mátrix {#sec-kockazat-abrazolas}
+
+Ha a vízszintes tengelyre a súlyosságot, a függőlegesre a gyakoriságot teszed (mindkettőt logaritmikus skálán, mert sok nagyságrendet fognak át), minden nemkívánatos esemény egy pont lesz ezen a síkon. Ez a **kockázati térkép** ([-@fig-iso-matrix]. ábra, a rész). Az azonos kockázatú pontok görbéken, az úgynevezett **izokockázati görbéken** helyezkednek el. Az [-@eq-kockazat]. egyenlet szerinti szorzatnál ezek log-log skálán egyenesek; ha a társadalom a nagy következményű eseményeket a várható értéküknél súlyosabban ítéli meg (ezt hívják kockázatkerülésnek), a görbék meredekebbek.
+
+Két izokockázati görbe három tartományra osztja a síkot:
+
+- a **nem tolerálható** tartomány (piros): az itt lévő kockázatot csökkenteni kell, bármibe kerüljön, vagy le kell mondani a tevékenységről;
+- a **tolerálható** tartomány (sárga): az itt lévő kockázat vállalható, de csak akkor, ha további csökkentése aránytalanul nagy áldozatba kerülne; ezt hívják ALARP-elvnek (*as low as reasonably practicable*), amelyet a [-@sec-alarp]. szakasz tárgyal részletesen;
+- az **elfogadható** (általánosan elfogadott) tartomány (zöld): az itt lévő kockázat olyan kicsi, hogy nem igényel további csökkentést, csak figyelemmel kísérést.
+
+![A kockázat ábrázolása. (a) A kockázati térkép: két izokockázati görbe határolja az elfogadható, a tolerálható (ALARP) és a nem tolerálható tartományt. (b) A kockázati mátrix: a folytonos térképet kategóriákra bontjuk, és minden cella a tartományának színét kapja. A mátrix olvasásakor mindig gondolj arra, hogy a cellák csak közelítik a görbéket.](../abrak/gen/iso-kockazat-matrix.svg){#fig-iso-matrix width=100%}
+
+A gyakorlatban a gyakoriság és a súlyosság ritkán ismert pontosan. Ezért a térképet kategóriákra bontják: a gyakoriságot például öt szintre (valószínűtlen, távoli, alkalmi, valószínű, gyakori), a súlyosságot szintén ötre (elhanyagolható, csekély, jelentős, súlyos, katasztrofális). Így jön létre a **kockázati mátrix** ([-@fig-iso-matrix]. ábra, b rész). Minden nemkívánatos esemény egy cellába kerül, és a cella színe megmutatja, melyik tartományba esik a kockázata. A mátrix gyors és jól kommunikálható, ezért szinte minden iparágban használják. Ugyanakkor a cellák csak közelítik a görbéket, és két egészen különböző kockázatú esemény is kerülhet ugyanabba a cellába. A mátrix szerkesztésének szabályait, kalibrálását és korlátait a [-@sec-kockazati-matrix]. szakasz tárgyalja.
+
+Fukushima esetében a tervezők a cunamit egy olyan cellába sorolták, amely a nagyobb hullámokat gyakorlatilag kizárta: a régió nagyobb, történelmi cunamijaira utaló adatokat az 5,7 méteres tervezési alap felülvizsgálatakor nem vették megfelelően figyelembe [@iaea2015]. A valóságos esemény egy másik cellába tartozott: ritka, de katasztrofális.
+
+### Egyéni és társadalmi kockázat {#sec-egyeni-tarsadalmi}
+
+A kockázat fogalmát árnyalja, hogy kit érint. Az **egyéni kockázat** (*individual risk*) annak a valószínűsége, hogy egy meghatározott személy egy év alatt meghal (vagy megsérül) a vizsgált tevékenység miatt. A **társadalmi kockázat** (*societal risk*) azt fejezi ki, milyen gyakorisággal következnek be adott számú áldozatot követelő balesetek. A kettő különbözik: egy ritkán lakott környezetben álló üzem egyéni kockázata nagy lehet a kerítés mellett, a társadalmi kockázata mégis kicsi, és fordítva. Egy sűrűn lakott város mellett álló üzem egyéni kockázata kicsi lehet, mert senki sem tölt sok időt a kerítés mellett, a társadalmi kockázata viszont nagy, mert egy baleset sok embert érinthet. Mindkettő mérőszámaival és elfogadhatósági kritériumaival a [-@sec-kockazatertekeles]. fejezet foglalkozik.
 
 ::: {.hiba title="Veszély vagy kockázat?"}
-A két szó a köznyelvben összemosódik, de a biztonságtechnikában nem cserélhető fel. A **veszély** a kár forrása, a **kockázat** a kár valószínűségének és súlyosságának együttese. „Ennek a gépnek nagy a veszélye” helyett pontosabb így: „a gép mozgó részei veszélyt jelentenek; a kezelő becsípődésének kockázata nem elfogadható”. Egy nagy veszély (például egy atomreaktor maghője) kis kockázattal is társulhat, ha a védelmi rendszerek miatt a kár bekövetkezése rendkívül valószínűtlen.
+A két szó a köznyelvben összemosódik, de a biztonságtechnikában nem cserélhető fel. A **veszély** a kár forrása, a **kockázat** a kár valószínűségének és súlyosságának együttese. „Ennek a gépnek nagy a veszélye” helyett pontosabb így: „a gép mozgó részei veszélyt jelentenek; a kezelő becsípődésének kockázata nem elfogadható”. Egy nagy veszély (például egy atomreaktor maghője) kis kockázattal is társulhat, ha a védelmi rendszerek miatt a kár bekövetkezése rendkívül valószínűtlen. Fukushima éppen azt mutatta meg, mi történik, ha ez a feltevés egy közös ok miatt összeomlik.
 :::
 
 ## Biztonság és funkcionális biztonság {#sec-biztonsag-fogalom}
@@ -85,7 +123,7 @@ A két szó a köznyelvben összemosódik, de a biztonságtechnikában nem cser�
 - **Tolerálható kockázat** (*tolerable risk*): az a kockázatszint, amelyet adott körülmények között, a társadalom aktuális értékrendje alapján elfogadnak.
 :::
 
-A definíció két fontos dolgot mond ki. Először, a biztonság nem a kockázat teljes hiánya: kockázatmentes rendszer nem létezik, ezért a biztonság mindig egy elfogadott maradó kockázathoz viszonyítva értelmezhető. Másodszor, a „tolerálható” szint nem a mérnök egyéni döntése, hanem társadalmi, jogi és szervezeti megállapodás eredménye. Az, hogy mi számít elfogadhatónak, iparáganként, országonként és koronként változik.
+A definíció két fontos dolgot mond ki. Először, a biztonság nem a kockázat teljes hiánya. Kockázatmentes rendszer nem létezik, ezért a biztonság mindig egy elfogadott maradó kockázathoz viszonyítva értelmezhető. Ha valaki azt mondja, hogy egy rendszer „biztonságos”, mindig érdemes megkérdezni: milyen kockázati szinthez képest, és ki fogadta el ezt a szintet? Másodszor, a „tolerálható” szint nem a mérnök egyéni döntése, hanem társadalmi, jogi és szervezeti megállapodás eredménye. Az, hogy mi számít elfogadhatónak, iparáganként, országonként és koronként változik.
 
 A tervezés során a kockázat három szintjét érdemes megkülönböztetni:
 
@@ -93,47 +131,49 @@ A tervezés során a kockázat három szintjét érdemes megkülönböztetni:
 - a **tolerálható kockázat** a cél;
 - a **maradó kockázat** (*residual risk*) az, amely a kockázatcsökkentő intézkedések után megmarad; sikeres kockázatkezelés esetén ez nem nagyobb a tolerálható kockázatnál.
 
-A nem azonosított kockázat külön figyelmet érdemel: az a kockázat, amelyet egyik elemzés sem tárt fel. Ezt nem lehet közvetlenül csökkenteni, csak a veszélyazonosítás alaposságával és a módszerek sokféleségével szűkíteni.
+A kockázati térképen ez egy út: az eredeti kockázat pontja a piros tartományban van, a kockázatcsökkentő intézkedések lefelé (kisebb gyakoriság) vagy balra (kisebb súlyosság) tolják, amíg a sárga vagy a zöld tartományba nem ér. A nem azonosított kockázat külön figyelmet érdemel: az a kockázat, amelyet egyik elemzés sem tárt fel, így a térképen sem szerepel. Ezt nem lehet közvetlenül csökkenteni, csak a veszélyazonosítás alaposságával és a módszerek sokféleségével szűkíteni.
 
 ### Funkcionális biztonság {#sec-funkcionalis-biztonsag}
 
-A modern műszaki rendszerekben a kockázatcsökkentés jelentős részét villamos, elektronikus és programozható elektronikus (E/E/PE) rendszerek végzik: a reaktor hőmérséklet-védelme, a jármű blokkolásgátlója, a robot sebességfelügyelete. Az IEC 61508 [@iec61508] ezért vezette be a funkcionális biztonság fogalmát.
+A modern műszaki rendszerekben a kockázatcsökkentés jelentős részét villamos, elektronikus és programozható elektronikus (E/E/PE, *electrical/electronic/programmable electronic*) rendszerek végzik: a reaktor hőmérséklet-védelme, a jármű blokkolásgátlója, a robot sebességfelügyelete, egy atomerőmű leállító rendszere. Az IEC 61508 [@iec61508] ezért vezette be a funkcionális biztonság fogalmát.
 
 ::: {.fogalom title="Funkcionális biztonság, biztonsági funkció, biztonsági rendszer"}
 - **Funkcionális biztonság** (*functional safety*): a teljes biztonság azon része, amely az irányított berendezéssel és annak irányítórendszerével kapcsolatos, és amely az E/E/PE biztonsági rendszerek és más kockázatcsökkentő intézkedések helyes működésétől függ.
-- **Irányított berendezés** (*equipment under control, EUC*): az a gép, berendezés vagy üzem, amelynek veszélyeit a biztonsági funkciók kezelik.
+- **Irányított berendezés** (EUC, *equipment under control*): az a gép, berendezés vagy üzem, amelynek veszélyeit a biztonsági funkciók kezelik.
 - **Biztonsági funkció** (*safety function*): az a funkció, amelyet egy biztonsági rendszer valósít meg, hogy egy meghatározott veszélyes eseményre vonatkozóan az irányított berendezés biztonságos állapotát elérje vagy fenntartsa.
 - **Biztonsági rendszer** (*safety-related system*): az a rendszer, amely a szükséges biztonsági funkciókat megvalósítja, és ehhez elegendő biztonsági integritással rendelkezik.
 :::
 
 A funkcionális biztonság tehát nem a teljes biztonságot jelenti. A tartály falvastagsága, a robbanásbiztos kialakítás vagy a védőkorlát a biztonság része, de nem a funkcionális biztonságé, mert nem egy irányítórendszer helyes működésén múlik. Ugyanakkor a funkcionális biztonság szemlélete (meghatározott funkció, meghatározott integritás, igazolt teljesítés) a mechanikai és az emberi védelmi rétegekre is jól alkalmazható.
 
-A **biztonsági integritás** (*safety integrity*) annak valószínűsége, hogy a biztonsági rendszer a megkövetelt biztonsági funkciókat meghatározott körülmények között, meghatározott időtartam alatt kielégítően végrehajtja. Ennek diszkrét lépcsői a biztonsági integritási szintek (SIL), amelyekkel a [-@sec-eletciklus]. és a [-@sec-sil]. fejezet foglalkozik.
+A biztonsági funkció meghatározásában a „biztonságos állapot” kulcsszó. Egy vegyipari reaktornál a biztonságos állapot általában a leállított, lehűtött állapot. Fukushima megmutatta, hogy a leállított reaktor még nem biztonságos állapot, ha a maradványhőt el kell vinni: a biztonságos állapot fenntartásához is szükség volt egy működő funkcióra. Az ilyen rendszereket, amelyeknek a biztonságos állapota is aktív működést igényel, különösen gondosan kell tervezni.
+
+A **biztonsági integritás** (*safety integrity*) annak valószínűsége, hogy a biztonsági rendszer a megkövetelt biztonsági funkciókat meghatározott körülmények között, meghatározott időtartam alatt kielégítően végrehajtja. Ennek diszkrét lépcsői a biztonsági integritási szintek (SIL, *safety integrity level*), amelyekkel a [-@sec-eletciklus]. és a [-@sec-sil]. fejezet foglalkozik.
 
 ### Az alapfolyamat-irányítás és a védelmi rendszer {#sec-bpcs-sis}
 
-A folyamatiparban az irányított berendezést két, egymástól független rendszer felügyeli ([-@fig-bpcs-sis]. ábra). Az **alapfolyamat-irányító rendszer** (*basic process control system*, BPCS) a normál üzemet valósítja meg: szabályozza a hőmérsékletet, a nyomást és a szintet. A **biztonsági műszerezett rendszer** (*safety instrumented system*, SIS) csak akkor lép működésbe, ha a folyamat a biztonságos tartományból kilép, és ilyenkor biztonságos állapotba viszi azt (például leállítja az adagolást).
+A folyamatiparban az irányított berendezést két, egymástól független rendszer felügyeli ([-@fig-bpcs-sis]. ábra). Az **alapfolyamat-irányító rendszer** (BPCS, *basic process control system*) a normál üzemet valósítja meg: szabályozza a hőmérsékletet, a nyomást és a szintet. A **biztonsági műszeres rendszer** (SIS, *safety instrumented system*) csak akkor lép működésbe, ha a folyamat a biztonságos tartományból kilép, és ilyenkor biztonságos állapotba viszi (például leállítja az adagolást).
 
-![Az alapfolyamat-irányítás és a független biztonsági rendszer. A két rendszer viselkedése és jellemző hibái alapvetően különböznek.](../abrak/gen/bpcs-sis.svg){#fig-bpcs-sis width=88%}
+![Az alapfolyamat-irányítás és a független biztonsági rendszer. A bal oldali hurok folyamatosan dolgozik, a jobb oldali csak igény esetén lép működésbe; mindkettőnek saját érzékelője, logikája és beavatkozó szerve van, és a két rendszer viselkedése és jellemző hibái alapvetően különböznek.](../abrak/gen/bpcs-sis.svg){#fig-bpcs-sis width=88%}
 
-A két rendszer hibáinak jellege eltérő ([-@tbl-bpcs-sis-hibak]. táblázat). Az alapirányítás folyamatosan aktív, ezért hibái hamar kiderülnek: a kezelő látja, ha a szabályozott jellemző eltér az alapjeltől, és beavatkozik. A védelmi rendszer passzív: hónapokig vagy évekig nem kap igényt, és ha közben egy eleme meghibásodik, az rejtve maradhat egészen a következő igényig. Ezért kell a védelmi rendszert rendszeresen, a valós működést utánzó **bizonyító erejű vizsgálattal** (*proof test*) ellenőrizni, amely feltárja a rejtett hibákat, és a rendszert a lehető legjobban az „újszerű” állapotába hozza vissza.
+A két rendszer hibáinak jellege eltérő ([-@tbl-bpcs-sis-hibak]. táblázat). Az alapirányítás folyamatosan aktív, ezért a hibái hamar kiderülnek: a kezelő látja, ha a szabályozott jellemző eltér az alapjeltől, és beavatkozik. A védelmi rendszer passzív: hónapokig vagy évekig nem kap igényt, és ha közben egy eleme meghibásodik, az rejtve maradhat egészen a következő igényig. Ezért kell a védelmi rendszert rendszeresen, a valós működést utánzó **ismétlődő funkcionális vizsgálattal** (*proof test*) ellenőrizni, amely feltárja a rejtett hibákat, és a rendszert a lehető legjobban az „újszerű” állapotába hozza vissza.
 
 | Alapfolyamat-irányítás (BPCS) | Védelmi rendszer (SIS) |
 |:--|:--|
 | A beavatkozó szerv véghelyzetbe szorul vagy beragad | Igénykor nem működik (veszélyes meghibásodás) |
 | A szabályozó kimenete túl nagy vagy túl kicsi | Késve működik (veszélyes meghibásodás) |
 | A távadó jele vagy a beavatkozó mozgása akadozik | Igény nélkül működik, téves leállítás (biztonságos meghibásodás) |
-| A hiba üzem közben kiderül | A veszélyes hiba rejtve maradhat a következő igényig vagy proof tesztig |
+| A hiba üzem közben kiderül | A veszélyes hiba rejtve maradhat a következő igényig vagy vizsgálatig |
 
 : Az alapirányítás és a védelmi rendszer jellemző meghibásodási módjai {#tbl-bpcs-sis-hibak}
 
-A két rendszer függetlenségét a szabványok kezdettől fogva megkövetelik. Az 1990-es évek közepéig a fizikai szétválasztás volt az egyetlen elfogadott megoldás. Ma, amikor mindkét funkciót programozható eszközök valósítják meg, a szabványok (IEC 61511) a funkcionális függetlenséget követelik: külön érzékelőket, külön logikai egységet és külön beavatkozó szerveket (vagy ezek igazoltan független részeit). Az adatkommunikáció közös hálózaton is történhet, ha nem befolyásolhatja a védelmi funkció működését. A függetlenség hiánya, ahogyan Buncefield példáján láttuk, a rétegzett védelem egyik leggyakoribb gyengesége.
+A két rendszer függetlenségét a szabványok kezdettől fogva megkövetelik. Az 1990-es évek közepéig a fizikai szétválasztás volt az egyetlen elfogadott megoldás. Ma, amikor mindkét funkciót programozható eszközök valósítják meg, a szabványok (IEC 61511) a funkcionális függetlenséget követelik: külön érzékelőket, külön logikai egységet és külön beavatkozó szerveket, vagy ezek igazoltan független részeit. Az adatkommunikáció közös hálózaton is történhet, ha nem befolyásolhatja a védelmi funkció működését. A függetlenség hiánya, ahogyan Buncefield példáján láttad, a rétegzett védelem egyik leggyakoribb gyengesége. Fukushimában a függetlenség térbeli hiánya volt a döntő: a független tartalék generátorok ugyanabban a mélyen fekvő épületrészben álltak.
 
 ## Az üzembiztonság fogalomrendszere {#sec-uzembiztonsag}
 
-A biztonság csak az egyik tulajdonsága annak, amit az angol szakirodalom *dependability* néven foglal össze, és amelyet ebben a könyvben **üzembiztonságnak** nevezünk: a rendszer azon képessége, hogy olyan szolgáltatást nyújtson, amelyben jogosan meg lehet bízni. Avižienis, Laprie, Randell és Landwehr 2004-es tanulmánya ennek egységes taxonómiáját adta meg [@avizienis2004], amelyet a [-@fig-uzembiztonsag]. ábra foglal össze.
+A biztonság csak az egyik tulajdonsága annak, amit az angol szakirodalom *dependability* néven foglal össze, és amelyet ebben a könyvben **üzembiztonságnak** nevezünk: a rendszer azon képessége, hogy olyan szolgáltatást nyújtson, amelyben jogosan meg lehet bízni. Avižienis, Laprie, Randell és Landwehr 2004-es tanulmánya ennek egységes taxonómiáját adta meg [@avizienis2004]. Ezt a [-@fig-uzembiztonsag]. ábra foglalja össze három ágban: a tulajdonságok azt mondják meg, mit várunk a rendszertől, a fenyegetések azt, mi akadályozza ezt, az eszközök pedig azt, mit tehetünk ellene.
 
-![Az üzembiztonság fogalomrendszere: tulajdonságok, fenyegetések és eszközök Avižienis és munkatársai nyomán.](../abrak/gen/uzembiztonsag-fa.svg){#fig-uzembiztonsag width=100%}
+![Az üzembiztonság fogalomrendszere Avižienis és munkatársai nyomán. A tulajdonságok (balra) a rendszertől elvárt jellemzők, a fenyegetések (középen) a hibaok–hiba–meghibásodás lánc elemei, az eszközök (jobbra) a hibák elleni védekezés négy módja.](../abrak/gen/uzembiztonsag-fa.svg){#fig-uzembiztonsag width=100%}
 
 ::: {.fogalom title="Az üzembiztonság tulajdonságai"}
 - **Rendelkezésre állás** (*availability*): a rendszer adott időpontban kész a helyes működésre.
@@ -145,15 +185,31 @@ A biztonság csak az egyik tulajdonsága annak, amit az angol szakirodalom *depe
 
 A magyar szakirodalomban a *reliability* fordítására a megbízhatóság és a hibamentesség szó egyaránt használatos. Ebben a könyvben a **megbízhatóság** szót a szűkebb, matematikailag pontos értelemben használjuk: annak valószínűsége, hogy a rendszer egy adott időtartamon át hibamentesen működik. Ezt az $R(t)$ megbízhatósági függvény írja le ([-@sec-megbizhatosag]. fejezet).
 
-A megbízhatóság és a rendelkezésre állás különbségét érdemes kiemelni. A megbízhatóság a $[0,t]$ intervallum *egészére* vonatkozik: az első meghibásodásig eltelt időről szól. A rendelkezésre állás egy *adott pillanatra* vonatkozik: lehet, hogy a rendszer közben többször meghibásodott, de a vizsgált pillanatban (a javítás után) éppen működik. Javítható rendszereknél a rendelkezésre állás tartósan magas lehet akkor is, ha a megbízhatóság hosszú időre nézve közel nullára csökken. Ha a meghibásodások közötti átlagos idő (MTTF) $T_1$, az átlagos helyreállítási idő (MTTR) $T_2$, akkor hosszú távon a rendelkezésre állás
+### Hogyan oszlik meg az idő? MTTF, MTTR és MTBF {#sec-ido-felosztas}
+
+A megbízhatóság és a rendelkezésre állás különbségét a legkönnyebben úgy érted meg, ha megnézed, hogyan oszlik meg egy elem élete működésre és kiesésre ([-@fig-ido-felosztas]. ábra).
+
+![Az idő felosztása működésre és kiesésre. (a) Egy nem javítható elem az első meghibásodásig működik; ennek az időnek a várható értéke az MTTF. (b) Egy javítható elem élete működési ($U_i$) és kiesési ($D_i$) szakaszok váltakozása. A működési szakaszok átlaga az MTTF, a kiesésieké az MTTR, két egymást követő meghibásodás között átlagosan MTBF = MTTF + MTTR idő telik el.](../abrak/gen/ido-felosztas.svg){#fig-ido-felosztas width=100%}
+
+Egy **nem javítható** elem (egy izzó, egy szilárdtest-relé, egy űrszonda alkatrésze) az első meghibásodásig működik, utána kiesik. Ennek az élettartamnak a várható értéke az **átlagos meghibásodásig eltelt idő** (MTTF, *mean time to failure*). A megbízhatóság itt egyszerű: $R(t)$ annak a valószínűsége, hogy az élettartam nagyobb, mint $t$.
+
+Egy **javítható** elem (egy szivattyú, egy szabályozószelep, egy szerver) élete működési és kiesési szakaszok váltakozása. A működési szakaszok hossza $U_1, U_2, \ldots$, átlaguk ismét az MTTF. A kiesési szakaszok hossza $D_1, D_2, \ldots$ magában foglalja a hiba észlelését, a javítást és az újraindítást; átlaguk az **átlagos helyreállítási idő** (MTTR, *mean time to restoration*). Két egymást követő meghibásodás között egy kiesési és egy működési szakasz telik el, ezért a **meghibásodások közötti átlagos idő** (MTBF, *mean time between failures*) a kettő összege:
 
 $$
-A = \frac{T_1}{T_1 + T_2} = \frac{\text{MTTF}}{\text{MTTF}+\text{MTTR}}.
+\text{MTBF} = \text{MTTF} + \text{MTTR}.
+$$ {#eq-mtbf}
+
+A gyakorlatban az MTTR rendszerint sokkal kisebb az MTTF-nél, ezért a két mennyiséget sokszor felcserélik. A különbség mégis fontos, mert más kérdésre felelnek: az MTTF arra, hogy mennyi ideig működik a rendszer a következő hibáig, az MTBF arra, hogy milyen sűrűn hibásodik meg.
+
+A **megbízhatóság** a $[0,t]$ intervallum egészére vonatkozik: az első meghibásodásig eltelt időről szól. A **rendelkezésre állás** egy adott pillanatra vonatkozik: lehet, hogy a rendszer közben többször meghibásodott, de a vizsgált pillanatban, a javítás után, éppen működik. Javítható rendszereknél a rendelkezésre állás tartósan magas lehet akkor is, ha a megbízhatóság hosszú időre nézve közel nullára csökken. A [-@fig-ido-felosztas]. ábra b részéről leolvasható, hogy hosszú távon az idő $\text{MTTF}/(\text{MTTF}+\text{MTTR})$ hányadában működik a rendszer, ezért a tartós rendelkezésre állás
+
+$$
+A = \frac{\text{MTTF}}{\text{MTTF}+\text{MTTR}} = \frac{\text{MTTF}}{\text{MTBF}}.
 $$ {#eq-rendelkezesre-allas-elozetes}
 
-Ezt az összefüggést a [-@sec-markov]. fejezetben Markov-modellből vezetjük le.
+Ezt az összefüggést a [-@sec-markov]. fejezetben Markov-modellből is levezetjük, ott azt is megmutatjuk, hogyan közelít a pillanatnyi rendelkezésre állás ehhez a tartós értékhez.
 
-A biztonság és a megbízhatóság között sajátos feszültség is lehet. Egy olyan védelmi rendszer, amely minden kétes helyzetben leállítja a folyamatot, biztonságos, de a gyakori téves leállítások rontják a rendelkezésre állást, és arra csábítják a kezelőket, hogy áthidalják a védelmet. Egy jól tervezett rendszer mindkét szempontot egyensúlyban tartja; ezt a [-@sec-sil]. fejezetben a téves leállítások gyakoriságának (*spurious trip rate*) elemzésével is vizsgáljuk.
+A biztonság és a megbízhatóság között sajátos feszültség is lehet. Egy olyan védelmi rendszer, amely minden kétes helyzetben leállítja a folyamatot, biztonságos, de a gyakori téves leállítások rontják a rendelkezésre állást, és arra csábítják a kezelőket, hogy áthidalják a védelmet. Egy jól tervezett rendszer mindkét szempontot egyensúlyban tartja; ezt a [-@sec-sil]. fejezetben a téves leállítások gyakoriságának (*spurious trip rate*) elemzésével is megvizsgáljuk.
 
 ## Hibaok, hiba, meghibásodás {#sec-hibalanc}
 
@@ -165,15 +221,21 @@ A magyar „hiba” szó három különböző angol fogalmat takar, és a pontos
 - **Hibaok** (*fault*): a hiba megállapított vagy feltételezett oka.
 :::
 
-A lánc működése: egy hibaok (például egy forrasztási repedés vagy egy szoftverben elírt határérték) sokáig **szunnyadhat** (*dormant fault*), amíg egy bemenet vagy egy környezeti feltétel **aktiválja**, és hibás belső állapotot hoz létre. Ha a hibás állapot eléri a rendszer kimenetét, és a szolgáltatás eltér a helyestől, meghibásodás következik be.
+A lánc működését a [-@fig-hibaok-lanc]. ábra mutatja. Egy hibaok (például egy forrasztási repedés vagy egy szoftverben elírt határérték) sokáig **szunnyadhat** (*dormant fault*), amíg egy bemenet vagy egy környezeti feltétel **aktiválja**, és hibás belső állapotot hoz létre. A forrasztási repedést a rezgés aktiválja: a jel szakadozni kezd, a mért érték alacsonyabb lesz a valóságosnál. Ha a hibás állapot eléri a rendszer kimenetét, és a szolgáltatás eltér a helyestől, meghibásodás következik be: a távadó nem jelzi a túlhőmérsékletet.
+
+![A hibaok–hiba–meghibásodás lánc egy hőmérséklet-távadó példáján. A hibaok aktiválódva hibás belső állapotot hoz létre, amely továbbterjedve meghibásodáshoz vezet. A zöld ág a hibatűrést mutatja: ha a diagnosztika a hibás állapotot észleli, a meghibásodás elkerülhető. A kék nyíl jelzi, hogy a meghibásodás a következő rendszerszinten már hibaokként jelenik meg.](../abrak/gen/hibaok-hiba-meghibasodas.svg){#fig-hibaok-lanc width=100%}
+
+A középső elem, a hiba azért fontos, mert ott lehet beavatkozni, mielőtt a szolgáltatás romlana. A hibás belső állapot gyakran észlelhető: egy távadó jele kilép a fizikailag lehetséges tartományból, két redundáns mérés eltér egymástól, egy ellenőrző összeg nem stimmel. Ha a diagnosztika ezt felismeri, a rendszer még a meghibásodás előtt biztonságos állapotba állhat. Ez a **hibatűrés** lényege, amelyre a [-@sec-architekturak]. fejezetben visszatérünk.
 
 A lánc **rekurzív** ([-@fig-hibalanc]. ábra): az alacsonyabb rendszerszint meghibásodása a magasabb szint szempontjából hibaok. Az érzékelő meghibásodása a biztonsági funkció hibaoka, a biztonsági funkció meghibásodása a reaktor szintjén hibaok, amely egy igény (a hűtés kiesése) esetén balesethez vezet. Az ISO 26262 fogalomhasználatában a jármű (az *item*) szintjén megjelenő meghibásodás a veszély, míg egy komponens meghibásodása a jármű szintjén hibaokként jelenik meg.
 
-![A hibaok–hiba–meghibásodás lánc rekurzív terjedése a rendszerszintek között a ReaktorVéd példáján.](../abrak/gen/hibalanc-szintek.svg){#fig-hibalanc width=100%}
+![A hibaok–hiba–meghibásodás lánc rekurzív terjedése a rendszerszintek között a ReaktorVéd példáján. Minden sor egy rendszerszint; a kék nyilak mutatják, ahogy az alsóbb szint meghibásodása a felsőbb szint hibaokává válik, a legfelső szinten pedig egy igény (a hűtés kiesése) teszi balesetté.](../abrak/gen/hibalanc-szintek.svg){#fig-hibalanc width=100%}
 
-Ez a rekurzió a hibafa-elemzés lényege: a csúcseseménytől lefelé haladva minden szinten megkeressük azokat a hibaokokat, amelyek az adott szint meghibásodásához vezetnek ([-@sec-hibafa]. fejezet). Az FMEA a lánc másik irányát követi: egy alkatrész meghibásodásából kiindulva felfelé keresi a hatásokat ([-@sec-fmea]. fejezet).
+Ez a rekurzió a hibafa-elemzés lényege: a csúcseseménytől lefelé haladva minden szinten megkeressük azokat a hibaokokat, amelyek az adott szint meghibásodásához vezetnek ([-@sec-hibafa]. fejezet). Az FMEA a lánc másik irányát követi: egy alkatrész meghibásodásából kiindulva felfelé keresi a hatásokat ([-@sec-fmea]. fejezet). A két módszer tehát ugyanazt a láncot járja be, csak ellentétes irányban.
 
 ## A meghibásodások osztályozása {#sec-meghibasodas-osztalyok}
+
+A meghibásodásokat több szempont szerint osztályozzuk, és mindegyik szempont egy-egy későbbi módszer bemenete lesz. A véletlenszerű és a szisztematikus meghibásodás megkülönböztetése azt dönti el, valószínűségi modellel vagy folyamatkövetelménnyel kezeljük-e. A biztonságos és veszélyes, észlelt és rejtett felosztás a biztonsági funkciók integritásának számítását alapozza meg. A közös okú meghibásodás a redundancia határait jelöli ki, az időbeli lefolyás pedig a diagnosztika és a tesztelés tervezéséhez kell. A védelmi rendszerek nézőpontjából Rausand könyve ad részletes áttekintést [@rausand2014].
 
 ### Véletlenszerű és szisztematikus meghibásodások {#sec-veletlen-szisztematikus}
 
@@ -184,52 +246,84 @@ Az IEC 61508 két alapvetően különböző meghibásodásfajtát különböztet
 - **Szisztematikus meghibásodás** (*systematic failure*): olyan meghibásodás, amely determinisztikusan egy meghatározott okra vezethető vissza, és csak a terv, a gyártási folyamat, az üzemeltetési eljárás, a dokumentáció vagy más tényező módosításával szüntethető meg.
 :::
 
-A véletlenszerű meghibásodások egy alkatrész-populációban statisztikailag jól leírhatók: a meghibásodási ráta mérhető, adatbázisokban gyűjthető, és valószínűségi modellekkel számolható. A szisztematikus meghibásodások ezzel szemben nem „ritkák” vagy „gyakoriak”, hanem vagy jelen vannak a rendszerben, vagy nincsenek. Egy specifikációs hiba minden példányban ott van, és mindig ugyanazon feltételek mellett aktiválódik. Az Ariane 5 mindkét inerciális egysége azért hibásodott meg egyszerre, mert ugyanaz a szisztematikus hiba volt bennük.
+A véletlenszerű meghibásodások egy alkatrész-populációban statisztikailag jól leírhatók: a meghibásodási ráta mérhető, adatbázisokban gyűjthető, és valószínűségi modellekkel számolható. Egy adott szelep meghibásodásának pillanatát nem tudod megjósolni, de azt igen, hogy ezer azonos szelepből egy év alatt nagyjából hány hibásodik meg.
 
-A **szoftverhibák kivétel nélkül szisztematikusak**: a szoftver nem kopik, nem öregszik, nem romlik el véletlenszerűen. Ezért a szoftver biztonsági integritását nem lehet meghibásodási rátával igazolni; helyette a fejlesztési folyamat szigorúságát (módszerek, verifikáció, független értékelés) kell a megkövetelt integritáshoz igazítani ([-@sec-szoftver]. fejezet). Ugyanez igaz a hardver tervezési hibáira is.
+A szisztematikus meghibásodások ezzel szemben nem „ritkák” vagy „gyakoriak”, hanem vagy jelen vannak a rendszerben, vagy nincsenek. Egy specifikációs hiba minden példányban ott van, és mindig ugyanazon feltételek mellett aktiválódik. Az Ariane 5 mindkét inerciális egysége azért hibásodott meg egyszerre, mert ugyanaz a szisztematikus hiba volt bennük. Fukushima tervezési alapja is szisztematikus hiba volt: a túl alacsony cunamifeltevés minden generátort ugyanúgy érintett.
+
+A **szoftverhibák kivétel nélkül szisztematikusak**: a szoftver nem kopik, nem öregszik, nem romlik el véletlenszerűen. Ezért a szoftver biztonsági integritását nem lehet meghibásodási rátával igazolni. Helyette a fejlesztési folyamat szigorúságát (módszerek, verifikáció, független értékelés) kell a megkövetelt integritáshoz igazítani ([-@sec-szoftver]. fejezet). Ugyanez igaz a hardver tervezési hibáira is.
 
 ### Biztonságos és veszélyes, észlelt és rejtett meghibásodások {#sec-biztonsagos-veszelyes}
 
-A védelmi rendszerek elemzésében a meghibásodásokat két szempont szerint osztályozzuk ([-@fig-meghibasodas-osztalyok]. ábra):
+A védelmi rendszerek elemzésében a meghibásodásokat két szempont szerint osztályozzuk ([-@fig-meghibasodas-osztalyok]. ábra). Az első szempont a hatás: mit tesz a meghibásodás a biztonsági funkcióval?
 
-- **biztonságos meghibásodás** (*safe failure*): nem akadályozza a biztonsági funkciót, sőt gyakran kiváltja (például téves leállítás); **veszélyes meghibásodás** (*dangerous failure*): megakadályozza, hogy a biztonsági funkció igény esetén működjön;
-- **észlelt meghibásodás** (*detected*): a beépített diagnosztika (önteszt, plauzibilitásvizsgálat, figyelőáramkör) felfedi; **rejtett meghibásodás** (*undetected*): csak igénykor vagy a proof teszt során derül ki.
+- **Biztonságos meghibásodás** (*safe failure*): nem akadályozza a biztonsági funkciót, sőt gyakran kiváltja. Tipikus példa a téves leállítás: a távadó vezetéke elszakad, a jel a leállítási küszöb fölé ugrik, és a rendszer leállítja a folyamatot, holott nincs veszély.
+- **Veszélyes meghibásodás** (*dangerous failure*): megakadályozza, hogy a biztonsági funkció igény esetén működjön. Például a gyorszáró szelep beragad nyitott állásban, és igénykor nem zár.
 
-![A meghibásodási ráta felosztása biztonságos/veszélyes és észlelt/rejtett részekre. A veszélyes, rejtett meghibásodások ($\lambda_{DU}$) a biztonsági funkció integritásának fő meghatározói.](../abrak/gen/meghibasodas-osztalyok.svg){#fig-meghibasodas-osztalyok width=88%}
+A második szempont az észlelhetőség: kiderül-e a meghibásodás, mielőtt baj lenne?
 
-A négy részráta közül a **veszélyes, rejtett** ($\lambda_{DU}$) a legkritikusabb: ez az a meghibásodás, amely csendben megfosztja a rendszert a védelemtől. A **diagnosztikai lefedettség** (*diagnostic coverage*, DC) azt fejezi ki, hogy a veszélyes meghibásodások mekkora hányadát fedi fel a diagnosztika:
+- **Észlelt meghibásodás** (*detected*): a beépített diagnosztika (önteszt, tartományfigyelés, két mérés összevetése, figyelőáramkör) felfedi, és jelzést ad.
+- **Rejtett meghibásodás** (*undetected*): csak igénykor vagy az ismétlődő funkcionális vizsgálat során derül ki.
+
+![A meghibásodási ráta felosztása biztonságos/veszélyes és észlelt/rejtett részekre. A négy cella négy részrátát ad, amelyek összege a teljes meghibásodási ráta. A jobb alsó cella, a veszélyes és rejtett meghibásodás ($\lambda_{DU}$) a biztonsági funkció integritásának fő meghatározója.](../abrak/gen/meghibasodas-osztalyok.svg){#fig-meghibasodas-osztalyok width=88%}
+
+A két szempont együtt négy osztályt ad, és mindegyikhez más következmény tartozik ([-@tbl-negy-osztaly]. táblázat). A teljes meghibásodási ráta e négy részráta összege: $\lambda = \lambda_{SD} + \lambda_{SU} + \lambda_{DD} + \lambda_{DU}$.
+
+| Osztály | Példa a ReaktorVéd hőmérséklet-távadóján | Mi történik? |
+|:--|:--|:--|
+| biztonságos, észlelt ($\lambda_{SD}$) | a jel a mérési tartomány fölé ugrik, a diagnosztika jelzi | riasztás vagy téves leállítás, a hiba kiderül, javítják |
+| biztonságos, rejtett ($\lambda_{SU}$) | a jel fokozatosan felfelé kúszik, és átlépi a küszöböt | téves leállítás, utána derül ki az ok |
+| veszélyes, észlelt ($\lambda_{DD}$) | a jel lefelé esik a tartományon kívülre, a diagnosztika jelzi | riasztás; a kezelő vagy a logika a javításig biztonságos állapotba viszi a folyamatot |
+| veszélyes, rejtett ($\lambda_{DU}$) | a jel a tartományon belül „befagy” egy alacsony értéken | semmi; a funkció igénykor nem működik, és ezt csak a vizsgálat vagy a baleset tárja fel |
+
+: A négy meghibásodási osztály és következményei {#tbl-negy-osztaly}
+
+A négy részráta közül a **veszélyes, rejtett** ($\lambda_{DU}$) a legkritikusabb. Ez az a meghibásodás, amely csendben megfosztja a rendszert a védelemtől: a kezelő azt hiszi, a védelem működik, pedig nem. A **diagnosztikai lefedettség** (DC, *diagnostic coverage*) azt fejezi ki, hogy a veszélyes meghibásodások mekkora hányadát fedi fel a diagnosztika:
 
 $$
 DC = \frac{\lambda_{DD}}{\lambda_{DD} + \lambda_{DU}} .
 $$ {#eq-dc}
 
-Ezek a részráták az FMEDA ([-@sec-fmea]. fejezet) eredményei, és a [-@sec-sil]. fejezet PFD-számításának bemenő adatai.
+Hogy miért éppen ez a felosztás a fontos, azt akkor látod igazán, ha az osztályokat a rendszer **állapotaiként** gondolod végig ([-@fig-allapotok-elozetes]. ábra). A rendszer legtöbbször működőképes. Egy veszélyes, észlelt meghibásodás után egy olyan állapotba kerül, amelyből a javítás néhány óra alatt kihozza, és közben tudjuk, hogy a védelem kiesett, tehát a folyamatot biztonságos állapotba lehet vinni. Egy veszélyes, rejtett meghibásodás után viszont egy olyan állapotba kerül, amelyből csak az ismétlődő vizsgálat vagy egy valódi igény hozza ki. Ha a vizsgálatot évente végzik, a rendszer átlagosan fél évet tölthet ebben az állapotban védtelenül. Egy biztonságos meghibásodás után a rendszer leáll, és újraindítás után visszatér a működőképes állapotba.
+
+![A meghibásodási osztályok mint állapotok. A rendszer a működőképes állapotból a részráták szerint kerül át a többi állapotba, és a javítás, a vizsgálat vagy az újraindítás hozza vissza. A piros állapotban a rendszer védtelen, és ezt senki sem tudja. Ebből az ábrából lesz a [-@sec-markov]. fejezetben Markov-modell.](../abrak/gen/allapotok-elozetes.svg){#fig-allapotok-elozetes width=100%}
+
+Ez az ábra már egy állapotgráf, amelynek élein meghibásodási és javítási intenzitások állnak. A [-@sec-markov]. fejezetben pontosan ebből építünk Markov-modellt, és kiszámoljuk belőle, mekkora valószínűséggel van a rendszer a piros állapotban. Ez a valószínűség az igénybevételkori meghibásodás valószínűsége (PFD, *probability of failure on demand*), a [-@sec-sil]. fejezet központi mennyisége. A részrátákat pedig az FMEDA (*failure modes, effects and diagnostic analysis*) adja meg, amelyet a [-@sec-fmea]. fejezet mutat be.
 
 ### Független, közös okú és kaszkád meghibásodások {#sec-kozos-ok}
 
 A megbízhatósági modellek legtöbbje feltételezi, hogy az elemek egymástól függetlenül hibásodnak meg. A valóságban ez a feltevés gyakran sérül:
 
-- **Közös okú meghibásodás** (*common cause failure*, CCF): két vagy több elem meghibásodása, amelyek egyetlen közös okra vezethetők vissza (közös tápellátás, azonos tervezési hiba, közös környezeti hatás, például hő, nedvesség vagy rezgés, közös karbantartási hiba).
+- **Közös okú meghibásodás** (CCF, *common cause failure*): két vagy több elem meghibásodása, amelyek egyetlen közös okra vezethetők vissza (közös tápellátás, azonos tervezési hiba, közös környezeti hatás, például hő, nedvesség, víz vagy rezgés, közös karbantartási hiba).
 - **Közös módusú meghibásodás** (*common mode failure*): több elem ugyanazon a módon hibásodik meg. Gyakran a közös ok következménye, de nem feltétlenül.
 - **Kaszkád meghibásodás** (*cascading failure*): egy elem meghibásodása más elemek meghibásodását idézi elő (például egy rövidzár kiold egy közös biztosítékot).
 - **Kétpontos meghibásodás** (*dual-point failure*, ISO 26262): két független hiba együttese sért meg egy biztonsági célt, tipikusan egy biztonsági elem és az azt védő biztonsági mechanizmus egyidejű meghibásodása.
 
-A közös okú meghibásodás a redundáns rendszerek legfontosabb korlátja. Két azonos elem párhuzamos kapcsolása elméletben a meghibásodási valószínűség négyzetére csökkenti a kockázatot, a gyakorlatban azonban a közös okú rész gyakran nagyságrendekkel nagyobb, mint a független rész. A [-@sec-sil]. fejezet számpéldájában a ReaktorVéd két redundáns szelepének PFD-jéből a közös okú tag nagyjából 89%-ot tesz ki.
+A közös okú meghibásodás a redundáns rendszerek legfontosabb korlátja. Két azonos elem párhuzamos kapcsolása elméletben a meghibásodási valószínűség négyzetére csökkenti a kockázatot: ha egy elem $10^{-2}$ valószínűséggel nem működik igénykor, kettő együtt $10^{-4}$ valószínűséggel. A gyakorlatban azonban a közös okú rész gyakran nagyságrendekkel nagyobb, mint a független rész. Ha a meghibásodások 10%-a közös okú, a két elem együttes meghibásodásának valószínűsége nem $10^{-4}$, hanem $10^{-3}$ körül lesz. A [-@sec-sil]. fejezet számpéldájában a ReaktorVéd két redundáns szelepének PFD-jéből a közös okú tag nagyjából 89%-ot tesz ki.
+
+Fukushima a közös okú meghibásodás tankönyvi példája: tizenhárom tartalék generátor, amelyeket egy közös környezeti hatás, a víz, egyszerre tett működésképtelenné. A redundancia a független meghibásodások ellen védett, a közös ok ellen nem. Ez ellen a térbeli elválasztás (a generátorok különböző magasságban, különböző épületekben), a diverzitás (eltérő elven működő tartalék, például léghűtéses generátor vagy gőzhajtású szivattyú) és a közös ok kiküszöbölése (a tervezési alap felülvizsgálata) véd.
 
 ### Időbeli lefolyás és mérték szerint {#sec-ido-mertek}
 
-A meghibásodások az időbeli lefolyásuk szerint lehetnek **tartósak** (*permanent*), **átmenetiek** (*transient*, például egy sugárzás okozta bitátbillenés) és **időszakosak** (*intermittent*, például egy laza csatlakozó). Az átmeneti hibaok rövid ideig hat, de a következménye tartós lehet: egy átbillent bit a memóriában hibás vezérlőjelhez vezethet. A működőképesség elvesztésének mértéke szerint degradációs, részleges, teljes és katasztrofális meghibásodást különböztetünk meg; a fokozatosan kialakuló (degradációs) meghibásodások előrejelzése a prediktív karbantartás tárgya.
+A meghibásodások az időbeli lefolyásuk szerint három csoportba sorolhatók ([-@fig-hibak-idobeli]. ábra), és ez a felosztás a diagnosztika és a tesztelés tervezésénél válik fontossá.
+
+![A hibaokok időbeli lefolyása. A tartós hibaok a megjelenése után megmarad, az átmeneti egyszer, rövid ideig hat, az időszakos szabálytalanul ismétlődik. Vedd észre, hogy egy egyszeri vizsgálat az időszakos hibát könnyen „elkerülheti”.](../abrak/gen/hibak-idobeli-lefolyas.svg){#fig-hibak-idobeli width=90%}
+
+A **tartós** (*permanent*) hibaok a megjelenése után megmarad, amíg ki nem javítják: egy kiégett tekercs, egy elszakadt vezeték. Ezeket egy jól megtervezett vizsgálat biztosan feltárja. Az **átmeneti** (*transient*) hibaok rövid ideig hat, például egy kozmikus sugárzás okozta bitátbillenés a memóriában (*single event upset*). A hibaok eltűnik, a következménye viszont tartós lehet, ha az átbillent bit egy hibás vezérlőjelhez vezet. Ellene hibajavító kódolás és a kritikus adatok ismételt ellenőrzése véd. Az **időszakos** (*intermittent*) hibaok szabálytalanul jelenik meg és tűnik el: egy laza csatlakozó, egy repedt forrasztás, amely csak meleg vagy rezgés hatására szakad meg. Ezek a legnehezebben diagnosztizálhatók, mert a vizsgálat pillanatában a rendszer gyakran hibátlannak látszik, és a hiba a műhelyben nem reprodukálható.
+
+A működőképesség elvesztésének mértéke szerint degradációs, részleges, teljes és katasztrofális meghibásodást különböztetünk meg. A fokozatosan kialakuló, degradációs meghibásodások (egy szivattyú romló hatásfoka, egy szelep növekvő zárási ideje) előre jelezhetők, ha a rendszer állapotát folyamatosan figyeled. Ez a prediktív karbantartás és az állapotfelügyelet tárgya, és egyben a biztonsági funkciók részleges vizsgálatának alapja is, amelyet a [-@sec-sil]. fejezet tárgyal.
 
 ## A hibák kezelésének négy eszköze {#sec-hibakezeles}
 
-Avižienis és munkatársai a hibák elleni védekezés négy alapvető eszközét különböztetik meg [@avizienis2004]:
+Avižienis és munkatársai a hibák elleni védekezés négy alapvető eszközét különböztetik meg [@avizienis2004], és ezek a [-@fig-uzembiztonsag]. ábra jobb oldali ágát alkotják:
 
 1. **Hibamegelőzés** (*fault prevention*): a hibaokok keletkezésének megakadályozása gondos specifikációval, bevált tervezési elvekkel, minőségirányítással, képzéssel.
 2. **Hibatűrés** (*fault tolerance*): a szolgáltatás fenntartása hibaok jelenlétében is, redundanciával, diagnosztikával, hibaelszigeteléssel és biztonságos állapotba vezérléssel.
 3. **Hibaeltávolítás** (*fault removal*): a hibaokok felderítése és megszüntetése verifikációval (felülvizsgálat, analízis, tesztelés) a fejlesztés során, illetve karbantartással az üzemeltetés során.
 4. **Hibaelőrejelzés** (*fault forecasting*): a jelen lévő hibaokok számának, a jövőbeli előfordulásuknak és következményeiknek becslése megbízhatósági modellekkel és elemzésekkel.
 
-Egyik eszköz sem tökéletes önmagában. A hibamegelőzés nem garantálja, hogy nem marad hiba a rendszerben; a hibatűrés a közös okú hibák ellen korlátozottan hatékony; a tesztelés csak a hibák jelenlétét mutathatja ki, a hiányukat nem; az előrejelzés pedig csak annyira jó, amennyire a modell és az adatok. A biztonságkritikus rendszerek fejlesztése ezért mindig a négy eszköz összehangolt alkalmazása. A szabványok követelményrendszere is ezt tükrözi: a véletlenszerű hardvermeghibásodások ellen elsősorban a hibatűrés és az előrejelzés (kvantitatív célértékek), a szisztematikus meghibásodások ellen a hibamegelőzés és a hibaeltávolítás (folyamatkövetelmények) véd.
+Egyik eszköz sem tökéletes önmagában. A hibamegelőzés nem garantálja, hogy nem marad hiba a rendszerben. A hibatűrés a közös okú hibák ellen korlátozottan hatékony, ahogy Fukushima is megmutatta. A tesztelés csak a hibák jelenlétét mutathatja ki, a hiányukat nem. Az előrejelzés pedig csak annyira jó, amennyire a modell és az adatok. A biztonságkritikus rendszerek fejlesztése ezért mindig a négy eszköz összehangolt alkalmazása.
+
+A szabványok követelményrendszere is ezt tükrözi. A véletlenszerű hardvermeghibásodások ellen elsősorban a hibatűrés és az előrejelzés véd: a szabvány kvantitatív célértékeket ír elő, és ezek teljesülését modellekkel kell igazolni (III. rész). A szisztematikus meghibásodások ellen a hibamegelőzés és a hibaeltávolítás véd: a szabvány a fejlesztési folyamatra ír elő követelményeket, a módszerektől a verifikáción át a független értékelésig ([-@sec-eletciklus]. és [-@sec-szoftver]. fejezet).
 
 ## A futó esetek fogalmi térképe {#sec-fogalmak-esetek}
 
@@ -240,42 +334,50 @@ Egyik eszköz sem tökéletes önmagában. A hibamegelőzés nem garantálja, ho
 - **Veszélyes esemény:** a hűtés kiesése után a hőmérséklet megfut, a nyomás a tervezési nyomás fölé nő, és a reaktor felhasad.
 - **Kár:** a közelben tartózkodók halálos sérülése, mérgező anyag kibocsátása, a berendezés megsemmisülése.
 - **Biztonsági funkció:** „Ha bármelyik hőmérséklet-távadó a 95 °C-os határértéket meghaladja, a biztonsági rendszer 10 másodpercen belül zárja az adagoló vezeték mindkét gyorszáró szelepét.”
+
+Vedd észre a Fukushima-párhuzamot: az adagolás leállítása megállítja a további hőtermelés forrását, de a már bent lévő, el nem reagált anyag tovább reagálhat. Ezért a ReaktorVéd tervezésénél azt is vizsgálni kell, mekkora lehet a felhalmozódott reaktáns mennyisége a leállítás pillanatában.
 :::
 
 ::: {.eset eset="B" title="VészFék: egy funkció, két veszély"}
-A vészfékező asszisztens kétféleképpen okozhat kárt. Ha **indokolatlanul fékez** (például egy híd árnyékát akadálynak érzékeli), a hátulról érkező jármű ráfuthat. Ha **nem fékez, amikor kellene**, a frontális ütközés elmarad megakadályozásra. Az első tipikusan meghibásodás vagy téves érzékelés következménye, a második gyakran az érzékelés teljesítőképességének korlátja (például ködben). A két veszély más-más szabvány fogalmaival kezelhető: az előbbi főként az ISO 26262 (funkcionális biztonság), az utóbbi az ISO 21448 (a rendeltetésszerű funkció biztonsága) tárgya ([-@sec-uj-kihivasok]. fejezet).
+A vészfékező asszisztens kétféleképpen okozhat kárt. Ha **indokolatlanul fékez** (például egy híd árnyékát akadálynak érzékeli), a hátulról érkező jármű ráfuthat. Ha **nem fékez, amikor kellene**, nem akadályozza meg a frontális ütközést. Az első tipikusan meghibásodás vagy téves érzékelés következménye, a második gyakran az érzékelés teljesítőképességének korlátja (például ködben). A két veszély más-más szabvány fogalmaival kezelhető: az előbbi főként az ISO 26262 (funkcionális biztonság), az utóbbi az ISO 21448 (a rendeltetésszerű funkció biztonsága) tárgya ([-@sec-uj-kihivasok]. fejezet). Ennél a funkciónál tehát a „biztonságos meghibásodás” (az indokolatlan fékezés) maga is veszélyes lehet, ezért itt nem létezik olyan egyszerű biztonságos állapot, mint a reaktor leállítása.
 :::
 
 ::: {.eset eset="C" title="KoboCella: a veszély az együttműködésből fakad"}
-A kollaboratív robotcellában a fő veszély a robotkar mozgási energiája és szorítóereje. A veszélyes helyzet maga a munka célja: a szerelő és a robot közös munkatérben dolgozik. A veszélyes esemény az ütközés vagy a becsípődés, a kár a szerelő sérülése. A cella biztonsági funkciói (sebesség- és távolságfelügyelet, erő- és teljesítménykorlátozás) nem megszüntetik a veszélyes helyzetet, hanem a kár súlyosságát és valószínűségét tartják elfogadható szinten.
+A kollaboratív robotcellában a fő veszély a robotkar mozgási energiája és szorítóereje. A veszélyes helyzet maga a munka célja: a szerelő és a robot közös munkatérben dolgozik. A veszélyes esemény az ütközés vagy a becsípődés, a kár a szerelő sérülése. A cella biztonsági funkciói (sebesség- és távolságfelügyelet, erő- és teljesítménykorlátozás) nem megszüntetik a veszélyes helyzetet, hanem a kár súlyosságát és valószínűségét tartják elfogadható szinten. A kockázati térképen ez azt jelenti, hogy az esemény pontját egyszerre balra (kisebb erő, kisebb sérülés) és lefelé (ritkább ütközés) tolják.
+:::
+
+::: {.eszkoz}
+- **Kockázati mátrix:** a [2. gyakorlat](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/laborok/02-kockazati-matrix.html) böngészős [kockázatimátrix-alkalmazásában](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/alkalmazasok/kockazati-matrix.html) saját mátrixot szerkeszthetsz, és elhelyezheted rajta a nemkívánatos eseményeket.
+- **Meghibásodási osztályok:** a [04_fmeda](https://colab.research.google.com/github/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/blob/main/gyakorlat/notebookok/04_fmeda.ipynb) Colab-notebook egy hőmérséklet-távadó meghibásodási rátáját bontja a négy részrátára, és kiszámolja a diagnosztikai lefedettséget.
+- **Állapotok és rendelkezésre állás:** a [Markov-alkalmazásban](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/alkalmazasok/markov.html) már most kipróbálhatod, hogyan függ a rendelkezésre állás az MTTF-től és az MTTR-től.
+- **Diasor és teszt:** [2. diasor (PDF)](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/diasorok/02-fogalmak.pdf) és [2. önellenőrző teszt](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/tesztek/02.html).
 :::
 
 ::: {.osszefoglalo}
-- A veszély a kár forrása; a kockázat a kár valószínűségének és súlyosságának együttese; a biztonság a nem tolerálható kockázattól való mentesség.
+- A veszély a kár forrása; a kockázat egy nemkívánatos esemény gyakoriságának és következménye súlyosságának együttese; a biztonság a nem tolerálható kockázattól való mentesség.
+- A kockázatot a gyakoriság–súlyosság síkon ábrázoljuk. Az izokockázati görbék elfogadható, tolerálható (ALARP) és nem tolerálható tartományra osztják a síkot; a kockázati mátrix ennek kategóriákra bontott közelítése.
 - A kockázatcsökkentés három pontja: a veszély elkerülése, a veszélyes esemény megelőzése, a következmények csökkentése.
 - A funkcionális biztonság az E/E/PE biztonsági rendszerek helyes működésén múló biztonság; a biztonsági funkciót meghatározott integritással kell megvalósítani.
-- Az üzembiztonság tulajdonságai a rendelkezésre állás, a megbízhatóság, a biztonság, az integritás és a karbantarthatóság.
-- A hibaok–hiba–meghibásodás lánc rekurzív: az alsóbb szint meghibásodása a felsőbb szint hibaoka.
+- Az MTTF a működési, az MTTR a kiesési szakaszok átlaga, az MTBF a kettő összege. A megbízhatóság egy időtartamra, a rendelkezésre állás egy pillanatra vonatkozik.
+- A hibaok–hiba–meghibásodás lánc rekurzív: az alsóbb szint meghibásodása a felsőbb szint hibaoka. A hibás belső állapot észlelése a hibatűrés kulcsa.
 - A véletlenszerű hardvermeghibásodások valószínűségi modellekkel, a szisztematikus meghibásodások (köztük minden szoftverhiba) folyamatkövetelményekkel kezelhetők.
-- A veszélyes, rejtett meghibásodás ($\lambda_{DU}$) és a közös okú meghibásodás a védelmi rendszerek legfontosabb gyengeségei.
+- A veszélyes, rejtett meghibásodás ($\lambda_{DU}$) és a közös okú meghibásodás a védelmi rendszerek legfontosabb gyengeségei. A meghibásodási osztályok állapotként felfogva a Markov-modellek alapját adják.
 :::
 
 ::: {.onell}
 1. Egy autópálya-alagútban a szellőztetés kiesése esetén a levegő szén-monoxid-koncentrációja megnőhet. Nevezd meg a veszélyt, a veszélyes helyzetet, a veszélyes eseményt és a kárt!
-2. Miért nem lehet a szoftver biztonsági integritását meghibásodási rátával igazolni?
-3. Egy rendszer meghibásodásai közötti átlagos idő 2000 óra, az átlagos javítási idő 10 óra. Mekkora a hosszú távú rendelkezésre állás? Mit mond ez a rendszer megbízhatóságáról 5000 órás időtartamra?
-4. Egy nyomástávadó veszélyes meghibásodási rátája $\lambda_D = 2\cdot 10^{-6}\,\text{h}^{-1}$, amelyből a diagnosztika $1{,}2\cdot 10^{-6}\,\text{h}^{-1}$-et fed fel. Mekkora a diagnosztikai lefedettség és a $\lambda_{DU}$?
+2. Hova kerül a kockázati mátrixon egy évente egyszer előforduló, csekély kárt okozó esemény, és hova egy tízezer évente egyszer előforduló katasztrófa? Miért lehet mindkettő a sárga tartományban?
+3. Miért nem lehet a szoftver biztonsági integritását meghibásodási rátával igazolni?
+4. Egy javítható rendszer átlagos működési ideje két meghibásodás között (MTTF) 2000 óra, az átlagos helyreállítási idő (MTTR) 10 óra. Mekkora az MTBF és a hosszú távú rendelkezésre állás? Mit mond ez a rendszer megbízhatóságáról 5000 órás időtartamra?
+5. Egy nyomástávadó veszélyes meghibásodási rátája $\lambda_D = 2\cdot 10^{-6}\,\text{h}^{-1}$, amelyből a diagnosztika $1{,}2\cdot 10^{-6}\,\text{h}^{-1}$-et fed fel. Mekkora a diagnosztikai lefedettség és a $\lambda_{DU}$? Melyik állapotba kerül a rendszer a két részráta szerint, és hogyan jut ki onnan?
+6. Miért nem védett Fukushimában a tizenhárom tartalék generátor? Mi védett volna?
 
 ::: {.megoldas}
 1. Veszély: a mérgező szén-monoxid (a járművek kipufogógáza). Veszélyes helyzet: az alagútban járművek és utasok tartózkodnak, a szellőztetés kiesett. Veszélyes esemény: a koncentráció az egészségre ártalmas szint fölé nő, miközben az emberek nem tudják elhagyni az alagutat (például torlódás miatt). Kár: mérgezés, haláleset.
-2. Mert a szoftverhibák szisztematikusak: nem véletlen időpontban, egymástól függetlenül következnek be, hanem determinisztikusan, meghatározott bemenetek és állapotok mellett, minden példányban azonosan. A meghibásodási ráta fogalma egy populáció véletlenszerű meghibásodásaira értelmes; a szoftver integritását a fejlesztési folyamat szigorúságával kell biztosítani.
-3. $A = 2000/(2000+10) \approx 0{,}995$. Ez a rendelkezésre állás nagy, de nem mond semmit arról, hogy az első meghibásodás előtt a rendszer kibír-e 5000 órát. Exponenciális élettartam esetén $R(5000) = e^{-5000/2000} \approx 0{,}082$, vagyis a rendszer 92%-os valószínűséggel meghibásodik ennyi idő alatt, csak gyorsan javítják.
-4. $DC = 1{,}2/2{,}0 = 60\%$, $\lambda_{DU} = 2\cdot 10^{-6} - 1{,}2\cdot 10^{-6} = 8\cdot 10^{-7}\,\text{h}^{-1}$.
+2. Az első a mátrix bal felső részébe (gyakori, csekély), a második a jobb alsó részébe (valószínűtlen, katasztrofális) kerül. Mindkettő a középső, sárga sávba eshet, mert az izokockázati görbék átlósan futnak: a nagy gyakoriságot kis súlyosság, a nagy súlyosságot kis gyakoriság ellensúlyozhatja.
+3. Mert a szoftverhibák szisztematikusak: nem véletlen időpontban, egymástól függetlenül következnek be, hanem determinisztikusan, meghatározott bemenetek és állapotok mellett, minden példányban azonosan. A meghibásodási ráta fogalma egy populáció véletlenszerű meghibásodásaira értelmes; a szoftver integritását a fejlesztési folyamat szigorúságával kell biztosítani.
+4. $\text{MTBF} = 2000 + 10 = 2010$ óra, $A = 2000/2010 \approx 0{,}995$. Ez a rendelkezésre állás nagy, de nem mond semmit arról, hogy az első meghibásodás előtt a rendszer kibír-e 5000 órát. Exponenciális élettartam esetén $R(5000) = e^{-5000/2000} \approx 0{,}082$, vagyis a rendszer 92%-os valószínűséggel meghibásodik ennyi idő alatt, csak gyorsan javítják.
+5. $DC = 1{,}2/2{,}0 = 60\%$, $\lambda_{DU} = 2\cdot 10^{-6} - 1{,}2\cdot 10^{-6} = 8\cdot 10^{-7}\,\text{h}^{-1}$. A $\lambda_{DD}$ szerint a rendszer az észlelt veszélyes állapotba kerül, ahonnan a javítás (néhány óra) hozza ki; a $\lambda_{DU}$ szerint a rejtett veszélyes állapotba, ahonnan csak az ismétlődő funkcionális vizsgálat vagy egy valódi igény.
+6. Mert egyetlen közös ok, az elárasztás mindegyiket elérte: azonos helyen, a turbinaépületek alagsorában álltak, és a tervezési alap mindegyiknél ugyanaz a túl alacsony cunamifeltevés volt. A térbeli elválasztás (magasabban, más épületben elhelyezett tartalék), a diverzitás (eltérő elvű tartalék hűtés) és a tervezési alap felülvizsgálata védett volna.
 :::
-:::
-
-::: {.forras}
-- Avižienis, A. et al. (2004): Basic concepts and taxonomy of dependable and secure computing. *IEEE TDSC* 1(1), 11–33 – az üzembiztonsági fogalmak alapműve [@avizienis2004].
-- ISO/IEC Guide 51:2014 – a biztonsági alapfogalmak forrása a szabványírók számára [@isoguide51].
-- Rausand, M. (2014): *Reliability of Safety-Critical Systems.* Wiley, 2–3. fejezet – a meghibásodások osztályozása a védelmi rendszerek nézőpontjából [@rausand2014].
 :::

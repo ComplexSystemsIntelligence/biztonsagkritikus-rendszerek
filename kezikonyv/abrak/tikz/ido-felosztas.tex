@@ -1,0 +1,38 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  fel/.style={font=\scriptsize, text=peSotet, align=center},
+  hiba/.style={font=\small\bfseries, text=pePiros}]
+  % (a) nem javítható
+  \node[panelcim] at (-1.2,2.0) {a) Nem javítható elem: az élettartam az első meghibásodásig tart};
+  \draw[nyilv] (0,0) -- (14.2,0) node[anchor=north east, font=\scriptsize, text=peSzurke] {idő $t$};
+  \fill[peZoldH] (0,0) rectangle (7.5,0.9);
+  \draw[peZold, line width=1.4pt] (0,0.9) -- (7.5,0.9) -- (7.5,0) -- (14,0);
+  \node[hiba] at (7.5,1.15) {$\times$};
+  \node[fel] at (3.75,0.45) {működik};
+  \node[fel, text=pePiros] at (7.5,1.55) {meghibásodás};
+  \draw[decorate, decoration={brace, amplitude=4pt, mirror}, peSzurke] (0,-0.15) -- (7.5,-0.15);
+  \node[fel, anchor=north] at (3.75,-0.35) {élettartam $T$; várható értéke az MTTF (\emph{mean time to failure})};
+  \node[font=\scriptsize, anchor=west, text=peSzurke] at (-1.25,0.9) {fel};
+  \node[font=\scriptsize, anchor=west, text=peSzurke] at (-1.25,0.0) {le};
+  % (b) javítható
+  \begin{scope}[shift={(0,-4.0)}]
+  \node[panelcim] at (-1.2,2.55) {b) Javítható elem: működés és javítás váltakozik};
+  \draw[nyilv] (0,0) -- (14.2,0) node[anchor=north east, font=\scriptsize, text=peSzurke] {idő $t$};
+  \foreach \a/\b in {0/3.6, 4.6/9.2, 10.0/13.4} \fill[peZoldH] (\a,0) rectangle (\b,0.9);
+  \foreach \a/\b in {3.6/4.6, 9.2/10.0} \fill[pePirosH] (\a,0) rectangle (\b,0.9);
+  \draw[peZold, line width=1.4pt] (0,0.9) -- (3.6,0.9) -- (3.6,0) -- (4.6,0) -- (4.6,0.9) -- (9.2,0.9) -- (9.2,0) -- (10.0,0) -- (10.0,0.9) -- (13.4,0.9) -- (13.4,0) -- (14,0);
+  \foreach \x in {3.6, 9.2, 13.4} \node[hiba] at (\x,1.15) {$\times$};
+  \node[fel] at (1.8,0.45) {$U_1$}; \node[fel] at (6.9,0.45) {$U_2$}; \node[fel] at (11.7,0.45) {$U_3$};
+  \node[fel] at (4.1,0.45) {$D_1$}; \node[fel] at (9.6,0.45) {$D_2$};
+  \node[font=\scriptsize, anchor=west, text=peSzurke] at (-1.25,0.9) {fel};
+  \node[font=\scriptsize, anchor=west, text=peSzurke] at (-1.25,0.0) {le};
+  % MTBF kapocs
+  \draw[|-|, peKek, line width=0.8pt] (3.6,1.55) -- node[above, fel, text=peKek] {két meghibásodás között: $D_1+U_2$, várható értéke az MTBF} (9.2,1.55);
+  % jelmagyarázat
+  \node[fel, anchor=north, text width=60mm, align=left] at (3.4,-0.3) {$U_i$: működési (fel-)idő, várható értéke az \textbf{MTTF}\\ $D_i$: kiesési (javítási) idő, várható értéke az \textbf{MTTR}};
+  \node[fel, anchor=north, text width=64mm, align=left] at (10.6,-0.3) {$\text{MTBF}=\text{MTTF}+\text{MTTR}$\\[1pt] tartós rendelkezésre állás: $A=\dfrac{\text{MTTF}}{\text{MTTF}+\text{MTTR}}$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

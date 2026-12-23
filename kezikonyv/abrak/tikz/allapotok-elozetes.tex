@@ -1,0 +1,19 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  all/.style={rounded corners=6pt, line width=1pt, align=center, inner sep=4pt, minimum height=15mm, text width=34mm, font=\scriptsize},
+  lab/.style={font=\scriptsize, fill=white, inner sep=1.5pt}]
+  \node[all, draw=peZold, fill=peZoldH] (ok) at (0,0) {\textbf{működőképes}\\ a funkció igénykor működik};
+  \node[all, draw=peKek, fill=peHalvany] (dd) at (7.0,2.7) {\textbf{veszélyes, észlelt (DD)}\\ a diagnosztika jelez,\\ javítás (MTTR)};
+  \node[all, draw=pePiros, fill=pePirosH] (du) at (7.0,-2.7) {\textbf{veszélyes, rejtett (DU)}\\ a rendszer védtelen,\\ de senki sem tudja};
+  \node[all, draw=peSarga, fill=peSargaH] (s) at (-6.4,0) {\textbf{biztonságos meghibásodás}\\ téves leállítás, újraindítás};
+  \draw[nyil] (ok.north) |- node[lab, pos=0.3] {$\lambda_{DD}$} ([yshift=2mm]dd.west);
+  \draw[nyil] ([yshift=-2mm]dd.west) -| node[lab, pos=0.3] {$\mu$: javítás} ([xshift=9mm]ok.north);
+  \draw[nyil] (ok.south) |- node[lab, pos=0.3] {$\lambda_{DU}$} ([yshift=-2mm]du.west);
+  \draw[nyil, szaggatott] ([yshift=2mm]du.west) -| node[lab, pos=0.3] {ismétlődő vizsgálat ($\tau$)} ([xshift=9mm]ok.south);
+  \draw[nyil] ([yshift=3mm]ok.west) -- node[lab] {$\lambda_{S}$} ([yshift=3mm]s.east);
+  \draw[nyil] ([yshift=-3mm]s.east) -- node[lab] {újraindítás} ([yshift=-3mm]ok.west);
+  \node[font=\scriptsize, text=pePiros, align=left, anchor=west] at (9.15,-2.7) {ebből az állapotból\\ csak a vizsgálat vagy\\ egy valódi igény hoz ki};
+\end{tikzpicture}
+\end{document}
