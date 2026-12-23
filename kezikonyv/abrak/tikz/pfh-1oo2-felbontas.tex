@@ -1,0 +1,43 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  % a) a veszélyes meghibásodás három útja
+  \node[panelcim, anchor=west] at (-0.2,3.75) {a) hogyan hibásodik meg veszélyesen egy 1oo2 funkció?};
+  \tikzset{bk/.style={doboz, text width=3.5cm, minimum height=10mm, font=\scriptsize, align=center}}
+  \node[bk] (f1) at (1.9,2.2) {egyik csatorna meghibásodik\\ $2[(1-\beta_D)\lambda_{DD}+(1-\beta)\lambda_{DU}]$};
+  \node[bk] (f2) at (6.3,2.2) {a másik rejtetten hibásodik meg, mielőtt az elsőt javítják\\ $(1-\beta)\lambda_{DU}\,t_{CE}$};
+  \node[bk, draw=peLila, fill=peLilaH] (c1) at (1.9,0.6) {közös okú felfedett hiba\\ $\beta_D\lambda_{DD}$};
+  \node[bk, draw=peLila, fill=peLilaH] (c2) at (1.9,-0.8) {közös okú rejtett hiba\\ $\beta\lambda_{DU}$};
+  \node[pirosdoboz, text width=2.2cm, minimum height=10mm, font=\scriptsize, align=center] (v) at (10.0,0.6) {veszélyes\\ meghibásodás\\ (PFH)};
+  \draw[nyil] (f1) -- (f2);
+  \coordinate (J) at ([xshift=-7mm]v.west);
+  \draw[peSotet, line width=0.8pt] (f2.east) -| (J);
+  \draw[peSotet, line width=0.8pt] (c2.east) -| (J);
+  \draw[peSotet, line width=0.8pt] (c1.east) -- (J);
+  \draw[nyil] (J) -- (v.west);
+  \fill[peSotet] (J) circle (1.6pt);
+  \node[felirat, anchor=south east] at ([xshift=-1mm,yshift=1mm]J) {vagy};
+  \node[felirat, anchor=south] at (4.1,2.85) {független kettős meghibásodás};
+  % b) számok
+  \begin{scope}[shift={(0.2,-6.9)}]
+  \begin{axis}[width=12.2cm, height=5.0cm, xbar, xmode=log, xmin=1e-12, xmax=1e-6,
+      bar width=5pt, enlarge y limits=0.18,
+      ytick={1,2,3,4}, log origin=infty,
+      yticklabels={független, $\beta_D\lambda_{DD}$, $\beta\lambda_{DU}$, összesen},
+      y dir=reverse,
+      xlabel={PFH [h$^{-1}$]}, xlabel style={font=\scriptsize},
+      tick label style={font=\scriptsize},
+      legend style={font=\scriptsize, at={(0.98,0.05)}, anchor=south east, draw=peSzurkeH},
+      title={b) a KoboCella 1oo2 megállítási funkciójának PFH-ja},
+      title style={font=\small\bfseries, text=peSotet, at={(0.0,1.02)}, anchor=south west},
+      xmajorgrids, grid style={peSzurkeH}]
+    \addplot[fill=peKek, draw=peKek] coordinates {(1.72e-11,1) (9.9e-9,2) (2.0e-10,3) (1.01e-8,4)};
+    \addplot[fill=peKiemel, draw=peKiemel] coordinates {(1.70e-9,1) (9.0e-9,2) (2.0e-9,3) (1.27e-8,4)};
+    \legend{DC = 99\%, DC = 90\%}
+    \draw[pePiros, line width=1pt, dashed] (axis cs:1e-7,0.47) -- (axis cs:1e-7,4.53);
+    \node[font=\scriptsize, text=pePiros, anchor=south west, align=left] at (axis cs:1.15e-7,2.2) {SIL 3 / PL e\\ felső határa};
+  \end{axis}
+  \end{scope}
+\end{tikzpicture}
+\end{document}

@@ -2,7 +2,15 @@
 
 ![](../abrak/gen/terkep-12.svg){width=100%}
 
-A blokkdiagram és a hibafa statikus modellek: azt írják le, *mely* meghibásodás-kombinációk okoznak bajt, de azt nem, hogy *mikor* és *milyen sorrendben*. Sok fontos kérdésre így nem adnak választ. Mekkora egy javítható rendszer rendelkezésre állása? Mennyit ér, ha a redundáns egység meghibásodása után gyorsan javítunk? Mennyire rontja a hideg tartalék előnyét az indulási hiba? Hogyan alakul egy rejtett hibákra hajlamos védelem meghibásodási valószínűsége a próbák között, és mi történik, ha a próba nem fedi fel az összes hibát? Ezekre a kérdésekre a Markov-modellek felelnek. Ebben a fejezetben megismerjük a folytonos idejű Markov-láncok alapjait, a rendelkezésre állás fogalmait, a javítható és a tartalékolt rendszerek modelljeit, végül a biztonsági rendszerek periodikus tesztelésének leírására szolgáló többfázisú Markov-modelleket.
+::: {.nyito title="Deepwater Horizon: két tartalék vezérlőegység, két rejtett hiba (2010)"}
+2010\. április 20-án a Mexikói-öbölben, a Macondo-kútnál fúró Deepwater Horizon platformon a kútból gáz és olaj tört fel, robbanás és tűz következett. Tizenegyen meghaltak, tizenheten súlyosan megsérültek [@csb2014dwh]. A tengerfenéken álló kitörésgátlónak (BOP, *blowout preventer*) kellett volna végső védelemként elzárnia a kutat: vészhelyzetben a vakvágó pofa (*blind shear ram*) elvágja a fúrócsövet, és lezárja a furatot.
+
+A vakvágó pofát két egyforma, egymást tartalékoló vezérlőegység (a „kék” és a „sárga” pod) működtethette. Az amerikai Vegyi Biztonsági Testület (CSB) a baleset utáni vizsgálatokban mindkettőben rejtett hibát talált. A kék egységben egy bekötési hiba lemerítette a tartalék akkumulátort, és ez az egységet működésképtelenné tette; a sárga egységben egy másik bekötési hiba és egy másik akkumulátorhiba volt, amelyek szerencsés módon kioltották egymást, így ez az egység valószínűleg működtetni tudta a vágópofát. A fúrócső azonban addigra elhajlott a furatban, és a pofa a lezárás helyett átlyukasztotta [@csb2014dwh]. A CSB a többszörös bekötési és akkumulátorhibákat annak bizonyítékaként értékelte, hogy a biztonságkritikus elemeket sokkal szigorúbban kell azonosítani, tesztelni és felügyelni [@csb2014dwh].
+:::
+
+A tanulság a fejezet központi gondolata. Egy készenlétben álló védelem rejtett hibákat gyűjthet, és ezek csak igénykor vagy egy alapos próbán derülnek ki. Hogy mekkora a valószínűsége annak, hogy a védelem igénykor nem működik, az attól függ, mennyi idő telt el az utolsó hatásos próba óta, és mit fedett le az a próba. Ezt a statikus modellek nem tudják leírni; a Markov-modellek igen.
+
+A blokkdiagram és a hibafa statikus modellek: azt írják le, *mely* meghibásodás-kombinációk okoznak bajt, de azt nem, hogy *mikor* és *milyen sorrendben*. Sok fontos kérdésre így nem adnak választ. Mekkora egy javítható rendszer rendelkezésre állása? Mennyit ér, ha a redundáns egység meghibásodása után gyorsan javítunk? Mennyire rontja a hideg tartalék előnyét az indulási hiba? Hogyan alakul egy rejtett hibákra hajlamos védelem meghibásodási valószínűsége a próbák között, és mi történik, ha a próba nem fedi fel az összes hibát? Ezekre a kérdésekre a Markov-modellek felelnek. Ebben a fejezetben először azt nézzük meg, hogyan írsz fel egy Markov-modellt lépésről lépésre: állapotok, ráták, intenzitásmátrix, egyenletek. Utána a rendelkezésre állás fogalmait, a javítható és a tartalékolt rendszerek modelljeit tárgyaljuk, végül a biztonsági rendszerek periodikus tesztelését leíró többfázisú Markov-modelleket, amelyek a Deepwater Horizon rejtett hibáihoz hasonló helyzeteket írják le.
 
 ::: {.cel}
 A fejezet végére képes leszel
@@ -33,9 +41,76 @@ $$
 P\bigl(X(t+s) = j \mid X(t) = i,\; X(u),\, u < t\bigr) = P\bigl(X(t+s) = j \mid X(t) = i\bigr) .
 $$ {#eq-markov-tulajdonsag}
 
+Mit jelent ez szemléletesen? Képzeld el, hogy a rendszert hosszú időn át figyeled, és minden pillanatban feljegyzed, melyik állapotban van. Az $X(t)$ **állapotváltozó** egy lépcsős függvény: hosszú ideig egy állapotban marad, aztán ugrik egyet ([-@fig-markov-allapotvaltozo]. ábra). Két ugrás között a rendszer egy állapotban „tartózkodik”, és a Markov-modellben ennek a tartózkodásnak a hossza véletlen, exponenciális eloszlású. Az ábra jobb oldalán egy kétegységes, javítható rendszer egyetlen lehetséges életútja látható: a rendszer sokáig a 0 állapotban van (mindkét egység jó), egy meghibásodás után rövid ideig az 1-ben (az egyik egységet javítják), majd visszatér. Ritkán előfordul, hogy javítás közben a második egység is kiesik: ekkor a rendszer a 2 állapotba, a rendszerhibába ugrik. A Markov-modell nem egyetlen ilyen életutat ír le, hanem azt, hogy egy adott időpontban mekkora valószínűséggel van a rendszer az egyes állapotokban.
+
+![Egy kétegységes, javítható rendszer állapotgráfja és állapotváltozójának egy lehetséges útja. Az állapotgráf megmondja, honnan hová lehet ugrani és milyen rátával; az állapotváltozó lépcsős függvény, amely a tartózkodási idők végén ugrik.](../abrak/gen/markov-allapotvaltozo.svg){#fig-markov-allapotvaltozo width=100%}
+
 Ha az átmeneti valószínűségek az időben nem változnak (**homogén** lánc), minden állapotban az ott töltött idő exponenciális eloszlású, és az $i$ állapotból a $j$ állapotba vezető átmenetet egy állandó $q_{ij}$ ráta jellemzi. Ez az exponenciális élettartam-modell ([-@sec-megbizhatosag]. fejezet) természetes kiterjesztése: az emlékezetnélküliség az élettartamok, a Markov-tulajdonság a rendszerállapotok szintjén ugyanazt jelenti. A rátákból alkotott mátrix az **intenzitásmátrix** (generátormátrix) $\mathbf{Q}$: főátlón kívüli elemei az átmeneti ráták, főátlójában pedig $q_{ii} = -\sum_{j \ne i} q_{ij}$ áll, így minden sor összege nulla.
 
-Az állapotvalószínűségek $\mathbf{p}(t) = [p_0(t), p_1(t), \dots]$ sorvektorára a **Kolmogorov-egyenletek** érvényesek:
+### Lépésről lépésre: a gráftól az egyenletekig {#sec-markov-lepesek}
+
+A Markov-modell felírása mindig ugyanazt a négy lépést követi. Nézzük végig a [-@fig-markov-allapotvaltozo]. ábra kétegységes, javítható rendszerén ($\lambda$ egységenkénti meghibásodási ráta, $\mu$ javítási ráta, egy javítócsapat).
+
+**1. Az állapotok.** Mivel a két egység azonos, elég azt számon tartani, *hány* egység hibás: 0, 1 vagy 2. Ez három állapot. (Két különböző egységnél négy állapot kellene, mert akkor az is számít, *melyik* hibás.)
+
+**2. Az átmenetek és ráták.** A 0 állapotból bármelyik egység meghibásodhat, ezért a ráta $2\lambda$. Az 1 állapotban már csak egy jó egység van, a ráta $\lambda$. A javítócsapat egyszerre egy egységet javít, ezért visszafelé mindkét átmenet rátája $\mu$.
+
+**3. Az intenzitásmátrix.** A gráf minden nyila a mátrix egy főátlón kívüli eleme: az $i$. sor $j$. oszlopába az $i \to j$ átmenet rátája kerül, ahol nincs nyíl, oda nulla. A főátlóba a sorból kifelé mutató ráták összegének mínusza kerül ([-@fig-markov-egyenletek]. ábra, a) rész):
+
+$$
+\mathbf{Q} =
+\begin{pmatrix}
+-2\lambda & 2\lambda & 0 \\
+\mu & -(\lambda+\mu) & \lambda \\
+0 & \mu & -\mu
+\end{pmatrix} .
+$$ {#eq-q-1oo2}
+
+**4. Az egyenletek.** Az egyenleteket a valószínűség „mérlegéből” kapod. Egy rövid $dt$ idő alatt a rendszer $\lambda\,dt$ valószínűséggel lép át egy $\lambda$ rátájú nyílon. Az 1 állapot valószínűsége tehát akkor nő, ha a 0-ból vagy a 2-ből átlép ide valami, és akkor csökken, ha innen lép tovább:
+
+$$
+p_1(t+dt) = p_1(t)\bigl(1 - (\lambda+\mu)\,dt\bigr) + p_0(t)\,2\lambda\,dt + p_2(t)\,\mu\,dt .
+$$
+
+Kivonva $p_1(t)$-t, elosztva $dt$-vel, és $dt \to 0$ határátmenetet véve megkapod az 1 állapot egyenletét: a változási sebesség a beáramlás és a kiáramlás különbsége ([-@fig-markov-egyenletek]. ábra, b) rész). Ugyanígy a másik két állapotra:
+
+$$
+\begin{aligned}
+\frac{dp_0}{dt} &= -2\lambda\,p_0 + \mu\,p_1 ,\\
+\frac{dp_1}{dt} &= 2\lambda\,p_0 - (\lambda+\mu)\,p_1 + \mu\,p_2 ,\\
+\frac{dp_2}{dt} &= \lambda\,p_1 - \mu\,p_2 .
+\end{aligned}
+$$ {#eq-kolmogorov-1oo2}
+
+Ha megnézed, az egyenletek jobb oldalán pontosan a $\mathbf{Q}$ mátrix *oszlopai* állnak: a $dp_j/dt$ egyenlet együtthatói a $j$. oszlop elemei. Ezért írható az egész egyenletrendszer egyetlen mátrixos alakba.
+
+![A Markov-modell egyenleteinek felépítése. Az intenzitásmátrix a gráf nyilait rendezi táblázatba, az egyes állapotok egyenletei pedig a valószínűség be- és kiáramlásának mérlegéből adódnak.](../abrak/gen/markov-egyenletek.svg){#fig-markov-egyenletek width=100%}
+
+::: {.pelda title="A kétszivattyús rendszer intenzitásmátrixa számokkal"}
+Legyen $\lambda = 10^{-4}\,\text{h}^{-1}$ (a szivattyúk MTTF-je, azaz átlagos meghibásodásig eltelt ideje 10 000 óra) és $\text{MTTR} = 8$ óra, vagyis $\mu = 1/8 = 0{,}125\,\text{h}^{-1}$. Ekkor
+
+$$
+\mathbf{Q} =
+\begin{pmatrix}
+-0{,}0002 & 0{,}0002 & 0 \\
+0{,}125 & -0{,}1251 & 0{,}0001 \\
+0 & 0{,}125 & -0{,}125
+\end{pmatrix} \text{h}^{-1} .
+$$
+
+A mátrixból azonnal látszik a rendszer „időskálája”: a meghibásodások ezer-tízezer órás, a javítások néhány órás léptékben zajlanak. *Tartós állapotban* a valószínűségek már nem változnak, a deriváltak nullák, és minden állapotban a beáramlás egyenlő a kiáramlással. A 0 és az 1 állapot határán ez $2\lambda\,\pi_0 = \mu\,\pi_1$, az 1 és a 2 határán $\lambda\,\pi_1 = \mu\,\pi_2$. Innen
+
+$$
+\pi_1 = \frac{2\lambda}{\mu}\,\pi_0 = 1{,}6\cdot10^{-3}\,\pi_0, \qquad
+\pi_2 = \frac{2\lambda^2}{\mu^2}\,\pi_0 = 1{,}28\cdot10^{-6}\,\pi_0 ,
+$$
+
+és a $\pi_0 + \pi_1 + \pi_2 = 1$ feltételből $\pi_0 = 0{,}9984$, a rendszer tartós rendelkezésre nem állása pedig $\pi_2 = 1{,}28\cdot10^{-6}$. Ez évente körülbelül 40 másodperc állásidő. A [-@sec-markov-redundancia]. szakaszban ugyanezt az eredményt kapjuk vissza, és megnézzük, mennyire rontja el a közös okú meghibásodás.
+:::
+
+### A Kolmogorov-egyenletek általános alakja {#sec-kolmogorov}
+
+Az állapotvalószínűségek $\mathbf{p}(t) = [p_0(t), p_1(t), \dots]$ sorvektorára a fenti egyenletek általános alakja, a **Kolmogorov-egyenletek** érvényesek:
 
 $$
 \frac{d\mathbf{p}(t)}{dt} = \mathbf{p}(t)\,\mathbf{Q}, \qquad \mathbf{p}(t) = \mathbf{p}(0)\,e^{\mathbf{Q}t} .
@@ -84,7 +159,7 @@ Két azonos, párhuzamosan működő egység (1oo2) Markov-modelljének három �
 
 ![Javítható 1oo2 rendszer Markov-modellje közös okú meghibásodással. A táblázat a javítás és a közös okú meghibásodás hatását mutatja.](../abrak/gen/markov-1oo2.svg){#fig-markov-1oo2 width=88%}
 
-Ha a 2 állapotot elnyelőnek tekintjük, az alapmátrixból a rendszer MTTF-je $\beta = 0$ esetén
+Ha a 2 állapotot elnyelőnek tekintjük, vagyis kitöröljük az [-@eq-q-1oo2]. egyenlet mátrixának harmadik sorát és oszlopát, a megmaradó $2\times2$-es $\mathbf{Q}_T$ mátrix inverzéből a rendszer MTTF-je $\beta = 0$ esetén
 
 $$
 \text{MTTF}_{1\text{oo}2} = \frac{3\lambda + \mu}{2\lambda^2} .
@@ -108,9 +183,9 @@ Két százalékos indulási hiba alig csökkenti az MTTF-et ($1{,}98/\lambda$), 
 
 ## Biztonsági rendszerek: rejtett hibák és periodikus tesztelés {#sec-markov-teszteles}
 
-A biztonsági rendszerek nagy része nyugalmi állapotban van, és csak igénykor kell működnie. Veszélyes meghibásodásaik egy része a diagnosztika révén azonnal kiderül (DD), más része rejtve marad (DU), amíg egy **proof teszt** vagy egy valódi igény fel nem fedi ([-@sec-fmeda]. szakasz). A rendszer állapota így két különböző időskálán változik: a meghibásodások folytonos időben, véletlenszerűen következnek be, a próbák viszont rögzített időpontokban, determinisztikusan történnek.
+A biztonsági rendszerek nagy része nyugalmi állapotban van, és csak igénykor kell működnie. Veszélyes meghibásodásaik egy része a diagnosztika révén azonnal kiderül (DD, *dangerous detected*), más része rejtve marad (DU, *dangerous undetected*), amíg egy **proof teszt** vagy egy valódi igény fel nem fedi ([-@sec-fmeda]. szakasz). A rendszer állapota így két különböző időskálán változik: a meghibásodások folytonos időben, véletlenszerűen következnek be, a próbák viszont rögzített időpontokban, determinisztikusan történnek.
 
-Ezt a **többfázisú Markov-modell** írja le. A próbák közötti szakaszban a rendszer egy közönséges Markov-láncként fejlődik, amelyben a DU-állapotokból nincs javítás. A próba pillanatában egy átrendezési mátrix a rejtett hibás állapotokat a javítás alatti vagy a hibátlan állapotba képezi le, és a következő szakasz ebből az eloszlásból indul. A $\text{PFD}(t)$ a veszélyes állapotok valószínűségeinek összege; jellegzetes **fűrészfog** alakú görbe, amely minden próba után nullára (vagy közel nullára) esik vissza, és a következő próbáig nő. A biztonsági funkció jellemzője ennek időátlaga, a $\text{PFD}_{\text{avg}}$ [@rausand2014; @iec61508].
+A Deepwater Horizon két vezérlőegysége pontosan ilyen helyzetben volt: a rejtett bekötési hibák készenlétben nem okoztak tünetet. Ezt a **többfázisú Markov-modell** írja le. A próbák közötti szakaszban a rendszer egy közönséges Markov-láncként fejlődik, amelyben a DU-állapotokból nincs javítás. A próba pillanatában egy átrendezési mátrix a rejtett hibás állapotokat a javítás alatti vagy a hibátlan állapotba képezi le, és a következő szakasz ebből az eloszlásból indul. A $\text{PFD}(t)$, az igénykori meghibásodás valószínűsége (*probability of failure on demand*), a veszélyes állapotok valószínűségeinek összege; jellegzetes **fűrészfog** alakú görbe, amely minden próba után nullára (vagy közel nullára) esik vissza, és a következő próbáig nő. A biztonsági funkció jellemzője ennek időátlaga, a $\text{PFD}_{\text{avg}}$ [@rausand2014; @iec61508].
 
 ::: {.eset eset="A" title="ReaktorVéd: a gyorszáró szelepek többfázisú Markov-modellje"}
 A két gyorszáró szelep (1oo2, $\lambda_{DU} = 2{,}5\cdot10^{-6}\,\text{h}^{-1}$, $\beta = 10\%$, évenkénti proof teszt) három állapottal írható le: mindkét szelep jó; egy szelep rejtett hibás; mindkettő hibás (veszélyes). A 0 állapotból $2(1-\beta)\lambda_{DU}$ rátával jutunk az 1-be és $\beta\lambda_{DU}$ rátával a 2-be, az 1-ből $\lambda_{DU}$ rátával a 2-be. A próba a rendszert visszaállítja a 0 állapotba.
@@ -134,7 +209,7 @@ A ReaktorVéd egycsatornás szelepére ($\lambda_{DU} = 2{,}5\cdot10^{-6}\,\text
 
 ## Megoldási módszerek és korlátok {#sec-markov-korlatai}
 
-Kis modellek (két-három állapot) zárt alakban is megoldhatók, mint az [-@eq-ket-allapot]. és az [-@eq-mttf-1oo2-javitas]. egyenlet. Nagyobb modelleknél numerikus módszereket használunk: a mátrixexponenciális függvény közvetlen számítását, az egyenletes randomizálást (*uniformization*) vagy a differenciálegyenlet-rendszer numerikus integrálását; a tartós eloszláshoz pedig egy lineáris egyenletrendszert oldunk meg [@trivedi2017].
+Kis modellek (két-három állapot) zárt alakban is megoldhatók, ahogy a [-@sec-markov-lepesek]. szakaszban kézzel is megoldottuk, illetve mint az [-@eq-ket-allapot]. és az [-@eq-mttf-1oo2-javitas]. egyenlet. Nagyobb modelleknél numerikus módszereket használunk: a mátrixexponenciális függvény közvetlen számítását, az egyenletes randomizálást (*uniformization*) vagy a differenciálegyenlet-rendszer numerikus integrálását; a tartós eloszláshoz pedig egy lineáris egyenletrendszert oldunk meg [@trivedi2017].
 
 A Markov-modellek fő korlátja az **állapotrobbanás**: $n$ kétállapotú elem $2^n$ állapotot ad, tíz elem már 1024-et, húsz elem több mint egymilliót. Ezt a szimmetriák kihasználásával (azonos elemek összevonása), a modell modulokra bontásával (a statikus részek hibafával, a dinamikus részek Markov-modellel), illetve a kis valószínűségű állapotok elhagyásával lehet kezelni. A második korlát az exponenciális tartózkodási idő feltevése. A determinisztikus időtartamok (például egy rögzített javítási idő vagy a periodikus próba) a többfázisú modellekkel, az általános eloszlások fázistípusú közelítéssel vagy szemi-Markov-modellekkel kezelhetők. A legbonyolultabb viselkedésekre (állapotfüggő stratégiák, korlátozott javítási erőforrások, öregedés) a sztochasztikus Petri-hálók és a Monte Carlo-szimuláció a rugalmasabb eszközök [@trivedi2017; @rausand2014].
 
@@ -142,12 +217,16 @@ A Markov-modellek fő korlátja az **állapotrobbanás**: $n$ kétállapotú ele
 A kollaboratív cellában a biztonsági funkciók nemcsak a sérüléseket előzik meg, hanem a termelést is befolyásolják. Ha a lézerszkenner minden belépéskor *biztonsági megállást* vált ki, és a szerelő óránként hatszor lép be, a robot pedig minden alkalommal 20 másodpercre áll meg, egy egyszerű kétállapotú modell szerint a rendelkezésre állás $1/(1 + 6\cdot 20/3600) = 0{,}968$, vagyis a műszakidő több mint 3%-a elvész. A sebesség- és távolságfelügyelet (*speed and separation monitoring*) ehelyett csak lassítja a robotot, amíg a szerelő a közelben van, így a veszteség kisebb [@isots15066]. A biztonsági funkciók téves vagy túl gyakori beavatkozása ráadásul arra ösztönözheti a dolgozókat, hogy megkerüljék a védelmet. A biztonság és a rendelkezésre állás együttes modellezése ezért a jó biztonsági tervezés része, nem pusztán gazdasági kérdés.
 :::
 
-::: {.labor}
-A gyakorlati útmutató 10. laborjában egy böngészős Markov-szerkesztővel állapotgráfot rajzolhatsz, és az alkalmazás kiszámolja a pillanatnyi és a tartós rendelkezésre állást, valamint az MTTF-et. A hozzá tartozó Colab-notebook a javítható 1oo2 rendszert, a hideg tartalékot és a gyorszáró szelepek többfázisú modelljét valósítja meg, és megmutatja a nem tökéletes proof teszt hatását a PFD fűrészfog-görbéjére.
+::: {.eszkoz}
+- **Gyakorlat és alkalmazás:** a [10. gyakorlat: Markov-modellek](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/laborok/10-markov.html) böngészős [Markov-szerkesztőjében](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/alkalmazasok/markov.html) állapotgráfot rajzolhatsz; az alkalmazás felírja az intenzitásmátrixot, és kiszámolja a pillanatnyi és a tartós rendelkezésre állást, valamint az MTTF-et. Érdemes a fejezet kétszivattyús példáját bevinni, és ellenőrizni a $\pi_2 = 1{,}28\cdot10^{-6}$ értéket.
+- **Colab-notebook:** a [Markov-modellek notebookja](https://colab.research.google.com/github/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/blob/main/gyakorlat/notebookok/10_markov.ipynb) a javítható 1oo2 rendszert, a hideg tartalékot és a gyorszáró szelepek többfázisú modelljét valósítja meg, és megmutatja a nem tökéletes proof teszt hatását a PFD fűrészfog-görbéjére.
+- **Diasor és teszt:** [12. diasor (PDF)](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/diasorok/12-markov.pdf) és [12. önellenőrző teszt](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/tesztek/12.html).
+- **Továbbvezetés:** a biztonsági rendszerek Markov-modelljeit, a többfázisú modelleket és a nem tökéletes proof tesztet Rausand könyve [@rausand2014], a Markov-láncok, a szemi-Markov-modellek és a Petri-hálók elméletét Trivedi és Bobbio [@trivedi2017], a módszer szabványos leírását az IEC 61165 [@iec61165] tárgyalja; tankönyvi összefoglalót ad Rausand, Barros és Høyland könyvének 11–12. fejezete [@rausand2020].
 :::
 
 ::: {.osszefoglalo}
 - A Markov-modell állapotokkal és átmeneti rátákkal írja le a rendszert; a homogén lánc az exponenciális élettartam-modell kiterjesztése a rendszer szintjére.
+- A felírás négy lépése: az állapotok, az átmenetek és ráták, az intenzitásmátrix (a gráf nyilai, a főátlóban a kifelé mutató ráták összegének mínusza), végül az egyenletek a be- és kiáramlás mérlegéből.
 - Az állapotvalószínűségek a Kolmogorov-egyenletekből számolhatók; a tartós eloszlás a $\boldsymbol{\pi}\mathbf{Q} = \mathbf{0}$ egyenletrendszerből, az MTTF az elnyelő állapotos modell alapmátrixából adódik.
 - A rendelkezésre állás megengedi a meghibásodást és a javítást, ezért mindig legalább akkora, mint a megbízhatóság; egyetlen elemre $A_\infty = \text{MTTF}/(\text{MTTF}+\text{MTTR})$, és $U_\infty \approx \lambda\,\text{MTTR}$.
 - A javítható redundáns rendszerek MTTF-je nagyságrendekkel nagyobb a javítás nélkülinél, de a közös okú meghibásodás ezt az előnyt jelentősen csökkenti.
@@ -161,20 +240,19 @@ A gyakorlati útmutató 10. laborjában egy böngészős Markov-szerkesztővel �
 2. Két azonos, javítható egység párhuzamosan működik, $\lambda = 10^{-3}\,\text{h}^{-1}$, $\mu = 0{,}1\,\text{h}^{-1}$, egy javítócsapat. Mekkora a rendszer MTTF-je javítással és javítás nélkül?
 3. Miért nem változtat a második javítócsapat az 1oo2 rendszer MTTF-jén, ha a rendelkezésre állását javítja?
 4. Egy szelep proof tesztjének lefedettsége 80%, $\lambda_{DU} = 2{,}5\cdot10^{-6}\,\text{h}^{-1}$, a próba évenkénti, a nagyjavítás tízévenkénti, az MTTR 8 óra. Mekkora az átlagos PFD? Melyik tag a nagyobb?
-5. Hány állapota van egy olyan rendszer Markov-modelljének, amely hat, egymástól különböző, kétállapotú elemből áll? Miért kevesebb, ha az elemek azonosak?
+5. Írd fel egy háromegységes, 2oo3 szavazó rendszer intenzitásmátrixát (egységenkénti ráta $\lambda$, egy javítócsapat, $\mu$ javítási ráta), ha az állapot a hibás egységek száma, és a rendszer két hibás egységnél hibásodik meg! Mi a tartós állapot első mérlegegyenlete?
+6. A Deepwater Horizon kitörésgátlójának két vezérlőegységében rejtett bekötési és akkumulátorhibák voltak. Milyen állapotokkal bővítenéd egy kétcsatornás védelem Markov-modelljét, hogy ezeket leírja, és mi szabja meg, mikor kerül vissza a modell a hibátlan állapotba?
+7. Hány állapota van egy olyan rendszer Markov-modelljének, amely hat, egymástól különböző, kétállapotú elemből áll? Miért kevesebb, ha az elemek azonosak?
 
 ::: {.megoldas}
 1. $\lambda\,\text{MTTR} = 2{,}4\cdot10^{-3}$, $U_\infty = 2{,}4\cdot10^{-3}/1{,}0024 = 2{,}39\cdot10^{-3}$, $A_\infty = 0{,}99761$. Az évi állásidő $2{,}39\cdot10^{-3}\cdot 8760 \approx 21$ óra.
 2. Javítással $\text{MTTF} = (3\cdot10^{-3} + 0{,}1)/(2\cdot10^{-6}) = 51\,500$ óra; javítás nélkül $1{,}5/\lambda = 1500$ óra.
 3. Mert az MTTF az első rendszerhibáig eltelt idő; a második csapat csak akkor dolgozik, ha a rendszer már meghibásodott (mindkét egység rossz), tehát az első rendszerhiba időpontját nem befolyásolja. A rendelkezésre állásra viszont hat, mert rövidíti a rendszerhiba állapotában töltött időt.
 4. $0{,}8\cdot 2{,}5\cdot10^{-6}\cdot(4380 + 8) + 0{,}2\cdot 2{,}5\cdot10^{-6}\cdot 43\,800 = 8{,}78\cdot10^{-3} + 2{,}19\cdot10^{-2} = 3{,}07\cdot10^{-2}$. A nem tesztelt hibák tagja a nagyobb, pedig csak a hibák ötödét adják: a tízéves nagyjavítási időköz miatt ezek tízszer tovább maradnak rejtve.
-5. $2^6 = 64$ állapot. Azonos elemeknél nem kell tudni, *melyik* elem hibás, csak azt, *hány*; ez $n + 1 = 7$ állapotra csökkenti a modellt.
+5. Az állapotok 0, 1, 2, 3 hibás egység. A 0-ból $3\lambda$, az 1-ből $2\lambda$, a 2-ből $\lambda$ rátával lehet továbblépni, visszafelé minden átmenet rátája $\mu$:
+   $$\mathbf{Q} = \begin{pmatrix} -3\lambda & 3\lambda & 0 & 0\\ \mu & -(2\lambda+\mu) & 2\lambda & 0\\ 0 & \mu & -(\lambda+\mu) & \lambda\\ 0 & 0 & \mu & -\mu \end{pmatrix}.$$
+   A 0 és az 1 állapot határán a mérleg $3\lambda\,\pi_0 = \mu\,\pi_1$. A rendszer a 2 és a 3 állapotban hibás, a rendelkezésre nem állás $\pi_2 + \pi_3$.
+6. Minden csatornához kell egy „rejtett hibás” állapot, amelyből nincs folytonos idejű javítás, mert a hiba nem okoz tünetet; a csatornák közös okú hibájára egy közvetlen átmenet a „mindkettő rejtett hibás” állapotba. A modell csak a próba pillanatában (a többfázisú modell átrendezésekor) vagy egy valódi igénykor lép vissza a hibátlan állapotba, és csak akkor, ha a próba a hibát lefedi. A bekötési hibákat egy olyan próba, amely nem ellenőrzi a teljes jelutat az akkumulátoros tartaléküzemmel együtt, nem fedi le.
+7. $2^6 = 64$ állapot. Azonos elemeknél nem kell tudni, *melyik* elem hibás, csak azt, *hány*; ez $n + 1 = 7$ állapotra csökkenti a modellt.
 :::
-:::
-
-::: {.forras}
-- Rausand, M. (2014): *Reliability of Safety-Critical Systems: Theory and Applications.* Wiley – a biztonsági rendszerek Markov-modelljei, a többfázisú modellek és a nem tökéletes proof teszt [@rausand2014].
-- Trivedi, K. S., Bobbio, A. (2017): *Reliability and Availability Engineering.* Cambridge University Press – a Markov-láncok, a szemi-Markov-modellek és a Petri-hálók részletes tárgyalása [@trivedi2017].
-- IEC 61165:2006 – a Markov-technikák alkalmazása a megbízhatósági elemzésben [@iec61165].
-- Rausand, M., Barros, A., Høyland, A. (2020): *System Reliability Theory*, 11–12. fejezet [@rausand2020].
 :::

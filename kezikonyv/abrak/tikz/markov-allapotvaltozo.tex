@@ -1,0 +1,28 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  all/.style={circle, line width=1pt, minimum size=13mm, align=center, font=\scriptsize, inner sep=1pt},
+  lab/.style={font=\scriptsize, fill=white, inner sep=1pt}]
+  % a) állapotgráf
+  \node[panelcim] at (-1.4,2.0) {a) az állapotgráf};
+  \node[all, draw=peZold, fill=peZoldH] (s0) at (0,0) {0\\ mindkettő\\ jó};
+  \node[all, draw=peKek, fill=peHalvany] (s1) at (3.4,0) {1\\ egy jó};
+  \node[all, draw=pePiros, fill=pePirosH] (s2) at (6.8,0) {2\\ rendszer-\\ hiba};
+  \draw[nyil] ([yshift=2mm]s0.east) -- node[above, lab] {$2\lambda$} ([yshift=2mm]s1.west);
+  \draw[nyil] ([yshift=-2mm]s1.west) -- node[below, lab] {$\mu$} ([yshift=-2mm]s0.east);
+  \draw[nyil] ([yshift=2mm]s1.east) -- node[above, lab] {$\lambda$} ([yshift=2mm]s2.west);
+  \draw[nyil] ([yshift=-2mm]s2.west) -- node[below, lab] {$\mu$} ([yshift=-2mm]s1.east);
+  % b) egy lehetséges életút
+  \begin{scope}[shift={(9.4,-0.9)}]
+  \node[panelcim] at (-0.8,2.9) {b) az állapotváltozó egy lehetséges útja};
+  \draw[nyilv] (0,0) -- (8.6,0) node[anchor=north east, font=\scriptsize, text=peSzurke] {idő};
+  \draw[nyilv] (0,0) -- (0,2.5) node[anchor=south, font=\scriptsize, text=peSzurke] {$X(t)$};
+  \foreach \y/\t in {0.3/0, 1.2/1, 2.1/2} {\draw[peSzurkeH, line width=0.4pt] (0,\y) -- (8.4,\y); \node[font=\scriptsize, anchor=east] at (-0.05,\y) {\t};}
+  \draw[peSotet, line width=1.6pt] (0,0.3) -- (2.1,0.3) -- (2.1,1.2) -- (2.6,1.2) -- (2.6,0.3) -- (5.3,0.3) -- (5.3,1.2) -- (5.75,1.2) -- (5.75,2.1) -- (6.2,2.1) -- (6.2,1.2) -- (6.6,1.2) -- (6.6,0.3) -- (8.3,0.3);
+  \draw[decorate, decoration={brace, amplitude=3pt, mirror}, peSzurke] (0,0.15) -- (2.1,0.15) node[midway, below=3pt, font=\scriptsize, text=peSzurke, align=center] {tartózkodási idő\\ $\sim$ exp($2\lambda$)};
+  \node[font=\scriptsize, text=peKek, anchor=south] at (2.35,1.25) {javítás};
+  \node[font=\scriptsize, text=pePiros, anchor=south] at (5.97,2.15) {kiesés};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

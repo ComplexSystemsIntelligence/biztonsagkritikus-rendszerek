@@ -1,0 +1,33 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\usepackage{amsmath}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  all/.style={circle, line width=1pt, minimum size=12mm, align=center, font=\scriptsize, inner sep=1pt},
+  lab/.style={font=\scriptsize, fill=white, inner sep=1pt}]
+  % a) az intenzitásmátrix a gráfból
+  \node[panelcim, anchor=west] at (-0.6,2.6) {a) a gráfból az intenzitásmátrix};
+  \node[font=\normalsize] (Q) at (2.6,0.6) {$\mathbf{Q} \;=\;
+    \begin{array}{c|ccc}
+       & 0 & 1 & 2\\ \hline
+     0 & \color{peSzurke}{-2\lambda} & \color{peKek}{2\lambda} & 0\\[2pt]
+     1 & \color{peZold}{\mu} & \color{peSzurke}{-(\lambda+\mu)} & \color{peKek}{\lambda}\\[2pt]
+     2 & 0 & \color{peZold}{\mu} & \color{peSzurke}{-\mu}
+    \end{array}$};
+  \node[font=\scriptsize, align=left, anchor=north west, text width=5.6cm] at (-0.4,-0.9)
+    {\textcolor{peKek}{kék}: meghibásodás (balról jobbra), \textcolor{peZold}{zöld}: javítás (jobbról balra), \textcolor{peSzurke}{szürke}: a főátló, a sorból kifelé mutató ráták összegének mínusza; minden sor összege nulla.};
+  % b) egy állapot mérlege
+  \begin{scope}[shift={(8.2,0)}]
+  \node[panelcim, anchor=west] at (-1.4,2.6) {b) az 1 állapot valószínűségének mérlege};
+  \node[all, draw=peKek, fill=peHalvany] (s1) at (2,0.6) {1\\ egy jó};
+  \node[all, draw=peZold, fill=peZoldH] (s0) at (-0.9,0.6) {0};
+  \node[all, draw=pePiros, fill=pePirosH] (s2) at (4.9,0.6) {2};
+  \draw[nyil, peKek] ([yshift=2mm]s0.east) -- node[above, lab, text=peKek] {be: $2\lambda\,p_0$} ([yshift=2mm]s1.west);
+  \draw[nyil, peZold] ([yshift=-2mm]s2.west) -- node[below, lab, text=peZold] {be: $\mu\,p_2$} ([yshift=-2mm]s1.east);
+  \draw[nyil, pePiros] ([yshift=-2mm]s1.west) -- node[below, lab, text=pePiros] {ki: $\mu\,p_1$} ([yshift=-2mm]s0.east);
+  \draw[nyil, pePiros] ([yshift=2mm]s1.east) -- node[above, lab, text=pePiros] {ki: $\lambda\,p_1$} ([yshift=2mm]s2.west);
+  \node[kiemeltdoboz, font=\footnotesize, align=center, text width=6.2cm] at (2,-1.4)
+    {$\dfrac{dp_1}{dt} \;=\; \underbrace{2\lambda\,p_0 + \mu\,p_2}_{\text{beáramlás}} \;-\; \underbrace{(\lambda+\mu)\,p_1}_{\text{kiáramlás}}$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

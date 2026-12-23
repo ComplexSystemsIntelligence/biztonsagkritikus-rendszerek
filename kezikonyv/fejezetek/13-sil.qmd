@@ -2,6 +2,14 @@
 
 ![](../abrak/gen/terkep-13.svg){width=100%}
 
+::: {.nyito title="Buncefield: a próba után ott maradt rejtett hiba (2005)"}
+2005\. december 10-éről 11-ére virradó éjjel az angliai Buncefield olajtárolójában a 912-es tartályt benzinnel töltötték. A tartályon két, egymástól független szintvédelem volt: az automatikus szintmérő (ATG) riasztásai, amelyek alapján a kezelők felügyelték a töltést, és egy független szintkapcsoló (IHLS), amelynek túltöltésnél automatikusan le kellett állítania a betáplálást. Az éjszaka folyamán a szintmérő „megakadt”, és a tartály szintjét változatlannak mutatta, miközben a töltés folytatódott; a szintkapcsoló sem működött [@hsebuncefield2011]. A tartály tetején mintegy 300 tonna benzin ömlött ki [@aria31312], a kialakuló gőzfelhő reggel felrobbant, a tűz 23 nagy tárolótartályra terjedt át. Halálos áldozat nem volt, de 43-an megsérültek, és a kár közel egymilliárd font volt [@hsebuncefield2011].
+
+A két hiba nem egyszerre, véletlenül következett be. A szintmérő a tartály augusztusi karbantartása óta többször megakadt, de erre senki nem reagált hatékonyan. A szintkapcsolót egy kar megemelésével lehetett kipróbálni, és a próba után a kart egy lakattal kellett volna üzemi helyzetben rögzíteni. A gyártó ezt a kritikus részletet nem közölte sem a telepítővel, sem a karbantartóval, sem az üzemeltetővel, így a kapcsoló a próbák után működésképtelen helyzetben maradt [@hsebuncefield2011]. A próba tehát nem felfedte a rejtett hibát, hanem maga hozta létre.
+:::
+
+Buncefield két tanulsága ennek a fejezetnek a vázát adja. Az egyik, hogy a biztonsági funkció valószínűségi számítása csak annyit ér, amennyit a mögötte álló feltevések: hogy a próba tökéletes, hogy a javítás után a rendszer valóban hibátlan, hogy a két védelem tényleg független. A másik, hogy a véletlenszerű hardvermeghibásodások számszerű célértéke mellett az architektúrának és a szisztematikus hibák elleni védekezésnek is meg kell felelnie. A SIL-igazolás ezért három pillérre épül.
+
 A kockázatelemzés és a LOPA megmondja, mekkora kockázatcsökkentést kell egy biztonsági funkciónak biztosítania ([-@sec-kockazatertekeles]. és [-@sec-esemenyfa]. fejezet). A tervezés ezután egy konkrét architektúrát javasol: érzékelőket, logikát, beavatkozókat, redundanciát és tesztelési stratégiát. Ez a fejezet arról szól, hogyan igazolható, hogy a tervezett funkció valóban teljesíti a követelményt. Az igazolásnak három pillére van ([-@sec-sil-pillerek]. szakasz): a véletlenszerű hardvermeghibásodások számszerű célértéke, az architekturális korlátok és a szisztematikus képesség. A fejezet a megbízhatósági, a hibafa- és a Markov-modellek eredményeit egyetlen gyakorlati eljárásba foglalja, és a ReaktorVéd példáján végigvezet egy teljes SIL-igazoláson, a téves leállásokat is beleértve.
 
 ::: {.cel}
@@ -16,7 +24,7 @@ A fejezet végére képes leszel
 
 ## Az igazolás menete {#sec-sil-menet}
 
-A SIL-igazolás nem egyetlen számítás, hanem egy ciklikus tervezési folyamat része ([-@fig-sil-igazolas-folyamat]. ábra). A kiindulópont a **biztonsági követelményspecifikáció** (SRS), amely rögzíti a funkciót, a SIL-t, az igénymódot, a válaszidőt, a biztonságos állapotot és a megengedett téves leállási gyakoriságot [@iec61511]. A tervezők egy architektúrát javasolnak, összegyűjtik az elemek meghibásodási adatait, majd a három pillér szerint ellenőrzik a tervet. Ha bármelyik nem teljesül, módosítanak (redundancia, jobb diagnosztika, rövidebb próbaidőköz, részleges löketpróba, diverzitás, más elemek), és újra ellenőriznek. A végén a számításban használt feltevések (a próbák gyakorisága és lefedettsége, a javítási idő, a kiiktatások szabályai) az üzemeltetési és karbantartási követelmények részévé válnak, hiszen az igazolás csak addig érvényes, amíg ezek teljesülnek.
+A SIL-igazolás nem egyetlen számítás, hanem egy ciklikus tervezési folyamat része ([-@fig-sil-igazolas-folyamat]. ábra). A kiindulópont a **biztonsági követelményspecifikáció** (SRS, *safety requirements specification*), amely rögzíti a funkciót, a SIL-t, az igénymódot, a válaszidőt, a biztonságos állapotot és a megengedett téves leállási gyakoriságot [@iec61511]. A tervezők egy architektúrát javasolnak, összegyűjtik az elemek meghibásodási adatait, majd a három pillér szerint ellenőrzik a tervet. Ha bármelyik nem teljesül, módosítanak (redundancia, jobb diagnosztika, rövidebb próbaidőköz, részleges löketpróba, diverzitás, más elemek), és újra ellenőriznek. A végén a számításban használt feltevések (a próbák gyakorisága és lefedettsége, a javítási idő, a kiiktatások szabályai) az üzemeltetési és karbantartási követelmények részévé válnak, hiszen az igazolás csak addig érvényes, amíg ezek teljesülnek.
 
 ![A SIL-igazolás folyamata. A három pillér együtt szükséges; a számítás feltevései az üzemeltetés követelményeivé válnak.](../abrak/gen/sil-igazolas-folyamat.svg){#fig-sil-igazolas-folyamat width=80%}
 
@@ -35,9 +43,9 @@ $$
 \text{SFF} = \frac{\lambda_S + \lambda_{DD}}{\lambda_S + \lambda_D} .
 $$ {#eq-dc-sff}
 
-A **diagnosztikai lefedettség** (DC) a veszélyes meghibásodások felfedett hányada, a **biztonságos meghibásodási hányad** (SFF) pedig azoknak a meghibásodásoknak az aránya, amelyek nem vezetnek rejtett veszélyes állapothoz [@iec61508]. A PFD szempontjából a $\lambda_{DU}$ a döntő: ezek a hibák csak a proof teszten vagy egy valódi igénynél derülnek ki.
+A **diagnosztikai lefedettség** (DC, *diagnostic coverage*) a veszélyes meghibásodások felfedett hányada, a **biztonságos meghibásodási hányad** (SFF, *safe failure fraction*) pedig azoknak a meghibásodásoknak az aránya, amelyek nem vezetnek rejtett veszélyes állapothoz [@iec61508]. A PFD szempontjából a $\lambda_{DU}$ a döntő: ezek a hibák csak a proof teszten vagy egy valódi igénynél derülnek ki.
 
-A meghibásodási adatok forrásai a gyártók FMEDA-alapú tanúsítványai, az iparági adatbázisok és kézikönyvek (például a SINTEF PDS-módszerének adatai [@hauge2013]), valamint az üzem saját tapasztalati adatai. Mindegyiknek megvannak a maga feltevései: a tanúsítvány rendszerint ideális telepítést és környezetet feltételez, az adatbázisok sokféle alkalmazás átlagát adják, a saját adatok pedig kevés meghibásodásra épülnek. A [-@sec-megbizhatosag]. fejezetben láttuk, hogy kevés megfigyelésből a ráta felső konfidenciakorlátja akár másfél-kétszerese is lehet a pontbecslésnek. Az igazolásban mindig rögzíteni kell, melyik adatot honnan vettük, és miért tekintjük az adott alkalmazásban érvényesnek.
+A meghibásodási adatok forrásai a gyártók FMEDA-alapú (*failure modes, effects and diagnostic analysis*, [-@sec-fmeda]. szakasz) tanúsítványai, az iparági adatbázisok és kézikönyvek (például a SINTEF PDS-módszerének adatai [@hauge2013]), valamint az üzem saját tapasztalati adatai. Mindegyiknek megvannak a maga feltevései: a tanúsítvány rendszerint ideális telepítést és környezetet feltételez, az adatbázisok sokféle alkalmazás átlagát adják, a saját adatok pedig kevés meghibásodásra épülnek. A [-@sec-megbizhatosag]. fejezetben láttuk, hogy kevés megfigyelésből a ráta felső konfidenciakorlátja akár másfél-kétszerese is lehet a pontbecslésnek. Az igazolásban mindig rögzíteni kell, melyik adatot honnan vettük, és miért tekintjük az adott alkalmazásban érvényesnek.
 
 ## A PFD~avg~ számítása {#sec-pfd-szamitas}
 
@@ -54,7 +62,7 @@ t_{CE} = \frac{\lambda_{DU}}{\lambda_D}\left(\frac{T_1}{2} + \text{MRT}\right) +
 t_{GE} = \frac{\lambda_{DU}}{\lambda_D}\left(\frac{T_1}{3} + \text{MRT}\right) + \frac{\lambda_{DD}}{\lambda_D}\,\text{MTTR},
 $$ {#eq-tce-tge}
 
-ahol $T_1$ a proof teszt időköze, MRT az átlagos javítási idő a rejtett hiba felfedése után, MTTR pedig a felfedett hiba helyreállításának átlagos ideje. (A következő példákban egyszerűségből mindkettőt MTTR-rel jelöljük.) A $T_1/3$ a [-@sec-hibafa]. fejezetben látott 4/3-os időátlagolási tényező forrása. A három legfontosabb architektúra képlete:
+ahol $T_1$ a proof teszt időköze, MRT (*mean repair time*) az átlagos javítási idő a rejtett hiba felfedése után, MTTR pedig a felfedett hiba helyreállításának átlagos ideje. (A következő példákban egyszerűségből mindkettőt MTTR-rel jelöljük.) A $T_1/3$ a [-@sec-hibafa]. fejezetben látott 4/3-os időátlagolási tényező forrása. A három legfontosabb architektúra képlete:
 
 $$
 \begin{aligned}
@@ -132,7 +140,7 @@ A távadók SFF-je $(5 + 6)\cdot10^{-7}/(1{,}5\cdot10^{-6}) = 73\%$; B típusúa
 
 ## Szisztematikus képesség {#sec-szisztematikus-kepesseg}
 
-A számszerű célérték és az architekturális korlátok a véletlenszerű hardvermeghibásodások ellen védenek. A szisztematikus hibák (specifikációs, tervezési, szoftver- és gyártási hibák) azonban nem írhatók le meghibásodási rátával ([-@sec-fogalmak]. fejezet). Ellenük a fejlesztési folyamat szigorúsága véd: az IEC 61508 minden SIL-hez meghatározott módszereket és technikákat ír elő a specifikációtól a validálásig. Egy elem **szisztematikus képessége** (*systematic capability*, SC 1–4) azt fejezi ki, hogy milyen SIL-ű funkcióban használható a szisztematikus integritás szempontjából [@iec61508].
+A számszerű célérték és az architekturális korlátok a véletlenszerű hardvermeghibásodások ellen védenek. A szisztematikus hibák (specifikációs, tervezési, szoftver-, gyártási és karbantartási hibák) azonban nem írhatók le meghibásodási rátával ([-@sec-fogalmak]. fejezet). Buncefield szintkapcsolója jó példa: a próba utáni rossz karhelyzet nem véletlenszerű meghibásodás volt, hanem egy hiányzó utasítás következménye, amely minden próbánál ugyanúgy megismétlődhetett. Ellenük a fejlesztési folyamat szigorúsága véd: az IEC 61508 minden SIL-hez meghatározott módszereket és technikákat ír elő a specifikációtól a validálásig. Egy elem **szisztematikus képessége** (*systematic capability*, SC 1–4) azt fejezi ki, hogy milyen SIL-ű funkcióban használható a szisztematikus integritás szempontjából [@iec61508].
 
 A szisztematikus képesség háromféleképpen igazolható: az IEC 61508 szerinti fejlesztéssel (1S út), az üzemi tapasztalattal igazolt megbízhatósággal (*proven in use*, 2S út), illetve a korábban kifejlesztett szoftverek esetén a 3S úttal. A folyamatiparban az IEC 61511 a **korábbi használat** (*prior use*) fogalmát vezeti be: egy eszköz akkor választható, ha az üzemeltető hasonló alkalmazásban és környezetben szerzett, dokumentált tapasztalata igazolja az alkalmasságát [@iec61511]. Az alkalmazási szoftverre (a biztonsági PLC-ben futó logikára) az IEC 61511 saját életciklus-követelményeket támaszt; a szoftverek biztonságát a [-@sec-szoftver]. fejezet tárgyalja.
 
@@ -182,26 +190,52 @@ Az egyszeres tápegységekkel átlagosan hétévente egyszer állna le tévesen 
 
 ## Nagy igénybevétel: a PFH számítása {#sec-pfh}
 
-Ha a biztonsági funkció gyakran, évente többször működésbe lép, vagy folyamatosan működik (például egy gép biztonsági sebességfelügyelete vagy egy jármű kormányrendszerének felügyelete), a mérőszám a veszélyes meghibásodás átlagos gyakorisága, a PFH ([-@tbl-sil]. táblázat). Ilyenkor a rejtett hiba gyakorlatilag azonnal veszélyes eseményhez vezet, hiszen az igény hamarosan bekövetkezik. Egycsatornás alrendszerre $\text{PFH}_{1\text{oo}1} \approx \lambda_{DU}$, ha a felfedett hibákra a rendszer időben biztonságos állapotba kerül. Az 1oo2 alrendszer képlete az IEC 61508-6 szerint [@iec61508]
+Ha a biztonsági funkció gyakran, évente többször működésbe lép, vagy folyamatosan működik (például egy gép biztonsági sebességfelügyelete vagy egy jármű kormányrendszerének felügyelete), a mérőszám a veszélyes meghibásodás átlagos gyakorisága, a PFH (*average frequency of dangerous failure per hour*, [-@tbl-sil]. táblázat). A két mérőszám közti különbséget a [-@fig-uzemmodok]. ábra mutatja. Ritka igénynél az a kérdés, hogy amikor az igény megérkezik, *éppen* hibás-e a funkció; ezt méri a PFD. Gyakori igénynél nincs mire várni: a rejtett hiba gyakorlatilag azonnal veszélyes eseményhez vezet, hiszen az igény hamarosan bekövetkezik. Ilyenkor az számít, *milyen gyakran* hibásodik meg veszélyesen a funkció, ezért a PFH mértékegysége óránkénti gyakoriság, nem valószínűség.
+
+Egycsatornás alrendszerre $\text{PFH}_{1\text{oo}1} \approx \lambda_{DU}$, ha a felfedett hibákra a rendszer időben biztonságos állapotba kerül. Kétcsatornás alrendszernél a veszélyes meghibásodás három úton jöhet létre ([-@fig-pfh-felbontas]. ábra, a) rész):
+
+- **független kettős meghibásodás:** az egyik csatorna meghibásodik, és mielőtt felfedik és kijavítják, a másik csatorna is rejtetten meghibásodik. Az első esemény gyakorisága a két csatorna független rátájának összege, a második valószínűsége a második csatorna rejtett rátája szorozva azzal az idővel ($t_{CE}$), ameddig az első hiba fennáll;
+- **közös okú felfedett hiba:** egy közös ok mindkét csatornát egyszerre teszi működésképtelenné. A diagnosztika ezt ugyan észleli, de nagy igénybevételnél a diagnosztikai reakció előtt is érkezhet igény;
+- **közös okú rejtett hiba:** a közös ok mindkét csatornát rejtetten hibásítja meg.
+
+A három út gyakoriságának összege az 1oo2 alrendszer PFH-ja az IEC 61508-6 szerint [@iec61508]:
 
 $$
-\text{PFH}_{1\text{oo}2} = 2\bigl[(1-\beta_D)\lambda_{DD} + (1-\beta)\lambda_{DU}\bigr](1-\beta)\lambda_{DU}\,t_{CE} + \beta_D\lambda_{DD} + \beta\lambda_{DU} .
+\text{PFH}_{1\text{oo}2} = \underbrace{2\bigl[(1-\beta_D)\lambda_{DD} + (1-\beta)\lambda_{DU}\bigr](1-\beta)\lambda_{DU}\,t_{CE}}_{\text{független kettős meghibásodás}} + \underbrace{\beta_D\lambda_{DD}}_{\text{közös okú felfedett}} + \underbrace{\beta\lambda_{DU}}_{\text{közös okú rejtett}} .
 $$ {#eq-pfh-1oo2}
 
-A gépiparban az ISO 13849-1 egyszerűsített eljárást is kínál, amely a kategóriából, a csatornánkénti MTTF~D~-ből és az átlagos diagnosztikai lefedettségből táblázatosan adja a PFH-t és a PL-t; a közös okú meghibásodás elleni intézkedéseket pedig egy pontozásos lista értékeli, amelyen a 2-es kategóriától felfelé legalább 65 pontot kell elérni [@iso13849].
+Vedd észre a különbséget a PFD-képlethez képest ([-@eq-pfd-kepletek]. egyenlet): ott a független tag *két* időtartam szorzatát tartalmazza ($t_{CE}\,t_{GE}$, valószínűség), itt csak *egyet* ($t_{CE}$, mert az első meghibásodás gyakorisága már gyakoriság). A közös okú tagok pedig itt egyszerűen a ráták, nem szorozzuk őket a hiba fennállásának idejével.
 
-::: {.eset eset="C" title="KoboCella: a biztonságos megállítás PFH-ja"}
-A KoboCella biztonságos megállítási funkciója két független csatornán valósul meg (1oo2). Csatornánként $\lambda_D = 10^{-6}\,\text{h}^{-1}$ (MTTF~D~ ≈ 114 év), a diagnosztikai lefedettség 99%, így $\lambda_{DD} = 9{,}9\cdot10^{-7}$ és $\lambda_{DU} = 10^{-8}\,\text{h}^{-1}$; a közös okú tényezők $\beta = 2\%$, $\beta_D = 1\%$; a rejtett hibák csak a húszéves használati idő végén derülnének ki. Az [-@eq-pfh-1oo2]. egyenletből $\text{PFH} = 1{,}01\cdot10^{-8}\,\text{h}^{-1}$, amely teljesíti a PL~r~ = e követelményét ($\text{PFH} < 10^{-7}$, [-@tbl-pl]. táblázat).
+![A PFH felépítése egy kétcsatornás (1oo2) funkcióban. a) A veszélyes meghibásodás három útja. b) A KoboCella megállítási funkciójának PFH-összetevői 99%-os és 90%-os diagnosztikai lefedettség mellett, logaritmikus skálán. Az eredményt mindkét esetben a közös okú felfedett hiba uralja, és bőven a SIL 3 és a PL e határa alatt marad.](../abrak/gen/pfh-1oo2-felbontas.svg){#fig-pfh-felbontas width=100%}
 
-A számításból egy meglepő tanulság is kiderül: a PFH szinte teljes egészében a $\beta_D\lambda_{DD}$ tagból adódik, vagyis a *felfedett* hibák közös okú hányadából. Nagy igénybevételnél a diagnosztika csak akkor véd, ha a hiba felismerése és a biztonságos állapot elérése gyorsabb, mint a következő igény; két csatorna egyidejű, közös okú meghibásodása pedig a diagnosztikai reakció előtt is veszélyes helyzetet teremthet. A gyors diagnosztikai reakció és a közös okú hibák elleni intézkedések (szétválasztás, diverzitás) ezért a nagy igénybevételű funkciókban különösen fontosak.
+::: {.eset eset="C" title="KoboCella: a biztonságos megállítás PFH-ja lépésről lépésre"}
+A KoboCella biztonságos megállítási funkciója két független csatornán valósul meg (1oo2). A számítás öt lépésből áll.
+
+**1. A meghibásodási ráta felbontása.** Csatornánként $\lambda_D = 10^{-6}\,\text{h}^{-1}$ (a veszélyes meghibásodásig eltelt átlagos idő, MTTF~D~ ≈ 114 év). A diagnosztikai lefedettség 99%, így $\lambda_{DD} = 9{,}9\cdot10^{-7}$ és $\lambda_{DU} = 10^{-8}\,\text{h}^{-1}$. A közös okú tényezők $\beta = 2\%$, $\beta_D = 1\%$.
+
+**2. Az ekvivalens leállási idő.** A rejtett hibák csak a húszéves használati idő végén derülnének ki ($T_1 = 175\,200$ óra), a felfedett hibák javítása 8 óra:
+$t_{CE} = 0{,}01\cdot(87\,600 + 8) + 0{,}99\cdot 8 = 884$ óra.
+
+**3. A független tag.** $2\cdot(0{,}99\cdot 9{,}9\cdot10^{-7} + 0{,}98\cdot10^{-8})\cdot 0{,}98\cdot10^{-8}\cdot 884 = 1{,}7\cdot10^{-11}\,\text{h}^{-1}$.
+
+**4. A közös okú tagok.** $\beta_D\lambda_{DD} = 9{,}9\cdot10^{-9}$ és $\beta\lambda_{DU} = 2\cdot10^{-10}\,\text{h}^{-1}$.
+
+**5. Összegzés és értékelés.** $\text{PFH} = 1{,}01\cdot10^{-8}\,\text{h}^{-1}$, amely teljesíti a PL~r~ = e követelményét ($\text{PFH} < 10^{-7}$, [-@tbl-pl]. táblázat), és a SIL 3 tartományába esik.
+
+A számításból egy meglepő tanulság is kiderül: a PFH szinte teljes egészében a $\beta_D\lambda_{DD}$ tagból adódik, vagyis a *felfedett* hibák közös okú hányadából ([-@fig-pfh-felbontas]. ábra, b) rész). Ha a diagnosztikai lefedettség csak 90% volna, $\lambda_{DU}$ tízszeresére nőne, a független tag pedig százszorosára ($1{,}7\cdot10^{-9}$), a teljes PFH mégis csak $1{,}27\cdot10^{-8}$-ra emelkedne. Nagy igénybevételnél a diagnosztika csak akkor véd, ha a hiba felismerése és a biztonságos állapot elérése gyorsabb, mint a következő igény; két csatorna egyidejű, közös okú meghibásodása pedig a diagnosztikai reakció előtt is veszélyes helyzetet teremthet. A gyors diagnosztikai reakció és a közös okú hibák elleni intézkedések (szétválasztás, diverzitás) ezért a nagy igénybevételű funkciókban többet érnek, mint a diagnosztikai lefedettség további növelése.
 :::
+
+A gépiparban az ISO 13849-1 egyszerűsített eljárást is kínál, amely a kategóriából, a csatornánkénti MTTF~D~-ből és az átlagos diagnosztikai lefedettségből táblázatosan adja a PFH-t és a teljesítményszintet (PL, *performance level*); a közös okú meghibásodás elleni intézkedéseket pedig egy pontozásos lista értékeli, amelyen a 2-es kategóriától felfelé legalább 65 pontot kell elérni [@iso13849].
 
 ::: {.eset eset="B" title="VészFék: hardvermetrikák az ISO 26262 szerint"}
 A közúti járműveknél a véletlenszerű hardvermeghibásodásokat az ISO 26262-5 három metrikával értékeli ([-@tbl-asil-metrikak]. táblázat) [@iso26262]: az egypontos hibák metrikájával (SPFM), a látens hibák metrikájával (LFM) és a véletlenszerű hardvermeghibásodások miatti biztonsági célsértés valószínűségének metrikájával (PMHF), amely a PFH megfelelője. Tegyük fel, hogy a vészfékező vezérlőegység biztonságrelevánsnak minősülő elemeinek teljes meghibásodási rátája 500 FIT ($5\cdot10^{-7}\,\text{h}^{-1}$), ebből az egypontos és a diagnosztika által nem fedett maradó hibák rátája 3 FIT, a többpontos hibák közül a látensek (a diagnosztika és a vezető által sem észlelt hibák) rátája 20 FIT. Ekkor $\text{SPFM} = 1 - 3/500 = 99{,}4\%$ és $\text{LFM} = 1 - 20/(500 - 3) = 96{,}0\%$, ami teljesíti az ASIL D célértékeit (legalább 99%, illetve 90%). A PMHF-et az egypontos és maradó hibák 3 FIT-es rátája uralja, mert a látens kettős hibák járuléka (egy látens hiba és egy második hiba egyidejű fennállása) nagyságrendekkel kisebb; így a 10 FIT-es ASIL D célérték is teljesül. A gondolatmenet ugyanaz, mint az IEC 61508-ban: a felfedett és a rejtett hibák szétválasztása, és a rejtett hibák felfedési idejének korlátozása.
 :::
 
-::: {.labor}
-A gyakorlati útmutató 11. laborjában egy böngészős PFD/SIL-kalkulátorral állíthatod össze a ReaktorVéd biztonsági funkcióját: az alrendszerek architektúrájának, meghibásodási adatainak, a próbaidőköznek, a közös okú tényezőknek, a részleges löketpróbának és a proof teszt lefedettségének változtatásával azonnal látod a PFD~avg~-t, az elérhető SIL-t, az architekturális korlátokat és a téves leállási gyakoriságot. A hozzá tartozó Colab-notebook a képleteket a többfázisú Markov-modellel és Monte Carlo-szimulációval is összeveti, és elkészíti a tornádódiagramot.
+::: {.eszkoz}
+- **Gyakorlat és alkalmazás:** a [11. gyakorlat: SIL-igazolás](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/laborok/11-sil.html) böngészős [PFD/SIL-kalkulátorával](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/alkalmazasok/sil.html) állíthatod össze a ReaktorVéd biztonsági funkcióját: az alrendszerek architektúrájának, meghibásodási adatainak, a próbaidőköznek, a közös okú tényezőknek, a részleges löketpróbának és a proof teszt lefedettségének változtatásával azonnal látod a PFD~avg~-t, az elérhető SIL-t, az architekturális korlátokat és a téves leállási gyakoriságot.
+- **Colab-notebook:** a [SIL-igazolás notebookja](https://colab.research.google.com/github/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/blob/main/gyakorlat/notebookok/11_sil.ipynb) a képleteket a többfázisú Markov-modellel és Monte Carlo-szimulációval is összeveti, elkészíti a tornádódiagramot, és kiszámolja a KoboCella PFH-ját is.
+- **Diasor és teszt:** [13. diasor (PDF)](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/diasorok/13-sil.pdf) és [13. önellenőrző teszt](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/tesztek/13.html).
+- **Továbbvezetés:** a képletek és az architekturális korlátok forrása az IEC 61508-2 és -6 [@iec61508], a folyamatipari követelményeké az IEC 61511-1 [@iec61511]; a PFD és a PFH számítását, a részleges löketpróbát és a nem tökéletes proof tesztet Rausand könyve [@rausand2014], a gyakorlati számításokat Smith és Simpson kézikönyve [@smith2020], a meghibásodási adatok egy elterjedt forrását a SINTEF PDS-kézikönyve [@hauge2013] tárgyalja. Buncefield tanulságait az illetékes hatóságok jelentése foglalja össze [@hsebuncefield2011].
 :::
 
 ::: {.osszefoglalo}
@@ -221,6 +255,8 @@ A gyakorlati útmutató 11. laborjában egy böngészős PFD/SIL-kalkulátorral 
 3. Miért csökkenti a PFD-t csak kis mértékben, ha a ReaktorVéd távadóit 2oo3 architektúrára cseréljük? Akkor miért érdemes mégis megfontolni?
 4. A ReaktorVéd szelepeinek közös okú tényezője 10%. Milyen műszaki intézkedésekkel lehetne csökkenteni?
 5. Miért érvénytelenítheti a SIL-igazolást, ha az üzemeltető a próbaidőközt egy évről kettőre növeli?
+6. Számold ki egy 1oo2 funkció PFH-ját, ha csatornánként $\lambda_{DD} = 9\cdot10^{-7}$, $\lambda_{DU} = 10^{-7}\,\text{h}^{-1}$, $\beta = 2\%$, $\beta_D = 1\%$, $T_1 = 20$ év és MTTR = 8 óra! Melyik tag a legnagyobb?
+7. Buncefieldben a szintkapcsoló próbája után a kar működésképtelen helyzetben maradt. Hogyan jelenne ez meg a PFD-számításban, és melyik pillér (számszerű célérték, architekturális korlát, szisztematikus képesség) körébe tartozik a megelőzése?
 
 ::: {.megoldas}
 1. $\lambda_D = 1{,}2\cdot10^{-6}$, $\text{DC} = 9/12 = 75\%$; $\text{SFF} = (3 + 9)/15 = 80\%$. B típusú elemként, HFT = 0 mellett, 60–90% közötti SFF-fel az 1H út szerint SIL 1-ig alkalmazható.
@@ -228,14 +264,7 @@ A gyakorlati útmutató 11. laborjában egy böngészős PFD/SIL-kalkulátorral 
 3. Mert a távadók PFD-jét már 1oo2 esetén is a közös okú tag uralja ($8{,}8\cdot10^{-5}$), amelyen a 2oo3 nem változtat, és a funkció PFD-jének csak 7%-át adják a távadók. A 2oo3 előnye a téves leállások jelentős csökkentése, és hogy egy távadó karbantartása alatt is megmarad a hibatűrés (1oo2 üzemmódban).
 4. Különálló mágnesszelepek és működtető levegőellátás, eltérő típusú vagy gyártójú szelepek (diverzitás), fizikai szétválasztás, eltolt időpontú karbantartás és tesztelés különböző személyekkel, a folyamatközeghez jobban illeszkedő anyagválasztás, valamint a részleges löketpróba, amely a közös okú hibák egy részét is korán felfedi.
 5. Mert a PFD közel arányos a próbaidőközzel: két év mellett a funkció PFD-je $2{,}95\cdot10^{-3}$, ami meghaladja a $2\cdot10^{-3}$-os követelményt. A próbaidőköz az igazolás feltevése, tehát a változtatás előtt az igazolást meg kell ismételni (változáskezelés, [-@sec-eletciklus]. fejezet).
+6. $t_{CE} = 0{,}1\cdot 87\,608 + 0{,}9\cdot 8 = 8768$ óra; a független tag $2\cdot(0{,}99\cdot9\cdot10^{-7} + 0{,}98\cdot10^{-7})\cdot0{,}98\cdot10^{-7}\cdot8768 = 1{,}70\cdot10^{-9}$, a közös okú tagok $9\cdot10^{-9}$ és $2\cdot10^{-9}$; összesen $1{,}27\cdot10^{-8}\,\text{h}^{-1}$. A legnagyobb a közös okú felfedett hiba tagja ($\beta_D\lambda_{DD}$).
+7. A próba után a kapcsoló rejtett hibás állapotban maradt, vagyis a PFD-számítás „a próba visszaállítja a hibátlan állapotot” feltevése nem teljesült: a valóságos PFD a próba után sem esett vissza nullára, hanem közel egy volt. Ez szisztematikus hiba (hiányzó utasítás, hiányos karbantartási eljárás), ezért a szisztematikus képesség pillérébe tartozik: a gyártói biztonsági kézikönyv, a próbaeljárás írásos rögzítése, a próba utáni visszaállítás ellenőrzése és a karbantartók felkészítése előzi meg. Egy jól megírt proof teszt eljárás utolsó lépése mindig a funkció üzemi állapotba való visszaállításának igazolása.
 :::
-:::
-
-::: {.forras}
-- IEC 61508-2 és -6:2010 – architekturális korlátok, a PFD- és PFH-képletek [@iec61508].
-- IEC 61511-1:2016 – a folyamatipari biztonsági műszeres rendszerek követelményei, a HFT-táblázat és a téves leállások specifikálása [@iec61511].
-- Rausand, M. (2014): *Reliability of Safety-Critical Systems: Theory and Applications.* Wiley – a PFD/PFH számítása, a részleges löketpróba és a nem tökéletes proof teszt [@rausand2014].
-- Hauge, S. et al. (2013): *Reliability Prediction Method for Safety Instrumented Systems – PDS Method Handbook.* SINTEF [@hauge2013].
-- Lundteigen, M. A., Rausand, M. (2009): Architectural constraints in IEC 61508: Do they have the intended effect? *Reliability Engineering & System Safety* [@lundteigen2009].
-- Smith, D. J., Simpson, K. G. L. (2020): *The Safety Critical Systems Handbook*, 5. kiadás – gyakorlati útmutató a funkcionális biztonsági számításokhoz [@smith2020].
 :::
