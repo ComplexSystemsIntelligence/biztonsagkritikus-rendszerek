@@ -67,7 +67,7 @@ function szamol() { const P = {T1: szam($('T1').value), MTTR: szam($('MTTR').val
   $('eredm').innerHTML = `<p>PFD<sub>avg</sub> = <span class="nagyszam">${fmt(tot)}</span></p><p>RRF = ${fmt(1 / tot)} · ${silSzint(tot)} tartomány</p>
     <p>${tot <= cel ? `<span class="ok">A követelmény (PFD ≤ ${fmt(cel)}) teljesül, ${fmt(cel / tot)}-szeres tartalékkal.</span>` : `<span class="hiba">A követelmény (PFD ≤ ${fmt(cel)}) nem teljesül.</span>`}</p>
     <table><tr><th>alrendszer</th><th class="szam">PFD</th><th class="szam">független</th><th class="szam">közös ok</th><th class="szam">részarány</th></tr>${AL.map((a, i) => `<tr><td>${a.nev}</td><td class="szam">${fmt(r[i].tot)}</td><td class="szam">${fmt(r[i].ind)}</td><td class="szam">${fmt(r[i].ccf)}</td><td class="szam">${fmt(100 * r[i].tot / tot, 3)}%</td></tr>`).join('')}</table>`;
-  const oss = []; AL.forEach((a, i) => { if (r[i].ind > 0) oss.push({nev: a.nev + ' (független)', ertek: r[i].ind, szin: '#285780'}); if (r[i].ccf > 0) oss.push({nev: a.nev + ' (közös ok)', ertek: r[i].ccf, szin: '#E07B39'}); if (a.arch === 'fix') oss.push({nev: a.nev, ertek: r[i].tot, szin: '#6B7280'}); });
+  const oss = []; AL.forEach((a, i) => { if (r[i].ind > 0) oss.push({nev: a.nev + ' (független)', ertek: r[i].ind, szin: '#285780'}); if (r[i].ccf > 0) oss.push({nev: a.nev + ' (közös ok)', ertek: r[i].ccf, szin: '#00B0B9'}); if (a.arch === 'fix') oss.push({nev: a.nev, ertek: r[i].tot, szin: '#6B7280'}); });
   oszlopdiagram($('osszetevok'), oss, {log: true, balmargo: 210});
   // architekturális korlátok
   let h = `<table><tr><th>alrendszer</th><th class="szam">SFF</th><th>típus</th><th>HFT</th><th>1H út: legfeljebb</th><th>IEC 61511: min. HFT SIL ${celSIL}-hez</th></tr>`;
@@ -87,7 +87,7 @@ function szamol() { const P = {T1: szam($('T1').value), MTTR: szam($('MTTR').val
     [`${AL[vegso].nev}: β fele / másfélszerese`, mod(a => a === AL[vegso] ? {...a, b: a.b / 2} : a), mod(a => a === AL[vegso] ? {...a, b: a.b * 1.5} : a)],
     ['proof teszt lefedettsége 100% / 90% (mindenhol)', mod(a => ({...a, ptc: 1})), mod(a => ({...a, ptc: 0.9, Tp: '', dcp: ''}))],
     ['MTTR = 8 h / 72 h', osszes({...P, MTTR: 8}).reduce((s, x) => s + x.tot, 0), osszes({...P, MTTR: 72}).reduce((s, x) => s + x.tot, 0)]];
-  oszlopdiagram($('torn'), T.flatMap(([n, lo, hi]) => [{nev: n.replace(/<[^>]+>/g, '') + ' – kedvező', ertek: lo, szin: '#4F7FAD'}, {nev: '… – kedvezőtlen', ertek: hi, szin: '#E07B39'}]), {log: true, vonal: cel, vonalcimke: 'követelmény', balmargo: 300});
+  oszlopdiagram($('torn'), T.flatMap(([n, lo, hi]) => [{nev: n.replace(/<[^>]+>/g, '') + ' – kedvező', ertek: lo, szin: '#4F7FAD'}, {nev: '… – kedvezőtlen', ertek: hi, szin: '#00B0B9'}]), {log: true, vonal: cel, vonalcimke: 'követelmény', balmargo: 300});
   ment('sil', {AL, T1: $('T1').value, MTTR: $('MTTR').value, cel: $('cel').value, TM: $('TM').value, strx: $('strx').value}); }
 const m = betolt('sil'); if (m && m.AL) { AL = m.AL; ['T1', 'MTTR', 'cel', 'TM', 'strx'].forEach(k => $(k).value = m[k]); tabla(); } else pelda();
 </script></body></html>

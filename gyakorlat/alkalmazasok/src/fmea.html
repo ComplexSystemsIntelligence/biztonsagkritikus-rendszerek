@@ -63,7 +63,7 @@ function szamol() {
   const W = 640, H = 170, X = v => 40 + v / 1000 * (W - 60), mx = Math.max(...db.values()), Y = n => H - 26 - n / mx * (H - 40);
   let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px">`;
   for (const [v, n] of db) svg += `<line x1="${X(v)}" x2="${X(v)}" y1="${H - 26}" y2="${Y(n)}" stroke="#A9C4DE" stroke-width="2"/>`;
-  sorok.forEach(s => svg += `<line x1="${X(s.rpn)}" x2="${X(s.rpn)}" y1="${H - 26}" y2="${18}" stroke="#E07B39" stroke-width="2"/>`);
+  sorok.forEach(s => svg += `<line x1="${X(s.rpn)}" x2="${X(s.rpn)}" y1="${H - 26}" y2="${18}" stroke="#00B0B9" stroke-width="2"/>`);
   [0, 200, 400, 600, 800, 1000].forEach(v => svg += `<text x="${X(v)}" y="${H - 10}" font-size="11" text-anchor="middle">${v}</text>`);
   svg += `<text x="${W - 20}" y="14" font-size="11" text-anchor="end" fill="#6B7280">${db.size} különböző RPN-érték</text>`;
   $('eloszlas').innerHTML = svg + '</svg>';

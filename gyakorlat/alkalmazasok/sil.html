@@ -5,7 +5,7 @@
 @font-face{font-family:'IBM Plex Sans';font-weight:600;src:url(../assets/fonts/ibm-plex-sans-600.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Raleway';font-weight:800;src:url(../assets/fonts/raleway-800.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'IBM Plex Mono';font-weight:400;src:url(../assets/fonts/ibm-plex-mono-400.woff2) format('woff2');font-display:swap}
-:root{--kek:#285780;--sotet:#1B3A57;--kozep:#4F7FAD;--vilagos:#A9C4DE;--halvany:#E6EEF6;--kiemel:#E07B39;--kiemelh:#FBE7D9;--zold:#3E8E63;--zoldh:#DDEFE4;--piros:#B83A3A;--pirosh:#F6DEDE;--lila:#7A5C99;--sarga:#D9A520;--sargah:#FAF0D2;--szurke:#6B7280;--szurkeh:#F1F2F4;--szoveg:#1F2933}
+:root{--kek:#285780;--sotet:#1B3A57;--kozep:#4F7FAD;--vilagos:#A9C4DE;--halvany:#E6EEF6;--kiemel:#00B0B9;--kiemelh:#DDF4F5;--zold:#3E8E63;--zoldh:#DDEFE4;--piros:#B83A3A;--pirosh:#F6DEDE;--lila:#7A5C99;--sarga:#D9A520;--sargah:#FAF0D2;--szurke:#6B7280;--szurkeh:#F1F2F4;--szoveg:#1F2933}
 *{box-sizing:border-box}
 body{margin:0;font-family:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--szoveg);background:#fff;font-size:15px;line-height:1.45}
 header.app{background:var(--kek);color:#fff;padding:12px 18px;position:relative;overflow:hidden;display:flex;align-items:center;gap:16px}
@@ -19,7 +19,7 @@ main{padding:14px 18px 30px;max-width:1180px;margin:0 auto}
 .kartya{border:1px solid #d8dee6;border-left:4px solid var(--kek);border-radius:4px;padding:10px 14px;margin:12px 0;background:#fff}
 .kartya h2{font-family:'Raleway',sans-serif;font-weight:800;font-size:1.02rem;color:var(--sotet);margin:.1rem 0 .5rem}
 .kartya.eredmeny{border-left-color:var(--zold);background:#fbfdfc}
-.kartya.figyelem{border-left-color:var(--kiemel);background:#fffaf6}
+.kartya.figyelem{border-left-color:var(--kiemel);background:#f3fbfb}
 .racs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
 .racs.szeles{grid-template-columns:repeat(auto-fit,minmax(440px,1fr))}
 label{font-size:.85rem;color:var(--sotet);display:block;margin:.35rem 0 .1rem}
@@ -100,7 +100,7 @@ function ment(kulcs, obj) { try { localStorage.setItem('pe-bkr-' + kulcs, JSON.s
 function betolt(kulcs) { try { const s = localStorage.getItem('pe-bkr-' + kulcs); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
 function letolt(nev, szoveg, mime = 'text/plain;charset=utf-8') { const b = new Blob([szoveg], {type: mime});
   const a = el('a', {href: URL.createObjectURL(b), download: nev}); document.body.append(a); a.click(); a.remove(); }
-const SZINEK = ['#285780', '#E07B39', '#3E8E63', '#B83A3A', '#7A5C99', '#D9A520', '#4F7FAD', '#6B7280'];
+const SZINEK = ['#285780', '#00B0B9', '#3E8E63', '#B83A3A', '#7A5C99', '#D9A520', '#4F7FAD', '#6B7280'];
 function tengelyLepes(min, max, n = 5) { const r = max - min; if (r <= 0) return [min];
   const nyers = r / n, p = Math.pow(10, Math.floor(Math.log10(nyers))), f = nyers / p;
   const l = (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * p; const t = []; for (let v = Math.ceil(min / l) * l; v <= max + 1e-12 * r; v += l) t.push(+v.toPrecision(12)); return t; }
@@ -184,7 +184,7 @@ function szamol() { const P = {T1: szam($('T1').value), MTTR: szam($('MTTR').val
   $('eredm').innerHTML = `<p>PFD<sub>avg</sub> = <span class="nagyszam">${fmt(tot)}</span></p><p>RRF = ${fmt(1 / tot)} · ${silSzint(tot)} tartomány</p>
     <p>${tot <= cel ? `<span class="ok">A követelmény (PFD ≤ ${fmt(cel)}) teljesül, ${fmt(cel / tot)}-szeres tartalékkal.</span>` : `<span class="hiba">A követelmény (PFD ≤ ${fmt(cel)}) nem teljesül.</span>`}</p>
     <table><tr><th>alrendszer</th><th class="szam">PFD</th><th class="szam">független</th><th class="szam">közös ok</th><th class="szam">részarány</th></tr>${AL.map((a, i) => `<tr><td>${a.nev}</td><td class="szam">${fmt(r[i].tot)}</td><td class="szam">${fmt(r[i].ind)}</td><td class="szam">${fmt(r[i].ccf)}</td><td class="szam">${fmt(100 * r[i].tot / tot, 3)}%</td></tr>`).join('')}</table>`;
-  const oss = []; AL.forEach((a, i) => { if (r[i].ind > 0) oss.push({nev: a.nev + ' (független)', ertek: r[i].ind, szin: '#285780'}); if (r[i].ccf > 0) oss.push({nev: a.nev + ' (közös ok)', ertek: r[i].ccf, szin: '#E07B39'}); if (a.arch === 'fix') oss.push({nev: a.nev, ertek: r[i].tot, szin: '#6B7280'}); });
+  const oss = []; AL.forEach((a, i) => { if (r[i].ind > 0) oss.push({nev: a.nev + ' (független)', ertek: r[i].ind, szin: '#285780'}); if (r[i].ccf > 0) oss.push({nev: a.nev + ' (közös ok)', ertek: r[i].ccf, szin: '#00B0B9'}); if (a.arch === 'fix') oss.push({nev: a.nev, ertek: r[i].tot, szin: '#6B7280'}); });
   oszlopdiagram($('osszetevok'), oss, {log: true, balmargo: 210});
   // architekturális korlátok
   let h = `<table><tr><th>alrendszer</th><th class="szam">SFF</th><th>típus</th><th>HFT</th><th>1H út: legfeljebb</th><th>IEC 61511: min. HFT SIL ${celSIL}-hez</th></tr>`;
@@ -204,7 +204,7 @@ function szamol() { const P = {T1: szam($('T1').value), MTTR: szam($('MTTR').val
     [`${AL[vegso].nev}: β fele / másfélszerese`, mod(a => a === AL[vegso] ? {...a, b: a.b / 2} : a), mod(a => a === AL[vegso] ? {...a, b: a.b * 1.5} : a)],
     ['proof teszt lefedettsége 100% / 90% (mindenhol)', mod(a => ({...a, ptc: 1})), mod(a => ({...a, ptc: 0.9, Tp: '', dcp: ''}))],
     ['MTTR = 8 h / 72 h', osszes({...P, MTTR: 8}).reduce((s, x) => s + x.tot, 0), osszes({...P, MTTR: 72}).reduce((s, x) => s + x.tot, 0)]];
-  oszlopdiagram($('torn'), T.flatMap(([n, lo, hi]) => [{nev: n.replace(/<[^>]+>/g, '') + ' – kedvező', ertek: lo, szin: '#4F7FAD'}, {nev: '… – kedvezőtlen', ertek: hi, szin: '#E07B39'}]), {log: true, vonal: cel, vonalcimke: 'követelmény', balmargo: 300});
+  oszlopdiagram($('torn'), T.flatMap(([n, lo, hi]) => [{nev: n.replace(/<[^>]+>/g, '') + ' – kedvező', ertek: lo, szin: '#4F7FAD'}, {nev: '… – kedvezőtlen', ertek: hi, szin: '#00B0B9'}]), {log: true, vonal: cel, vonalcimke: 'követelmény', balmargo: 300});
   ment('sil', {AL, T1: $('T1').value, MTTR: $('MTTR').value, cel: $('cel').value, TM: $('TM').value, strx: $('strx').value}); }
 const m = betolt('sil'); if (m && m.AL) { AL = m.AL; ['T1', 'MTTR', 'cel', 'TM', 'strx'].forEach(k => $(k).value = m[k]); tabla(); } else pelda();
 </script></body></html>

@@ -68,7 +68,7 @@ A ReaktorVéd biztonsági funkciójának csúcseseménye: *„működési igény
 
 A hibafa ([-@fig-reaktorved-hibafa]. ábra) csúcsa alatt ÉS-kapu áll: a funkció csak akkor marad el, ha *mindkét* szelep nem zár (G1). Egy szelep nem zár, ha belső hibája van, ha nincs tápellátása, vagy ha nem kap működtető jelet a logikától (G2, G3; a G4 ágat a G3 alatt átviteli szimbólum jelöli, mert ugyanaz, mint a G2 alatt). A működtető jel elmarad, ha a logika hibás, ha nincs tápellátása, vagy ha egyik érzékelő sem jelez (G5). Egy érzékelő nem jelez, ha belső hibája van, vagy ha az E2 tápegység kiesik (G6, G7).
 
-![A ReaktorVéd energiával működtetett biztonsági funkciójának hibafája. A narancssárga körök ismétlődő alapeseményeket jelölnek: ugyanaz a tápegység több ágban is szerepel.](../abrak/gen/reaktorved-hibafa.svg){#fig-reaktorved-hibafa width=100%}
+![A ReaktorVéd energiával működtetett biztonsági funkciójának hibafája. A türkiz körök ismétlődő alapeseményeket jelölnek: ugyanaz a tápegység több ágban is szerepel.](../abrak/gen/reaktorved-hibafa.svg){#fig-reaktorved-hibafa width=100%}
 
 A fa első ránézésre megnyugtató: a csúcs alatt ÉS-kapu áll, és az érzékelőket is redundánsan kötöttük be. Az ismétlődő események azonban megtörik ezt a redundanciát. A BE3 (az E1 tápegység kiesése) egyszerre mindkét szelepet megbénítja, a BE6 (az E2 kiesése) egyszerre mindkét érzékelőt. A következő szakasz ezt pontosan is megmutatja.
 :::

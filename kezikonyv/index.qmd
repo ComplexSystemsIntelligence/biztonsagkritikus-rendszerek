@@ -1,70 +1,97 @@
 # Előszó {.unnumbered}
 
-Egy vegyipari reaktor hűtése leáll. Egy autó radarja egy kidobott fémdobozt gyalogosnak lát. Egy kollaboratív robot karja a megengedettnél gyorsabban közelít a mellette dolgozó szerelőhöz. Mindhárom helyzetben ugyanaz a kérdés: elvégzi-e a rendszer akkor is a dolgát, amikor valami elromlik, vagy amikor a környezete másképp viselkedik, mint ahogy a tervezők gondolták. Ez a könyv arról szól, hogyan lehet erre a kérdésre megalapozott, számokkal és érvekkel alátámasztott választ adni.
+Egy vegyipari reaktor hűtése leáll. Egy autó radarja egy úton heverő fémdobozt gyalogosnak lát, és teljes erővel fékez. Egy kollaboratív robot karja a megengedettnél gyorsabban közelít a mellette dolgozó szerelőhöz. A három helyzet más-más iparágból való, de ugyanazt kérdezi: elvégzi-e a rendszer akkor is a dolgát, amikor valami elromlik, vagy amikor a környezete másképp viselkedik, mint ahogy a tervezők gondolták? Ez a könyv arról szól, hogyan adhatsz erre a kérdésre megalapozott, számokkal és érvekkel alátámasztott választ.
 
-A biztonságkritikus rendszer olyan rendszer, amelynek hibás működése emberéletet, egészséget, a természeti környezetet vagy jelentős anyagi értéket veszélyeztethet. Ilyen a folyamatipari védelmi rendszer, a jármű fék- és kormányrendszere, a vasúti biztosítóberendezés, a repülőgép repülésvezérlése, az orvostechnikai eszköz és az ipari robotcella. A felsorolás egyre hosszabb, mert a szoftver, a hálózati kapcsolat és a gépi tanulás egyre több olyan döntést hoz meg, amelyet korábban ember hozott meg.
+## Miért fontos ez ma mindenkinek?
+
+A biztonság nem egy szűk szakterület ügye. Minden mérnöki döntés mögött ott van a kérdés, mi történik, ha a dolgok nem úgy alakulnak, ahogy elterveztük. Egy rosszul méretezett szelep, egy figyelmen kívül hagyott szoftveres határeset vagy egy túl optimista feltevés a kezelő reakcióidejéről ugyanúgy emberéletbe kerülhet, mint egy elmaradt karbantartás. A nagy ipari balesetek vizsgálati jelentései (Texas City, Buncefield, a Boeing 737 MAX két lezuhanása) újra és újra ugyanazt mutatják: a katasztrófa ritkán egyetlen hiba következménye, és szinte mindig voltak előjelei, amelyeket valaki láthatott volna.
+
+Ebből két dolog következik. Az egyik, hogy a kockázatot nem lehet utólag „rátenni” egy kész rendszerre: a biztonságot meg kell tervezni, ki kell számolni és igazolni kell, a koncepciótól az üzemeltetésen át a leszerelésig. A másik, hogy ehhez közös nyelv és közös gondolkodásmód kell. A biztonsági mérnök, a folyamatmérnök, a szoftverfejlesztő, a minőségügyi szakember és a vezető csak akkor tud együtt jó döntést hozni, ha mindannyian értik, mit jelent a kockázat, mit ér egy védelmi réteg, és mikor mondhatjuk, hogy egy kockázat elfogadható.
+
+A **biztonságkritikus rendszer** olyan rendszer, amelynek hibás működése emberéletet, egészséget, a természeti környezetet vagy jelentős anyagi értéket veszélyeztethet. Ilyen a folyamatipari védelmi rendszer, a jármű fék- és kormányrendszere, a vasúti biztosítóberendezés, a repülőgép repülésvezérlése, az orvostechnikai eszköz és az ipari robotcella. A felsorolás egyre hosszabb, mert a szoftver, a hálózati kapcsolat és a gépi tanulás egyre több olyan döntést hoz meg, amelyet korábban ember hozott meg. Ezért a biztonságkritikus rendszerek tervezésének és fejlesztésének tudása ma már nem csak azoké, akik atomerőművet vagy repülőgépet építenek.
 
 ## Kinek szól a könyv?
 
-Minden mérnöknek és szakembernek, aki biztonságkritikus rendszert tervez, fejleszt, üzemeltet, értékel vagy engedélyez, iparágtól függetlenül. A gépészmérnök, a vegyészmérnök, a villamosmérnök, a mechatronikai mérnök, a mérnökinformatikus és a minőségügyi szakember ugyanazokra a módszerekre támaszkodik, csak más szabványok más szavaival. A könyv ezért a közös elméleti magot tanítja, és mindig megmutatja, hogyan jelenik meg ugyanaz a gondolat a folyamatiparban (IEC 61511), a közúti járműveknél (ISO 26262, ISO 21448), a gépiparban (ISO 13849, IEC 62061), a vasútnál (EN 50126-sorozat), a repülésben (ARP4754B, ARP4761A, DO-178C) és az orvostechnikában (ISO 14971, IEC 62304).
+**Alapképzésben tanuló mérnökhallgatóknak**, akik most ismerkednek a kockázat, a megbízhatóság és a funkcionális biztonság fogalmaival. A könyv nem feltételez előzetes biztonságtechnikai ismeretet: a fejezetek valós esetekkel indulnak, minden fogalmat ábrával és példával vezetnek be, és a szükséges valószínűségszámítási alapokat az [-@sec-valoszinuseg]. függelék összefoglalja.
 
-A könyv mesterképzésben és posztgraduális képzésben tankönyvként, a gyakorló mérnök számára kézikönyvként használható. Az előismeretek szerények: valószínűségszámítási alapok (amelyeket az [-@sec-valoszinuseg]. függelék összefoglal), alapfokú lineáris algebra és differenciálegyenletek, valamint mérnöki rendszerszemlélet.
+**Mesterképzésben és posztgraduális képzésben részt vevőknek**, akiknek a módszerek mélyebb, számszerű alkalmazására van szükségük: hibafára, Markov-modellre, a biztonsági funkciók PFD- és PFH-számítására, a biztonsági érvelés felépítésére.
+
+**Gyakorló mérnököknek**, akik biztonságkritikus rendszert terveznek, fejlesztenek, üzemeltetnek, értékelnek vagy engedélyeznek. A gépészmérnök, a vegyészmérnök, a villamosmérnök, a mechatronikai mérnök, a mérnökinformatikus és a minőségügyi szakember ugyanazokra a módszerekre támaszkodik, csak más szabványok más szavaival. A könyv ezért a közös elméleti magot tanítja, és mindig megmutatja, hogyan jelenik meg ugyanaz a gondolat a folyamatiparban (IEC 61511), a közúti járműveknél (ISO 26262, ISO 21448), a gépiparban (ISO 13849, IEC 62061), a vasútnál (EN 50126-sorozat), a repülésben (ARP4754B, ARP4761A, DO-178C) és az orvostechnikában (ISO 14971, IEC 62304). Nekik szól a gyakorlati útmutató eszköztára is: a böngészőben futó alkalmazások, a Python-notebookok és a kockázatelemzési mintapromptok.
+
+**Mindenkinek, aki nem ezen a területen dolgozik**, de döntései biztonsági következményekkel járnak: projektvezetőknek, beszerzőknek, szoftverfejlesztőknek, MI-rendszerek fejlesztőinek és vezetőknek. Számukra a könyv első része és a válogatott útvonalak közül a gyors bevezetés a legjobb belépő. Ha csak annyit viszel magaddal, hogy a „mi romolhat el, és mi történik akkor?” kérdést minden döntésnél felteszed, a könyv már elérte a célját.
 
 ## Mit ad a könyv?
 
-A könyv három dologra tanít meg.
+A könyv három képességet fejleszt, és ezek egymásra épülnek ([-@fig-koncepcio]. ábra).
 
-1. **Látni a veszélyt.** A balesetek mintázatainak és a veszélyazonosítás módszereinek (HAZOP, FMEA, STPA) megismerése után az olvasó módszeresen tárja fel, mi romolhat el, és milyen következménnyel.
-2. **Számolni a kockázattal.** A megbízhatóság-elmélet, a blokkdiagramok, a hibafák, az eseményfák, a Markov-modellek és a biztonsági funkciók PFD- és PFH-számítása megmutatja, mekkora a maradó kockázat, és hol érdemes csökkenteni.
-3. **Érvelni a biztonságról.** A biztonsági architektúrák, a szoftverfejlesztési és emberi tényezős követelmények, valamint a biztonsági érvelés (safety case) eszközei abban segítenek, hogy a rendszer biztonságát a megrendelő, a hatóság és a független értékelő számára is átláthatóan igazolni lehessen.
+1. **Látni a veszélyt.** A balesetek mintázatai és a veszélyazonosítás módszerei (a HAZOP, az FMEA és az STPA) után módszeresen fel tudod tárni, mi romolhat el, és milyen következménnyel.
+2. **Számolni a kockázattal.** A megbízhatóság-elmélet, a blokkdiagramok, a hibafák, az eseményfák, a Markov-modellek és a biztonsági funkciók integritásának számítása megmutatja, mekkora a maradó kockázat, és hol érdemes csökkenteni.
+3. **Érvelni a biztonságról.** A biztonsági architektúrák, a szoftverre és az emberre vonatkozó követelmények, valamint a biztonsági érvelés eszközei abban segítenek, hogy a rendszer biztonságát a megrendelő, a hatóság és a független értékelő számára is átláthatóan igazold.
 
-## A könyv felépítése
+![A könyv koncepciója. A központi kérdésből három képesség következik, ezeket a könyv öt része építi fel, a futó esetek kötik össze, és a gyakorlati útmutató eszközei teszik kipróbálhatóvá. Vedd észre, hogy a nyilak egy irányba mutatnak: a számolás a látásra, az érvelés a számolásra épül.](abrak/gen/konyv-koncepcio.svg){#fig-koncepcio width=100%}
 
-A könyv a biztonsági életciklust követi ([-@fig-szerkezet]. ábra). Az I. rész leteszi az alapokat: a balesetek tanulságait, a fogalmakat, a kockázat elfogadhatóságának kérdését és a szabványok rendszerét. A II. rész a veszélyazonosítás három nagy módszercsaládját mutatja be. A III. rész a könyv módszertani gerince: a kvantitatív megbízhatósági és biztonsági modellezés a valószínűségi alapoktól a biztonsági funkciók integritásának igazolásáig. A IV. rész a tervezési elvekkel, a szoftverrel és az emberrel foglalkozik. Az V. rész a biztonsági érvelést és a legújabb kihívásokat tárgyalja: a rendeltetésszerű funkció biztonságát (SOTIF), a mesterséges intelligenciát és a kiberbiztonság és a biztonság kapcsolatát.
+## A könyv felépítése, és miért éppen ezek a témák
 
-![A könyv felépítése a biztonsági életciklus mentén. A színes sávok azt mutatják, hogy az egyes részek az életciklus mely szakaszait fedik le.](abrak/gen/konyv-szerkezet.svg){#fig-szerkezet width=100%}
+A könyv a biztonsági életciklust követi ([-@fig-szerkezet]. ábra): a balesetek tanulságaitól és a fogalmaktól a veszélyek feltárásán és a kockázat számszerűsítésén át a tervezésig és a biztonság igazolásáig. Minden témát azért választottunk, mert a gyakorlatban egy-egy életciklus-lépésnél nélkülözhetetlen döntést támogat.
 
-Minden fejezet egy kis életciklus-térképpel kezdődik, amely megmutatja, hol tartunk. A fejezetek elején tanulási eredmények állnak, a végén összefoglalás, önellenőrző kérdések (megoldással) és válogatott továbbolvasnivaló.
+![A könyv felépítése a biztonsági életciklus mentén. A színes sávok azt mutatják, hogy az egyes részek az életciklus mely szakaszait fedik le; jól látszik, hogy a kvantitatív módszerek (III. rész) az életciklus közepén, a követelmények és az architektúra között dolgoznak.](abrak/gen/konyv-szerkezet.svg){#fig-szerkezet width=100%}
+
+**I. rész – Alapok (1–4. fejezet).** Azért kezdünk a balesetekkel, mert a biztonságtechnika minden szabálya egy-egy megtörtént katasztrófából született, és a balesetmodellek határozzák meg, hogyan gondolkodunk az okokról. Utána tisztázzuk a fogalmakat (veszély, kockázat, hiba, meghibásodás), mert e nélkül a későbbi számok értelmezhetetlenek. A kockázat elfogadhatóságának kérdése azért kerül ide, mert minden további módszer célját ez adja meg: mennyire kell csökkenteni a kockázatot. A szabványok és a biztonsági életciklus pedig azt a keretet mutatják meg, amelyben mindez a gyakorlatban zajlik.
+
+**II. rész – Veszélyazonosítás (5–7. fejezet).** Amit nem azonosítottunk, azt nem tudjuk kezelni. A HAZOP a folyamatok, az FMEA az alkatrészek és funkciók, az STPA az irányítási kölcsönhatások felől közelít; a három módszer együtt fedi le a veszélyek legfontosabb forrásait.
+
+**III. rész – Kvantitatív megbízhatóság és biztonság (8–13. fejezet).** Ez a könyv módszertani gerince. Az élettartam-adatoktól és a blokkdiagramoktól a hibafán, az eseményfán és a rétegzett védelem elemzésén át a Markov-modellekig és a biztonsági funkciók integritásának igazolásáig jutunk el. Azért ilyen részletes, mert a biztonsági döntések többsége végül egy számon múlik: elég kicsi-e a veszélyes meghibásodás valószínűsége.
+
+**IV. rész – Tervezés biztonságra (14–16. fejezet).** A számokat a tervezés változtatja meg. Itt a hibatűrő architektúrákról, a szoftver biztonságáról és az emberről van szó, mert a mai balesetek jelentős része a szoftver és az ember–gép kapcsolat szintjén keletkezik.
+
+**V. rész – Bizonyítás és új kihívások (17–18. fejezet).** A biztonságot igazolni is kell. A biztonsági érvelés összeköti a korábbi eredményeket, az utolsó fejezet pedig azt mutatja meg, mit kezdhetünk azokkal a kockázatokkal, amelyeket a klasszikus módszerek nem fednek le: a rendeltetésszerű funkció korlátaival, a gépi tanulással, a mesterséges intelligencia irányítási rendszereivel (ISO/IEC 42001) és a kiberbiztonsággal.
+
+Minden fejezet egy valós esettel indul, amely magában hordozza a fejezet tanulságát. Ezt egy kis életciklus-térkép és a tanulási eredmények követik, a végén pedig összefoglalás, önellenőrző kérdések megoldással és a kapcsolódó gyakorlat áll.
 
 ## Három futó eset
 
 A módszereket három, a könyvön végigvezetett esettanulmány köti össze. Mindhárom kitalált, de valós mérnöki problémákat modellez, a számértékek a szakirodalomban szokásos nagyságrendekben mozognak. Részletes leírásuk a [-@sec-esettanulmanyok]. függelékben található.
 
 ::: {.eset eset="A" title="A – ReaktorVéd: exoterm reaktor védelmi rendszere"}
-Félszakaszos üzemű keverős reaktor, amelyben exoterm reakció zajlik. Ha a hűtés kiesik, a hőmérséklet megfuthat, a nyomás a tartály teherbírása fölé nőhet. Ezen az eseten követjük végig a HAZOP-ot, a rétegzett védelem elemzését (LOPA), a biztonsági integritási szint (SIL) kiosztását, a hibafát és a biztonsági funkció PFD-számítását.
+Félszakaszos üzemű keverős reaktor, amelyben exoterm reakció zajlik. Ha a hűtés kiesik, a hőmérséklet megfuthat, a nyomás a tartály teherbírása fölé nőhet. Ezen az eseten követjük végig a HAZOP-ot, a rétegzett védelem elemzését (LOPA, *layer of protection analysis*), a biztonsági integritási szint (SIL, *safety integrity level*) kiosztását, a hibafát és a biztonsági funkció PFD-számítását (PFD: *probability of failure on demand*, az igénybevételkori meghibásodás valószínűsége).
 :::
 
 ::: {.eset eset="B" title="B – VészFék: automatikus vészfékező asszisztens"}
-Személygépkocsi radaros és kamerás vészfékező asszisztense (AEB) elektrohidraulikus fékaktuátorral. Ezen az eseten mutatjuk be a veszélyelemzést és kockázatbecslést (HARA), az ASIL-besorolást, az FMEA-t és FMEDA-t, a hibatűrő architektúrákat, valamint a rendeltetésszerű funkció biztonságát és a gépi tanulás biztonsági kérdéseit.
+Személygépkocsi radaros és kamerás vészfékező asszisztense (AEB, *autonomous emergency braking*) elektrohidraulikus fékaktuátorral. Ezen az eseten mutatjuk be a veszélyelemzést és kockázatbecslést (HARA, *hazard analysis and risk assessment*), az ASIL-besorolást (*automotive safety integrity level*), az FMEA-t és az FMEDA-t, a hibatűrő architektúrákat, valamint a rendeltetésszerű funkció biztonságát és a gépi tanulás biztonsági kérdéseit.
 :::
 
 ::: {.eset eset="C" title="C – KoboCella: kollaboratív robotcella"}
-Összeszerelő cella, amelyben ember és kollaboratív robot közös munkatérben dolgozik. Ezen az eseten mutatjuk be a gépbiztonsági kockázatértékelést (ISO 12100), a szükséges teljesítményszint (PL) meghatározását, a rendszerelméleti veszélyelemzést (STPA) és az emberi tényezők szerepét. A KoboCella a sorozat *Rendszermérnökség* kötetében is szerepel; itt a biztonsági szempontjait bontjuk ki.
+Összeszerelő cella, amelyben ember és kollaboratív robot közös munkatérben dolgozik. Ezen az eseten mutatjuk be a gépbiztonsági kockázatértékelést (ISO 12100), a szükséges teljesítményszint (PL, *performance level*) meghatározását, a rendszerelméleti veszélyelemzést (STPA) és az emberi tényezők szerepét. A KoboCella a sorozat *Rendszermérnökség* kötetében is szerepel; itt a biztonsági szempontjait bontjuk ki.
 :::
 
 ## Válogatott útvonalak
 
-A fejezetek önállóan is olvashatók. Néhány javasolt útvonal:
+A fejezetek önállóan is olvashatók. Ha nem az elejétől a végéig haladsz, válassz egy útvonalat a céljaid szerint ([-@fig-utvonalak]. ábra). Az útvonalak úgy épülnek fel, hogy mindegyik a fogalmakkal kezdődik, és mindegyik eljut a saját területének kulcsmódszeréig.
 
-| Útvonal | Ajánlott fejezetek |
-|:--|:--|
-| Gyors bevezetés a biztonságtechnikába | 1., 2., 3., 4., 5., 17. |
-| Folyamatbiztonság (IEC 61511) | 2., 3., 5., 10., 11., 13., 14. |
-| Közúti járművek (ISO 26262, ISO 21448) | 2., 4., 5., 6., 14., 15., 18. |
-| Gépbiztonság és robotika | 3., 4., 7., 9., 13., 16. |
-| Megbízhatósági modellezés | 8., 9., 10., 11., 12., A. függelék |
-| Szoftver és MI-alapú rendszerek | 7., 15., 17., 18. |
+![Válogatott olvasási útvonalak, metróvonalként. Minden vonal egy olvasói célt jelöl, a megállók a javasolt fejezetek; ahol több vonal fut egy megállón át (például a 2. és a 3. fejezet), az a közös alap, amelyet senki ne hagyjon ki.](abrak/gen/olvasasi-utvonalak.svg){#fig-utvonalak width=100%}
+
+| Útvonal | Kinek ajánlott | Ajánlott fejezetek |
+|:--|:--|:--|
+| Gyors bevezetés | aki a területen kívül dolgozik, vagy most kezdi | 1., 2., 3., 4., 5., 17. |
+| Folyamatbiztonság (IEC 61511) | folyamatmérnök, üzemeltető | 2., 3., 5., 10., 11., 13., 14. |
+| Közúti járművek (ISO 26262, ISO 21448) | járműipari fejlesztő | 2., 4., 5., 6., 14., 15., 18. |
+| Gépbiztonság és robotika | gépész, automatizálási mérnök | 3., 4., 7., 9., 13., 16. |
+| Megbízhatósági modellezés | megbízhatósági mérnök, adatelemző | 8., 9., 10., 11., 12., A. függelék |
+| Szoftver és MI-alapú rendszerek | szoftver- és MI-fejlesztő | 7., 15., 17., 18. |
 
 : Javasolt olvasási útvonalak {#tbl-utvonalak}
 
-## A gyakorlati útmutató
+## A gyakorlati útmutató és az órai anyagok
 
-A kézikönyvhöz külön kötet tartozik: a [*Gyakorlati útmutató*](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/). Ebben minden módszerhez lépésenként vezetett feladat, böngészőben futó interaktív alkalmazás és Google Colabban futtatható Python-notebook tartozik. A kézikönyv szövegében a **Gyakorlat** feliratú dobozok jelzik, melyik feladat kapcsolódik az adott részhez.
+A kézikönyvhöz külön kötet tartozik: a [*Gyakorlati útmutató*](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/). Minden gyakorlat ugyanúgy épül fel: egy ábrával bemutatott konkrét probléma, a feladat, majd a mintamegoldás, amely megmutatja, hogyan néz ki a jó eredmény, és hogyan kell értelmezni. A gyakorlatokhoz böngészőben futó interaktív alkalmazások és Google Colabban futtatható Python-notebookok tartoznak. Az élettartam-adatok elemzéséhez a kutatócsoportunk [*survml*](https://complexsystemsintelligence.github.io/survml) Python-csomagja is használható.
+
+Az oktatáshoz fejezetenként diasor és önellenőrző teszt is készült; ezek az [órai anyagok](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/) oldalon érhetők el. A kézikönyv szövegében a **Hol próbálhatod ki?** dobozok mutatják meg, melyik gyakorlat, alkalmazás, notebook vagy diasor kapcsolódik az adott módszerhez.
 
 ## Jelölések és szóhasználat
 
-A könyv a magyar szakszavakat használja, és első előfordulásukkor megadja az angol megfelelőjüket. A teljes magyar–angol szószedet a [-@sec-szoszedet]. függelékben található. A kiemelődobozok jelentése:
+A könyv a magyar szakszavakat használja, és első előfordulásukkor megadja az angol megfelelőjüket. Minden rövidítést az első előfordulásánál kibontunk; ha egy rövidítés egy címben áll, a cím utáni első mondat magyarázza meg. Az összes rövidítés a [-@sec-roviditesek]. függelékben, a magyar–angol szószedet a [-@sec-szoszedet]. függelékben található. A kiemelődobozok jelentése:
 
+- **Egy valós eset a fejezet elejére:** megtörtént esemény, amely a fejezet kérdését felveti.
 - **Tanulási eredmények:** mit tudsz a fejezet végére.
 - **Fogalom:** pontos definíció, lehetőleg szabványos megfogalmazásban.
 - **Futó eset (A, B, C):** a három esettanulmány aktuális lépése.
@@ -72,20 +99,26 @@ A könyv a magyar szakszavakat használja, és első előfordulásukkor megadja 
 - **Gyakori buktató:** tipikus tévedés, amelyet a gyakorlatban sokszor látni.
 - **Esettanulmány egy balesetből:** valós baleset tanulsága a vizsgálati jelentések alapján.
 - **Kitekintés:** haladó vagy szomszédos téma.
-- **Gyakorlat:** a kapcsolódó feladat a gyakorlati útmutatóban.
+- **Hol próbálhatod ki?:** a kapcsolódó gyakorlat, alkalmazás, notebook és diasor.
 - **Önellenőrzés:** kérdések lenyitható megoldással.
 
-A valószínűségeket és gyakoriságokat tudományos jelöléssel írjuk ($10^{-4}$), a meghibásodási rátákat óránkénti értékben ($\text{h}^{-1}$) vagy FIT-ben (1 FIT $=10^{-9}\,\text{h}^{-1}$) adjuk meg.
+A valószínűségeket és gyakoriságokat tudományos jelöléssel írjuk ($10^{-4}$), a meghibásodási rátákat óránkénti értékben ($\text{h}^{-1}$) vagy FIT-ben (*failures in time*, 1 FIT $=10^{-9}\,\text{h}^{-1}$) adjuk meg.
 
 ## Előzmények és köszönetnyilvánítás
 
-A könyv a Pannon Egyetem mechatronikai mesterképzéséhez 2014-ben készült *Biztonságkritikus rendszerek* című egyetemi jegyzet [@abonyi2014] teljes átdolgozásával jött létre. A jegyzet kockázatelemzési és megbízhatósági fejezeteiből a módszertani mag megmaradt, de minden fejezet újraíródott. A szabványi háttér a mai kiadásokat követi, és a hibás vagy elavult definíciók javítva lettek. Új fejezetek születtek a balesetmodellekről, a HAZOP-ról, az STPA-ról, a rétegzett védelemről, a Markov-modellekről, a biztonsági funkciók igazolásáról, az emberi megbízhatóságról, a biztonsági érvelésről, valamint a SOTIF, a mesterséges intelligencia és a kiberbiztonság témaköréről. Minden ábra új, saját vektorgrafika.
+A könyv története egy egyetemi tárgy történetével kezdődik. A *Biztonságkritikus rendszerek* tárgyat a Pannon Egyetem mesterképzéséhez dolgoztam ki, és a hozzá tartozó, 2014-ben megjelent egyetemi jegyzet [@abonyi2014] volt ennek a könyvnek az elődje. A tárgy gondolata a Continental szakirányon született meg: ott vált világossá, hogy a jövő autóipari mérnökeinek a funkcionális biztonság, a kockázatelemzés és a megbízhatóság tudását nem választható kiegészítésként, hanem alapvető szakmai felkészültségként kell elsajátítaniuk. Egy modern jármű vezetéstámogató rendszerei, fék- és kormányrendszere ma már ugyanannyira biztonságkritikus szoftveres rendszerek, mint egy vegyipari reaktor védelme.
+
+Ezért külön köszönettel tartozom a Continentalnak, ma Aumoviónak, és az ottani mérnököknek. A közös munka, a szakirány hallgatóival folytatott beszélgetések és a gyakorló mérnökök kérdései sokat formálták azt, hogy mit és hogyan érdemes tanítani ebből a területből.
+
+A jegyzet kockázatelemzési és megbízhatósági fejezeteiből a módszertani mag megmaradt, de minden fejezet újraíródott. A szabványi háttér a mai kiadásokat követi, és a hibás vagy elavult definíciók javítva lettek. Új fejezetek születtek a balesetmodellekről, a HAZOP-ról, az STPA-ról, a rétegzett védelemről, a Markov-modellekről, a biztonsági funkciók igazolásáról, az emberi megbízhatóságról, a biztonsági érvelésről, valamint a SOTIF, a mesterséges intelligencia és a kiberbiztonság témaköréről. Minden ábra új, saját vektorgrafika.
 
 Köszönettel tartozom a jegyzet egykori társszerzőjének, Fülep Tímeának, akinek a járműipari biztonsági stratégiákról és a fékrendszer-architektúrákról írt fejezetei a 14. fejezet egyes példáinak kiindulópontjai voltak. Köszönöm a Pannon Egyetem hallgatóinak a jegyzet évekig tartó használata során adott visszajelzéseiket.
 
+Remélem, hogy mindenki megtalálja ebben a könyvben, ami a saját munkájához fontos és hasznos.
+
 ## Javítások és visszajelzés
 
-A könyv nyílt, folyamatosan javított kiadvány. Hibát, pontatlanságot vagy javaslatot a webes változat oldalain található „Hiba vagy javaslat bejelentése” hivatkozáson keresztül lehet jelezni. Minden kiadás saját DOI-azonosítót kap, így pontosan hivatkozható; a kiadások közös azonosítója [10.5281/zenodo.24413011](https://doi.org/10.5281/zenodo.24413011), amely mindig a legfrissebb változatra mutat.
+A könyv nyílt, folyamatosan javított kiadvány. Hibát, pontatlanságot vagy javaslatot a webes változat oldalain található „Hiba vagy javaslat bejelentése” hivatkozással jelezhetsz. Minden kiadás saját DOI-azonosítót kap, így pontosan hivatkozható; a kiadások közös azonosítója [10.5281/zenodo.24413011](https://doi.org/10.5281/zenodo.24413011), amely mindig a legfrissebb változatra mutat.
 
 ::: {.kitekintes title="A szabványokról"}
 A könyv sok szabványra hivatkozik, de egyiket sem helyettesíti. A szabványok pontos követelményeit mindig az érvényes kiadás eredeti szövegéből kell venni. A könyv a 2026 végén érvényes kiadásokat követi; ahol új kiadás készül (például az IEC 61508 és az ISO 26262 harmadik kiadása), ott ezt jelezzük.

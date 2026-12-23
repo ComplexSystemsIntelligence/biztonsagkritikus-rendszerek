@@ -8,7 +8,7 @@ Markdownban:
   :::
 
 Típusok: cel, fogalom, eset, pelda, kitekintes, hiba, onell, projekt, prompt,
-         osszefoglalo, forras, labor, baleset.
+         osszefoglalo, forras, labor, baleset, nyito, eszkoz.
 Az önellenőrző dobozban egy {.megoldas} blokk HTML-ben lenyitható, PDF-ben
 kisebb betűvel, a kérdések után jelenik meg.
 ]]
@@ -27,10 +27,12 @@ local alapcim = {
   forras = "Továbbolvasás",
   labor = "Gyakorlat",
   baleset = "Esettanulmány egy balesetből",
+  nyito = "Egy valós eset a fejezet elejére",
+  eszkoz = "Hol próbálhatod ki?",
 }
 
 local sorrend = { "cel", "fogalom", "eset", "pelda", "kitekintes", "hiba", "onell",
-  "projekt", "prompt", "osszefoglalo", "forras", "labor", "baleset" }
+  "projekt", "prompt", "osszefoglalo", "forras", "labor", "baleset", "nyito", "eszkoz" }
 
 local function latex_escape(s)
   s = s:gsub("\\", "\\textbackslash{}")

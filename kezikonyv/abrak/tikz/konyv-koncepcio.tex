@@ -1,0 +1,35 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  kep/.style={draw=peKek, fill=peHalvany, rounded corners=2pt, line width=0.8pt, align=center,
+    inner sep=5pt, text width=47mm, minimum height=27mm, font=\small},
+  sav/.style={rounded corners=2pt, align=center, inner sep=4pt, text width=160mm, font=\footnotesize}]
+  % központi kérdés
+  \node[sotetdoboz=120mm, font=\normalsize\bfseries, minimum height=11mm] (q) at (0,0)
+    {Elvégzi-e a rendszer a dolgát akkor is, ha valami elromlik -- és honnan tudjuk?};
+  % három képesség
+  \node[kep] (l) at (-5.4,-2.9) {{\cimbetu\color{peSotet} Látni a veszélyt}\\[2pt]
+    \footnotesize II. rész (5--7.)\\ HAZOP \textperiodcentered{} FMEA, FMEDA \textperiodcentered{} STPA\\[2pt]
+    \textit{Mi romolhat el, és mi történik akkor?}};
+  \node[kep] (s) at (0,-2.9) {{\cimbetu\color{peSotet} Számolni a kockázattal}\\[2pt]
+    \footnotesize III. rész (8--13.)\\ megbízhatóság \textperiodcentered{} hibafa \textperiodcentered{} LOPA\\ Markov-modell \textperiodcentered{} PFD, PFH, SIL\\[2pt]
+    \textit{Mekkora a maradó kockázat?}};
+  \node[kep] (e) at (5.4,-2.9) {{\cimbetu\color{peSotet} Érvelni a biztonságról}\\[2pt]
+    \footnotesize IV--V. rész (14--18.)\\ architektúra \textperiodcentered{} szoftver \textperiodcentered{} ember\\ biztonsági érvelés \textperiodcentered{} SOTIF, MI\\[2pt]
+    \textit{Hogyan igazoljuk, hogy elég?}};
+  \foreach \x in {-5.4,0,5.4} \draw[nyil] (\x,-0.55) -- (\x,-1.55);
+  \draw[nyil, draw=peKiemel, line width=1.3pt] (l.east) -- (s.west);
+  \draw[nyil, draw=peKiemel, line width=1.3pt] (s.east) -- (e.west);
+  % alapok
+  \node[sav, fill=peSotet, text=white] (a) at (0,-5.25) {\textbf{I. rész -- Alapok (1--4.):}\quad balesetek \textperiodcentered{} fogalmak \textperiodcentered{} a kockázat elfogadhatósága \textperiodcentered{} életciklus, szabványok};
+  % futó esetek
+  \node[sav, fill=peHalvany, draw=peVilagos, text=peSotet] (f) at (0,-6.35) {\textbf{Futó esetek:}\quad
+    {\color{esetA}\rule{2.4mm}{2.4mm}}~A -- ReaktorVéd\qquad
+    {\color{esetB}\rule{2.4mm}{2.4mm}}~B -- VészFék\qquad
+    {\color{esetC}\rule{2.4mm}{2.4mm}}~C -- KoboCella};
+  % eszköztár
+  \node[sav, fill=peKiemelH, draw=peKiemel, line width=1pt, text=peSotet] (g) at (0,-7.5) {\textbf{Eszköztár:}\quad 12 gyakorlat \textperiodcentered{} böngészős alkalmazások \textperiodcentered{} Colab-notebookok \textperiodcentered{} survml \textperiodcentered{} diasorok, tesztek \textperiodcentered{} mintapromptok};
+  \foreach \x in {-5.4,0,5.4} \draw[nyilv] (\x,-4.85) -- (\x,-4.4);
+\end{tikzpicture}
+\end{document}

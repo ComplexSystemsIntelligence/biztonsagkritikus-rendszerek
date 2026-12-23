@@ -19,7 +19,7 @@ def colab(nev):
 STILUS = '''import numpy as np
 import matplotlib.pyplot as plt
 from scipy import stats
-PE = {"kek": "#285780", "sotet": "#1B3A57", "kiemel": "#E07B39", "zold": "#3E8E63", "piros": "#B83A3A", "lila": "#7A5C99", "szurke": "#6B7280"}
+PE = {"kek": "#285780", "sotet": "#1B3A57", "kiemel": "#00B0B9", "zold": "#3E8E63", "piros": "#B83A3A", "lila": "#7A5C99", "szurke": "#6B7280"}
 plt.rcParams.update({"figure.figsize": (7.5, 4.2), "axes.grid": True, "grid.color": "#e6e9ee", "axes.spines.top": False,
                      "axes.spines.right": False, "axes.prop_cycle": plt.cycler(color=list(PE.values())), "axes.formatter.use_locale": False})
 def hu(x, sig=3):

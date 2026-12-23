@@ -50,9 +50,9 @@ function csuszkak() { const t = $('tipus').value; const d = $('param'); d.innerH
 function kvantilis(R, tmax, q) { let lo = 0, hi = tmax * 20; for (let i = 0; i < 100; i++) { const m = (lo + hi) / 2; if (R(m) > 1 - q) lo = m; else hi = m; } return (lo + hi) / 2; }
 function rajz() { const M = modell(), n = 300, T = M.tmax; const ts = Array.from({length: n}, (_, i) => (i + 0.5) * T / n);
   vonaldiagram($('g1'), {sorok: [{nev: 'f(t)', pontok: ts.map(t => [t, M.f(t)])}], xcimke: 'idő t [h]', ycimke: 'f(t)'});
-  vonaldiagram($('g2'), {sorok: [{nev: 'R(t)', pontok: ts.map(t => [t, M.R(t)])}, {nev: 'F(t)', szin: '#E07B39', pontok: ts.map(t => [t, 1 - M.R(t)])}], xcimke: 'idő t [h]', ymin: 0, ymax: 1});
+  vonaldiagram($('g2'), {sorok: [{nev: 'R(t)', pontok: ts.map(t => [t, M.R(t)])}, {nev: 'F(t)', szin: '#00B0B9', pontok: ts.map(t => [t, 1 - M.R(t)])}], xcimke: 'idő t [h]', ymin: 0, ymax: 1});
   const sorok = [{nev: 'h(t)', pontok: ts.map(t => [t, M.h(t)])}];
-  if ($('tipus').value === 'kad') { sorok.push({nev: 'korai', szin: '#B83A3A', szaggatott: true, pontok: ts.map(t => [t, M.h1(t)])}, {nev: 'véletlen', szin: '#3E8E63', szaggatott: true, pontok: ts.map(t => [t, p.l2])}, {nev: 'elhasználódás', szin: '#E07B39', szaggatott: true, pontok: ts.map(t => [t, M.h3(t)])}); }
+  if ($('tipus').value === 'kad') { sorok.push({nev: 'korai', szin: '#B83A3A', szaggatott: true, pontok: ts.map(t => [t, M.h1(t)])}, {nev: 'véletlen', szin: '#3E8E63', szaggatott: true, pontok: ts.map(t => [t, p.l2])}, {nev: 'elhasználódás', szin: '#00B0B9', szaggatott: true, pontok: ts.map(t => [t, M.h3(t)])}); }
   const hmax = Math.max(...ts.map(t => M.h(t))); const ymax = Math.min(hmax, 20 * M.h(T * 0.5) + 1e-12);
   vonaldiagram($('g3'), {sorok, xcimke: 'idő t [h]', ycimke: 'h(t) [1/h]', ymin: 0, ymax});
   // jellemzők

@@ -1,0 +1,40 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=0.68cm,y=0.78cm,
+  megallo/.style={circle, draw=#1, fill=white, line width=1.6pt, minimum size=3.6mm, inner sep=0pt},
+  vonalnev/.style={anchor=east, font=\footnotesize, text=peSotet, align=right, text width=36mm}]
+  % részek fejléce: első oszlop, utolsó oszlop, szín, felirat
+  \def\resz#1#2#3#4{\fill[#3, rounded corners=1.5pt] (#1-0.42,0.95) rectangle (#2+0.42,1.55);
+    \node[font=\scriptsize\bfseries, text=white] at ({(#1+#2)/2},1.25) {#4};}
+  \resz{1}{4}{peSotet}{I. Alapok}
+  \resz{5}{7}{peKek}{II. Veszélyek}
+  \resz{8}{13}{peKozep}{III. Kvantitatív modellek}
+  \resz{14}{16}{peZold}{IV. Tervezés}
+  \resz{17}{18}{peLila}{V. Érvelés}
+  \resz{19}{19}{peSzurke}{F.}
+  % fejezetszámok és segédvonalak
+  \foreach \c in {1,...,18} {\node[font=\footnotesize\bfseries, text=peSotet] at (\c,0.5) {\c};
+    \draw[peSzurke!40, line width=0.4pt, szaggatott] (\c,0.2) -- (\c,-6.0);}
+  \node[font=\footnotesize\bfseries, text=peSotet] at (19,0.5) {A};
+  \draw[peSzurke!40, line width=0.4pt, szaggatott] (19,0.2) -- (19,-6.0);
+  % útvonalak: sor, szín, név, megállók
+  \def\vonal#1#2#3#4#5{%
+    \draw[#2, line width=3.2pt] (#4,-#1+0.3) -- (#5,-#1+0.3);
+    \node[vonalnev] at (0.3,-#1+0.3) {#3};}
+  \vonal{1}{peKek}{Gyors bevezetés}{1}{17}
+  \foreach \c in {1,2,3,4,5,17} \node[megallo=peKek] at (\c,-0.7) {};
+  \vonal{2}{pePiros}{Folyamatbiztonság}{2}{14}
+  \foreach \c in {2,3,5,10,11,13,14} \node[megallo=pePiros] at (\c,-1.7) {};
+  \vonal{3}{peZold}{Közúti járművek}{2}{18}
+  \foreach \c in {2,4,5,6,14,15,18} \node[megallo=peZold] at (\c,-2.7) {};
+  \vonal{4}{peLila}{Gépbiztonság és robotika}{3}{16}
+  \foreach \c in {3,4,7,9,13,16} \node[megallo=peLila] at (\c,-3.7) {};
+  \vonal{5}{peSarga}{Megbízhatósági modellezés}{8}{19}
+  \foreach \c in {8,9,10,11,12,19} \node[megallo=peSarga] at (\c,-4.7) {};
+  \vonal{6}{peKiemel}{Szoftver és MI}{7}{18}
+  \foreach \c in {7,15,17,18} \node[megallo=peKiemel] at (\c,-5.7) {};
+  \node[felirat, anchor=west] at (1,-6.55) {A körök a javasolt fejezetek; a vonal a köztük lévő fejezeteken csak áthalad.
+    A függőleges oszlopokban azonos fejezet áll.};
+\end{tikzpicture}
+\end{document}
