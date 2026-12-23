@@ -1,0 +1,28 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.append style={font=\scriptsize}]
+  % időtengely
+  \draw[nyilv] (0,0) -- (14.2,0) node[anchor=north east, text=peSzurke] {idő};
+  % események
+  \foreach \x/\t/\c in {0.6/{hiba\\ keletkezik}/pePiros, 5.0/{hiba\\ felismerve}/peKek, 9.0/{biztonságos\\ állapot}/peZold, 12.4/{veszélyes esemény\\ lehetséges}/pePiros} {
+    \draw[\c, line width=1.2pt] (\x,-0.15) -- (\x,0.15);
+    \node[anchor=north, align=center, text=\c] at (\x,-0.25) {\t};
+  }
+  % sávok
+  \fill[peHalvany] (0.6,0.45) rectangle (5.0,1.05);
+  \fill[peZoldH] (5.0,0.45) rectangle (9.0,1.05);
+  \draw[peKek, line width=0.8pt] (0.6,0.45) rectangle (5.0,1.05);
+  \draw[peZold, line width=0.8pt] (5.0,0.45) rectangle (9.0,1.05);
+  \node[align=center] at (2.8,0.75) {hibafelismerési idő (FDTI)\\ benne a tesztek gyakorisága};
+  \node[align=center] at (7.0,0.75) {hibareakciós idő (FRTI)\\ a biztonságos állapot eléréséig};
+  % FTTI
+  \draw[peSotet, line width=0.8pt, {Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}] (0.6,1.55) -- node[above] {hibatűrési időkeret (FTTI): $\text{FDTI} + \text{FRTI} \le \text{FTTI}$} (12.4,1.55);
+  \draw[peSotet, szaggatott] (0.6,1.05) -- (0.6,1.75);
+  \draw[peSotet, szaggatott] (12.4,0.15) -- (12.4,1.75);
+  % tartalék
+  \draw[peZold, line width=0.8pt, {Stealth[length=1.4mm]}-{Stealth[length=1.4mm]}] (9.0,0.75) -- node[above, text=peZold] {tartalék} (12.4,0.75);
+  % folyamatipari megfelelő
+  \node[anchor=west, text=peSzurke, align=left] at (0.6,-1.35) {folyamatiparban: a biztonsági funkció válaszideje $<$ folyamatbiztonsági idő (\textit{process safety time})};
+\end{tikzpicture}
+\end{document}

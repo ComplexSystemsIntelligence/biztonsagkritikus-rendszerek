@@ -1,0 +1,36 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.append style={font=\scriptsize},
+  g/.style={draw=peKek, fill=peHalvany, line width=0.8pt, text width=#1, align=left, inner sep=3pt, minimum height=10mm, execute at begin node={\hyphenpenalty=10000\relax}}, g/.default=32mm,
+  gk/.style={g=#1, draw=peKiemel, fill=peKiemelH}, gk/.default=32mm,
+  s/.style={draw=peKek, fill=peHalvany, trapezium, trapezium left angle=75, trapezium right angle=105, line width=0.8pt, text width=70mm, align=center, inner sep=3pt, trapezium stretches body},
+  sn/.style={draw=peZold, fill=peZoldH, rounded corners=5mm, line width=0.8pt, text width=29mm, align=center, inner sep=3pt, font=\tiny, minimum height=13mm},
+  c/.style={draw=peSzurke, fill=peSzurkeH, rounded corners=4mm, line width=0.8pt, text width=#1, align=left, inner sep=4pt, font=\tiny}, c/.default=40mm,
+  tam/.style={draw=peSotet, line width=0.7pt, -{Triangle[length=2.2mm, width=2mm]}},
+  kon/.style={draw=peSotet, line width=0.7pt, -{Triangle[open, length=2.2mm, width=2mm]}},
+  vonal/.style={draw=peSotet, line width=0.7pt}]
+  \node[g=70mm] (g0) at (0,0) {\textbf{G0} A rendszer a működési tervezési tartományán belül, teljes életciklusa során elfogadhatóan biztonságos};
+  \node[c=44mm] (c0) at (8.0,0) {\textbf{C0} működési tervezési tartomány (ODD), veszélylista, elfogadhatósági kritériumok};
+  \draw[kon] (g0) -- (c0);
+  \node[s] (s0) at (0,-1.7) {\textbf{S0} érvelés a veszélyforrások szerint: meghibásodás, funkcionális elégtelenség, támadás, tanuló komponens};
+  \draw[tam] (g0) -- (s0);
+  \foreach \i/\x in {1/-8.0,2/-4.0,3/0,4/4.0,5/8.0} \coordinate (b\i) at (\x,-2.75);
+  \draw[vonal] (s0.south) -- (0,-2.75);
+  \draw[vonal] (b1) -- (b5);
+  \node[g] (g1) at (-8.0,-3.75) {\textbf{G1} a véletlenszerű és szisztematikus meghibásodások kockázata elfogadható};
+  \node[g] (g2) at (-4.0,-3.75) {\textbf{G2} a funkcionális elégtelenségek kockázata elfogadható};
+  \node[g] (g3) at (0,-3.75) {\textbf{G3} a szándékos támadások nem idéznek elő veszélyes helyzetet};
+  \node[gk] (g4) at (4.0,-3.75) {\textbf{G4} a tanuló komponensek kockázata elfogadható};
+  \node[g] (g5) at (8.0,-3.75) {\textbf{G5} az érvelés feltevései üzem közben is teljesülnek};
+  \foreach \i in {1,...,5} \draw[tam] (b\i) -- (g\i.north);
+  \node[sn] (n1) at (-8.0,-5.75) {FMEDA, PFD/PFH-számítás, architekturális korlátok, szoftver V\&V\\[1pt] \textit{IEC 61508, ISO 26262, ISO 13849}};
+  \node[sn] (n2) at (-4.0,-5.75) {kiváltó feltételek, forgatókönyv-alapú validálás, terepi adatok\\[1pt] \textit{ISO 21448}};
+  \node[sn] (n3) at (0,-5.75) {fenyegetéselemzés, zónák és csatornák, behatolásvizsgálat\\[1pt] \textit{IEC 62443, ISO/SAE 21434}};
+  \node[sn, draw=peKiemel, fill=peKiemelH] (n4) at (4.0,-5.75) {adatok, modellverifikáció, futásidejű felügyelet\\[1pt] \textit{AMLAS, ISO/PAS 8800, 18. fejezet}};
+  \node[sn] (n5) at (8.0,-5.75) {teljesítménymutatók, eseményjelentések, változáskezelés\\[1pt] \textit{élő érvelés}};
+  \foreach \i in {1,...,5} \draw[tam] (g\i) -- (n\i);
+  % kölcsönhatások
+  \draw[szaggatott, draw=pePiros, line width=0.8pt, {Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}] ([yshift=-1mm]n1.south) -- ++(0,-0.45) -| node[pos=0.25, below, font=\tiny, text=pePiros] {kölcsönhatások: egy ág intézkedése egy másik ág feltevését érintheti} ([yshift=-1mm]n3.south);
+\end{tikzpicture}
+\end{document}

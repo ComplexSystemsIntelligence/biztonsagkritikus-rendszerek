@@ -1,22 +1,31 @@
-# Biztonsági érvelés és igazolás {#sec-biztonsagi-erveles}
+# Biztonsági érvelés, rendeltetésszerű funkció és kiberbiztonság {#sec-biztonsagi-erveles}
 
 ![](../abrak/gen/terkep-17.svg){width=100%}
 
-Az előző fejezetek sokféle elemzést, számítást és tervezési döntést mutattak be. Egy biztonságkritikus rendszer üzembe helyezésekor azonban nem elég, hogy ezek egyenként elkészültek: valakinek (a hatóságnak, egy független értékelőnek, a vállalat vezetésének, végső soron a társadalomnak) meg kell győződnie arról, hogy *együtt* elegendők a rendszer biztonságának alátámasztására. Erre szolgál a **biztonsági érvelés** (*safety case*): egy strukturált érvelés, amely bizonyítékokra támaszkodva meggyőzően és ellenőrizhetően mutatja be, hogy a rendszer egy adott alkalmazásban és környezetben elfogadhatóan biztonságos. Ebben a fejezetben megismerjük a biztonsági érvelés eredetét és elemeit, a célstruktúra-jelölést (GSN), a ReaktorVéd biztonsági érvelésének vázát, a független értékelés formáit, a biztonsági érvelések tipikus gyengeségeit, végül az üzemeltetés során folyamatosan karbantartott, „élő” biztonsági érvelés gondolatát.
+::: {.nyito title="Nimrod XV230: a biztonsági érvelés, amely nem látta a veszélyt (2006)"}
+2006\. szeptember 2-án a brit királyi légierő Nimrod MR2 típusú, XV230 lajstromjelű felderítő repülőgépe Afganisztán fölött, röviddel egy légi utántöltés után kigyulladt, és lezuhant. A fedélzeten tartózkodó tizennégy katona mind meghalt [@haddoncave2009]. A vizsgálat szerint a legvalószínűbb ok az volt, hogy az utántöltés során kiömlő vagy egy csatlakozásnál szivárgó üzemanyag egy forró levegővezetékhez jutott, és ott meggyulladt [@haddoncave2009].
+
+A gépre néhány évvel korábban biztonsági érvelést készítettek: a gyártó BAE Systems és a minisztérium Nimrod projektcsapata állította össze, független tanácsadóként a QinetiQ közreműködésével. Charles Haddon-Cave 2009-es független vizsgálata szerint ez az érvelés az elejétől a végéig rossz munka volt: tele volt hibával, és éppen a kulcsfontosságú veszélyeket nem vette észre [@haddoncave2009]. A jelentés úgy fogalmazott, hogy elkészítése a hozzá nem értés, az önelégültség és a cinizmus története, és ezzel elveszett a legjobb lehetőség a baleset megelőzésére [@haddoncave2009]. A biztonsági érvelés papírmunkává, a megfelelés kipipálásává vált.
+:::
+
+Nimrod nem azt bizonyítja, hogy a biztonsági érvelés rossz eszköz, hanem azt, hogy mi történik, ha elfelejtjük, mire való. Az érvelésnek az a dolga, hogy valaki *meggyőződhessen* a rendszer biztonságáról, és ehhez az kell, hogy az érvelés a valódi veszélyekről szóljon, ne a dokumentumok mennyiségéről. Az előző fejezetek sokféle elemzést, számítást és tervezési döntést mutattak be. Egy biztonságkritikus rendszer üzembe helyezésekor azonban nem elég, hogy ezek egyenként elkészültek: valakinek (a hatóságnak, egy független értékelőnek, a vállalat vezetésének, végső soron a társadalomnak) meg kell győződnie arról, hogy *együtt* elegendők a rendszer biztonságának alátámasztására. Erre szolgál a **biztonsági érvelés** (*safety case*): egy strukturált érvelés, amely bizonyítékokra támaszkodva meggyőzően és ellenőrizhetően mutatja be, hogy a rendszer egy adott alkalmazásban és környezetben elfogadhatóan biztonságos.
+
+A fejezet két részből áll. Az elsőben a biztonsági érvelés eredetét, elemeit, a célstruktúra-jelölést (GSN), a ReaktorVéd érvelésének vázát, a tipikus gyengeségeket, a független értékelést és az élő érvelés gondolatát tárgyaljuk. A másodikban az érvelést kiterjesztjük két olyan veszélyforrásra, amelyre a könyv eddigi, meghibásodásokra épülő módszerei nem adnak választ: a *rendeltetésszerű funkció elégtelenségére*, amikor semmi sem hibásodik meg, mégis baj történik, és a *szándékos támadásra*, amikor valaki éppen a leggyengébb pontot keresi. A fejezet végén megmutatjuk, hogyan fogja össze egyetlen érvelés mindhármat; a negyedik új veszélyforrást, a tanuló komponenseket pedig a [-@sec-uj-kihivasok]. fejezet tárgyalja.
 
 ::: {.cel}
 A fejezet végére képes leszel
 
 - megmagyarázni a biztonsági érvelés célját, elemeit és szerepét a különböző ágazatok szabályozásában;
 - GSN-jelöléssel felépíteni egy biztonsági érvelés vázát, és azonosítani benne az állításokat, a stratégiákat, a bizonyítékokat, a kontextust és a feltevéseket;
-- az eddigi elemzéseket (veszélyelemzés, LOPA, hibafa, SIL-igazolás, szoftverigazolás) egy koherens érvelésbe rendezni;
-- felismerni a biztonsági érvelések tipikus gyengeségeit, és a független értékelés szerepét;
-- megtervezni, hogyan marad érvényes egy biztonsági érvelés az üzemeltetés és a változások során.
+- felismerni a biztonsági érvelések tipikus gyengeségeit, és megtervezni, hogyan marad érvényes egy érvelés az üzemeltetés és a változások során;
+- megkülönböztetni a funkcionális biztonság és a rendeltetésszerű funkció biztonságának (SOTIF) tárgykörét, és megbecsülni, mekkora üzemi tapasztalat kell egy automatizált rendszer statisztikai igazolásához;
+- elemezni a kiberbiztonság és a funkcionális biztonság kapcsolatát, és alkalmazni az IEC 62443 zóna- és csatornamodelljét;
+- a meghibásodásokra, a funkcionális elégtelenségekre és a támadásokra vonatkozó bizonyítékokat egyetlen érvelésbe rendezni.
 :::
 
 ## A biztonsági érvelés eredete és célja {#sec-erveles-eredet}
 
-A biztonsági érvelés mint szabályozási eszköz súlyos balesetek tanulságaiból született. Az Északi-tengeren 1988. július 6-án a Piper Alpha olajfúró platformon bekövetkezett robbanás és tűz 167 ember életét követelte. A Cullen-vizsgálat megállapította, hogy az előíró jellegű szabályozás (amely részletes műszaki előírások betartását ellenőrzi) nem volt képes kezelni egy bonyolult létesítmény kockázatait, és azt javasolta, hogy az üzemeltetőnek kelljen bizonyítania: azonosította a súlyos baleseti veszélyeket, és a kockázatokat a lehető legalacsonyabbra csökkentette [@cullen1990]. Ez a **célkitűzés-alapú szabályozás** (*goal-based regulation*) a brit offshore iparban 1992-ben lépett életbe, és azóta sok ágazatban elterjedt.
+A biztonsági érvelés mint szabályozási eszköz egy másik súlyos baleset tanulságaiból született, jóval Nimrod előtt. Az Északi-tengeren 1988. július 6-án a Piper Alpha olajfúró platformon bekövetkezett robbanás és tűz 167 ember életét követelte. A Cullen-vizsgálat megállapította, hogy az előíró jellegű szabályozás (amely részletes műszaki előírások betartását ellenőrzi) nem volt képes kezelni egy bonyolult létesítmény kockázatait, és azt javasolta, hogy az üzemeltetőnek kelljen bizonyítania: azonosította a súlyos baleseti veszélyeket, és a kockázatokat a lehető legalacsonyabbra csökkentette [@cullen1990]. Ez a **célkitűzés-alapú szabályozás** (*goal-based regulation*) a brit offshore iparban 1992-ben lépett életbe, és azóta sok ágazatban elterjedt.
 
 A biztonsági érvelés ma számos szabályozásban és szabványban kötelező vagy ajánlott munkatermék: az Egyesült Királyságban az offshore és a nukleáris iparban, a vasúti biztonsági jelzőrendszereknél az EN 50129 szerint [@en50129], a közúti járművekben az ISO 26262 szerint [@iso26262], az autonóm termékekre pedig az UL 4600 egész szabványa a biztonsági érvelésre épül [@ul4600]. A folyamatiparban az IEC 61511 nem használja ezt a kifejezést, de a funkcionális biztonsági értékelés és a dokumentációs követelmények lényegében ugyanezt szolgálják [@iec61511].
 
@@ -35,7 +44,7 @@ A biztonsági érvelések leírására a legelterjedtebb grafikus nyelv a **cél
 
 ![A GSN fő elemei és kapcsolatai. Az „alátámasztja” kapcsolat az állításokat, a stratégiákat és a bizonyítékokat köti össze, az „összefüggésben van” kapcsolat a kontextust és a feltevéseket.](../abrak/gen/gsn-jelolesek.svg){#fig-gsn-jelolesek width=100%}
 
-A GSN-érvelés fentről lefelé épül: a legfelső állítás (rendszerint „a rendszer elfogadhatóan biztonságos az adott környezetben”) stratégiákon keresztül részállításokra bomlik, és minden ág egy vagy több bizonyítékkal zárul. A jól felépített érvelésben minden állítás egyértelmű, ellenőrizhető mondat, minden stratégia megmondja, miért elegendő a részállítások összessége, és a kontextus és a feltevések pontosan rögzítik az érvelés érvényességi körét. A GSN szabvány ismétlődő érvelési mintákat (*patterns*) és moduláris érveléseket is támogat, amelyek a nagy, több beszállítós rendszereknél nélkülözhetetlenek [@gsn2021].
+A GSN-érvelés fentről lefelé épül: a legfelső állítás (rendszerint „a rendszer elfogadhatóan biztonságos az adott környezetben”) stratégiákon keresztül részállításokra bomlik, és minden ág egy vagy több bizonyítékkal zárul. A jól felépített érvelésben minden állítás egyértelmű, ellenőrizhető mondat, minden stratégia megmondja, miért elegendő a részállítások összessége, és a kontextus és a feltevések pontosan rögzítik az érvelés érvényességi körét. A GSN szabvány ismétlődő érvelési mintákat (*patterns*) és moduláris érveléseket is támogat, amelyek a nagy, több beszállítós rendszereknél nélkülözhetetlenek [@gsn2021]. Egy jó minta például az „érvelés a veszélyek szerint”: a legfelső állítást a veszélylista minden elemére egy-egy részállításra bontjuk, és a teljességet a veszélyazonosítás minőségére vonatkozó külön állítás támasztja alá. A [-@sec-integralt-erveles]. szakaszban ugyanezt a mintát a *veszélyforrások* szerint alkalmazzuk.
 
 ::: {.eset eset="A" title="ReaktorVéd: a biztonsági érvelés váza"}
 A ReaktorVéd biztonsági funkciójának érvelése ([-@fig-gsn-reaktorved]. ábra) a G1 állításból indul: a funkció a meghatározott üzemi környezetben a megfutó reakció kockázatát a tolerálható szintre csökkenti. A kontextus (C1) a biztonsági követelményspecifikáció. Az S1 stratégia öt részállításra bontja az érvelést:
@@ -51,15 +60,9 @@ A ReaktorVéd biztonsági funkciójának érvelése ([-@fig-gsn-reaktorved]. áb
 Az érvelés felépítése közben két hiányosság derült ki, ami a módszer egyik fő hasznát mutatja. Az A1 feltevés első változata egyszerűen „a meghibásodási adatok érvényesek” volt; a [-@sec-pst-ptc]. szakasz elemzése után a csapat felismerte, hogy a próbák lefedettsége a feltevés kritikus része, és ezt explicitté tette. A G6 állítás eredetileg hiányzott; a csapat úgy gondolta, hogy az üzemeltetés „már nem a projekt része”. A biztonsági érvelés azonban arról szól, hogy a rendszer az *életciklusa során* biztonságos, és ez nem igazolható az üzemeltetési feltételek nélkül.
 :::
 
-## Független értékelés {#sec-fuggetlen-ertekeles}
+## A biztonsági érvelés gyengeségei és a független értékelés {#sec-erveles-gyengesegei}
 
-A biztonsági érvelés értéke azon múlik, mennyire alapos és pártatlan a felülvizsgálata. A szabványok ezért az integritási szinttől függő **függetlenséget** írnak elő a verifikációban és az értékelésben. Az IEC 61511 a **funkcionális biztonsági értékelést** (*functional safety assessment*, FSA) öt ponton írja elő vagy ajánlja: a veszély- és kockázatelemzés és a követelményspecifikáció után, a tervezés után, a telepítés, az üzembe helyezés és a validálás után (a veszélyes anyagok bevezetése előtt), az üzemeltetési tapasztalatok megszerzése után, és a módosítások után [@iec61511]. Az ISO 26262 megerősítő intézkedéseket (*confirmation measures*) ír elő: a munkatermékek megerősítő felülvizsgálatát, a funkcionális biztonsági auditot és a funkcionális biztonsági értékelést, az ASIL-tól függő függetlenségi szinttel [@iso26262].
-
-A független értékelő nem a hibák vadászata miatt fontos, hanem mert a fejlesztőcsapat óhatatlanul a saját feltevéseinek foglya. Egy kívülálló könnyebben észreveszi a hiányzó veszélyeket, az indokolatlan feltevéseket és az érvelés gyenge pontjait.
-
-## A biztonsági érvelések gyengeségei {#sec-erveles-gyengesegei}
-
-A biztonsági érvelés hatékony eszköz, de visszaélhető vagy kiüresíthető. A legtanulságosabb példa a brit királyi légierő Nimrod XV230 felderítő repülőgépének 2006-os afganisztáni katasztrófája, amelyben tizennégy katona halt meg. A gép biztonsági érvelését néhány évvel korábban készítették el, de a független vizsgálat szerint az érvelés súlyos hibákat tartalmazott, és egy olyan veszélyt, amely a balesethez vezetett, nem értékelt megfelelően. Haddon-Cave jelentése szerint a biztonsági érvelés papírmunkává, a megfelelés kipipálásává vált, amely a dokumentáció mennyiségét tévesztette össze a biztonság igazolásával, és a szervezetben mindenki azt feltételezte, hogy valaki más gondoskodik a valódi kockázatokról [@haddoncave2009].
+A biztonsági érvelés hatékony eszköz, de visszaélhető vagy kiüresíthető. A Nimrod-katasztrófa (a fejezet nyitó esete) a legismertebb példa: az érvelés elkészült, a megfelelés kipipálódott, a valódi veszély mégis rejtve maradt. Haddon-Cave jelentése szerint a szervezetben mindenki azt feltételezte, hogy valaki más gondoskodik a valódi kockázatokról, és a dokumentáció mennyiségét összetévesztették a biztonság igazolásával [@haddoncave2009].
 
 A tipikus gyengeségek:
 
@@ -70,6 +73,14 @@ A tipikus gyengeségek:
 - **a mennyiség mint minőség:** több ezer oldal dokumentáció, amelyből senki sem látja, mi az érv lényege.
 
 A GSN 3. változata ezért lehetővé teszi, hogy az érvelés kapcsolataihoz bizonyossági pontokat (*assurance claim points*) rendeljünk, ahol külön érvelés mutatja be, mennyire bízhatunk az adott lépésben [@gsn2021]. Az UL 4600 pedig minden fejezetéhez jellegzetes hibalistákat ad, amelyeket az értékelőnek ellenőriznie kell [@ul4600].
+
+### A független értékelés {#sec-fuggetlen-ertekeles}
+
+A biztonsági érvelés értéke azon múlik, mennyire alapos és pártatlan a felülvizsgálata. A szabványok ezért az integritási szinttől függő **függetlenséget** írnak elő a verifikációban és az értékelésben. Az IEC 61511 a **funkcionális biztonsági értékelést** (*functional safety assessment*, FSA) öt ponton írja elő vagy ajánlja: a veszély- és kockázatelemzés és a követelményspecifikáció után, a tervezés után, a telepítés, az üzembe helyezés és a validálás után (a veszélyes anyagok bevezetése előtt), az üzemeltetési tapasztalatok megszerzése után, és a módosítások után [@iec61511]. Az ISO 26262 megerősítő intézkedéseket (*confirmation measures*) ír elő: a munkatermékek megerősítő felülvizsgálatát, a funkcionális biztonsági auditot és a funkcionális biztonsági értékelést, az ASIL-tól függő függetlenségi szinttel [@iso26262].
+
+A független értékelő nem a hibák vadászata miatt fontos, hanem mert a fejlesztőcsapat óhatatlanul a saját feltevéseinek foglya. Egy kívülálló könnyebben észreveszi a hiányzó veszélyeket, az indokolatlan feltevéseket és az érvelés gyenge pontjait.
+
+A függetlenség fokozatai a következmények súlyosságához igazodnak. Az IEC 61508 az alacsonyabb integritási szinteken független személyt, a magasabbakon független osztályt, a legmagasabbakon független szervezetet kér a funkcionális biztonsági értékeléshez [@iec61508]. Az értékelő munkája nem a dokumentumok ellenőrzése, hanem az érvelés megtámadása: hol a leggyengébb a lánc, melyik feltevés hamis, melyik veszélyről nem beszél senki. A Nimrod-jelentés a független tanácsadót is felelősnek tartotta az érvelés kudarcáért [@haddoncave2009]. A függetlenség tehát nem a szervezeti ábrán dől el, hanem azon, hogy az értékelő valóban megtámadja-e az érvelést.
 
 ## Az élő biztonsági érvelés {#sec-elo-erveles}
 
@@ -83,22 +94,78 @@ Az élő érvelés ciklusa ([-@fig-elo-biztonsagi-erveles]. ábra) a feltevések
 A G6 állítás alatti mutatók: a gyorszáró szelepek proof tesztjeinek és részleges löketpróbáinak teljesítése az ütemterv szerint; a próbák során talált hibák száma és jellege (a meghibásodási ráta feltevésének ellenőrzésére); a valódi igények gyakorisága (a LOPA kezdő esemény gyakoriságának ellenőrzésére); a kiiktatások száma és időtartama; a biztonsági funkció téves leállásainak gyakorisága; a TAH-103 riasztás megszólalása és a kezelői reakcióidő; a riasztási rendszer teljesítménymutatói. Ha például a próbákon a vártnál több szelephiba derül ki, vagy a kiiktatások összideje meghaladja a feltételezett értéket, az érvelést felül kell vizsgálni, és szükség esetén módosítani a karbantartási stratégiát vagy a tervet. A biztonsági érvelés így a karbantartási és üzemeltetési döntések mindennapi eszközévé válik.
 :::
 
-::: {.eset eset="B" title="VészFék: érvelés hiba nélküli veszélyekre is"}
-A vészfékező asszisztens biztonsági érvelése két nagy ágból áll. Az egyik a funkcionális biztonságé (ISO 26262): a hardver- és a szoftverhibák elleni védelem, az ASIL-követelmények teljesülése. A másik a rendeltetésszerű funkció biztonságáé (ISO 21448): annak igazolása, hogy a teljesítőképesség korlátai (például az érzékelés ködben vagy a szokatlan alakú akadályok felismerése) nem okoznak elfogadhatatlan kockázatot, és a fennmaradó ismeretlen veszélyes helyzetek valószínűsége kellően kicsi ([-@sec-uj-kihivasok]. fejezet). A második ág bizonyítékai nagyrészt statisztikai és szimulációs jellegűek, és az érvelés üzem közbeni frissítése (a terepen gyűjtött adatok alapján) itt különösen fontos.
+## Ha semmi sem hibásodik meg: a rendeltetésszerű funkció biztonsága {#sec-sotif}
+
+A biztonsági érvelés eddigi ágai mind a meghibásodásokról szóltak. A 2018-as tempei baleset ([-@sec-balesetek]. fejezet) azonban azt mutatja, hogy ez nem elég: az automatizált jármű érzékelői működtek, a szoftver a specifikációja szerint futott, mégis halálos baleset történt, mert a rendszer nem tudta időben helyesen osztályozni a kerékpárját toló gyalogost [@ntsb2019]. Az ISO 26262 a hibák és a meghibásodások okozta veszélyekkel foglalkozik, ezért ilyen esetekre nem ad választ. Ezt a rést tölti ki az ISO 21448, a **rendeltetésszerű funkció biztonsága** (*safety of the intended functionality*, SOTIF) [@iso21448].
+
+A SOTIF szerint veszélyt okozhatnak a **funkcionális elégtelenségek**: a specifikáció hiányosságai (a tervezők nem gondoltak egy helyzetre) és a teljesítőképesség korlátai (az érzékelő vagy az algoritmus egy helyzetben nem elég pontos). Ezeket **kiváltó feltételek** (*triggering conditions*) hozzák felszínre: alacsonyan álló nap, köd, erős eső, tükröződő felület, szokatlan alakú tárgy, váratlan emberi viselkedés. A SOTIF célja, hogy a lehetséges forgatókönyveket négy területre osztva ([-@fig-sotif-teruletek]. ábra) a **nem biztonságos ismert** (2.) és különösen a **nem biztonságos ismeretlen** (3.) területet elfogadhatóan kicsire csökkentse. Az ismert veszélyes forgatókönyveket funkciómódosítással kezeljük (jobb érzékelés, érzékelőfúzió, a működési tartomány korlátozása, a vezető figyelmeztetése); az ismeretlen területet pedig elemzéssel, szimulációval, célzott teszteléssel és a terepi adatok gyűjtésével „tárjuk fel”, azaz ismertté tesszük.
+
+![A SOTIF négy területe. A cél a nem biztonságos forgatókönyvek, különösen a fel nem tártak arányának elfogadhatóan kicsire csökkentése.](../abrak/gen/sotif-teruletek.svg){#fig-sotif-teruletek width=85%}
+
+A SOTIF kulcsfogalma a **működési tervezési tartomány** (*operational design domain*, ODD): azoknak a körülményeknek a köre (úttípus, sebesség, időjárás, napszak, forgalmi helyzetek), amelyekre a rendszert tervezték. A biztonsági igazolás csak az ODD-n belül érvényes, és a rendszernek fel kell ismernie, ha elhagyja azt. Az automatizált vezetési rendszerek tervezésére, verifikációjára és validálására az ISO/TS 5083 ad átfogó keretet, amely a funkcionális biztonságot, a SOTIF-ot és a kiberbiztonságot egyetlen biztonsági érvelésbe foglalja [@isots5083]; az ENSZ 157. számú előírása pedig a sávtartó automatizált rendszerek jóváhagyási követelményeit rögzíti [@unr157].
+
+::: {.eset eset="B" title="VészFék: kiváltó feltételek és fantomfékezés"}
+A vészfékező asszisztens SOTIF-elemzése két irányban keres kiváltó feltételeket. A **téves fékezés** (fantomfékezés) jellegzetes kiváltói: hidak és felüljárók, amelyeket a radar akadálynak érzékel; az úttestbe épített fémfedlapok és -lemezek erős radarvisszaverődése; a kamerát elvakító alacsony nap; árnyékok és útburkolati jelek, amelyeket a képfeldolgozás tárgynak vél. A **fékezés elmaradásának** kiváltói: sötét ruhás gyalogos éjszaka, szokatlan alakú tárgy (például kerékpárt toló ember vagy egy felborult jármű), köd és erős eső. A funkciómódosítások: a radar és a kamera eredményének összevetése (a téves fékezés ellen mindkettő megerősítése, a fékezés elmaradása ellen a figyelmeztetés már egyetlen érzékelő jelzésére), a működés korlátozása rossz látási viszonyok között, és a vezető tájékoztatása. Az ismeretlen terület csökkentésére a gyártó nagy mennyiségű terepi adatot és szimulált forgatókönyvet elemez, és a kiadott járművek adataiból folyamatosan keresi az új kiváltó feltételeket.
 :::
+
+### Mennyi tesztelés kell? {#sec-mennyi-teszt}
+
+Az automatizált járművek biztonságának egyik kézenfekvő igazolása az lenne, hogy elég sokat vezetünk velük baleset nélkül. A [-@sec-megbizhatosag]. fejezet megbízhatósági becslései megmutatják, miért nem járható ez az út. Ha egy rendszer $t$ ideig (vagy távolságon) hibamentesen működött, akkor $C$ konfidenciaszinten a hibagyakoriság felső korlátja $\lambda_C = -\ln(1 - C)/t$. Kalra és Paddock ezt az amerikai közúti halálozási gyakoriságra alkalmazta, amely 2013-ban körülbelül 1,09 haláleset volt százmillió mérföldenként [@kalra2016]. Ahhoz, hogy 95%-os konfidenciával kimutassuk, hogy egy automatizált járműflotta *legalább ilyen jó*, halálos baleset nélkül
+
+$$
+t = \frac{-\ln(1 - 0{,}95)}{1{,}09\cdot10^{-8}\ \text{mérföld}^{-1}} = \frac{3{,}0}{1{,}09\cdot10^{-8}} \approx 2{,}75\cdot10^{8}\ \text{mérföld}
+$$
+
+vezetés kellene, és annak kimutatásához, hogy *lényegesen jobb* is, nagyságrendekkel több. Ez a gondolatmenet ugyanaz, amelyet Butler és Finelli a szoftverekre alkalmazott ([-@sec-szoftver-mas]. szakasz): a nagyon ritka eseményekre vonatkozó biztonsági állítás nem igazolható pusztán üzemi tapasztalattal. A megoldás a **forgatókönyv-alapú validálás**, amely a releváns és a kritikus helyzeteket szisztematikusan azonosítja, szimulációban és tesztpályán vizsgálja, és a közúti tapasztalatot ennek kiegészítésére használja [@koopman2016]; valamint a biztonsági érvelés, amely ezeket a bizonyítékokat összefogja, és az üzemeltetés során folyamatosan frissül ([-@sec-elo-erveles]. szakasz) [@ul4600].
+
+::: {.eset eset="B" title="VészFék: érvelés hiba nélküli veszélyekre is"}
+A vészfékező asszisztens biztonsági érvelése két nagy ágból áll. Az egyik a funkcionális biztonságé (ISO 26262): a hardver- és a szoftverhibák elleni védelem, az ASIL-követelmények teljesülése. A másik a rendeltetésszerű funkció biztonságáé (ISO 21448): annak igazolása, hogy a teljesítőképesség korlátai (például az érzékelés ködben vagy a szokatlan alakú akadályok felismerése) nem okoznak elfogadhatatlan kockázatot, és a fennmaradó ismeretlen veszélyes helyzetek valószínűsége kellően kicsi. A második ág bizonyítékai nagyrészt statisztikai és szimulációs jellegűek, és az érvelés üzem közbeni frissítése (a terepen gyűjtött adatok alapján) itt különösen fontos.
+:::
+
+## Ha valaki szándékosan árt: kiberbiztonság és funkcionális biztonság {#sec-kiberbiztonsag}
+
+A biztonsági elemzések hagyományosan véletlen meghibásodásokkal és nem szándékos tévedésekkel számolnak. A támadó azonban nem véletlenszerűen viselkedik: a leggyengébb pontot keresi, több „meghibásodást” idézhet elő egyszerre, és éppen a ritka, nem tesztelt állapotokat használja ki. A valószínűségi modellek függetlenségi feltevései vele szemben értelmetlenek. Ezért a kiberbiztonság (*security*) nem illeszthető be egyszerűen a megbízhatósági számításokba, hanem külön elemzést és külön intézkedéseket igényel, amelyeket a funkcionális biztonsággal (*safety*) össze kell hangolni [@iec63069; @young2014].
+
+Az ipari irányítórendszerek elleni támadások közül a biztonsági mérnök számára a legtanulságosabb a 2017-ben egy közel-keleti petrolkémiai üzemben felfedezett kártevő, amelyet az amerikai hatóságok HatMan, a kutatók Triton vagy Trisis néven írtak le: a támadók a biztonsági műszeres rendszer vezérlőit vették célba, és megpróbálták átprogramozni őket. A támadás azért derült ki, mert a vezérlők hibát észleltek, és biztonságos állapotba, leállásba vitték az üzemet [@cisa2019]. A tanulság súlyos: a biztonsági funkció, az utolsó műszaki védelmi réteg maga is célpont lehet, és egy sikeres támadás egyszerre iktathatja ki a védelmet és idézheti elő a veszélyes helyzetet.
+
+A folyamatiparban az IEC 61511 2016-os kiadása előírja, hogy a biztonsági műszeres rendszerre kiberbiztonsági kockázatértékelést kell végezni [@iec61511], az ipari automatizálás kiberbiztonságának szabványsorozata pedig az IEC 62443. Ennek alapgondolata a **zónák és csatornák** modellje ([-@fig-zonak-csatornak]. ábra): a rendszert azonos biztonsági követelményű zónákra osztjuk, a zónák közötti kommunikációt ellenőrzött csatornákra korlátozzuk, és minden zónához célzott biztonsági szintet rendelünk [@iec62443]. A közúti járművekben az ISO/SAE 21434 a kiberbiztonsági mérnöki folyamatot, benne a fenyegetés- és kockázatelemzést (TARA) szabályozza [@iso21434], az ENSZ 155. számú előírása szerint pedig 2024 júliusától minden új jármű forgalomba helyezésének feltétele egy tanúsított kiberbiztonsági irányítási rendszer [@unr155]. A digitális elemeket tartalmazó termékek kiberbiztonsági követelményeit az Európai Unióban a kiberrezilienciáról szóló rendelet írja elő ([-@sec-uj-szabalyozas]. szakasz).
+
+![A ReaktorVéd irányítórendszerének zónái és csatornái az IEC 62443 szerint. A biztonsági funkció külön zónában van, ahonnan csak állapotadat megy ki, befelé nincs írási út.](../abrak/gen/zonak-csatornak.svg){#fig-zonak-csatornak width=95%}
+
+A biztonság és a kiberbiztonság nemcsak kiegészítik, hanem befolyásolhatják is egymást. Egy kiberbiztonsági intézkedés veszélyeztetheti a biztonságot: ha a kezelői állomás néhány hibás jelszó után zárol, egy vészhelyzetben a kezelő kizárhatja magát; ha egy biztonsági frissítés a biztonsági PLC szoftverét módosítja, az újra validálást igényel. Fordítva, egy biztonsági funkció kiberbiztonsági kockázatot teremthet: egy távoli kioldás-visszaállítási lehetőség támadási útvonal lehet. Ezért a két terület elemzését közös keretben érdemes végezni; az STPA rendszerelméleti megközelítése ([-@sec-stpa]. fejezet) például kiterjeszthető a nem biztonságos irányítási műveletek szándékos előidézésére is (STPA-Sec) [@young2014].
+
+::: {.eset eset="A" title="ReaktorVéd: a biztonsági funkció kiberbiztonsága"}
+A ReaktorVéd kiberbiztonsági kockázatértékelése megállapította, hogy a biztonsági PLC diagnosztikai adatait a karbantartók a vállalati hálózatról is szeretnék látni, és a mérnöki állomás az eredeti tervben állandóan csatlakozott a biztonsági hálózathoz. A módosított architektúrában a biztonsági funkció önálló zóna; a BPCS felé csak egy egyirányú adatkapun keresztül megy ki állapotadat; a mérnöki állomás csak engedélyezett módosításkor, fizikai kulccsal csatlakoztatható; a biztonsági PLC-n a program módosítása csak a helyszínen, kulcskapcsolóval engedélyezhető. A biztonsági érvelés ([-@fig-gsn-reaktorved]. ábra) G5 ága kiegészül egy állítással: a biztonsági funkció integritását kiberbiztonsági intézkedések védik, és a feltevések (például hogy a mérnöki állomás csak engedéllyel csatlakozik) teljesülését a változáskezelés és az auditok ellenőrzik.
+:::
+
+## Egy rendszer, egy érvelés {#sec-integralt-erveles}
+
+A fejezet három veszélyforrást tárgyalt: a meghibásodásokat, a funkcionális elégtelenségeket és a szándékos támadásokat. Mindháromra külön szabványcsalád, külön elemzési módszer és külön szakértői közösség épült ki: a funkcionális biztonságé (IEC 61508, ISO 26262, ISO 13849), a SOTIF-é (ISO 21448) és a kiberbiztonságé (IEC 62443, ISO/SAE 21434). A rendszert azonban nem érdekli, honnan jön a veszély. Egy vészfékező asszisztens ugyanúgy elütheti a gyalogost, ha a radarja meghibásodik, ha a képfeldolgozása nem ismeri fel a szokatlan alakot, vagy ha egy támadó hamis jelet juttat a fedélzeti hálózatra.
+
+Ezért a biztonsági érvelés legfelső szintjén egyetlen állítás áll, és a GSN „érvelés a veszélyforrások szerint” mintája bontja ágakra ([-@fig-integralt-erveles]. ábra). Minden ágnak megvan a maga bizonyítéktípusa: a meghibásodásoké a PFD- és PFH-számítás, az FMEDA és az architekturális korlátok; a funkcionális elégtelenségeké a kiváltó feltételek elemzése, a forgatókönyv-alapú validálás és a terepi adatok; a támadásoké a fenyegetéselemzés, a zónák és csatornák modellje és a behatolásvizsgálatok. A tanuló komponensek külön ágat kapnak, mert rájuk a három hagyományos ág egyike sem illeszkedik pontosan ([-@sec-uj-kihivasok]. fejezet). Az ágakat két közös elem köti össze: a működési tartomány mint közös kontextus, és az élő érvelés ága, amely mindhárom feltevéseit üzem közben is ellenőrzi.
+
+![Integrált biztonsági érvelés a veszélyforrások szerint. A legfelső állítást négy ág támasztja alá, mindegyik a saját szabványcsaládjának bizonyítékaival; a közös kontextus a működési tartomány, a közös záróág pedig az üzem közbeni ellenőrzés.](../abrak/gen/integralt-erveles.svg){#fig-integralt-erveles width=100%}
+
+Az integrált érvelés legfontosabb haszna, hogy a három ág *kölcsönhatásait* is láthatóvá teszi. Ha a kiberbiztonsági ág egy jelszavas zárolást vezet be, a funkcionális biztonsági ágnak meg kell vizsgálnia, nem akadályozza-e a vészhelyzeti beavatkozást. Ha a SOTIF-ág a működési tartomány szűkítését javasolja, a funkcionális biztonsági ágnak igazolnia kell, hogy a rendszer megbízhatóan felismeri a tartomány elhagyását. Ezek a kérdések külön érvelésekben elsikkadnak, egyetlen érvelésben viszont egymás mellé kerülnek. A közúti járművekre az ISO/TS 5083 éppen ezt a szemléletet írja elő [@isots5083], az UL 4600 pedig az autonóm termékekre ad hasonló keretet [@ul4600].
 
 ::: {.eset eset="C" title="KoboCella: a műszaki dokumentáció mint érvelés"}
 A gépekre vonatkozó (EU) 2023/1230 rendelet szerint a gyártónak műszaki dokumentációt kell összeállítania, amely tartalmazza a kockázatértékelést, az alkalmazott szabványokat, a biztonsági funkciók igazolását és a vizsgálati eredményeket, és ennek alapján állítja ki az EU-megfelelőségi nyilatkozatot [@eu2023machinery]. Bár a rendelet nem használja a biztonsági érvelés kifejezést, egy jól felépített műszaki dokumentáció valójában az: állítások (a cella megfelel az alapvető egészségvédelmi és biztonsági követelményeknek), bizonyítékok (PL-számítások, mérések, ütközési erőmérések) és érvelés (miért elegendők ezek). A GSN szerkezet itt is segít abban, hogy a dokumentáció ne csak egy iratgyűjtő, hanem egy ellenőrizhető érvelés legyen.
 :::
 
+::: {.eszkoz}
+- **Gyakorlat:** a [12. gyakorlat: projektfeladat](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/laborok/12-projekt.html) utolsó lépése egy választott rendszer biztonsági érvelésének váza GSN-jelöléssel; az útmutató mintapromptjai segítenek a rejtett feltevések felkutatásában és az érvelés „megtámadásában”.
+- **Diasor és teszt:** [17. diasor (PDF)](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/diasorok/17-biztonsagi-erveles.pdf) és [17. önellenőrző teszt](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/tesztek/17.html).
+- **Továbbvezetés:** a biztonsági érvelés módszertanának alapműve Kelly értekezése [@kelly1998], a jelölés szabványa a GSN közösségi szabvány 3. változata [@gsn2021]; a kiüresedett érvelés tanulságait a Nimrod-jelentés [@haddoncave2009], a dinamikus érvelés gondolatát Denney, Pai és Habli [@denney2015] tárgyalja. A SOTIF-ot az ISO 21448 [@iso21448], az automatizált vezetési rendszerek integrált igazolását az ISO/TS 5083 [@isots5083], a tesztelési igény statisztikai korlátait Kalra és Paddock [@kalra2016], a kiberbiztonság és a funkcionális biztonság összehangolását az IEC 62443 és az IEC TR 63069 [@iec62443; @iec63069] írja le.
+:::
+
 ::: {.osszefoglalo}
 - A biztonsági érvelés strukturált érvelés, amely bizonyítékokra támaszkodva mutatja be, hogy a rendszer egy adott alkalmazásban és környezetben elfogadhatóan biztonságos; a célkitűzés-alapú szabályozás eszköze, a Piper Alpha-katasztrófa tanulságaiból született.
-- Elemei az állítások, az érvelés (stratégiák), a bizonyítékok, a kontextus és a feltevések; az érvelés a leggyakrabban hiányzó elem.
-- A GSN szabványos grafikus jelölés, amely fentről lefelé bontja az állításokat, és mintákat és modularitást is támogat.
-- A ReaktorVéd érvelése a veszélyek teljességére, a SIL három pillérére és az üzemeltetési feltevések fenntartására épül; felépítése során rejtett feltevések kerültek felszínre.
-- A független értékelés az integritási szinttől függő függetlenséggel szükséges.
-- A tipikus gyengeségek a megerősítési torzítás, a bizonyíték és az állítás közti rés, a rejtett feltevések, az elavulás és a dokumentációmennyiség; a Nimrod-katasztrófa mutatta meg a kiüresedett érvelés veszélyét.
+- Elemei az állítások, az érvelés (stratégiák), a bizonyítékok, a kontextus és a feltevések; az érvelés a leggyakrabban hiányzó elem. A GSN szabványos grafikus jelölés, amely fentről lefelé bontja az állításokat, és mintákat és modularitást is támogat.
+- A tipikus gyengeségek a megerősítési torzítás, a bizonyíték és az állítás közti rés, a rejtett feltevések, az elavulás és a dokumentációmennyiség; a Nimrod-katasztrófa mutatta meg a kiüresedett érvelés veszélyét. A független értékelés az integritási szinttől függő függetlenséggel szükséges.
 - Az élő biztonsági érvelés a feltevéseket mutatókká alakítja, és az üzemeltetés során folyamatosan ellenőrzi.
+- A SOTIF (ISO 21448) a meghibásodás nélkül, a funkcionális elégtelenségekből és a kiváltó feltételekből eredő veszélyekkel foglalkozik; a ritka eseményekre vonatkozó állítás nem igazolható pusztán üzemi tapasztalattal (az emberi vezetővel egyenértékű halálozási gyakoriság 95%-os konfidenciájú kimutatásához mintegy 275 millió mérföld kellene), ezért forgatókönyv-alapú validálás kell.
+- A támadó nem véletlenszerű; a kiberbiztonságot külön, de a funkcionális biztonsággal összehangoltan kell kezelni (IEC 62443, ISO/SAE 21434, IEC 61511). A Triton-támadás a biztonsági funkciót vette célba.
+- A három veszélyforrás egyetlen, a veszélyforrások szerint tagolt érvelésbe foglalható; így válnak láthatóvá a kölcsönhatásaik.
 :::
 
 ::: {.onell}
@@ -107,6 +174,9 @@ A gépekre vonatkozó (EU) 2023/1230 rendelet szerint a gyártónak műszaki dok
 3. Melyik GSN-elemmel ábrázolnád: (a) a ReaktorVéd üzemi hőmérséklet-tartományát; (b) azt, hogy a távadók meghibásodási rátája a gyártói adatnak felel meg; (c) a HAZOP-jelentést?
 4. Miért nem elég a biztonsági érvelést az üzembe helyezés előtt elkészíteni?
 5. Milyen tanulságokat fogalmazott meg a Nimrod-vizsgálat a biztonsági érvelésekről?
+6. Miben különbözik a fantomfékezés oka egy hibás radarérzékelő okozta téves fékezéstől? Melyik szabvány melyiket kezeli?
+7. Egy automatizált rendszer hibagyakoriságára $10^{-7}$ óránkénti felső korlátot szeretnénk igazolni 90%-os konfidenciával, hibamentes üzemi tapasztalatból. Hány üzemóra kell?
+8. Mondj egy példát arra, amikor egy kiberbiztonsági intézkedés a funkcionális biztonságot rontja, és egyet a fordítottjára! Hol jelenne meg ez a kölcsönhatás egy integrált biztonsági érvelésben?
 
 ::: {.megoldas}
 1. Az előíró szabályozás részletes műszaki követelmények betartását ellenőrzi; a célkitűzés-alapú szabályozás azt követeli meg, hogy az üzemeltető bizonyítsa: azonosította a veszélyeket, és elfogadható szintre csökkentette a kockázatokat. Előnye, hogy az egyedi és új rendszerekhez is alkalmazható, és a kockázatokra összpontosít; kockázata, hogy a minősége a felkészültségen és az őszinteségen múlik, és könnyen formális papírmunkává válhat.
@@ -114,13 +184,8 @@ A gépekre vonatkozó (EU) 2023/1230 rendelet szerint a gyártónak műszaki dok
 3. (a) kontextus; (b) feltevés (ha nem igazoljuk) vagy egy részállítás, amelyet üzemi adatokkal támasztunk alá; (c) megoldás (bizonyíték).
 4. Mert az érvelés feltevései (meghibásodási ráták, próbák, igénygyakoriság, kezelői teljesítmény) üzem közben változhatnak, és csak a működő rendszer adataiból ellenőrizhetők; a módosítások és a környezet változásai pedig az érvelés egyes részeit érvényteleníthetik.
 5. Hogy a biztonsági érvelés könnyen papírmunkává válik, ha a megfelelés igazolására és nem a valódi veszélyek feltárására készül; hogy a dokumentáció mennyisége nem pótolja az érvelés minőségét; hogy a felelősség szétaprózódása miatt mindenki másra számít; és hogy az érvelést a rendszer egész életciklusa során karban kell tartani.
+6. A fantomfékezés során semmi sem hibásodik meg: az érzékelés teljesítőképessége egy kiváltó feltétel (például egy híd vagy fémlemez) mellett nem elegendő, ez a SOTIF (ISO 21448) tárgya. A hibás radar okozta téves fékezés meghibásodás következménye, ez az ISO 26262 tárgya.
+7. $t = -\ln(1 - 0{,}9)/10^{-7} = 2{,}30\cdot10^{7}$ óra, azaz több mint 2600 év egyetlen rendszerre, vagy például ezer rendszer 2,6 évnyi hibamentes működése.
+8. Kiberbiztonság rontja a biztonságot: a kezelői állomás zárolása hibás jelszavak után vészhelyzetben kizárhatja a kezelőt; egy kötelező frissítés újravalidálás nélkül megváltoztathatja a biztonsági funkció viselkedését. Biztonság rontja a kiberbiztonságot: egy távoli kioldás-visszaállítás vagy egy állandóan csatlakozó karbantartói hozzáférés, amelyet a gyors helyreállítás érdekében építettek be, támadási útvonalat nyit. Az integrált érvelésben ([-@fig-integralt-erveles]. ábra) a kiberbiztonsági ág intézkedése a funkcionális biztonsági ág egy feltevését sérti (a kezelő bármikor beavatkozhat), ezért a két ág közti kapcsolatot külön állítással kell rendezni.
 :::
-:::
-
-::: {.forras}
-- Kelly, T. P. (1998): *Arguing Safety – A Systematic Approach to Managing Safety Cases.* PhD-értekezés, University of York [@kelly1998].
-- Assurance Case Working Group (2021): *Goal Structuring Notation Community Standard*, 3. változat. SCSC [@gsn2021].
-- Haddon-Cave, C. (2009): *The Nimrod Review.* The Stationery Office [@haddoncave2009].
-- UL 4600:2023 – az autonóm termékek biztonsági érvelésen alapuló értékelése [@ul4600].
-- Denney, E., Pai, G., Habli, I. (2015): Dynamic safety cases for through-life safety assurance. ICSE [@denney2015].
 :::

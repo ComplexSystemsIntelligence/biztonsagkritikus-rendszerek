@@ -2,6 +2,14 @@
 
 ![](../abrak/gen/terkep-14.svg){width=100%}
 
+::: {.nyito title="Qantas 72: amikor a háromból egy hazudik (2008)"}
+2008\. október 7-én a Qantas 72-es járata, egy Airbus A330-as, Szingapúrból Perthbe tartott. Utazómagasságon a gép három légiadat- és inerciális referenciaegysége (ADIRU) közül az egyik időszakosan hibás adatokat, rövid „tüskéket” kezdett küldeni, többek között az állásszögre. A repülésvezérlő számítógépek a három egység adatait összevetették, és a hibás értékeket többnyire kiszűrték. Az algoritmusnak azonban volt egy tervezési korlátja: egy nagyon ritka, sajátos helyzetben, ha egyetlen egység több állásszög-tüskét küldött egymás után, a számítógépek orrnehéz parancsot adtak [@atsb2011qf72]. A gép kétszer hirtelen süllyedni kezdett; egy hajózó és tizenegy utas súlyosan, további több mint száz ember könnyebben megsérült, a személyzet vészleszállást hajtott végre Learmontban [@atsb2011qf72].
+
+A vizsgálat szerint ez volt az egyetlen ismert eset, amikor ez a tervezési korlát a típus több tízmillió repült órája alatt orrnehéz parancshoz vezetett, és a gyártó ezután átdolgozta az állásszögadatok feldolgozását [@atsb2011qf72]. A redundancia tehát működött: két egység végig jó adatot adott. A baj abban a logikában volt, amelynek a három csatorna közül a jót kellett volna kiválasztania.
+:::
+
+A Qantas-eset a fejezet egyik fő gondolatát mutatja meg: a redundancia nem egyszerűen több csatorna. A csatornák közötti döntés (a szavazás, a szűrés, az összehasonlítás) maga is tervezési feladat, saját hibamódokkal, és a hibatűrő architektúra csak annyit ér, amennyit a hibákról tett feltevései.
+
 Az eddigi fejezetek azt mutatták meg, hogyan azonosítjuk a veszélyeket, és hogyan értékeljük egy adott terv kockázatát és megbízhatóságát. Ez a fejezet a tervezőé: milyen elvek és architektúrák vezetnek eleve biztonságos rendszerekhez? A sorrend nem mellékes. A leghatékonyabb a veszélyt magát megszüntetni vagy csökkenteni (inherens biztonság), ezt követik a működés nélkül védő passzív, majd az aktív védelmek. Az aktív védelmeknél azt kell eldönteni, mi történjen hiba esetén: álljon le a rendszer biztonságosan, kapcsoljon ki egy funkció, működjön tovább csökkentett teljesítménnyel, vagy maradjon teljesen működőképes. Ezek a döntések határozzák meg a redundancia, a diagnosztika és a közös okú hibák elleni védekezés szükséges mértékét. A fejezet a folyamatipari, a gépipari, a közúti és a repülési gyakorlat példáin, köztük a 2014-es jegyzetben bemutatott haszonjármű-fékrendszer korszerűsített elemzésén vezet végig.
 
 ::: {.cel}
@@ -66,13 +74,11 @@ A hardveres redundancia lehet **statikus** (a csatornák egyidejűleg működnek
 
 A többcsatornás rendszerekben sajátos veszély a **bizánci hiba**: egy hibás csatorna a többi csatornának *különböző* értékeket közöl, így azok nem tudnak egyetérteni. Lamport, Shostak és Pease klasszikus eredménye szerint $f$ ilyen hiba tolerálásához legalább $3f + 1$ csatorna és megfelelő kommunikációs protokoll szükséges, ha az üzenetek nincsenek hitelesítve [@lamport1982]. Ezért van a nagy integritású repülésvezérlő és űrtechnikai rendszerekben négy vagy több csatorna, illetve gondosan tervezett, hitelesített adatcsere.
 
-### Homogén és diverz redundancia {#sec-diverzitas}
-
-A **homogén** redundancia azonos csatornákat használ. Véletlenszerű hardverhibák ellen hatékony, de a közös okú hibák és különösen a szisztematikus hibák (tervezési, szoftverhibák) ellen nem: ha a hiba a tervben van, minden csatornában ott van. A **diverz** redundancia eltérő technológiájú, eltérő tervezésű vagy eltérő elven működő csatornákat használ, így egy tervezési hiba kisebb valószínűséggel érinti mindegyiket.
+**Homogén és diverz redundancia.** A **homogén** redundancia azonos csatornákat használ. Véletlenszerű hardverhibák ellen hatékony, de a közös okú hibák és különösen a szisztematikus hibák (tervezési, szoftverhibák) ellen nem: ha a hiba a tervben van, minden csatornában ott van. A **diverz** redundancia eltérő technológiájú, eltérő tervezésű vagy eltérő elven működő csatornákat használ, így egy tervezési hiba kisebb valószínűséggel érinti mindegyiket.
 
 A diverzitás a repülésben a legkidolgozottabb. Az Airbus repülésvezérlő rendszerében két különböző típusú számítógép működik, eltérő processzorokkal, eltérő csapatok által, eltérő eszközökkel fejlesztett szoftverrel [@traverse2004]. A Boeing 777 elsődleges repülésvezérlő számítógépe „háromszor hármas” redundanciájú: három csatorna, mindegyikben három, különböző processzorcsaládra épülő számítási út [@yeh1996]. A szoftveres diverzitás hatékonysága azonban korlátozott. Knight és Leveson kísérletében egymástól függetlenül fejlesztett programváltozatok sokkal gyakrabban hibáztak ugyanazon bemeneteknél, mint ahogy függetlenségük esetén várható lett volna [@knight1986]; a programozók hajlamosak ugyanazokat a nehéz eseteket elrontani. Az N-verziós programozás ezért nem helyettesíti a gondos fejlesztést [@avizienis1985], és a diverzitás akkor a leghatékonyabb, ha különböző *elveken* alapul (például egy összetett szabályozó mellett egy egyszerű, fizikai határértéket figyelő felügyelet).
 
-## Diagnosztika {#sec-diagnosztika}
+## Diagnosztika és időzítés {#sec-diagnosztika}
 
 A diagnosztika a rejtett hibákból felfedett hibákat csinál: csökkenti a $\lambda_{DU}$-t, és ezzel a PFD-t vagy a PFH-t ([-@sec-sil]. fejezet). A gyakori diagnosztikai megoldások:
 
@@ -85,19 +91,25 @@ A diagnosztika a rejtett hibákból felfedett hibákat csinál: csökkenti a $\l
 
 Az IEC 61508-2 A melléklete minden megoldáshoz megadja az elérhető diagnosztikai lefedettséget (alacsony: 60%, közepes: 90%, nagy: 99%) [@iec61508]. Az egyszerű watchdog például csak alacsony lefedettséget ad, a logikai programfutás-felügyelet közepeset vagy nagyot.
 
-### A diagnosztika időzítése {#sec-diagnosztika-idozites}
+A diagnosztika csak akkor ér valamit, ha a hibát *időben* felismeri, és a rendszer időben eljut a biztonságos állapotba. Az ISO 26262 ezt a **hibatűrési időkerettel** (FTTI, *fault tolerant time interval*) fejezi ki: ennyi idő telhet el egy hiba keletkezésétől a veszélyes esemény bekövetkezéséig, ha a biztonsági mechanizmusok nem lépnek közbe. A hiba felismerésének ideje (FDTI, *fault detection time interval*) és a hibareakció ideje (FRTI, *fault reaction time interval*) együtt nem haladhatja meg az FTTI-t [@iso26262] ([-@fig-ftti-idovonal]. ábra). A felismerési időbe a diagnosztikai teszt futásának gyakorisága is beleszámít: egy tíz milliszekundumonként futó teszt legrosszabb esetben csaknem tíz milliszekundum késéssel veszi észre a hibát. A folyamatiparban ugyanezt a **folyamatbiztonsági idő** (*process safety time*) fejezi ki, amelyen belül a biztonsági funkciónak le kell állítania a folyamatot; a ReaktorVéd 10 másodperces válaszideje ([-@sec-eletciklus]. fejezet) ebből következik. Ha egy diagnosztikai teszt csak óránként fut, de a hiba néhány másodperc alatt veszélyes helyzetet teremthet, a teszt a PFD-számításban nem tekinthető diagnosztikának.
 
-A diagnosztika csak akkor ér valamit, ha a hibát *időben* felismeri, és a rendszer időben eljut a biztonságos állapotba. Az ISO 26262 ezt a **hibatűrési időkerettel** (*fault tolerant time interval*, FTTI) fejezi ki: ennyi idő telhet el egy hiba keletkezésétől a veszélyes esemény bekövetkezéséig, ha a biztonsági mechanizmusok nem lépnek közbe. A hiba felismerésének ideje és a hibareakció ideje együtt nem haladhatja meg az FTTI-t [@iso26262]. A folyamatiparban ugyanezt a **folyamatbiztonsági idő** (*process safety time*) fejezi ki, amelyen belül a biztonsági funkciónak le kell állítania a folyamatot; a ReaktorVéd 10 másodperces válaszideje ([-@sec-eletciklus]. fejezet) ebből következik. Ha egy diagnosztikai teszt csak óránként fut, de a hiba néhány másodperc alatt veszélyes helyzetet teremthet, a teszt a PFD-számításban nem tekinthető diagnosztikának.
+![A diagnosztika időzítése az ISO 26262 fogalmaival. A hiba keletkezésétől a felismerésig és a biztonságos állapot eléréséig eltelő időnek a hibatűrési időkereten belül kell maradnia; ha nem marad, a hiba veszélyes eseményhez vezethet, mielőtt a biztonsági mechanizmus közbelép.](../abrak/gen/ftti-idovonal.svg){#fig-ftti-idovonal width=100%}
+
+A Qantas-eset ezt a gondolatot egy fordított irányból is megvilágítja. A repülésvezérlő számítógépek szűrője éppen azért tartotta meg egy ideig a gyanús értékeket, hogy egy rövid zavar ne okozzon téves riasztást; a szűrés időzítése és a tüskék ismétlődési ideje együtt teremtette meg azt a ritka helyzetet, amelyben a hibás adat átjutott [@atsb2011qf72]. A diagnosztika és a szűrés időállandóit ezért nemcsak a hibatűrési időkerethez, hanem a lehetséges hibamódok időbeli mintázatához is méretezni kell.
 
 ## Védekezés a közös okú hibák ellen {#sec-ccf-vedekezes}
 
-A [-@sec-hibafa]–[-@sec-sil]. fejezet számításai egyértelművé tették, hogy a redundáns rendszerekben a közös okú meghibásodás gyakran uralja a kockázatot. A közös okok főbb forrásai [@mosleh1988; @iec61508]:
+A [-@sec-hibafa]–[-@sec-sil]. fejezet számításai egyértelművé tették, hogy a redundáns rendszerekben a közös okú meghibásodás gyakran uralja a kockázatot. A közös okok főbb forrásait és a velük szemben bevált intézkedéseket a [-@tbl-ccf-forrasok]. táblázat foglalja össze [@mosleh1988; @iec61508].
 
-- **környezet:** hőmérséklet, rezgés, nedvesség, elektromágneses zavarok, tűz, elárasztás, amely egyszerre több csatornát ér;
-- **közös támogató rendszerek:** tápellátás, műszerlevegő, hűtés, kommunikációs hálózat;
-- **tervezés:** azonos tervezési vagy szoftverhiba, azonos alkatrész-gyengeség;
-- **gyártás és telepítés:** azonos gyártási sorozat, azonos telepítési hiba;
-- **üzemeltetés és karbantartás:** ugyanaz a hibás kalibrálás vagy beállítás minden csatornán, ugyanaz a személy, ugyanaz a hibás eljárás.
+| Forrás | Példa | Intézkedés |
+|:--|:--|:--|
+| környezet | hőmérséklet, rezgés, nedvesség, elektromágneses zavar, tűz, elárasztás | térbeli szétválasztás, környezeti minősítés, védőburkolat |
+| közös támogató rendszerek | tápellátás, műszerlevegő, hűtés, kommunikációs hálózat | független ellátás, hibabiztos kialakítás |
+| tervezés | azonos tervezési vagy szoftverhiba, azonos alkatrész-gyengeség | diverzitás (technológia, gyártó, működési elv) |
+| gyártás és telepítés | azonos gyártási sorozat, azonos telepítési hiba | különböző sorozatok, független átvételi vizsgálat |
+| üzemeltetés és karbantartás | ugyanaz a hibás kalibrálás minden csatornán, ugyanaz a személy | eltolt időpontú karbantartás különböző személyekkel, független ellenőrzés |
+
+: A közös okú meghibásodások forrásai és a velük szemben alkalmazható intézkedések {#tbl-ccf-forrasok tbl-colwidths="[22,42,36]"}
 
 Az ellenük alkalmazható intézkedések három csoportba sorolhatók: **szétválasztás** (térbeli elkülönítés, külön kábelút, külön tápellátás, külön szekrény), **diverzitás** (eltérő technológia, gyártó, elv vagy fejlesztőcsapat) és **függetlenség a folyamatokban** (eltolt időpontú karbantartás különböző személyekkel, független ellenőrzés, a változtatások gondos kezelése). Az IEC 61508-6 D mellékletének pontozásos eljárása éppen ezeket az intézkedéseket értékeli, és a pontszámból adja a β-tényezőt ([-@sec-ccf-hibafa]. szakasz). A gépiparban az ISO 13849-1 hasonló listát használ, amelyen legalább 65 pontot kell elérni [@iso13849]. A közös okú hibák elleni védekezés tehát nem csak számítási kérdés: minden pont egy konkrét tervezési vagy szervezeti döntést jelent.
 
@@ -157,10 +169,9 @@ A kollaboratív robot biztonsága elsősorban inherens: a könnyű, lekerekítet
 :::
 :::
 
-::: {.forras}
-- Kletz, T., Amyotte, P. (2010): *Process Plants: A Handbook for Inherently Safer Design*, 2. kiadás. CRC Press [@kletz2010].
-- Avižienis, A. et al. (2004): Basic concepts and taxonomy of dependable and secure computing. *IEEE TDSC* – a hibatűrés fogalomrendszere [@avizienis2004].
-- EGAS Workgroup (2015): *Standardized E-Gas Monitoring Concept for Gasoline and Diesel Engine Control Units*, 6.0 változat [@egas2015].
-- Traverse, P. et al. (2004): Airbus fly-by-wire: A total approach to dependability [@traverse2004]; Yeh, Y. C. (1996): Triple-triple redundant 777 primary flight computer [@yeh1996].
-- Knight, J. C., Leveson, N. G. (1986): An experimental evaluation of the assumption of independence in multiversion programming. *IEEE TSE* [@knight1986].
+::: {.eszkoz}
+- **Gyakorlat és alkalmazások:** a redundáns architektúrák megbízhatóságát a [7. gyakorlat: megbízhatósági blokkdiagram](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/laborok/07-rbd.html) [blokkdiagram-alkalmazásával](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/alkalmazasok/rbd.html), a javítás, a diagnosztika és a tartalékolás hatását a [Markov-szerkesztővel](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/alkalmazasok/markov.html), a szavazó architektúrák PFD-jét a [SIL-kalkulátorral](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/alkalmazasok/sil.html) próbálhatod ki.
+- **Colab-notebook:** a [blokkdiagram-notebook](https://colab.research.google.com/github/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/blob/main/gyakorlat/notebookok/07_rbd_hid_mc.ipynb) Monte Carlo-szimulációval mutatja meg a közös okú hibák hatását a redundáns csatornákra.
+- **Diasor és teszt:** [14. diasor (PDF)](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/diasorok/14-architekturak.pdf) és [14. önellenőrző teszt](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/tesztek/14.html).
+- **Továbbvezetés:** az inherens biztonság kézikönyve Kletz és Amyotte munkája [@kletz2010], a hibatűrés fogalomrendszeréé Avižienis és munkatársai cikke [@avizienis2004]; a többszintű felügyelet referenciája az E-Gas koncepció [@egas2015], a repülésvezérlő rendszerek diverzitásáé Traverse [@traverse2004] és Yeh [@yeh1996] tanulmánya, a szoftveres diverzitás korlátaié Knight és Leveson kísérlete [@knight1986].
 :::

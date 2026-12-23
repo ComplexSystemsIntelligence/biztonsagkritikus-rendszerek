@@ -210,7 +210,7 @@ A ReaktorVéd reaktorát exoterm reakció hőfejlődése teszi veszélyessé. A 
 :::
 
 ::: {.eset eset="B" title="VészFék: az Uber-baleset tanulsága"}
-A VészFék fejlesztőcsapata az Uber-baleset jelentéséből két tervezési elvet szűr le. Az érzékelés bizonytalanságát (az objektum osztályozásának ingadozását) a funkció logikájának kell kezelnie, nem a vezetőnek. És a rendszer nem építhet olyan emberi beavatkozásra, amelyre a vezetőnek nincs ideje vagy figyelme. STAMP-szemmel mindkettő a folyamatmodellről szól: mit „tud” a funkció a környezetről, és mit „tud” a vezető a funkcióról. Ezek a szempontok a [-@sec-uj-kihivasok]. fejezetben, a rendeltetésszerű funkció biztonságánál (SOTIF, *safety of the intended functionality*) térnek vissza.
+A VészFék fejlesztőcsapata az Uber-baleset jelentéséből két tervezési elvet szűr le. Az érzékelés bizonytalanságát (az objektum osztályozásának ingadozását) a funkció logikájának kell kezelnie, nem a vezetőnek. És a rendszer nem építhet olyan emberi beavatkozásra, amelyre a vezetőnek nincs ideje vagy figyelme. STAMP-szemmel mindkettő a folyamatmodellről szól: mit „tud” a funkció a környezetről, és mit „tud” a vezető a funkcióról. Ezek a szempontok a [-@sec-sotif]. szakaszban, a rendeltetésszerű funkció biztonságánál (SOTIF, *safety of the intended functionality*) térnek vissza.
 :::
 
 ::: {.eszkoz}

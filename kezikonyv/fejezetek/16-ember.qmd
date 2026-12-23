@@ -2,6 +2,14 @@
 
 ![](../abrak/gen/terkep-16.svg){width=100%}
 
+::: {.nyito title="Asiana 214: a gép, amelyről a pilóták azt hitték, tartja a sebességet (2013)"}
+2013\. július 6-án az Asiana Airlines 214-es járata, egy Boeing 777-es, jó látási viszonyok között, kézi vezetésű, vizuális megközelítéssel közelítette meg a San Franciscó-i repülőteret. A megközelítés túl magasan kezdődött, és hogy gyorsabban süllyedjen, a repülő pilóta egy olyan robotpilóta-üzemmódot választott, amely ehelyett emelkedést kezdeményezett; erre lekapcsolta a robotpilótát, és a tolóerőkarokat alapjáratra húzta. Ezzel a gázkarautomatika olyan üzemmódba került, amelyben nem szabályozta a sebességet [@ntsb2014asiana]. A személyzet úgy hitte, hogy a rendszer tartja a megközelítési sebességet. A sebesség egyre csökkent; a pilóták csak mintegy 200 láb magasan vették észre, és 100 láb alatt kezdtek átstartolni, amikor erre már nem volt lehetőség. A gép a futópálya előtti hullámtörő gátnak ütközött; hárman meghaltak, negyvenkilencen súlyosan megsérültek [@ntsb2014asiana].
+
+Az amerikai közlekedésbiztonsági hivatal (NTSB) a valószínű okok között a személyzet hibás megközelítés-kezelése mellett megnevezte a gázkarautomatika és a repülésirányító rendszer bonyolultságát, a dokumentáció hiányosságait és a személyzet automatizálásra való túlzott hagyatkozását is [@ntsb2014asiana]. A gépen semmi sem hibásodott meg: minden rendszer úgy működött, ahogy tervezték.
+:::
+
+Az Asiana-baleset a fejezet szinte minden témáját egyetlen történetbe sűríti: a helyzetismeret elvesztését, az üzemmód-tévesztést, az automatizálás iróniáit és a későn megszólaló riasztást. És azt is megmutatja, miért kevés megállapítani, hogy „emberi hiba” történt.
+
 A balesetvizsgálati jelentések visszatérő kifejezése az „emberi hiba”. A [-@sec-balesetek]. fejezetben azonban láttuk, hogy ez a megállapítás ritkán magyaráz bármit: a frontvonalban dolgozók tévedései többnyire a rendszer tervezéséből, a munkakörülményekből és a szervezet döntéseiből fakadnak, és ugyanezek az emberek a legtöbb nap éppen azzal tartják biztonságban a rendszert, hogy alkalmazkodnak a váratlan helyzetekhez. Ez a fejezet az embert a biztonságkritikus rendszer részeként vizsgálja: hogyan és miért tévedünk, mitől függ, hogy a kezelő érti-e a helyzetet, milyen csapdákat rejt az automatizálás, hogyan tervezhetők jó riasztási rendszerek, és hogyan számszerűsíthető az emberi teljesítmény a kockázatelemzésben.
 
 ::: {.cel}
@@ -21,9 +29,7 @@ Az emberi hibának két szemlélete van. A **hagyományos szemlélet** szerint a
 
 A két szemlélet nem zárja ki egymást, de a gyakorlati következményük eltér. Ha egy kezelő rossz szelepet zár el, a hagyományos szemlélet a kezelőt oktatja ki, az újabb azt kérdezi meg, miért lehetett a két szelepet összetéveszteni (azonos kinézet, rossz címkézés, rossz megvilágítás, időnyomás), és a rendszert alakítja át úgy, hogy a tévedés nehezebb legyen, vagy következmények nélkül maradjon.
 
-### Viselkedési szintek és hibatípusok {#sec-srk-gems}
-
-Rasmussen három viselkedési szintet különböztetett meg ([-@fig-srk-gems]. ábra) [@rasmussen1983]. A **készségalapú** viselkedés begyakorolt, automatikus mozdulatsorokból áll, kevés tudatos figyelemmel (egy rutinszerű kapcsolási művelet). A **szabályalapú** viselkedés ismerős helyzetben betanult szabályokat alkalmaz („ha a nyomás magas, nyisd a lefúvatást”). A **tudásalapú** viselkedés új, ismeretlen helyzetben tudatos következtetésre és a rendszer mentális modelljére épül.
+**Viselkedési szintek és hibatípusok.** Rasmussen három viselkedési szintet különböztetett meg ([-@fig-srk-gems]. ábra) [@rasmussen1983]. A **készségalapú** viselkedés begyakorolt, automatikus mozdulatsorokból áll, kevés tudatos figyelemmel (egy rutinszerű kapcsolási művelet). A **szabályalapú** viselkedés ismerős helyzetben betanult szabályokat alkalmaz („ha a nyomás magas, nyisd a lefúvatást”). A **tudásalapú** viselkedés új, ismeretlen helyzetben tudatos következtetésre és a rendszer mentális modelljére épül.
 
 Reason erre építve osztályozta a nem szándékos hibákat [@reason1990]. A készségalapú szinten **csúszások** (a szándék jó, a kivitelezés rossz: rossz gombot nyom meg) és **kihagyások** (egy lépés elmarad: elfelejti visszaállítani a kiiktatást) fordulnak elő. A szabály- és a tudásalapú szinten **tévedések**: jó szabály rossz helyzetben, rossz szabály, illetve hiányos mentális modellen alapuló téves diagnózis. A **szabályszegés** ezektől elkülönül: szándékos eltérés az előírástól, amely lehet rutinszerű (mindenki így csinálja), helyzeti (az előírás az adott helyzetben nem követhető) vagy kivételes.
 
@@ -37,7 +43,9 @@ A kezelő akkor dönt jól, ha érti, mi történik. Endsley modellje szerint a 
 
 ![Endsley helyzetismereti modellje. A döntés és a cselekvés minősége a helyzetismeret három szintjén múlik, amelyet a kijelzők, a riasztások, az automatizálás és a munkaterhelés erősen befolyásol.](../abrak/gen/helyzetismeret.svg){#fig-helyzetismeret width=88%}
 
-Az ember–gép felület tervezésének célja a helyzetismeret támogatása. Néhány jól bevált elv: a kijelző a *feladathoz* és ne a rendszer belső szerkezetéhez igazodjon; az eltérést a normál állapottól mutassa, ne csak a nyers értéket; a trendeket is jelenítse meg, mert az előrevetítéshez a változás iránya kell; az üzemmódot (kézi, automatikus, kiiktatott) mindig egyértelműen mutassa; és a ritkán használt, de kritikus funkciók is legyenek könnyen elérhetők. A Therac-25 érthetetlen hibaüzenetei ([-@sec-therac]. szakasz) és a texasi finomító hibás szintkijelzése ([-@sec-hat-baleset]. szakasz) azt mutatják, hogy a rossz felület a balesetek egyik leggyakoribb látens feltétele.
+Az ember–gép felület tervezésének célja a helyzetismeret támogatása. Néhány jól bevált elv: a kijelző a *feladathoz* és ne a rendszer belső szerkezetéhez igazodjon; az eltérést a normál állapottól mutassa, ne csak a nyers értéket; a trendeket is jelenítse meg, mert az előrevetítéshez a változás iránya kell; az üzemmódot (kézi, automatikus, kiiktatott) mindig egyértelműen mutassa; és a ritkán használt, de kritikus funkciók is legyenek könnyen elérhetők. A Therac-25 érthetetlen hibaüzenetei ([-@sec-szoftver-balesetek]. szakasz) és a texasi finomító hibás szintkijelzése ([-@sec-hat-baleset]. szakasz) azt mutatják, hogy a rossz felület a balesetek egyik leggyakoribb látens feltétele.
+
+Az **üzemmód-tudatosság** (*mode awareness*) a helyzetismeret egy különösen sérülékeny része. Ha egy automatika több üzemmódban működhet, és az üzemmódok között a kezelő egy mozdulata vagy egy külső feltétel automatikusan vált, a kezelőnek mindig tudnia kell, melyik üzemmód aktív, és abban mit csinál, illetve mit *nem* csinál a rendszer. Az Asiana-baleset személyzete éppen ezt veszítette el: a kijelzőn ott volt az aktív üzemmód neve, de a sebesség csökkenését hosszú ideig senki sem figyelte [@ntsb2014asiana]. Az üzemmód-tévesztés elleni védekezés tervezési feladat: kevesebb és egyértelműbben elkülönülő üzemmód, a váltások feltűnő jelzése, és olyan „védőháló”, amely a kritikus határok közelében az üzemmódtól függetlenül figyelmeztet vagy beavatkozik.
 
 ## Az automatizálás iróniái {#sec-automatizalas}
 
@@ -60,7 +68,7 @@ A közúti járművekben az automatizálás fokozatait az SAE J3016 hat szintje 
 A legnehezebb a 2. és a 3. szint. A 2. szinten a rendszer annyira jól működik, hogy a vezető hajlamos elveszíteni a figyelmét, holott neki kell azonnal beavatkoznia, ha a rendszer hibázik. A [-@sec-balesetek]. fejezetben tárgyalt 2018-as tempei baleset ennek drámai példája: a fejlesztési célú automatizált jármű biztonsági vezetője a vizsgálat szerint az út helyett a mobiltelefonját nézte, a vállalat pedig nem gondoskodott megfelelő felügyeletről és figyelemellenőrzésről [@ntsb2019]. A 3. szinten az átvételi idő a kérdés: egy hosszú ideje nem figyelő vezetőnek másodpercek, sőt több másodperc kell, mire újra kialakítja a helyzetismeretét. Ezért írják elő a szabályozások a vezető figyelmének folyamatos ellenőrzését, és azt, hogy a rendszer az átvétel elmaradása esetén maga hajtson végre minimális kockázatú manővert [@unr157].
 
 ::: {.eset eset="B" title="VészFék: az ember mint tartalék és mint zavarforrás"}
-A vészfékező asszisztens 1. vagy 2. szintű funkció: a vezető felelőssége, hogy figyeljen, a rendszer csak akkor avatkozik be, ha a vezető nem reagál időben. Az emberi tényezők itt két irányból hatnak. Egyrészt a figyelmeztetésnek olyannak kell lennie, hogy a vezető gyorsan és helyesen reagáljon (hangjelzés, vizuális jelzés, rövid fékrándítás), és ne ijedjen meg annyira, hogy rosszul cselekedjen. Másrészt a túl sok téves figyelmeztetés a vezető bizalmát rontja: kikapcsolja a rendszert, vagy figyelmen kívül hagyja a jelzéseit. A téves fékezés és a téves figyelmeztetés ezért nemcsak műszaki, hanem emberi tényezői kockázat is, amelyet a rendeltetésszerű funkció biztonságának elemzése ([-@sec-uj-kihivasok]. fejezet) is figyelembe vesz.
+A vészfékező asszisztens 1. vagy 2. szintű funkció: a vezető felelőssége, hogy figyeljen, a rendszer csak akkor avatkozik be, ha a vezető nem reagál időben. Az emberi tényezők itt két irányból hatnak. Egyrészt a figyelmeztetésnek olyannak kell lennie, hogy a vezető gyorsan és helyesen reagáljon (hangjelzés, vizuális jelzés, rövid fékrándítás), és ne ijedjen meg annyira, hogy rosszul cselekedjen. Másrészt a túl sok téves figyelmeztetés a vezető bizalmát rontja: kikapcsolja a rendszert, vagy figyelmen kívül hagyja a jelzéseit. A téves fékezés és a téves figyelmeztetés ezért nemcsak műszaki, hanem emberi tényezői kockázat is, amelyet a rendeltetésszerű funkció biztonságának elemzése ([-@sec-sotif]. szakasz) is figyelembe vesz.
 :::
 
 ## Riasztáskezelés {#sec-riasztaskezeles}
@@ -131,11 +139,8 @@ A kollaboratív robotcellában az ember és a gép szoros együttműködése új
 :::
 :::
 
-::: {.forras}
-- Reason, J. (1990): *Human Error.* Cambridge University Press [@reason1990]; Reason, J. (1997): *Managing the Risks of Organizational Accidents.* Ashgate [@reason1997].
-- Endsley, M. R. (1995): Toward a theory of situation awareness in dynamic systems. *Human Factors* [@endsley1995].
-- Bainbridge, L. (1983): Ironies of automation. *Automatica* [@bainbridge1983]; Parasuraman, R., Sheridan, T. B., Wickens, C. D. (2000): A model for types and levels of human interaction with automation [@parasuraman2000].
-- Kirwan, B. (1994): *A Guide to Practical Human Reliability Assessment.* Taylor & Francis [@kirwan1994]; Gertman, D. et al. (2005): *The SPAR-H Human Reliability Analysis Method* (NUREG/CR-6883) [@gertman2005].
-- BEA (2012): *Final Report on the Accident on 1st June 2009 to the Airbus A330-203, Flight AF 447* [@bea2012].
-- EEMUA 191 és ANSI/ISA-18.2 – a riasztáskezelés irányelvei [@eemua191; @isa182].
+::: {.eszkoz}
+- **Gyakorlat:** az [1. gyakorlat: balesetelemzés](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/laborok/01-balesetelemzes.html) egy baleset emberi és szervezeti tényezőinek feltárását gyakoroltatja; a kezelői beavatkozás mint védelmi réteg beszámíthatóságát a [9. gyakorlat: LOPA](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/laborok/09-lopa.html) [LOPA-alkalmazásával](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/alkalmazasok/lopa.html) vizsgálhatod.
+- **Diasor és teszt:** [16. diasor (PDF)](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/diasorok/16-ember.pdf) és [16. önellenőrző teszt](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/tesztek/16.html).
+- **Továbbvezetés:** az emberi hiba elméletét Reason két könyve [@reason1990; @reason1997], a helyzetismeretét Endsley cikke [@endsley1995], az automatizálás iróniáit Bainbridge [@bainbridge1983], az automatizálási szinteket Parasuraman, Sheridan és Wickens [@parasuraman2000] tárgyalja. Az emberi megbízhatóság elemzésének gyakorlati kézikönyve Kirwan munkája [@kirwan1994], a SPAR-H leírása a NUREG/CR-6883 [@gertman2005]; a riasztáskezelés irányelvei az EEMUA 191 és az ANSI/ISA-18.2 [@eemua191; @isa182]. Az automatizálás és az ember kapcsolatáról a fejezet nyitó esetén túl az AF447 zárójelentése is sokat tanít [@bea2012].
 :::

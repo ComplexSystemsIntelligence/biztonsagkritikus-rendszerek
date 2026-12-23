@@ -1,0 +1,37 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.append style={font=\scriptsize},
+  reteg/.style={draw=#1, line width=0.9pt, rounded corners=3pt, minimum width=125mm, minimum height=22mm},
+  rcim/.style={font=\footnotesize\bfseries, text=peSotet, anchor=north west, align=left},
+  elem/.style={draw=peVilagos, fill=white, rounded corners=2pt, text width=#1, align=center, inner sep=3pt, minimum height=11mm, font=\scriptsize, execute at begin node={\hyphenpenalty=10000\relax}}, elem/.default=26mm]
+  % rétegek
+  \node[reteg=peLila, fill=peLilaH] (j) at (0,4.8) {};
+  \node[reteg=peKek, fill=peHalvany] (sz) at (0,2.4) {};
+  \node[reteg=peZold, fill=peZoldH] (t) at (0,0) {};
+  \node[rcim] at ([xshift=2mm,yshift=-1.5mm]j.north west) {jog és piac: be tudjuk-e mutatni?};
+  \node[rcim] at ([xshift=2mm,yshift=-1.5mm]sz.north west) {szervezet: következetesen irányítjuk-e?};
+  \node[rcim] at ([xshift=2mm,yshift=-1.5mm]t.north west) {termék és funkció: biztonságos-e?};
+  % elemek
+  \node[elem] at (-4.45,4.55) {MI-rendelet\\ (EU) 2024/1689};
+  \node[elem] at (-1.5,4.55) {gépekre vonatkozó rendelet (EU) 2023/1230};
+  \node[elem] at (1.45,4.55) {kiberrezilienciáról szóló rendelet (EU) 2024/2847};
+  \node[elem=24mm] at (4.55,4.55) {harmonizált szabványok (EN 18286 …)};
+  \node[elem] at (-4.45,2.15) {MI-irányítási rendszer ISO/IEC 42001};
+  \node[elem] at (-1.5,2.15) {minőségirányítás EN 18286, ISO 9001};
+  \node[elem] at (1.45,2.15) {funkcionális biztonsági menedzsment};
+  \node[elem=24mm] at (4.55,2.15) {biztonsági kultúra, eseményjelentés};
+  \node[elem] at (-4.45,-0.25) {funkcionális biztonság IEC 61508, ISO 26262, ISO 13849};
+  \node[elem] at (-1.5,-0.25) {rendeltetésszerű funkció ISO 21448};
+  \node[elem] at (1.45,-0.25) {MI-specifikus igazolás AMLAS, ISO/PAS 8800, TR 5469};
+  \node[elem=24mm] at (4.55,-0.25) {kiberbiztonság IEC 62443, ISO/SAE 21434};
+  % érvelés gerinc
+  \node[kiemeltdoboz, minimum height=69mm, text width=24mm, align=center, font=\scriptsize\bfseries] (e) at (8.4,2.4) {integrált, élő biztonsági érvelés\\[4pt] {\normalfont = a műszaki dokumentáció gerince}};
+  \foreach \y in {4.8,2.4,0} \draw[peSotet, line width=0.7pt, {Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}] (6.25,\y) -- (e.west |- 0,\y);
+  % követelmények le, bizonyítékok fel
+  \draw[nyil, draw=pePiros] (-7.75,5.6) -- (-7.75,-0.8);
+  \node[rotate=90, font=\scriptsize, text=pePiros] at (-8.05,2.4) {követelmények};
+  \draw[nyil, draw=peZold] (-6.75,-0.8) -- (-6.75,5.6);
+  \node[rotate=90, font=\scriptsize, text=peZold] at (-7.05,2.4) {bizonyítékok};
+\end{tikzpicture}
+\end{document}

@@ -181,7 +181,7 @@ A funkcionális veszélyelemzés (FHA, *functional hazard assessment*) a repül�
 
 : A VészFék funkcionális veszélyelemzésének részlete {#tbl-fha-veszfek}
 
-Az elemzés legfontosabb tanulsága, hogy ugyanannak a funkciónak két ellentétes meghibásodási állapota (elmaradó és indokolatlan működés) más-más súlyosságú. Ezért a tervezésnek más-más eszközökkel kell kezelnie őket: az indokolatlan fékezés ellen a funkcionális biztonság eszközei (redundáns érzékelés, plauzibilitásvizsgálat), az elmaradó fékezés ellen a teljesítőképesség növelése és a SOTIF szemlélete ([-@sec-uj-kihivasok]. fejezet) segít.
+Az elemzés legfontosabb tanulsága, hogy ugyanannak a funkciónak két ellentétes meghibásodási állapota (elmaradó és indokolatlan működés) más-más súlyosságú. Ezért a tervezésnek más-más eszközökkel kell kezelnie őket: az indokolatlan fékezés ellen a funkcionális biztonság eszközei (redundáns érzékelés, plauzibilitásvizsgálat), az elmaradó fékezés ellen a teljesítőképesség növelése és a SOTIF szemlélete ([-@sec-sotif]. szakasz) segít.
 :::
 
 ### Veszélyelemzés és kockázatbecslés (HARA) {#sec-hara}

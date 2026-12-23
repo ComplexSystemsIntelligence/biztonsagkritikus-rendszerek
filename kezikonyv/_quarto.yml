@@ -76,7 +76,7 @@ book:
         - fejezetek/14-architekturak.qmd
         - fejezetek/15-szoftver.qmd
         - fejezetek/16-ember.qmd
-    - part: "V. rész – Bizonyítás és új kihívások"
+    - part: "V. rész – Bizonyítás és mesterséges intelligencia"
       chapters:
         - fejezetek/17-biztonsagi-erveles.qmd
         - fejezetek/18-uj-kihivasok.qmd

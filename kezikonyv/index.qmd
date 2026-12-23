@@ -44,7 +44,7 @@ A könyv a biztonsági életciklust követi ([-@fig-szerkezet]. ábra): a balese
 
 **IV. rész – Tervezés biztonságra (14–16. fejezet).** A számokat a tervezés változtatja meg. Itt a hibatűrő architektúrákról, a szoftver biztonságáról és az emberről van szó, mert a mai balesetek jelentős része a szoftver és az ember–gép kapcsolat szintjén keletkezik.
 
-**V. rész – Bizonyítás és új kihívások (17–18. fejezet).** A biztonságot igazolni is kell. A biztonsági érvelés összeköti a korábbi eredményeket, az utolsó fejezet pedig azt mutatja meg, mit kezdhetünk azokkal a kockázatokkal, amelyeket a klasszikus módszerek nem fednek le: a rendeltetésszerű funkció korlátaival, a gépi tanulással, a mesterséges intelligencia irányítási rendszereivel (ISO/IEC 42001) és a kiberbiztonsággal.
+**V. rész – Bizonyítás és mesterséges intelligencia (17–18. fejezet).** A biztonságot igazolni is kell. A 17. fejezet a biztonsági érvelést mutatja be, amely összeköti a korábbi eredményeket, és kiterjeszti két olyan veszélyforrásra, amelyre a meghibásodásokra épülő módszerek nem adnak választ: a rendeltetésszerű funkció elégtelenségére (SOTIF) és a szándékos támadásra (kiberbiztonság). A 18. fejezet a könyv új mondanivalója: hogyan lehet biztonságos egy tanuló komponenseket tartalmazó rendszer, és hogyan illeszkedik a funkcionális biztonság a mesterséges intelligencia irányítási rendszeréhez (ISO/IEC 42001) és az MI-rendelethez.
 
 Minden fejezet egy valós esettel indul, amely magában hordozza a fejezet tanulságát. Ezt egy kis életciklus-térkép és a tanulási eredmények követik, a végén pedig összefoglalás, önellenőrző kérdések megoldással és a kapcsolódó gyakorlat áll.
 
@@ -74,7 +74,7 @@ A fejezetek önállóan is olvashatók. Ha nem az elejétől a végéig haladsz,
 |:--|:--|:--|
 | Gyors bevezetés | aki a területen kívül dolgozik, vagy most kezdi | 1., 2., 3., 4., 5., 17. |
 | Folyamatbiztonság (IEC 61511) | folyamatmérnök, üzemeltető | 2., 3., 5., 10., 11., 13., 14. |
-| Közúti járművek (ISO 26262, ISO 21448) | járműipari fejlesztő | 2., 4., 5., 6., 14., 15., 18. |
+| Közúti járművek (ISO 26262, ISO 21448) | járműipari fejlesztő | 2., 4., 5., 6., 14., 15., 17., 18. |
 | Gépbiztonság és robotika | gépész, automatizálási mérnök | 3., 4., 7., 9., 13., 16. |
 | Megbízhatósági modellezés | megbízhatósági mérnök, adatelemző | 8., 9., 10., 11., 12., A. függelék |
 | Szoftver és MI-alapú rendszerek | szoftver- és MI-fejlesztő | 7., 15., 17., 18. |
