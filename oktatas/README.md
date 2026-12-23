@@ -27,7 +27,7 @@ Minden fejezethez egy 90 perces órára szánt diasor tartozik, a tankönyv szak
 3. **Ellenőrizd magad:** a szakaszok végén 2–3 rövid kérdés a kérdésbankból; a válasz és a magyarázat az előadói jegyzetben áll.
 4. **Zárás:** a fejezet összefoglalása, a tankönyv önellenőrző kérdései, a „Hol próbálhatod ki?” dia (a kapcsolódó gyakorlat, alkalmazás, notebook és teszt QR-kóddal), a források és a következő óra témája.
 
-**Fotók a nyitó esetekhez.** Ha az `oktatas/fotok/` mappában van `NN.jpg` (vagy `.png`) fájl, a generátor a fejezet nyitó esetének diáján ezt használja az ábra helyett, és a `fotok/fotok.json` fájl `{"NN": {"forras": "szerző, cím, licenc, forrás"}}` bejegyzéséből a forrásmegjelölést a kép alá és az előadói jegyzetbe írja. Csak szabad licencű (például Wikimedia Commons, NASA) képet tegyél ide, a licenc feltételei szerinti forrásmegjelöléssel.
+**Fotók.** Az `oktatas/fotok/` mappa szabad licencű (közkincs, CC0, CC BY, CC BY-SA) fotókat tartalmaz a Wikimedia Commonsról. A `fotok/fotok.json` kulcsa `NN` a fejezet valós nyitó esetéhez, illetve `NN:sec-azonosító` egy szakasz nyitódiájához; a bejegyzés megadja a fájlt (`fajl`), a kép alá és az előadói jegyzetbe kerülő forrásmegjelölést (`forras`: szerző, licenc, Wikimedia Commons), valamint a szerzőt, a licencet és a Commons-oldal címét. A szakasznyitó diák fotóval kétoszlopos elrendezést kapnak (balra a szakasz, jobbra a kép). Új képet csak szabad licenccel és a licenc szerinti forrásmegjelöléssel tegyél ide; ismert személyek portréját ne.
 
 Minden diához részletes **előadói jegyzet** tartozik (magyarázat, a tankönyvi szakasz webcíme, a kérdések megoldása). Ahol a gyakorlati útmutató böngészős alkalmazást kínál, a „Próbáld ki!” dia QR-kóddal és linkkel mutat rá.
 

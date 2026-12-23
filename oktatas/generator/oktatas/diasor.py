@@ -336,6 +336,22 @@ class Diasor:
                    f"A fejezethez tartozó gyakorlat, interaktív alkalmazások és önellenőrző teszt a dia végén lévő "
                    f"QR-kódokkal érhető el.")
 
+    def _foto(self, kulcs):
+        """Fotó az oktatas/fotok mappából: a fotok.json kulcsa „NN” (valós eset) vagy „NN:sec-azonosító” (szakasznyitó).
+        Visszaad: (útvonal vagy None, forrásmegjelölés, a Commons-oldal címe)."""
+        import json as _json
+        mappa = self.gyoker / "oktatas" / "fotok"
+        if not hasattr(self, "_fotometa"):
+            meta = mappa / "fotok.json"
+            self._fotometa = _json.loads(meta.read_text(encoding="utf-8")) if meta.exists() else {}
+        m = self._fotometa.get(kulcs, {})
+        fajl = mappa / m["fajl"] if m.get("fajl") else None
+        if fajl is None or not fajl.exists():
+            fajl = next((mappa / f"{kulcs}.{kit}" for kit in ("jpg", "jpeg", "png") if (mappa / f"{kulcs}.{kit}").exists()), None)
+        if fajl is None:
+            return None, "", ""
+        return fajl, m.get("forras", ""), m.get("oldal", "")
+
     def dia_valos_eset(self, f):
         """A fejezet nyitó valós esete (.nyito doboz): saját dia, fotóval vagy a fejezet első ábrájával."""
         k = self.k
@@ -348,19 +364,8 @@ class Diasor:
         s = self.b.uj()
         cim(s, ny.adat["cim"] or "Egy valós eset", fent=0.25, mag=1.05)
         y0 = TARTALOM_FENT + 0.05
-        # jobb oldal: fotó (oktatas/fotok/NN.*) forrásmegjelöléssel, különben a bevezető első ábrája
-        foto, forrasmegj = None, ""
-        fotomappa = self.gyoker / "oktatas" / "fotok"
-        for kit in ("jpg", "jpeg", "png"):
-            jel = fotomappa / f"{self.nn}.{kit}"
-            if jel.exists():
-                foto = jel; break
-        if foto is not None:
-            import json as _json
-            meta = fotomappa / "fotok.json"
-            if meta.exists():
-                m = _json.loads(meta.read_text(encoding="utf-8")).get(self.nn, {})
-                forrasmegj = m.get("forras", "")
+        # jobb oldal: fotó (oktatas/fotok, fotok.json) forrásmegjelöléssel, különben a bevezető első ábrája
+        foto, forrasmegj, _oldal = self._foto(self.nn)
         abra = next((b for b in f.bevezeto if b.tipus == "abra"), None)
         kepfajl = foto or (abra_kep(abra, k, f.fajl, self.cache / "abrak") if abra else None)
         bal_szel = 6.3 if kepfajl else JOBB - BAL
@@ -377,11 +382,12 @@ class Diasor:
         if kepfajl:
             x = BAL + bal_szel + 0.25
             also = ALSO - (0.35 if forrasmegj else 0)
-            kep(s, kepfajl, (x, y0, JOBB - x, also - y0))
+            kp = kep(s, kepfajl, (x, y0, JOBB - x, also - y0))
             if forrasmegj:
-                szovegdoboz(s, (x, also + 0.02, JOBB - x, 0.33), [par(forrasmegj, meret=9, elotte=0)], pt=9, szin=SZURKE)
+                ky = (kp.top + kp.height) / 914400
+                szovegdoboz(s, (kp.left / 914400, ky + 0.03, JOBB - kp.left / 914400, 0.33), [par(forrasmegj, meret=9, elotte=0)], pt=9, szin=SZURKE)
         jegyzet(s, "VALÓS ESET\n\n" + blokk_szoveg(ny.adat["blokkok"], k) +
-                ("\n\nKép: " + forrasmegj if forrasmegj else "") +
+                ("\n\nKép: " + forrasmegj + (f" ({_oldal})" if _oldal else "") if forrasmegj else "") +
                 "\n\nTanítási javaslat: meséld el az esetet, és kérdezd meg a hallgatókat, mi lehetett a baleset oka, "
                 "mielőtt a fejezet fogalmait bevezeted. A fejezet végén térj vissza rá.")
 
@@ -562,6 +568,34 @@ class Diasor:
                     kulcs.append(b.adat["cim"])
         kulcs = kulcs[:3]
         s = self.b.uj("Csak cím")
+        foto, forrasmegj, oldal = self._foto(f"{self.nn}:{sz.azon}")
+        if foto is not None:
+            # F: fotós szakasznyitó – balra szám, cím, fókusz, kulcsfogalmak; jobbra a fotó forrásmegjelöléssel
+            jobb_x = 8.05
+            szovegdoboz(s, (BAL, 0.95, 3.0, 1.0), [par(sz.szam, betu=CIMBETU_FEKETE, szin=KEK, elotte=0)], pt=54, fuggoleges="b")
+            vonal(s, BAL, 2.05, jobb_x - 0.3, 2.05, NARANCS, 3)
+            cim(s, sz.cim, meret=30 if len(sz.cim) < 50 else 26, fent=2.15, mag=1.35, bal=BAL, szel=jobb_x - 0.3 - BAL)
+            szovegdoboz(s, (BAL, 3.55, jobb_x - 0.3 - BAL, 1.35),
+                        [par([(rovidit(fokusz, 230), {"i": True})], elotte=0)], max_pt=19, min_pt=14, szin=SZURKE)
+            fy, fa = 0.95, ALSO - 0.42
+            kp = kep(s, foto, (jobb_x, fy, JOBB - jobb_x, fa - fy))
+            if forrasmegj:
+                ky, kx = (kp.top + kp.height) / 914400, kp.left / 914400
+                szovegdoboz(s, (kx, ky + 0.03, JOBB - kx, 0.38), [par(forrasmegj, meret=9, elotte=0)], pt=9, szin=SZURKE)
+            if kulcs:
+                szovegdoboz(s, (BAL, 5.15, 2.2, 0.4), [par("Kulcsfogalmak:", betu=CIMBETU, felkover=True, szin=KEK, elotte=0)], pt=14)
+                xx = BAL + 2.05
+                for kk in kulcs:
+                    w = 0.35 + len(kk) * 14 * 0.6 / 72
+                    if xx + w > jobb_x - 0.3:
+                        break
+                    cimke(s, xx, 5.17, kk, kitoltes=VILAGOS, szin=SOTET, pt=14, szel=w)
+                    xx += w + 0.15
+            jegyzet(s, f"{sz.szam} {sz.cim}\n\nFókusz: {fokusz}\n\n" +
+                    (f"Kulcsfogalmak: {', '.join(kulcs)}\n\n" if kulcs else "") +
+                    (f"Kép: {forrasmegj} ({oldal})\n\n" if forrasmegj else "") +
+                    f"Tankönyv: {k.urls.get(sz.azon, self.f.url)}")
+            return
         stilus = si % 2
         if stilus == 0:
             # A: navigációs dia – nagy szakaszszám, cím, fókuszmondat, kulcsfogalmak
