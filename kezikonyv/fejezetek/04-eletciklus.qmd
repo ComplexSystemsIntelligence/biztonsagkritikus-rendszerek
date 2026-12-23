@@ -2,26 +2,36 @@
 
 ![](../abrak/gen/terkep-04.svg){width=100%}
 
-A biztonság nem egyetlen tervezési döntés eredménye, hanem egy teljes életcikluson át tartó, dokumentált tevékenységsorozaté, a koncepciótól a leszerelésig. Ez a fejezet azt mutatja be, hogyan írják le ezt az életciklust a funkcionális biztonsági szabványok. Először azt vizsgáljuk meg, miért van szükség életciklus-szemléletre. Ezután részletesen tárgyaljuk az IEC 61508 alapszabványt és a biztonsági integritási szint (SIL) fogalmát, majd áttekintjük az ágazati szabványokat (folyamatipar, közúti jármű, gépipar, vasút, repülés, orvostechnika) és integritási szintjeiket. A fejezet végén a funkcionális biztonság menedzsmentjéről és a jogszabályi háttérről lesz szó.
+::: {.nyito title="Flixborough: egy ideiglenes cső (1974)"}
+1974\. március végén az angliai Flixborough-ban működő Nypro vegyi üzemben észrevették, hogy a ciklohexán-oxidáló reaktorsor hat reaktora közül az ötödiken repedés keletkezett. A reaktorok lépcsőzetesen, egymás alatt álltak, és a reakcióelegy 28 hüvelykes összekötő csöveken, harmonika-kompenzátorokon keresztül folyt egyikből a másikba. Hogy a termelés ne álljon le, az ötödik reaktort kiemelték, és a helyére egy ideiglenes kerülővezetéket építettek, amely a negyedik reaktort közvetlenül a hatodikkal kötötte össze ([-@fig-flixborough]. ábra). A telepen nem volt 28 hüvelykes cső, ezért 20 hüvelykesből hegesztették össze, a szintkülönbség miatt kutyalábszerű alakban, és állványzatra fektették [@flixborough1975].
+
+A módosításról nem készült műszaki rajz. A kerülővezeték szilárdságát csak korlátozottan számolták, a kutyalábszerű alakra és a harmonika-kompenzátorokra semmilyen számítás nem készült [@flixborough1975]. Két hónapig működött. 1974. június 1-jén, egy szombat délután, a vezeték elszakadt, és nagy mennyiségű forró ciklohexán szabadult ki. A gőzfelhő berobbant, az üzem megsemmisült. Huszonnyolc ember meghalt, közülük tizennyolcan a vezénylőteremben, harminchatan megsérültek. A vizsgálóbíróság megállapította, hogy ha a baleset hétköznap történik, az áldozatok száma sokkal nagyobb lett volna [@flixborough1975].
+:::
+
+![A flixborough-i módosítás vázlata. A kiemelt ötödik reaktor helyére épített 20 hüvelykes, kutyalábszerű kerülővezeték két harmonika-kompenzátorra támaszkodott, és állványzaton nyugodott. Az eredeti rendszert gondosan megtervezték, a módosítást nem.](../abrak/gen/flixborough-bypass.svg){#fig-flixborough width=86%}
+
+Flixborough-ban az eredeti üzemet mérnökök tervezték, számításokkal, rajzokkal, ellenőrzéssel. A baleset nem a tervezésben, hanem egy üzem közbeni módosításban keletkezett, amelyet sietve, szakértelem és ellenőrzés nélkül hajtottak végre. A tanulság azóta a biztonságtechnika egyik alaptétele: a biztonság nem egy tervezési pillanat eredménye, hanem az egész életcikluson át fenn kell tartani, és minden változtatás új veszélyelemzést kíván. A módosítások kezelése (MoC, *management of change*) ma minden funkcionális biztonsági szabvány kötelező eleme.
+
+Ez a fejezet azt mutatja be, hogyan írják le ezt az életciklust a funkcionális biztonsági szabványok. Először megnézed, mit mondanak az adatok arról, hol keletkeznek a balesetek okai az életciklus során. Ezután az IEC 61508 alapszabványt és a biztonsági integritási szint (SIL) fogalmát tárgyaljuk részletesen, majd az ágazati szabványokat (folyamatipar, közúti jármű, gépipar, vasút, repülés, orvostechnika) és integritási szintjeiket. A fejezet végén a funkcionális biztonság menedzsmentjéről és a jogszabályi háttérről lesz szó.
 
 ::: {.cel}
 A fejezet végére képes leszel
 
-- megindokolni az életciklus-szemlélet szükségességét a baleseti okok életciklus-fázisok szerinti megoszlásával;
+- megindokolni az életciklus-szemlélet szükségességét a baleseti okok életciklus-fázisok szerinti megoszlásával és a módosítások kezelésének szerepével;
 - leírni az IEC 61508 felépítését és biztonsági életciklusának szakaszait;
-- a SIL-t az alacsony és a nagy igénybevételű üzemmódban értelmezni, és ismertetni a SIL teljesítésének három pillérét;
-- az ISO 26262 szerint ASIL-t meghatározni a súlyosság, a kitettség és az irányíthatóság alapján;
+- a SIL-t az alacsony és a nagy igénybevételű üzemmódban értelmezni, a szükséges kockázatcsökkentésből meghatározni, és ismertetni a SIL teljesítésének három pillérét;
+- az ISO 26262 szerint ASIL-t meghatározni a súlyosság, a kitettség és az irányíthatóság alapján, és megmagyarázni, miben különbözik az ASIL a SIL-től;
 - az ISO 13849-1 kockázati gráfjával meghatározni a szükséges teljesítményszintet (PL~r~);
 - összevetni és helyesen értelmezni a különböző ágazati integritási szinteket (SIL, ASIL, PL, DAL).
 :::
 
 ## Miért életciklus? {#sec-miert-eletciklus}
 
-Az egyesült királysági munkavédelmi hatóság (HSE) az *Out of Control* című tanulmányában 34 olyan balesetet és súlyos eseményt elemzett, amelyekben irányítástechnikai rendszerek meghibásodása játszott szerepet [@hse2003]. Az eredmény a szakma számára meglepő volt ([-@fig-hiba-okok]. ábra): az okok közel fele (44%) a specifikációban keletkezett, további 15% a tervezésben és megvalósításban, és csak a kisebbik rész köthető az üzemeltetéshez. Feltűnő a „üzembe helyezés utáni változtatások” 20%-os aránya is.
+Flixborough nem egyedi eset. Az egyesült királysági munkavédelmi hatóság (HSE, *Health and Safety Executive*) az *Out of Control* című tanulmányában 34 olyan balesetet és súlyos eseményt elemzett, amelyekben irányítástechnikai rendszerek meghibásodása játszott szerepet [@hse2003]. Az eredmény a szakma számára meglepő volt ([-@fig-hiba-okok]. ábra): az okok közel fele (44%) a specifikációban keletkezett, további 15% a tervezésben és megvalósításban, és csak a kisebbik rész köthető az üzemeltetéshez. Feltűnő az „üzembe helyezés utáni változtatások” 20%-os aránya is: minden ötödik eset Flixborough rokona.
 
-![A vizsgált irányítástechnikai eredetű balesetek és események okainak megoszlása az életciklus-fázisok szerint (HSE, *Out of Control* adatai alapján).](../abrak/gen/hiba-okok-eletciklus.svg){#fig-hiba-okok width=86%}
+![A vizsgált irányítástechnikai eredetű balesetek és események okainak megoszlása az életciklus-fázisok szerint (HSE, *Out of Control* adatai alapján). A leghosszabb oszlop a specifikációé: a hibák jelentős része már azelőtt bekerül a rendszerbe, hogy egyetlen alkatrész megépülne.](../abrak/gen/hiba-okok-eletciklus.svg){#fig-hiba-okok width=86%}
 
-A tanulság kettős. Először: a balesetek okainak jelentős része már a tervezés során beépül a rendszerbe, ezért a biztonságot a fejlesztés legelején kell kezdeni. Másodszor: a rendszer biztonsága az üzemeltetés során, a karbantartásokkal és a módosításokkal romolhat, ezért a biztonsági tevékenységnek a leszerelésig tartania kell. Az életciklus-modell mindkét felismerést rendszerbe foglalja: előírja, hogy mely tevékenységeket kell elvégezni, milyen sorrendben, és milyen dokumentációval igazolni.
+A tanulság kettős. Először: a balesetek okainak jelentős része már a tervezés során beépül a rendszerbe, ezért a biztonsággal a fejlesztés legelején kell kezdened. Egy rosszul megfogalmazott követelményt később sokkal drágább kijavítani, és a tesztelés sem fogja megtalálni, hiszen a rendszer azt teszi, amit a specifikáció kér. Másodszor: a rendszer biztonsága az üzemeltetés során, a karbantartásokkal és a módosításokkal romolhat, ezért a biztonsági tevékenységnek a leszerelésig tartania kell. Az életciklus-modell mindkét felismerést rendszerbe foglalja: előírja, hogy mely tevékenységeket kell elvégezni, milyen sorrendben, és milyen dokumentációval igazolni.
 
 ## Az IEC 61508 alapszabvány {#sec-iec61508}
 
@@ -43,35 +53,41 @@ A szabvány hét részből áll:
 
 ### A biztonsági életciklus {#sec-biztonsagi-eletciklus}
 
-A szabvány központi eleme a 16 fázisú teljes biztonsági életciklus ([-@fig-iec61508-eletciklus]. ábra). Minden fázisnak meghatározott célja, bemenete, kimenete és ellenőrzési követelménye van.
+A szabvány központi eleme a 16 fázisú teljes biztonsági életciklus ([-@fig-iec61508-eletciklus]. ábra). Minden fázisnak meghatározott célja, bemenete, kimenete és ellenőrzési követelménye van. Az ábrát felülről lefelé olvasd: a középső oszlop a fő utat mutatja a koncepciótól a leszerelésig, a bal oldali lila dobozok a későbbi fázisok előre elkészítendő terveit, a jobb oldali visszacsatoló nyíl pedig azt, hogy egy módosítás után vissza kell térni a veszély- és kockázatelemzéshez.
 
-![Az IEC 61508 teljes biztonsági életciklusa egyszerűsített formában. A lila fázisok az életciklus későbbi szakaszainak tervezését jelentik, és párhuzamosan futnak a megvalósítással.](../abrak/gen/iec61508-eletciklus.svg){#fig-iec61508-eletciklus width=100%}
+![Az IEC 61508 teljes biztonsági életciklusa egyszerűsített formában. A követelmények kiosztása után a megvalósítás három ágra bomlik (E/E/PE rendszer, más technológia, külső intézkedések), majd a telepítésnél újra egyesül. A lila fázisok az életciklus későbbi szakaszainak tervezését jelentik, és párhuzamosan futnak a megvalósítással; a jobb oldali nyíl a módosítások visszavezetése a veszélyelemzéshez.](../abrak/gen/iec61508-eletciklus.svg){#fig-iec61508-eletciklus width=100%}
 
 A fázisok három csoportba sorolhatók.
 
 **Elemzés (1–5. fázis).** Az első két fázis az irányított berendezés és környezetének megértése, valamint az elemzés hatókörének rögzítése. A harmadik fázis, a veszély- és kockázatelemzés, a módszertan kulcsa: itt kell feltárni azokat a meghibásodási lehetőségeket, amelyek balesethez vezethetnek, a normál üzemben, az indításnál, a leállításnál, a karbantartásnál és az előrelátható rendellenes használatnál is. A negyedik fázis a teljes biztonsági követelményeket fogalmazza meg (milyen biztonsági funkciókra van szükség), az ötödik ezeket kiosztja az egyes védelmi rétegekre, és meghatározza a biztonsági funkciók szükséges integritási szintjét. A ReaktorVéd esetében ez az a pont, ahol a hűtés kiesésének veszélyéhez a „gyorszáró szelepek zárása” biztonsági funkció és a SIL 2 követelmény rendelődik ([-@sec-szukseges-csokkentes]. szakasz).
 
-**Megvalósítás (6–13. fázis).** A 6–8. fázis az életciklus későbbi szakaszainak tervezését jelenti: hogyan fogják a rendszert üzemeltetni és karbantartani (milyen gyakran kell a proof tesztet elvégezni), hogyan validálják a biztonsági funkciókat, és hogyan telepítik és helyezik üzembe a rendszert. Ezek a tervek a megvalósítással párhuzamosan készülnek, mert a tervezési döntéseket befolyásolják. A 9. fázis az E/E/PE biztonsági rendszer megvalósítása; erre vonatkozik a szabvány 2. (hardver) és 3. (szoftver) része, saját, részletes életciklussal. A 10. fázis a más technológiájú (például mechanikus vagy hidraulikus) biztonsági rendszereket, a 11. a külső kockázatcsökkentő intézkedéseket (például a gyorsasági korlátozást, a védőtöltést vagy a mentési tervet) fedi le. A 12–13. fázis a telepítés, az üzembe helyezés és a teljes biztonsági validálás.
+**Megvalósítás (6–13. fázis).** A 6–8. fázis az életciklus későbbi szakaszainak tervezését jelenti: hogyan fogják a rendszert üzemeltetni és karbantartani (milyen gyakran kell az ismétlődő funkcionális vizsgálatot, a *proof test*-et elvégezni), hogyan validálják a biztonsági funkciókat, és hogyan telepítik és helyezik üzembe a rendszert. Ezek a tervek a megvalósítással párhuzamosan készülnek, mert a tervezési döntéseket befolyásolják. A 9. fázis az E/E/PE biztonsági rendszer megvalósítása; erre vonatkozik a szabvány 2. (hardver) és 3. (szoftver) része, saját, részletes életciklussal. A 10. fázis a más technológiájú (például mechanikus vagy hidraulikus) biztonsági rendszereket, a 11. a külső kockázatcsökkentő intézkedéseket (például a gyorsasági korlátozást, a védőtöltést vagy a mentési tervet) fedi le. A 12–13. fázis a telepítés, az üzembe helyezés és a teljes biztonsági validálás.
 
-**Üzemeltetés (14–16. fázis).** A 14. fázis az üzemeltetés, a karbantartás és a javítás; ide tartoznak a proof tesztek és a meghibásodások nyilvántartása. A 15. fázis a módosításokat kezeli: minden változtatás hatását elemezni kell, és vissza kell térni ahhoz az életciklus-fázishoz, amelyet a módosítás érint. A 16. fázis a leszerelés és az ártalmatlanítás, amelynek saját veszélyei vannak (maradék anyagok, akkumulátorok, nyomás alatti részek).
+**Üzemeltetés (14–16. fázis).** A 14. fázis az üzemeltetés, a karbantartás és a javítás; ide tartoznak az ismétlődő vizsgálatok és a meghibásodások nyilvántartása. A 15. fázis a módosításokat kezeli: minden változtatás hatását elemezni kell, és vissza kell térni ahhoz az életciklus-fázishoz, amelyet a módosítás érint. Flixborough-ban éppen ez a fázis hiányzott: a kerülővezeték egy új berendezés volt, amelyre az eredeti tervezés egyetlen lépését sem végezték el. A 16. fázis a leszerelés és az ártalmatlanítás, amelynek saját veszélyei vannak (maradék anyagok, akkumulátorok, nyomás alatti részek).
 
-Az életciklus-séma legfontosabb szerepe az, hogy **útmutatóként és ellenőrző listaként** szolgáljon. Felhívja a figyelmet a kockázatkezeléshez kötődő feladatokra, és biztosítja, hogy egy elemzési vagy tervezési lépés csak indokolt és dokumentált esetben maradhasson el.
+Az életciklus-séma legfontosabb szerepe az, hogy **útmutatóként és ellenőrző listaként** szolgáljon. Nem azt írja elő, hogyan tervezz, hanem azt, hogy mit nem hagyhatsz ki. Felhívja a figyelmet a kockázatkezeléshez kötődő feladatokra, és biztosítja, hogy egy elemzési vagy tervezési lépés csak indokolt és dokumentált esetben maradhasson el.
 
 ## A biztonsági integritási szint (SIL) {#sec-sil-fogalom}
 
-A biztonsági integritás annak valószínűsége, hogy egy biztonsági rendszer a megkövetelt biztonsági funkciót meghatározott körülmények között, meghatározott időtartam alatt kielégítően végrehajtja. A biztonsági integritási szint (*safety integrity level*, SIL) ennek négy diszkrét fokozata, a SIL 1-től (legkisebb) a SIL 4-ig (legnagyobb).
+A cím rövidítése a biztonsági integritási szintre (SIL, *safety integrity level*) utal. A biztonsági integritás annak valószínűsége, hogy egy biztonsági rendszer a megkövetelt biztonsági funkciót meghatározott körülmények között, meghatározott időtartam alatt kielégítően végrehajtja ([-@sec-funkcionalis-biztonsag]. szakasz). A SIL ennek négy diszkrét fokozata, a SIL 1-től (legkisebb) a SIL 4-ig (legnagyobb). Minden fokozat egy nagyságrendet jelent: egy SIL 3-as funkció tízszer kisebb valószínűséggel hibázik igénykor, mint egy SIL 2-es.
+
+A SIL tehát egy *követelmény*, amelyet a kockázatértékelésből vezetünk le. A [-@sec-szukseges-csokkentes]. szakaszban kiszámoltad, hogy a ReaktorVéd biztonsági funkciójának legalább 500-szoros kockázatcsökkentést kell adnia, vagyis igénykor legfeljebb $2\cdot10^{-3}$ valószínűséggel hibázhat. A [-@fig-sil-letra]. ábra megmutatja, hogyan lesz ebből SIL 2.
+
+![A SIL-létra. A bal oldali oszlop az alacsony igénybevételű funkciók PFD-tartományait és a hozzájuk tartozó kockázatcsökkentést, a jobb oldali a nagy igénybevételű funkciók PFH-tartományait mutatja. Lefelé haladva szigorodik a követelmény. A piros vonal a ReaktorVéd követelménye: a $2\cdot10^{-3}$-as PFD a SIL 2 sávba, annak szigorúbb felébe esik.](../abrak/gen/sil-letra.svg){#fig-sil-letra width=80%}
 
 ### Üzemmódok: alacsony és nagy igénybevétel {#sec-uzemmodok}
 
-A SIL számszerű célértéke attól függ, milyen gyakran kell a biztonsági funkciónak működnie.
+A SIL számszerű célértéke attól függ, milyen gyakran kell a biztonsági funkciónak működnie. A különbséget a [-@fig-uzemmodok]. ábra mutatja. Ha az igény ritka, a funkció meghibásodása önmagában még nem okoz bajt: a hiba „kivárja” a következő igényt, és csak akkor számít, ha az igény éppen a hibás időszakba esik. Ha az igény gyakori vagy állandó, a meghibásodás szinte azonnal veszélyes eseménnyé válik.
+
+![Az alacsony és a nagy igénybevételű üzemmód. a) Ritka igénynél a rejtett hiba a következő ismétlődő vizsgálatig vagy igényig megmarad; az számít, mekkora valószínűséggel esik egy igény a hibás szakaszba (PFD). b) Gyakori vagy folyamatos igénynél a meghibásodás azonnal veszélyes eseményt okoz; a meghibásodások gyakorisága (PFH) a mérőszám.](../abrak/gen/uzemmodok-idovonal.svg){#fig-uzemmodok width=100%}
 
 ::: {.fogalom title="Alacsony igénybevételű és nagy igénybevételű vagy folyamatos üzemmód"}
-- **Alacsony igénybevételű üzemmód** (*low demand mode*): a biztonsági funkciót csak igény esetén kell végrehajtani, és az igények gyakorisága nem nagyobb évi egynél. A mérőszám a **működési igénykori átlagos meghibásodási valószínűség** (*average probability of dangerous failure on demand*, PFD~avg~).
-- **Nagy igénybevételű üzemmód** (*high demand mode*): az igények gyakorisága évi egynél nagyobb. **Folyamatos üzemmód** (*continuous mode*): a biztonsági funkció a normál működés része. Mindkét esetben a mérőszám a **veszélyes meghibásodás átlagos gyakorisága** óránként (*average frequency of dangerous failure per hour*, PFH).
+- **Alacsony igénybevételű üzemmód** (*low demand mode*): a biztonsági funkciót csak igény esetén kell végrehajtani, és az igények gyakorisága nem nagyobb évi egynél. A mérőszám az **igénybevételkori veszélyes meghibásodás átlagos valószínűsége** (PFD~avg~, *average probability of dangerous failure on demand*).
+- **Nagy igénybevételű üzemmód** (*high demand mode*): az igények gyakorisága évi egynél nagyobb. **Folyamatos üzemmód** (*continuous mode*): a biztonsági funkció a normál működés része. Mindkét esetben a mérőszám a **veszélyes meghibásodás átlagos gyakorisága** óránként (PFH, *average frequency of dangerous failure per hour*).
 :::
 
 ::: {.hiba title="Az üzemmód régi meghatározása"}
-Az IEC 61508 első kiadása az alacsony igénybevételű üzemmódot úgy definiálta, hogy az igénygyakoriság nem nagyobb évi egynél *és* nem nagyobb a proof tesztek gyakoriságának kétszeresénél. Ezt a megfogalmazást a 2014-es jegyzet is átvette. A 2010-es második kiadás a proof tesztre vonatkozó feltételt elhagyta; ma egyedül az évi egy igény a határ.
+Az IEC 61508 első kiadása az alacsony igénybevételű üzemmódot úgy definiálta, hogy az igénygyakoriság nem nagyobb évi egynél *és* nem nagyobb az ismétlődő vizsgálatok gyakoriságának kétszeresénél. Ezt a megfogalmazást a 2014-es jegyzet is átvette. A 2010-es második kiadás a vizsgálatra vonatkozó feltételt elhagyta; ma egyedül az évi egy igény a határ.
 :::
 
 | SIL | PFD~avg~ (alacsony igénybevétel) | RRF | PFH [h^-1^] (nagy igénybevétel, folyamatos) |
@@ -83,55 +99,57 @@ Az IEC 61508 első kiadása az alacsony igénybevételű üzemmódot úgy defini
 
 : A SIL célértékei az IEC 61508 szerint {#tbl-sil}
 
-A két mérőszám dimenziója különbözik: a PFD~avg~ valószínűség (dimenzió nélküli), a PFH gyakoriság (1/óra). Az alacsony igénybevételű funkció által hagyott maradó kockázat gyakorisága az igénygyakoriság és a PFD szorzata ($F = F_{\mathrm{igény}} \cdot PFD_{\mathrm{avg}}$), a nagy igénybevételű funkcióé közvetlenül a PFH. A közlekedésben és az energiatermelésben a súlyos következményű veszélyekre jellemzően SIL 3 vagy SIL 4 követelményt támasztanak.
+A két mérőszám dimenziója különbözik: a PFD~avg~ valószínűség (dimenzió nélküli), a PFH gyakoriság (1/óra). Az alacsony igénybevételű funkció által hagyott maradó kockázat gyakorisága az igénygyakoriság és a PFD szorzata ($F = F_{\mathrm{igény}} \cdot PFD_{\mathrm{avg}}$), a nagy igénybevételű funkcióé közvetlenül a PFH. A közlekedésben és az energiatermelésben a súlyos következményű veszélyekre jellemzően SIL 3 vagy SIL 4 követelményt támasztanak. A PFH számításának menetét és egy kidolgozott példát a [-@sec-sil]. fejezet mutat be.
 
 ### A SIL teljesítésének három pillére {#sec-sil-pillerek}
 
 Egy biztonsági funkció akkor teljesíti az előírt SIL-t, ha három, egymástól független feltétel egyszerre teljesül:
 
 1. **Kvantitatív célérték a véletlenszerű hardvermeghibásodásokra.** A funkció PFD~avg~- vagy PFH-értéke a megfelelő tartományba esik. Ennek számítását a [-@sec-sil]. fejezet tárgyalja.
-2. **Architekturális korlátok.** A hardver hibatűrése (*hardware fault tolerance*, HFT: hány meghibásodást visel el a funkció elvesztése nélkül) és a biztonságos meghibásodási hányad (*safe failure fraction*, SFF) együtt korlátozza az elérhető legnagyobb SIL-t. A korlátok célja, hogy a SIL ne csak kedvező (gyakran optimista) adatokon nyugvó számításból következzen.
-3. **Szisztematikus képesség** (*systematic capability*, SC 1–4). A szisztematikus hibák elkerülésére és kezelésére alkalmazott fejlesztési módszerek, technikák és ellenőrzések szigorúsága. A szabvány fejlesztési, verifikációs és dokumentációs követelményei SIL-szintenként szigorodnak.
+2. **Architekturális korlátok.** A hardver hibatűrése (HFT, *hardware fault tolerance*: hány meghibásodást visel el a funkció elvesztése nélkül) és a biztonságos meghibásodási hányad (SFF, *safe failure fraction*: a biztonságos és az észlelt veszélyes meghibásodások aránya az összeshez) együtt korlátozza az elérhető legnagyobb SIL-t. A korlátok célja, hogy a SIL ne csak kedvező (gyakran optimista) adatokon nyugvó számításból következzen.
+3. **Szisztematikus képesség** (SC 1–4, *systematic capability*). A szisztematikus hibák elkerülésére és kezelésére alkalmazott fejlesztési módszerek, technikák és ellenőrzések szigorúsága. A szabvány fejlesztési, verifikációs és dokumentációs követelményei SIL-szintenként szigorodnak.
 
-A harmadik pillér különösen fontos, mert a szoftverre csak ez alkalmazható. A szisztematikus hibák nem számszerűsíthetők meghibásodási rátával, ezért ellenük a fejlesztési folyamat minőségével kell védekezni ([-@sec-szoftver]. fejezet).
+A három pillér a [-@sec-meghibasodas-osztalyok]. szakasz osztályozásához igazodik: az első kettő a véletlenszerű hardvermeghibásodások, a harmadik a szisztematikus meghibásodások ellen véd. A harmadik pillér különösen fontos, mert a szoftverre csak ez alkalmazható. A szisztematikus hibák nem számszerűsíthetők meghibásodási rátával, ezért ellenük a fejlesztési folyamat minőségével kell védekezni ([-@sec-szoftver]. fejezet).
 
 ### A SIL meghatározásának módszerei {#sec-sil-meghatarozas}
 
 A szükséges SIL-t a kockázatértékelésből kell levezetni. Az IEC 61508-5 és az IEC 61511-3 több módszert mutat be:
 
 - **kvantitatív módszer:** a tolerálható gyakoriságból és a többi védelmi réteg hatásából számított szükséges PFD ([-@eq-rrf]. egyenlet);
-- **rétegzett védelem elemzése (LOPA):** félkvantitatív, nagyságrendi becsléseken alapuló módszer, a folyamatiparban a legelterjedtebb ([-@sec-esemenyfa]. fejezet);
+- **rétegzett védelem elemzése** (LOPA, *layer of protection analysis*): félkvantitatív, nagyságrendi becsléseken alapuló módszer, a folyamatiparban a legelterjedtebb ([-@sec-esemenyfa]. fejezet);
 - **kockázati gráf:** kvalitatív döntési fa a következmény súlyossága, a kitettség, az elkerülés lehetősége és az igény valószínűsége alapján. Gyors, de kalibrálni kell, és hajlamos a túl- vagy alulbecslésre;
 - **kalibrált kockázati mátrix:** a [-@sec-kockazati-matrix]. szakaszban tárgyalt mátrix, a cellákhoz SIL-t rendelve.
 
 ::: {.hiba title="A SIL nem a rendszer, hanem a funkció tulajdonsága"}
-Gyakori, de pontatlan szóhasználat: „SIL 2-es érzékelő”, „SIL 3-as PLC”. A SIL egy *biztonsági funkcióhoz* rendelt követelmény. Egy eszközről csak annyi mondható, hogy egy adott SIL-ig *alkalmas* (*SIL capable*) egy funkcióban való felhasználásra, meghatározott feltételekkel (architektúra, proof teszt, felhasználási előírások). Egy SIL 3-ig tanúsított logikai egységből egycsatornás, rosszul karbantartott érzékelőkkel csak alacsonyabb integritású funkció építhető.
+Gyakori, de pontatlan szóhasználat: „SIL 2-es érzékelő”, „SIL 3-as PLC”. A SIL egy *biztonsági funkcióhoz* rendelt követelmény. Egy eszközről csak annyi mondható, hogy egy adott SIL-ig *alkalmas* (*SIL capable*) egy funkcióban való felhasználásra, meghatározott feltételekkel (architektúra, ismétlődő vizsgálat, felhasználási előírások). Egy SIL 3-ig tanúsított logikai egységből egycsatornás, rosszul karbantartott érzékelőkkel csak alacsonyabb integritású funkció építhető.
 :::
 
 ## Ágazati szabványok {#sec-agazati-szabvanyok}
 
 Az IEC 61508 általános keretét az egyes iparágak a saját sajátosságaikhoz igazították ([-@fig-szabvanycsalad]. ábra). Néhány fontos terület saját, az IEC 61508-tól független hagyománnyal rendelkezik, de fogalmaik egymásba fordíthatók.
 
-![A funkcionális biztonsági szabványok családja. A felső sor az IEC 61508-ból származtatott ágazati szabványokat, az alsó a független fejlődésű, de rokon szabványokat mutatja.](../abrak/gen/szabvanycsalad.svg){#fig-szabvanycsalad width=100%}
+![A funkcionális biztonsági szabványok családja. A felső sor az IEC 61508-ból származtatott ágazati szabványokat, az alsó a független fejlődésű, de rokon szabványokat mutatja; az apró betűk az adott terület integritási szintjeit jelzik.](../abrak/gen/szabvanycsalad.svg){#fig-szabvanycsalad width=100%}
 
 ### Folyamatipar: IEC 61511 {#sec-iec61511}
 
-Az IEC 61511 [@iec61511] a folyamatipari biztonsági műszerezett rendszerekre (SIS) vonatkozik. A szabvány a végfelhasználónak és a rendszerintegrátornak szól, nem az eszközgyártónak: az eszközöknek vagy az IEC 61508 szerint tanúsítottnak, vagy „használatban bizonyítottnak” (*prior use*) kell lenniük. A szabvány saját életciklust ír elő, és a hardver hibatűrésére egyszerűsített követelményt ad: SIL 1-hez és alacsony igénybevételű SIL 2-höz HFT = 0, nagy igénybevételű SIL 2-höz és SIL 3-hoz HFT = 1, SIL 4-hez HFT = 2. A SIL 4 a folyamatiparban rendkívül ritka; a szabvány azt javasolja, hogy ilyen igény esetén inkább a folyamatot kell újratervezni.
+Az IEC 61511 [@iec61511] a folyamatipari biztonsági műszeres rendszerekre (SIS, *safety instrumented system*) vonatkozik. A szabvány a végfelhasználónak és a rendszerintegrátornak szól, nem az eszközgyártónak: az eszközöknek vagy az IEC 61508 szerint tanúsítottnak, vagy „használatban bizonyítottnak” (*prior use*) kell lenniük. A szabvány saját életciklust ír elő, és a hardver hibatűrésére egyszerűsített követelményt ad: SIL 1-hez és alacsony igénybevételű SIL 2-höz HFT = 0, nagy igénybevételű SIL 2-höz és SIL 3-hoz HFT = 1, SIL 4-hez HFT = 2. A SIL 4 a folyamatiparban rendkívül ritka; a szabvány azt javasolja, hogy ilyen igény esetén inkább a folyamatot kell újratervezni. Ez a hierarchia elve: ha a védelmi rendszertől elképesztően nagy megbízhatóságot kellene várni, akkor a veszély maga túl nagy.
+
+Az IEC 61511 erőssége, hogy a folyamatipar tapasztalataira épül: a szabvány második kiadása (2016) már kifejezetten foglalkozik a biztonsági rendszerek kiberbiztonsági kockázatértékelésével és a műszeres funkciók üzemeltetési fázisával, mert a Buncefield- és a Texas City-i baleset után világossá vált, hogy a legjobban megtervezett védelem is erodálódik, ha az üzemeltetés nem tartja fenn.
 
 ::: {.eset eset="A" title="ReaktorVéd: az IEC 61511 életciklusa"}
-A ReaktorVéd biztonsági funkciója az IEC 61511 hatálya alá tartozik. A projekt dokumentumai: a HAZOP-jelentés ([-@sec-veszelyazonositas]. fejezet), a LOPA-jelentés a SIL-kiosztással ([-@sec-esemenyfa]. fejezet), a biztonsági követelményspecifikáció (*safety requirements specification*, SRS), a SIL-igazoló számítás ([-@sec-sil]. fejezet), a validálási terv, valamint az üzemeltetési és karbantartási terv a proof tesztek gyakoriságával és módjával. A specifikáció a funkció minden lényeges jellemzőjét rögzíti: a kioldási határértéket (95 °C), a válaszidőt (10 s), a biztonságos állapotot (mindkét gyorszáró szelep zárva), a SIL-t (2), a proof teszt gyakoriságát (évente), és a téves leállítások megengedett gyakoriságát.
+A ReaktorVéd biztonsági funkciója az IEC 61511 hatálya alá tartozik. A projekt dokumentumai: a HAZOP-jelentés ([-@sec-veszelyazonositas]. fejezet), a LOPA-jelentés a SIL-kiosztással ([-@sec-esemenyfa]. fejezet), a biztonsági követelményspecifikáció (SRS, *safety requirements specification*), a SIL-igazoló számítás ([-@sec-sil]. fejezet), a validálási terv, valamint az üzemeltetési és karbantartási terv az ismétlődő vizsgálatok gyakoriságával és módjával. A specifikáció a funkció minden lényeges jellemzőjét rögzíti: a kioldási határértéket (95 °C), a válaszidőt (10 s), a biztonságos állapotot (mindkét gyorszáró szelep zárva), a SIL-t (2), az ismétlődő vizsgálat gyakoriságát (évente), és a téves leállítások megengedett gyakoriságát.
 :::
 
 ### Közúti járművek: ISO 26262 {#sec-iso26262}
 
-Az ISO 26262 [@iso26262] a sorozatgyártású közúti járművek E/E rendszereinek funkcionális biztonsági szabványa. Első kiadása 2011-ben, második, a teherautókra, buszokra és motorkerékpárokra is kiterjesztett kiadása 2018-ban jelent meg. A harmadik kiadás (2026-ban DIS, azaz nemzetközi szabványtervezet szakaszban) a gépi tanulás, az agilis fejlesztés és a hibatűrő (*fail-operational*) architektúrák kérdéseivel bővül. Az IEC 61508-hoz képest a legfontosabb különbségek:
+Az ISO 26262 [@iso26262] a sorozatgyártású közúti járművek E/E rendszereinek funkcionális biztonsági szabványa. Első kiadása 2011-ben, második, a teherautókra, buszokra és motorkerékpárokra is kiterjesztett kiadása 2018-ban jelent meg. A harmadik kiadás (2026-ban DIS, *draft international standard*, azaz nemzetközi szabványtervezet szakaszban) a gépi tanulás, az agilis fejlesztés és a hibatűrő (*fail-operational*) architektúrák kérdéseivel bővül. Az IEC 61508-hoz képest a legfontosabb különbségek:
 
 - **Tömeggyártás:** a biztonságot a fejlesztés során kell igazolni, a példányonkénti validálás nem lehetséges. Az IEC 61508 inkább egyedi vagy kis sorozatú rendszerekre (például egy vegyi üzem védelmi rendszerére) gondol, ahol a telepített rendszert validálják.
 - **Biztonságosra tervezett termék:** a járműben a szabályozó és a biztonsági funkciók gyakran nem választhatók szét (a fékrendszer egyszerre végzi a normál fékezést és a biztonsági funkciót), szemben az IEC 61508 „irányított berendezés + független védelmi rendszer” modelljével.
 - **A közlekedési helyzet egésze:** a kockázatértékelés a vezetőt, a többi közlekedőt és a helyzet irányíthatóságát is figyelembe veszi.
 - **Biztonsági kultúra:** a szabvány kiemelten foglalkozik a biztonsági menedzsmenttel és -kultúrával, mert a nagy komplexitású rendszerekben a balesetek inkább a szervezet működéséből fakadnak.
 
-**Az ASIL meghatározása.** A veszélyelemzés és kockázatbecslés (*hazard analysis and risk assessment*, HARA) során minden veszélyes eseményt (egy meghibásodás és egy működési helyzet kombinációját) három paraméterrel jellemeznek ([-@tbl-sec]. táblázat): a sérülés **súlyossága** (S0–S3), a működési helyzetnek való **kitettség** valószínűsége (E0–E4) és a vezető vagy más érintettek számára a helyzet **irányíthatósága** (C0–C3).
+**Az ASIL meghatározása.** A veszélyelemzés és kockázatbecslés (HARA, *hazard analysis and risk assessment*) során minden veszélyes eseményt (egy meghibásodás és egy működési helyzet kombinációját) három paraméterrel jellemeznek ([-@tbl-sec]. táblázat): a sérülés **súlyossága** (S0–S3), a működési helyzetnek való **kitettség** valószínűsége (E0–E4) és a vezető vagy más érintettek számára a helyzet **irányíthatósága** (C0–C3).
 
 | Paraméter | 0 | 1 | 2 | 3 | 4 |
 |:--|:--|:--|:--|:--|:--|
@@ -141,7 +159,7 @@ Az ISO 26262 [@iso26262] a sorozatgyártású közúti járművek E/E rendszerei
 
 : Az ISO 26262 HARA-paraméterei (rövidített megfogalmazás) {#tbl-sec}
 
-Az autóipari biztonsági integritási szint (*automotive safety integrity level*, ASIL) a három paraméterből egy táblázat alapján adódik ([-@tbl-asil]. táblázat). Ha bármelyik paraméter 0 értékű, nincs ASIL-besorolás; az eredmény QM (*quality management*) is lehet, ami azt jelenti, hogy elég a szokásos minőségirányítási folyamat.
+Az autóipari biztonsági integritási szint (ASIL, *automotive safety integrity level*) a három paraméterből egy táblázat alapján adódik ([-@tbl-asil]. táblázat). Ha bármelyik paraméter 0 értékű, nincs ASIL-besorolás; az eredmény QM (*quality management*, minőségirányítás) is lehet, ami azt jelenti, hogy elég a szokásos minőségirányítási folyamat.
 
 | | | C1 | C2 | C3 |
 |:--|:--|:--:|:--:|:--:|
@@ -166,7 +184,7 @@ A HARA eredménye a **biztonsági célok** (*safety goals*) listája. Minden biz
 
 Az ISO 26262 lehetővé teszi az **ASIL-dekompozíciót**: egy magas ASIL-ű követelmény két, egymástól kellően független elemre bontható, alacsonyabb ASIL-lel (például ASIL D = ASIL C(D) + ASIL A(D), vagy ASIL B(D) + ASIL B(D)). A zárójeles betű jelzi az eredeti ASIL-t, amelyhez a függetlenség igazolása kötődik. A dekompozíció csak a szisztematikus képességre vonatkozó követelményeket enyhíti; a hardvermetrikákat továbbra is az eredeti ASIL szerint kell teljesíteni.
 
-**Hardvermetrikák.** A véletlenszerű hardvermeghibásodásokra az ISO 26262-5 három mérőszámot ír elő ([-@tbl-asil-metrikak]. táblázat): az egypontos hibák metrikáját (*single-point fault metric*, SPFM), a latens hibák metrikáját (*latent fault metric*, LFM) és a véletlenszerű hardvermeghibásodásokból eredő biztonsági cél megsértésének valószínűségi metrikáját (*probabilistic metric for random hardware failures*, PMHF).
+**Hardvermetrikák.** A véletlenszerű hardvermeghibásodásokra az ISO 26262-5 három mérőszámot ír elő ([-@tbl-asil-metrikak]. táblázat): az egypontos hibák metrikáját (SPFM, *single-point fault metric*), a latens hibák metrikáját (LFM, *latent fault metric*) és a véletlenszerű hardvermeghibásodásokból eredő biztonsági cél megsértésének valószínűségi metrikáját (PMHF, *probabilistic metric for random hardware failures*). Az első kettő azt méri, hogy a biztonsági mechanizmusok a meghibásodások mekkora hányadát fedik le, a harmadik a PFH autóipari megfelelője.
 
 | | ASIL B | ASIL C | ASIL D |
 |:--|:--:|:--:|:--:|
@@ -175,6 +193,12 @@ Az ISO 26262 lehetővé teszi az **ASIL-dekompozíciót**: egy magas ASIL-ű kö
 | PMHF [h^-1^] | $< 10^{-7}$ | $< 10^{-7}$ | $< 10^{-8}$ |
 
 : Az ISO 26262-5 hardvermetrikáinak célértékei {#tbl-asil-metrikak}
+
+**SIL és ASIL: két különböző gondolkodásmód.** Az ASIL első ránézésre a SIL autóipari megfelelőjének tűnik, hiszen mindkettő négy fokozatú integritási szint. A logikájuk azonban alapvetően eltér ([-@fig-sil-asil]. ábra). A SIL egy *kvantitatív* láncból adódik: a védelem nélküli kockázatból és a tolerálható kockázatból kiszámolod a szükséges kockázatcsökkentést, és ez egy PFD- vagy PFH-tartományt jelöl ki. Az ASIL egy *kvalitatív* besorolásból adódik: a veszélyes eseményt a súlyosság, a kitettség és az irányíthatóság szerint osztályozod, és a táblázat egy szintet rendel hozzá, amely elsősorban a fejlesztési folyamat szigorát határozza meg.
+
+![A SIL és az ASIL meghatározásának logikája. A bal oldali lánc kvantitatív: a szükséges kockázatcsökkentésből egy valószínűségi tartomány adódik. A jobb oldali lánc kvalitatív: a három paraméter besorolásából egy fejlesztési szigorszint adódik, amelyhez csak a B–D szinteken tartozik valószínűségi célérték. A két szint között nincs hivatalos megfeleltetés.](../abrak/gen/sil-asil-osszevetes.svg){#fig-sil-asil width=96%}
+
+A különbségnek oka van. Egy vegyi üzem védelmi rendszerét egyedileg tervezik és validálják, ezért a kockázatcsökkentés számszerűen megadható és igazolható. Egy járműfunkció milliónyi példányban, előre nem ismert vezetőkkel és közlekedési helyzetekben működik; itt a kezdeti gyakoriságot nehéz számszerűen megbecsülni, a kitettség és az irányíthatóság viszont jól osztályozható. Ezért mondja az ISO 26262, hogy az ASIL a fejlesztési szigor mértéke, nem egy valószínűség.
 
 ::: {.hiba title="Az ASIL nem valószínűségi kategória"}
 A 2014-es jegyzet egy ábrája minden ASIL-szinthez óránkénti meghibásodási valószínűséget rendelt (ASIL A-hoz is), és egyértelmű SIL–ASIL-megfeleltetést sugallt. Mindkettő félrevezető. Az ASIL a HARA kvalitatív paramétereiből adódik, és elsősorban a fejlesztési folyamat szigorúságát határozza meg. Valószínűségi célérték (PMHF) csak az ASIL B, C és D szinthez tartozik, és az is csak a véletlenszerű hardvermeghibásodásokra. A SIL és az ASIL közötti megfeleltetést egyik szabvány sem definiálja; a szakirodalomban közölt összevetések tájékoztató jellegűek.
@@ -192,7 +216,7 @@ Az eredmény ASIL D. A biztonsági cél: „A VészFék nem kezdeményezhet indo
 
 ### Gépbiztonság: ISO 13849-1 és IEC 62061 {#sec-iso13849}
 
-A gépek biztonsági irányítórendszereire két szabvány alkalmazható. Az **IEC 62061** [@iec62061] az IEC 61508 gépipari változata, SIL 1–3 szintekkel. Az **ISO 13849-1** [@iso13849] saját hagyományú, és a teljesítményszint (*performance level*, PL) fogalmát használja, öt fokozattal (a–e). A PL a nagy igénybevételű üzemmód PFH-tartományaival definiált ([-@tbl-pl]. táblázat), és öt tényező együtteséből adódik: a **kategória** (B, 1, 2, 3, 4, amely az architektúrát és a hibákkal szembeni viselkedést írja le), a csatornánkénti veszélyes meghibásodásig eltelt átlagos idő (MTTF~D~), az átlagos diagnosztikai lefedettség (DC~avg~), a közös okú meghibásodások elleni intézkedések és a szisztematikus képesség.
+A gépek biztonsági irányítórendszereire két szabvány alkalmazható, és a gépgyártó választhat közöttük. Az **IEC 62061** [@iec62061] az IEC 61508 gépipari változata, SIL 1–3 szintekkel. Az **ISO 13849-1** [@iso13849] saját hagyományú, és a teljesítményszint (PL, *performance level*) fogalmát használja, öt fokozattal (a–e). A PL a nagy igénybevételű üzemmód PFH-tartományaival definiált ([-@tbl-pl]. táblázat), és öt tényező együtteséből adódik: a **kategória** (B, 1, 2, 3, 4, amely az architektúrát és a hibákkal szembeni viselkedést írja le), a csatornánkénti veszélyes meghibásodásig eltelt átlagos idő (MTTF~D~, a [-@sec-ido-felosztas]. szakaszban megismert MTTF veszélyes meghibásodásokra szűkítve), az átlagos diagnosztikai lefedettség (DC~avg~), a közös okú meghibásodások elleni intézkedések és a szisztematikus képesség.
 
 | PL | PFH [h^-1^] | megközelítőleg megfelelő SIL (IEC 62061) |
 |:--:|:--:|:--:|
@@ -206,7 +230,7 @@ A gépek biztonsági irányítórendszereire két szabvány alkalmazható. Az **
 
 A szükséges teljesítményszintet (PL~r~) az ISO 13849-1 kockázati gráfja adja ([-@fig-iso13849-graf]. ábra). A gráf három paramétere: a sérülés **súlyossága** (S1: könnyű, S2: súlyos), a veszélynek való **kitettség gyakorisága és időtartama** (F1: ritka, F2: gyakori), valamint az **elkerülés lehetősége**, illetve a veszélyes esemény bekövetkezésének valószínűsége (P1: lehetséges, P2: alig lehetséges).
 
-![Az ISO 13849-1 kockázati gráfja a szükséges teljesítményszint meghatározására.](../abrak/gen/iso13849-kockazati-graf.svg){#fig-iso13849-graf width=100%}
+![Az ISO 13849-1 kockázati gráfja a szükséges teljesítményszint meghatározására. A kezdőpontból indulva három kérdésre válaszolsz (súlyosság, kitettség, elkerülhetőség), és a gráf levele adja a szükséges PL-t; a színek a követelmény szigorát jelzik.](../abrak/gen/iso13849-kockazati-graf.svg){#fig-iso13849-graf width=100%}
 
 ::: {.eset eset="C" title="KoboCella: a sebesség- és távolságfelügyelet PL~r~-je"}
 A KoboCella egyik biztonsági funkciója: „Ha a lézerszkenner a robot 1,2 m-es körzetében személyt érzékel, a robot sebessége legfeljebb 250 mm/s lehet; 0,5 m-en belül a robot biztonságosan megáll.” A funkció meghibásodása esetén a robot teljes sebességgel ütközhet a szerelővel.
@@ -220,9 +244,9 @@ Az eredmény **PL~r~ = e**. Ez nagyon szigorú követelmény (3-as vagy 4-es kat
 
 ### Vasút, repülés, orvostechnika {#sec-egyeb-agazatok}
 
-**Vasút.** A vasúti alkalmazásokra a CENELEC-szabványok vonatkoznak: az EN 50126 [@en50126] a megbízhatóság, rendelkezésre állás, karbantarthatóság és biztonság (RAMS) általános folyamatát, az EN 50129 [@en50129] a biztonsági elektronikus jelzőrendszereket, az EN 50716 [@en50716] pedig 2023 óta a vasúti szoftverfejlesztést szabályozza; ez utóbbi az EN 50128 és az EN 50657 helyébe lépett. A vasút négy SIL-szintet használ, amelyekhez a tolerálható veszélyességi ráta (*tolerable hazard rate*, THR) tartományai tartoznak. A RAMS-szemlélet erőssége, hogy a biztonság mellett a rendelkezésre állást és a karbantarthatóságot is egységes keretben kezeli.
+**Vasút.** A vasúti alkalmazásokra az Európai Elektrotechnikai Szabványügyi Bizottság (CENELEC) szabványai vonatkoznak: az EN 50126 [@en50126] a megbízhatóság, rendelkezésre állás, karbantarthatóság és biztonság (RAMS, *reliability, availability, maintainability, safety*) általános folyamatát, az EN 50129 [@en50129] a biztonsági elektronikus jelzőrendszereket, az EN 50716 [@en50716] pedig 2023 óta a vasúti szoftverfejlesztést szabályozza; ez utóbbi az EN 50128 és az EN 50657 helyébe lépett. A vasút négy SIL-szintet használ, amelyekhez a tolerálható veszélyességi ráta (THR, *tolerable hazard rate*) tartományai tartoznak. A RAMS-szemlélet erőssége, hogy a biztonság mellett a rendelkezésre állást és a karbantarthatóságot is egységes keretben kezeli.
 
-**Polgári repülés.** A repülésben az ARP4754B (a repülőgépek és rendszereik fejlesztése) és az ARP4761A (a biztonságértékelési folyamat) a meghatározó, mindkettő 2023 decemberi kiadású [@arp4754b; @arp4761a]. A biztonságértékelés a funkcionális veszélyelemzéssel (*functional hazard assessment*, FHA) kezdődik, amely a meghibásodási állapotokat következményük szerint sorolja be (katasztrofális, veszélyes, jelentős, csekély, nincs hatás). Ezekhez a megengedett valószínűségek tartoznak repült óránként: katasztrofális állapotra $10^{-9}$, veszélyesre $10^{-7}$, jelentősre $10^{-5}$. Ezt követi az előzetes és a végleges rendszerbiztonsági értékelés (PSSA, SSA). A fejlesztési biztosítottsági szint (*development assurance level*, DAL A–E) a szoftverre (DO-178C [@do178c]) és az elektronikus hardverre (DO-254) vonatkozó fejlesztési szigort határozza meg, hasonlóan a SIL szisztematikus pilléréhez.
+**Polgári repülés.** A repülésben az ARP4754B (a repülőgépek és rendszereik fejlesztése) és az ARP4761A (a biztonságértékelési folyamat) a meghatározó, mindkettő 2023 decemberi kiadású [@arp4754b; @arp4761a]. A biztonságértékelés a funkcionális veszélyelemzéssel (FHA, *functional hazard assessment*) kezdődik, amely a meghibásodási állapotokat következményük szerint sorolja be (katasztrofális, veszélyes, jelentős, csekély, nincs hatás). Ezekhez a megengedett valószínűségek tartoznak repült óránként: katasztrofális állapotra $10^{-9}$, veszélyesre $10^{-7}$, jelentősre $10^{-5}$. Ezt követi az előzetes és a végleges rendszerbiztonsági értékelés (PSSA, *preliminary system safety assessment*, és SSA, *system safety assessment*). A fejlesztési biztosítottsági szint (DAL A–E, *development assurance level*) a szoftverre (DO-178C [@do178c]) és az elektronikus hardverre (DO-254) vonatkozó fejlesztési szigort határozza meg, hasonlóan a SIL szisztematikus pilléréhez.
 
 **Orvostechnika.** Az orvostechnikai eszközök kockázatkezelésének szabványa az ISO 14971 [@iso14971], a szoftver életciklus-folyamatoké az IEC 62304 [@iec62304], amely a szoftvert a lehetséges kár súlyossága szerint A, B és C biztonsági osztályba sorolja.
 
@@ -245,15 +269,15 @@ Egy komponens tanúsítása az egyik ágazat szintjére nem jelenti automatikusa
 
 ## A funkcionális biztonság menedzsmentje {#sec-fsm}
 
-A szabványok nem csak a műszaki megoldásra, hanem a szervezetre és a folyamatokra is követelményeket támasztanak. A **funkcionális biztonság menedzsmentje** (*functional safety management*, FSM) magában foglalja:
+A szabványok nem csak a műszaki megoldásra, hanem a szervezetre és a folyamatokra is követelményeket támasztanak. A **funkcionális biztonság menedzsmentje** (FSM, *functional safety management*) magában foglalja:
 
 - a **felelősségek** és a **kompetenciák** rögzítését: ki felel az egyes életciklus-fázisokért, és milyen képzettséggel, tapasztalattal rendelkezik;
 - a **biztonsági tervet**, amely leírja az elvégzendő tevékenységeket, a módszereket, a dokumentációt és az ütemezést;
 - a **megerősítő intézkedéseket** (*confirmation measures*): a verifikációt, a funkcionális biztonsági felülvizsgálatot (*audit*) és a funkcionális biztonsági értékelést (*assessment*), amelyeket az integritási szinttel növekvő függetlenségű személynek, részlegnek vagy szervezetnek kell végeznie;
-- a **konfigurációkezelést** és a **változáskezelést** (*management of change*, MoC), amely biztosítja, hogy minden módosítás hatását elemezzék;
+- a **konfigurációkezelést** és a **változáskezelést** (MoC, *management of change*), amely biztosítja, hogy minden módosítás hatását elemezzék; ez Flixborough legfontosabb öröksége;
 - a **tapasztalatok gyűjtését**: a meghibásodások, a téves leállítások és a majdnem balesetek nyilvántartását és elemzését.
 
-A biztonsági kultúra nem mérhető közvetlenül, de a menedzsment-követelmények sokat elárulnak róla. A [-@tbl-kultura]. táblázat az ISO 26262 nyomán összefoglalja a jó és a nem elfogadható biztonsági kultúra jellemzőit.
+A biztonsági kultúra nem mérhető közvetlenül, de a menedzsment-követelmények sokat elárulnak róla. A Challenger-történetben ([-@sec-balesetek]. fejezet) láttad, mi történik, ha a költség és a határidő a mérnöki aggályok elé kerül. A [-@tbl-kultura]. táblázat az ISO 26262 nyomán összefoglalja a jó és a nem elfogadható biztonsági kultúra jellemzőit.
 
 | Nem elfogadható biztonsági kultúra | Megfelelő biztonsági kultúra |
 |:--|:--|
@@ -273,13 +297,20 @@ A szabványok önkéntesek, de a jogszabályok gyakran rájuk hivatkoznak: az un
 - **Mesterséges intelligenciáról szóló rendelet**, (EU) 2024/1689 [@eu2024ai]: a nagy kockázatú MI-rendszerekre vonatkozó kötelezettségeket a 2026-ban elfogadott módosítás (*digital omnibus*) elhalasztotta. Az önálló, III. melléklet szerinti nagy kockázatú rendszerekre 2027. december 2-től, a szabályozott termékekbe (például gépekbe, járművekbe, orvostechnikai eszközökbe) beépített MI-rendszerekre 2028. augusztus 2-től alkalmazandók.
 - **Kiberrezilienciáról szóló rendelet**, (EU) 2024/2847 [@eu2024cra]: a digitális elemeket tartalmazó termékek kiberbiztonsági követelményei; fő kötelezettségei 2027 végétől alkalmazandók.
 - **Seveso III. irányelv**, 2012/18/EU [@eu2012seveso]: a veszélyes anyagokkal kapcsolatos súlyos balesetek megelőzése, a folyamatipari létesítmények biztonsági jelentésének és kockázatértékelésének kerete.
-- A közúti járműveknél az ENSZ EGB előírásai (például a fékrendszerekre vonatkozó 13. számú, a kiberbiztonsági 155. számú [@unr155] és az automatizált sávtartó rendszerekről szóló 157. számú [@unr157]) a típusjóváhagyás feltételei.
+- A közúti járműveknél az ENSZ Európai Gazdasági Bizottságának (ENSZ EGB, *UNECE*) előírásai (például a fékrendszerekre vonatkozó 13. számú, a kiberbiztonsági 155. számú [@unr155] és az automatizált sávtartó rendszerekről szóló 157. számú [@unr157]) a típusjóváhagyás feltételei.
+
+::: {.eszkoz}
+- **SIL-kiosztás:** a [9. gyakorlat: LOPA](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/laborok/09-lopa.html) és a hozzá tartozó [LOPA-alkalmazás](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/alkalmazasok/lopa.html) végigvezet azon, hogyan lesz a kockázatértékelésből SIL-követelmény.
+- **SIL-igazolás:** a [11. gyakorlat](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/laborok/11-sil.html), a [SIL-alkalmazás](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/alkalmazasok/sil.html) és a [11_sil](https://colab.research.google.com/github/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/blob/main/gyakorlat/notebookok/11_sil.ipynb) Colab-notebook a PFD és a PFH számítását mutatja be.
+- **Diasor és teszt:** [4. diasor (PDF)](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/diasorok/04-eletciklus.pdf) és [4. önellenőrző teszt](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/tesztek/04.html).
+- **Továbbvezetés:** az IEC 61508 és az ágazati szabványok gyakorlati értelmezéséhez Smith és Simpson kézikönyve [@smith2020], a védelmi rendszerek megbízhatóságához Rausand könyve [@rausand2014] ad részletes segítséget.
+:::
 
 ::: {.osszefoglalo}
-- A baleseti okok jelentős része a specifikációban és a tervezésben keletkezik, egy másik része az üzemeltetés és a módosítások során; ezért a biztonsági tevékenységnek a teljes életciklust le kell fednie.
+- A baleseti okok jelentős része a specifikációban és a tervezésben keletkezik, egy másik része az üzemeltetés és a módosítások során (Flixborough); ezért a biztonsági tevékenységnek a teljes életciklust le kell fednie, és minden módosítás új veszélyelemzést kíván.
 - Az IEC 61508 16 fázisú biztonsági életciklusa elemzés, megvalósítás és üzemeltetés szakaszokra tagolódik, és ellenőrző listaként is szolgál.
 - A SIL egy biztonsági funkció követelménye: alacsony igénybevételnél PFD~avg~-, nagy igénybevételnél PFH-tartomány. Teljesítéséhez a kvantitatív célérték, az architekturális korlátok és a szisztematikus képesség együtt szükséges.
-- Az ISO 26262-ben az ASIL a súlyosság, a kitettség és az irányíthatóság alapján adódik; nem valószínűségi kategória, bár B–D szinten PMHF-célérték tartozik hozzá.
+- Az ISO 26262-ben az ASIL a súlyosság, a kitettség és az irányíthatóság kvalitatív besorolásából adódik, és elsősorban a fejlesztési szigort határozza meg; nem valószínűségi kategória, bár B–D szinten PMHF-célérték tartozik hozzá. A SIL ezzel szemben egy kvantitatív kockázatcsökkentési követelmény.
 - Az ISO 13849-1 PL-szintjei PFH-tartományokkal definiáltak, a szükséges szintet kockázati gráf adja.
 - Az ágazati integritási szintek hasonló logikájúak, de nem egyenértékűek.
 - A funkcionális biztonság menedzsmentje (felelősség, kompetencia, független értékelés, változáskezelés) a műszaki megoldással egyenrangú követelmény.
@@ -291,18 +322,15 @@ A szabványok önkéntesek, de a jogszabályok gyakran rájuk hivatkoznak: az un
 3. Határozd meg az ASIL-t: S2, E3, C3! És S3, E2, C2 esetén?
 4. A KoboCella egy másik funkciójánál S1, F2, P1 adódik. Mekkora a PL~r~?
 5. Miért nem lehet egy ISO 26262 szerinti ASIL D-s komponenst automatikusan SIL 3-as funkcióba beépíteni egy folyamatipari védelmi rendszerben?
+6. Melyik életciklus-fázis hiányzott Flixborough-ban, és mit kellett volna abban a fázisban elvégezni?
 
 ::: {.megoldas}
 1. Nagy igénybevételű üzemmódba (évi egynél több igény), mérőszáma a PFH (veszélyes meghibásodás átlagos gyakorisága óránként).
 2. A kvantitatív célérték a véletlenszerű hardvermeghibásodásokra, az architekturális korlátok (HFT, SFF) és a szisztematikus képesség. A szoftverre csak a szisztematikus képesség alkalmazható, mert a szoftverhibák szisztematikusak: nincs véletlenszerű meghibásodási rátájuk, ezért sem PFD-vel, sem hardvermetrikákkal nem jellemezhetők.
 3. S2, E3, C3: a táblázat szerint ASIL B (az indexösszeg $2+3+3=8$). S3, E2, C2: ASIL A ($3+2+2=7$).
 4. A gráfban S1 → F2 → P1 ágon PL~r~ = b.
-5. Mert a két szabvány más feltevésekre épül (tömeggyártás, a járműre jellemző környezet és üzemmód, eltérő hardvermetrikák és architektúra-követelmények), és nincs közöttük hivatalos megfeleltetés. A komponens felhasználhatóságát az IEC 61511/61508 szerint kell igazolni (például a szükséges meghibásodási adatokkal, a proof teszt módjával és a szisztematikus képesség igazolásával).
+5. Mert a két szabvány más feltevésekre épül (tömeggyártás, a járműre jellemző környezet és üzemmód, eltérő hardvermetrikák és architektúra-követelmények), és nincs közöttük hivatalos megfeleltetés. A komponens felhasználhatóságát az IEC 61511/61508 szerint kell igazolni (például a szükséges meghibásodási adatokkal, az ismétlődő vizsgálat módjával és a szisztematikus képesség igazolásával).
+6. A 15. fázis, a módosítások kezelése. A kerülővezeték új berendezés volt: veszélyelemzést, szilárdsági számítást (a kutyalábszerű alakra és a harmonika-kompenzátorokra is), műszaki rajzot, független felülvizsgálatot és a módosítás utáni validálást kellett volna elvégezni, mielőtt üzembe helyezik.
 :::
 :::
 
-::: {.forras}
-- Smith, D. J., Simpson, K. G. L. (2020): *The Safety Critical Systems Handbook.* 5. kiadás, Butterworth-Heinemann – az IEC 61508 és az ágazati szabványok gyakorlati értelmezése [@smith2020].
-- Health and Safety Executive (2003): *Out of Control.* HSG238 – az irányítástechnikai eredetű balesetek okainak elemzése [@hse2003].
-- Rausand, M. (2014): *Reliability of Safety-Critical Systems.* Wiley, 1–3. fejezet [@rausand2014].
-:::

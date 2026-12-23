@@ -2,7 +2,15 @@
 
 ![](../abrak/gen/terkep-06.svg){width=100%}
 
-A hibamód- és hatáselemzés (*failure mode and effects analysis*, FMEA) a megbízhatósági és biztonsági mérnökség talán legismertebb módszere. Az 1940-es évek végén az amerikai hadiiparban született, az Apollo-programban terjedt el, az 1970-es évektől az autóiparban vált alapmódszerré, ma pedig szinte minden iparágban használják. Az FMEA alulról felfelé halad: minden alkatrészről vagy folyamatlépésről megkérdezi, hogyan hibásodhat meg, és mi lesz ennek a hatása. Ebben a fejezetben megismerjük a módszer mai, harmonizált formáját (AIAG–VDA, 2019), a kockázat-prioritási szám (RPN) korlátait és a helyébe lépő cselekvési prioritást (AP), a kritikusságelemzést (FMECA), végül a biztonsági funkciók számára kulcsfontosságú változatot, az FMEDA-t, amely a meghibásodási rátákat biztonságos és veszélyes, észlelt és rejtett részekre bontja.
+::: {.nyito title="Apollo 13: egy kapcsoló, amely nem bírta a feszültséget (1970)"}
+1970\. április 13-án, a Hold felé tartó Apollo 13 szervizmoduljában felrobbant a 2-es oxigéntartály. A legénység a holdkompot mentőcsónaknak használva négy nap alatt visszatért a Földre, és túlélte. A vizsgálóbizottság a baleset okát egy apró alkatrészben találta meg [@cortright1970].
+
+Az oxigéntartályokat eredetileg a parancsnoki és szervizmodul 28 voltos egyenáramú hálózatára tervezték. Később úgy módosították őket, hogy a Kennedy Űrközpont 65 voltos földi tápellátásáról is működjenek. Minden alkatrészt átterveztek a 65 voltra, kivéve a tartályfűtés termosztatikus kapcsolóit, amelyek elkerülték a figyelmet. Ezeknek az volt a feladatuk, hogy 80 °F-nál (27 °C) bontsák a fűtőkört [@cortright1970]. Egy indítás előtti próbán a tartályt nem sikerült a szokásos módon leüríteni, ezért a fűtést használták az oxigén elforralására, nyolc órán át, 65 voltról. A kapcsolók érintkezői ekkor összehegedtek, a fűtés nem kapcsolt le, és a tartály belsejében a hőmérséklet akár 1000 °F-ot (540 °C-ot) is elérhetett, ami a vezetékek teflonszigetelését súlyosan károsította. A technikus mindebből semmit sem láthatott, mert a hőmérséklet-kijelző skálája nem sokkal 80 °F fölött véget ért [@cortright1970]. A sérült tartály bekerült az űrhajóba. A repülés során a tartály keverőventilátorának bekapcsolásakor a csupasz vezetékek között zárlat keletkezett, tűz ütött ki, és a tartály felrobbant.
+:::
+
+A történetben benne van az FMEA minden eleme. Egy alkatrésznek (a kapcsolónak) volt egy funkciója (80 °F-nál bontani). Volt egy meghibásodási módja (az érintkezők 65 voltos terhelés bontásakor összehegednek), amelynek oka egy interfész megváltozása volt, és amelynek a hatása a rendszer szintjén egy katasztrófa közeli helyzet lett. És volt egy észlelési lehetőség (a hőmérséklet-kijelző), amely éppen a veszélyes tartományban vak volt. Ha valaki a 65 voltos módosításkor alkatrészenként végigkérdezi, „mi történik, ha ez az elem az új feltételek mellett nem teljesíti a funkcióját?”, a kapcsoló fennakadt volna a szűrőn.
+
+A hibamód- és hatáselemzés (FMEA, *failure mode and effects analysis*) pontosan ezt a kérdést teszi fel, módszeresen, minden elemre. Ez a megbízhatósági és biztonsági mérnökség talán legismertebb módszere. Az 1940-es évek végén az amerikai hadiiparban született, az Apollo-programban terjedt el, az 1970-es évektől az autóiparban vált alapmódszerré, ma pedig szinte minden iparágban használják. Az FMEA alulról felfelé halad: minden alkatrészről vagy folyamatlépésről megkérdezi, hogyan hibásodhat meg, és mi lesz ennek a hatása. Ebben a fejezetben megismered a módszer mai, harmonizált formáját, a súlyosság, az előfordulás és az észlelés értékelését, a kockázat-prioritási szám (RPN) korlátait és a helyébe lépő cselekvési prioritást (AP), a kritikusságelemzést (FMECA), végül a biztonsági funkciók számára kulcsfontosságú változatot, az FMEDA-t, amely a meghibásodási rátákat biztonságos és veszélyes, észlelt és rejtett részekre bontja.
 
 ::: {.cel}
 A fejezet végére képes leszel
@@ -26,15 +34,21 @@ Az FMEA tervező, fejlesztő és dokumentációs módszer, amellyel módszeresen
 
 Az FMEA sikerének egyik legfontosabb feltétele, hogy **soha véget nem érő folyamat** legyen: élő dokumentum, amelyet a tervezés előrehaladtával, a változtatásokkal, az új tapasztalatokkal folyamatosan frissíteni kell.
 
-Az FMEA-ra több szabvány és kézikönyv vonatkozik: az általános IEC 60812:2018 [@iec60812], az autóipari AIAG–VDA *FMEA Handbook* (2019) [@aiagvda2019], amely az amerikai AIAG és a német VDA korábban eltérő módszertanát egyesítette, valamint a SAE J1739 (2021).
+Az FMEA-ra több szabvány és kézikönyv vonatkozik: az általános IEC 60812:2018 [@iec60812], az autóipari AIAG–VDA *FMEA Handbook* (2019) [@aiagvda2019], amely az amerikai autóipari szövetség (AIAG, *Automotive Industry Action Group*) és a német autóipari szövetség (VDA, *Verband der Automobilindustrie*) korábban eltérő módszertanát egyesítette, valamint az amerikai SAE J1739 (2021).
 
-### Az FMEA típusai {#sec-fmea-tipusai}
+### Az FMEA típusai és kapcsolatuk {#sec-fmea-tipusai}
 
-- **Tervezési FMEA** (*design FMEA*, DFMEA): a termék konstrukciójának elemzése, a tervezésből eredő hibalehetőségek feltárása, még a gyártás megkezdése előtt.
-- **Folyamat-FMEA** (*process FMEA*, PFMEA): a gyártási és szerelési folyamat elemzése, a gyártás során fellépő hibalehetőségek feltárása. A tervezési FMEA-ra épül, és figyelembe veszi a technológiát, az ellenőrzési lépéseket és a logisztikát.
-- **Felügyeleti és rendszerválasz-FMEA** (*FMEA for monitoring and system response*, FMEA-MSR): az AIAG–VDA kézikönyv kiegészítő módszere, amely azt vizsgálja, hogy az üzem közbeni diagnosztika észleli-e a meghibásodást, és a rendszer biztonságos állapotba kerül-e. Közvetlen kapcsolatot teremt a funkcionális biztonsággal.
+Az FMEA nem egyetlen módszer, hanem egy családé, amelynek tagjai egymásra épülnek ([-@fig-fmea-tipusok]. ábra). Érdemes úgy gondolnod rájuk, mint ugyanannak a kérdésnek („mi történik, ha ez nem úgy működik, ahogy kell?”) különböző tárgyakra alkalmazott változataira.
 
-Az elemzés szintje szerint **rendszer-**, **alrendszer-** és **alkatrész-FMEA**-t különböztetünk meg. A határok meghúzása a csapat döntése; a lényeg, hogy a különböző szintek elemzései összekapcsolhatók legyenek: az alrendszer meghibásodási hatása a rendszer szintjén meghibásodási mód.
+![Az FMEA-család és a tagok kapcsolata. A rendszer-FMEA hatásai a tervezési FMEA meghibásodási módjai; a tervezési FMEA különleges jellemzői a folyamat-FMEA bemenetei; a felügyeleti FMEA (FMEA-MSR) a diagnosztikát vizsgálja. Az FMECA és az FMEDA mennyiségi kiterjesztés: az előbbi a kritikusságot, az utóbbi a meghibásodási rátákat és a diagnosztikai lefedettséget adja, és ezek a hibafa és a PFD-számítás bemenetei.](../abrak/gen/fmea-tipusok.svg){#fig-fmea-tipusok width=100%}
+
+- **Rendszer-FMEA:** a rendszer funkcióinak és interfészeinek elemzése, még a részletes konstrukció előtt. Itt derül ki például, hogy két alrendszer közötti kapcsolat (az Apollo 13 tápfeszültsége) milyen feltételeket támaszt az alkatrészekkel szemben.
+- **Tervezési FMEA** (DFMEA, *design FMEA*): a termék konstrukciójának elemzése, a tervezésből eredő hibalehetőségek feltárása, még a gyártás megkezdése előtt. Az alrendszer- és alkatrészszintű elemzések összekapcsolódnak: az alrendszer meghibásodási hatása a rendszer szintjén meghibásodási mód, az alkatrész meghibásodási módja az alrendszer szintjén ok.
+- **Folyamat-FMEA** (PFMEA, *process FMEA*): a gyártási és szerelési folyamat elemzése, a gyártás során fellépő hibalehetőségek feltárása. A tervezési FMEA-ra épül: azokat a **különleges jellemzőket** (kritikus méreteket, nyomatékokat, anyagtulajdonságokat), amelyeket a tervezési FMEA a biztonság szempontjából fontosnak jelölt, a gyártásban különösen gondosan kell biztosítani. Eredménye a gyártásellenőrzési terv (*control plan*).
+- **Felügyeleti és rendszerválasz-FMEA** (FMEA-MSR, *FMEA for monitoring and system response*): az AIAG–VDA kézikönyv kiegészítő módszere, amely azt vizsgálja, hogy az üzem közbeni diagnosztika észleli-e a meghibásodást, és a rendszer biztonságos állapotba kerül-e. Közvetlen kapcsolatot teremt a funkcionális biztonsággal.
+- **FMECA** és **FMEDA:** mennyiségi kiterjesztések, amelyeket a [-@sec-fmeca]. és a [-@sec-fmeda]. szakasz tárgyal.
+
+A határok meghúzása a csapat döntése; a lényeg, hogy a különböző szintek elemzései összekapcsolhatók legyenek, és egy alsóbb szinten feltárt meghibásodás következménye a felsőbb szinten is megjelenjen.
 
 ### Mikor kell FMEA-t készíteni vagy frissíteni? {#sec-fmea-mikor}
 
@@ -45,9 +59,9 @@ Az elemzés szintje szerint **rendszer-**, **alrendszer-** és **alkatrész-FMEA
 
 ## Az FMEA hét lépése {#sec-fmea-lepesei}
 
-Az AIAG–VDA kézikönyv az FMEA-t hét lépésre bontja ([-@fig-fmea-lepesek]. ábra). A lépések a korábbi gyakorlat legjobb elemeit egyesítik, és a struktúra- és funkcióelemzés előtérbe helyezésével sokat javítanak az elemzés következetességén.
+Az AIAG–VDA kézikönyv az FMEA-t hét lépésre bontja ([-@fig-fmea-lepesek]. ábra), és ezek a lépések minden FMEA-típusra érvényesek. A lépések a korábbi gyakorlat legjobb elemeit egyesítik, és a struktúra- és funkcióelemzés előtérbe helyezésével sokat javítanak az elemzés következetességén.
 
-![Az FMEA hét lépése az AIAG–VDA kézikönyv szerint.](../abrak/gen/fmea-het-lepes.svg){#fig-fmea-lepesek width=100%}
+![Az FMEA hét lépése az AIAG–VDA kézikönyv szerint. Az első három lépés a rendszer megértése (mit vizsgálunk, miből áll, mit kell tennie), a negyedik és az ötödik a tulajdonképpeni elemzés, a hatodik és a hetedik a javítás és a kommunikáció.](../abrak/gen/fmea-het-lepes.svg){#fig-fmea-lepesek width=100%}
 
 1. **Tervezés és előkészítés.** Az elemzés céljának, hatókörének és határainak rögzítése, a csapat összeállítása, az ütemezés és az eszközök kiválasztása. A csapat multidiszciplináris: tervező, gyártástechnológus, minőségügyi, megbízhatósági és szükség szerint biztonsági szakember. Ezen a tudásigényen múlik az FMEA értéke: a módszer forgatókönyvszerű segítséget ad, de nem helyettesíti a szakmai ismereteket.
 2. **Struktúraelemzés.** A rendszer felbontása hierarchikus szerkezetre (rendszer, alrendszer, alkatrész vagy folyamat, folyamatlépés, munkaelem) és az interfészek azonosítása.
@@ -57,22 +71,24 @@ Az AIAG–VDA kézikönyv az FMEA-t hét lépésre bontja ([-@fig-fmea-lepesek].
 6. **Optimalizálás.** Intézkedések meghatározása a kockázat csökkentésére, felelőssel és határidővel; a bevezetés után az értékelés megismétlése.
 7. **Dokumentálás.** Az eredmények összefoglalása és közlése az érintettekkel.
 
-![A meghibásodási lánc: a hatás, a mód és az ok három szomszédos szerkezeti szinthez kötődik.](../abrak/gen/fmea-lanc.svg){#fig-fmea-lanc width=96%}
+![A meghibásodási lánc: a hatás, a mód és az ok három szomszédos szerkezeti szinthez kötődik. Ez ugyanaz a rekurzió, amelyet a [-@sec-hibalanc]. szakasz a hibaok–hiba–meghibásodás lánccal leírt, csak az FMEA nyelvén.](../abrak/gen/fmea-lanc.svg){#fig-fmea-lanc width=96%}
 
 A meghibásodási lánc helyes megfogalmazása az FMEA minőségének kulcsa. Néhány szabály:
 
-- A **meghibásodási mód** fizikai, műszaki fogalmakkal írja le, *hogyan* nem teljesíti az elem a funkcióját („a tömítés nem zár 3 bar fölött”), nem pedig a felhasználó által érzékelt tünetet.
+- A **meghibásodási mód** fizikai, műszaki fogalmakkal írja le, *hogyan* nem teljesíti az elem a funkcióját („a tömítés nem zár 3 bar fölött”, „a kapcsoló érintkezői 65 voltos bontáskor összehegednek”), nem pedig a felhasználó által érzékelt tünetet.
 - A **hatást** úgy kell megfogalmazni, ahogyan a vevő (akár belső vevő, akár végfelhasználó) érzékeli. Ha a meghibásodás a biztonságot vagy a jogszabályi megfelelést érinti, azt egyértelműen jelezni kell.
 - Az **ok** a meghibásodási mód kiváltója: tervezési gyengeség (rossz anyagválasztás, alulméretezés), gyártási eltérés vagy környezeti hatás. Minden módhoz az összes ésszerűen lehetséges okot fel kell sorolni, mert a hatékony intézkedések az okokra irányulnak.
 - A különleges körülmények között fellépő módokat (alacsony vagy magas hőmérséklet, por, nedvesség, gyakoribb használat, nehéz terep) is figyelembe kell venni.
 
 ## Az értékelés: súlyosság, előfordulás, észlelés {#sec-sod}
 
-Az FMEA kockázatértékelése három, egyenként 1-től 10-ig terjedő skálán történik:
+Az FMEA kockázatértékelése három kérdésre épül, és mindhárom egy-egy 1-től 10-ig terjedő skálán kap pontszámot. A [-@fig-fmea-ertekeles]. ábra mutatja, hogyan lesz a meghibásodási láncból a három pontszámon keresztül prioritás, és a prioritásból intézkedés.
 
-- **Súlyosság** (*severity*, S): a legsúlyosabb hatás súlyossága. Csak a terv megváltoztatásával csökkenthető.
-- **Előfordulás** (*occurrence*, O): annak valószínűsége, hogy az ok bekövetkezik és meghibásodást okoz, a meglévő megelőző intézkedések figyelembevételével.
-- **Észlelés** (*detection*, D): annak a valószínűsége, hogy a meglévő észlelő intézkedések (tesztek, vizsgálatok, ellenőrzések) *nem* szűrik ki az okot vagy a meghibásodási módot, mielőtt a termék a vevőhöz kerül. A magas érték rossz észlelést jelent.
+![Az FMEA értékelésének menete. A meghibásodási lánc minden sorát három szempont szerint pontozod; a három pontszámból a cselekvési prioritás táblázata ad magas, közepes vagy alacsony prioritást. Magas prioritásnál intézkedés kell, és az intézkedés után a láncot újra kell értékelni.](../abrak/gen/fmea-ertekeles.svg){#fig-fmea-ertekeles width=100%}
+
+- **Súlyosság** (S, *severity*): mennyire súlyos a legsúlyosabb hatás? A súlyosság a hatáshoz tartozik, nem az okhoz, ezért csak a terv megváltoztatásával csökkenthető. Az Apollo 13 kapcsolójánál a hatás a küldetés és a legénység elvesztése lehetett: $S = 10$.
+- **Előfordulás** (O, *occurrence*): mekkora az esélye, hogy az ok bekövetkezik és meghibásodást okoz, a meglévő megelőző intézkedések figyelembevételével? Ha a kapcsolót 28 voltra méretezték és 65 voltot kap, az ok szinte biztosan bekövetkezik, amint a fűtés hosszan működik: magas $O$.
+- **Észlelés** (D, *detection*): mekkora az esélye, hogy a meglévő észlelő intézkedések (tesztek, vizsgálatok, ellenőrzések) *nem* szűrik ki az okot vagy a meghibásodási módot, mielőtt a termék a vevőhöz kerül? A magas érték rossz észlelést jelent. Egy kijelző, amely a veszélyes tartományban nem mutat semmit, $D = 10$-et ér.
 
 A [-@tbl-sod-skala]. táblázat egy általános, a 2014-es jegyzet táblázatait továbbfejlesztő skálát mutat. Az iparági kézikönyvek részletesebb, iparágspecifikus skálákat adnak; a lényeg, hogy a csapat egy skálát következetesen alkalmazzon az egész elemzésben.
 
@@ -84,13 +100,13 @@ A [-@tbl-sod-skala]. táblázat egy általános, a 2014-es jegyzet táblázatait
 | 2–3 | a felhasználó valószínűleg érzékeli, de alig zavarja | ritka; hatékony megelőzés | jó esélyű, bevált vizsgálati módszer |
 | 1 | a felhasználó nem érzékeli | a megelőzés kizárja (például hibabiztos tervezés) | az ok vagy a mód biztosan észlelhető, illetve fizikailag kizárt |
 
-: Általános S–O–D értékelési skála {#tbl-sod-skala}
+: Általános S–O–D értékelési skála {#tbl-sod-skala tbl-colwidths="[8,32,30,30]"}
 
 Az ellenőrzési intézkedéseket két oszlopban érdemes rögzíteni: a **megelőző** intézkedések (például tervezési irányelvek, méretezési számítások) az előfordulást, az **észlelő** intézkedések (tesztek, mérések) az észlelést befolyásolják. Mindig a megelőzés az előnyösebb megoldás.
 
 ### A kockázat-prioritási szám és korlátai {#sec-rpn}
 
-A hagyományos FMEA a három pontszám szorzatát, a kockázat-prioritási számot (*risk priority number*, RPN) használta a meghibásodási módok rangsorolására:
+A hagyományos FMEA a három pontszám szorzatát, a kockázat-prioritási számot (RPN, *risk priority number*) használta a meghibásodási módok rangsorolására:
 
 $$
 RPN = S \cdot O \cdot D, \qquad 1 \le RPN \le 1000 .
@@ -107,7 +123,7 @@ Az RPN egyszerű és népszerű, de módszertanilag súlyos hibái vannak:
 
 ### A cselekvési prioritás {#sec-ap}
 
-Az AIAG–VDA kézikönyv ezért az RPN helyett a **cselekvési prioritást** (*action priority*, AP) vezette be. Az AP egy táblázat, amely minden $(S,O,D)$ kombinációhoz három prioritási szint egyikét rendeli: **magas** (H, intézkedés szükséges, vagy dokumentáltan meg kell indokolni, miért elegendők a meglévők), **közepes** (M, intézkedést kell mérlegelni) vagy **alacsony** (L, intézkedés lehetséges). Az AP alapelve, hogy a súlyosság a legfontosabb, utána az előfordulás következik, és csak végül az észlelés. Egy nagy súlyosságú meghibásodásnál tehát jó észlelés mellett is magas lehet a prioritás, mert a megelőzés fontosabb a kiszűrésnél.
+Az AIAG–VDA kézikönyv ezért az RPN helyett a **cselekvési prioritást** (AP, *action priority*) vezette be. Az AP egy táblázat, amely minden $(S,O,D)$ kombinációhoz három prioritási szint egyikét rendeli: **magas** (H, intézkedés szükséges, vagy dokumentáltan meg kell indokolni, miért elegendők a meglévők), **közepes** (M, intézkedést kell mérlegelni) vagy **alacsony** (L, intézkedés lehetséges). Az AP alapelve, hogy a súlyosság a legfontosabb, utána az előfordulás következik, és csak végül az észlelés. Egy nagy súlyosságú meghibásodásnál tehát jó észlelés mellett is magas lehet a prioritás, mert a megelőzés fontosabb a kiszűrésnél.
 
 A hivatalos AP-táblázat a kézikönyvben található. A [-@tbl-ap-egyszerusitett]. táblázat egy saját, egyszerűsített szabályt mutat, amely csak a táblázat *logikáját* szemlélteti.
 
@@ -117,7 +133,7 @@ A hivatalos AP-táblázat a kézikönyvben található. A [-@tbl-ap-egyszerusite
 | közepes (M) | $S \ge 7$, ha nem magas; vagy $4 \le S \le 6$ és $O \ge 6$ |
 | alacsony (L) | minden egyéb eset |
 
-: A cselekvési prioritás logikája egyszerűsített szabállyal. Ez nem az AIAG–VDA kézikönyv táblázata. {#tbl-ap-egyszerusitett}
+: A cselekvési prioritás logikája egyszerűsített szabállyal. Ez nem az AIAG–VDA kézikönyv táblázata. {#tbl-ap-egyszerusitett tbl-colwidths="[20,80]"}
 
 A szakmai gyakorlat ettől függetlenül is egyértelmű: ha egy meghibásodás súlyossága 9 vagy 10 (a felhasználóra veszélyes vagy jogszabálysértő), akkor az RPN-től és az AP-től függetlenül célzott intézkedést kell meghatározni a következmény elkerülésére, az ok megszüntetésével, csökkentésével vagy ellenőrzésével. A javító intézkedések sorrendje: először a súlyosság (csak tervmódosítással), majd az előfordulás, végül az észlelés javítása.
 
@@ -127,9 +143,9 @@ A szakmai gyakorlat ettől függetlenül is egyértelmű: ha egy meghibásodás 
 | akadály észlelése 0,5–150 m-en | nem észleli az akadályt a megkövetelt távolságban | elmaradó vészfékezés | 8 | jég vagy sár a burkolaton | fűtött burkolat / vakulásdiagnosztika a jelszint alapján | 4 | 4 | 128 | M |
 | akadály észlelése | téves (szellem-) célpontot jelez | indokolatlan erős fékezés | 10 | többutas visszaverődés fém szerkezetekről | célpontkövetési algoritmus / szimulációs teszt kevés esettel | 4 | 6 | 240 | H |
 | akadály távolságának mérése | a mért távolság eltolódik | késve induló fékezés | 7 | az oszcillátor hőmérsékleti driftje | hőkompenzáció / hőkamrás teszt | 3 | 3 | 63 | M |
-| adatküldés a fékvezérlőnek | az adat késve érkezik | késve induló fékezés | 7 | CAN-busz túlterhelés | ütemezésanalízis / időzítésfigyelés | 2 | 2 | 28 | M |
+| adatküldés a fékvezérlőnek | az adat késve érkezik | késve induló fékezés | 7 | a CAN-busz (*controller area network*) túlterhelése | ütemezésanalízis / időzítésfigyelés | 2 | 2 | 28 | M |
 
-: A VészFék radarérzékelőjének tervezési FMEA-részlete. *Az AP a [-@tbl-ap-egyszerusitett]. táblázat egyszerűsített szabálya szerint. {#tbl-dfmea-veszfek}
+: A VészFék radarérzékelőjének tervezési FMEA-részlete. *Az AP a [-@tbl-ap-egyszerusitett]. táblázat egyszerűsített szabálya szerint. {#tbl-dfmea-veszfek tbl-colwidths="[13,15,13,4,15,20,4,4,6,6]"}
 
 A második sor magas prioritású: a téves célpont indokolatlan fékezést okozhat, amelynek súlyossága a HARA szerint a legmagasabb ([-@sec-iso26262]. szakasz). A csapat intézkedései: a radar és a kamera jeleinek összevetése a fékezés előtt (szenzorfúzió plauzibilitásvizsgálattal), valamint a valós forgalmi felvételeken alapuló szimulációs tesztkészlet bővítése. Az intézkedések után $O=2$ és $D=3$ (RPN = 60). A súlyosság nem változik, mert az csak a funkció koncepciójának módosításával csökkenthető.
 
@@ -138,7 +154,7 @@ A második sor magas prioritású: a téves célpont indokolatlan fékezést oko
 
 ## Kritikusságelemzés (FMECA) {#sec-fmeca}
 
-A hibamód-, hatás- és kritikusságelemzés (*failure mode, effects and criticality analysis*, FMECA) az FMEA kiterjesztése, amely a meghibásodási módokat **kritikusságuk** szerint rangsorolja: aszerint, hogy mekkora valószínűséggel és milyen súlyos kárt okozhatnak. A klasszikus, a MIL-STD-1629A szabványból eredő mennyiségi változatban egy meghibásodási mód kritikussága:
+A hibamód-, hatás- és kritikusságelemzés (FMECA, *failure mode, effects and criticality analysis*) az FMEA kiterjesztése, amely a meghibásodási módokat **kritikusságuk** szerint rangsorolja: aszerint, hogy mekkora valószínűséggel és milyen súlyos kárt okozhatnak. A klasszikus, az amerikai MIL-STD-1629A katonai szabványból eredő mennyiségi változatban egy meghibásodási mód kritikussága:
 
 $$
 C_m = \lambda_p \cdot \alpha \cdot \beta \cdot t ,
@@ -161,7 +177,7 @@ A kritikusságelemzéssel megtalálhatók azok a rendszerelemek, amelyekre a ter
 
 ## FMEDA: a biztonsági funkciók FMEA-ja {#sec-fmeda}
 
-A hibamód-, hatás- és diagnosztikaelemzés (*failure modes, effects and diagnostic analysis*, FMEDA) az FMEA kvantitatív változata, amelyet a biztonsági funkciókban felhasznált eszközökre dolgoztak ki. Célja, hogy az eszköz meghibásodási rátáját a [-@sec-biztonsagos-veszelyes]. szakaszban bevezetett négy részre bontsa ($\lambda_{SD}$, $\lambda_{SU}$, $\lambda_{DD}$, $\lambda_{DU}$). Ezek az értékek a PFD-számítás ([-@sec-sil]. fejezet) és az architekturális korlátok közvetlen bemenetei. Az eszközgyártók tanúsítványaiban szereplő adatok tipikusan FMEDA-ból származnak.
+A hibamód-, hatás- és diagnosztikaelemzés (FMEDA, *failure modes, effects and diagnostic analysis*) az FMEA kvantitatív változata, amelyet a biztonsági funkciókban felhasznált eszközökre dolgoztak ki. Célja, hogy az eszköz meghibásodási rátáját a [-@sec-biztonsagos-veszelyes]. szakaszban bevezetett négy részre bontsa ($\lambda_{SD}$, $\lambda_{SU}$, $\lambda_{DD}$, $\lambda_{DU}$). Ezek az értékek a PFD-számítás ([-@sec-sil]. fejezet) és az architekturális korlátok közvetlen bemenetei. Az eszközgyártók tanúsítványaiban szereplő adatok tipikusan FMEDA-ból származnak.
 
 Az FMEDA lépései:
 
@@ -171,7 +187,7 @@ Az FMEDA lépései:
 4. annak eldöntése, hogy a beépített **diagnosztika** (önteszt, tartománytúllépés-figyelés, visszaolvasás, figyelőáramkör) észleli-e, és milyen lefedettséggel;
 5. a részráták összegzése és a mérőszámok számítása.
 
-A két legfontosabb mérőszám a **diagnosztikai lefedettség** és a **biztonságos meghibásodási hányad** (*safe failure fraction*, SFF):
+A két legfontosabb mérőszám a **diagnosztikai lefedettség** és a **biztonságos meghibásodási hányad** (SFF, *safe failure fraction*):
 
 $$
 DC = \frac{\sum \lambda_{DD}}{\sum \lambda_{DD} + \sum \lambda_{DU}}, \qquad
@@ -181,7 +197,7 @@ $$ {#eq-dc-sff}
 Az SFF azt fejezi ki, hogy a meghibásodások mekkora hányada *nem* veszélyes és rejtett: vagy biztonságos, vagy a diagnosztika észleli. Az IEC 61508 architekturális korlátai ([-@sec-sil]. fejezet) az SFF-től és a hardver hibatűrésétől függően korlátozzák az elérhető SIL-t.
 
 ::: {.eset eset="A" title="ReaktorVéd: a TT-101 hőmérséklet-távadó FMEDA-ja"}
-A TT-101 egy ellenállás-hőmérős (RTD) távadó 4–20 mA-es kimenettel. A biztonsági funkció szempontjából a *magas* hőmérséklet jelzése a lényeg: az a meghibásodás veszélyes, amely miatt a távadó a valósnál *alacsonyabb* értéket mutat, és így a kioldás elmarad. Az a meghibásodás, amely magasabb értéket vagy tartományon kívüli jelet ad, kioldást okoz, tehát biztonságos. A logika a NAMUR NE 43 ajánlás szerinti tartományon kívüli jelet (3,6 mA alatt vagy 21 mA fölött) hibaként kezeli, és kiold.
+A TT-101 egy ellenállás-hőmérős (RTD, *resistance temperature detector*) távadó 4–20 mA-es kimenettel. A biztonsági funkció szempontjából a *magas* hőmérséklet jelzése a lényeg: az a meghibásodás veszélyes, amely miatt a távadó a valósnál *alacsonyabb* értéket mutat, és így a kioldás elmarad. Az a meghibásodás, amely magasabb értéket vagy tartományon kívüli jelet ad, kioldást okoz, tehát biztonságos. A logika a német folyamatautomatizálási szövetség (NAMUR) NE 43 ajánlása szerinti tartományon kívüli jelet (3,6 mA alatt vagy 21 mA fölött) hibaként kezeli, és kiold.
 
 | Blokk | Meghibásodási mód | λ [FIT] | Következmény | Diagnosztika | λ~S~ | λ~DD~ | λ~DU~ |
 |:--|:--|--:|:--|:--|--:|--:|--:|
@@ -195,7 +211,7 @@ A TT-101 egy ellenállás-hőmérős (RTD) távadó 4–20 mA-es kimenettel. A b
 | tápegység | kiesés | 150 | 0 mA, tartományon kívüli jel | a logika kiold | 150 | 0 | 0 |
 | **összesen** | | **1500** | | | **500** | **600** | **400** |
 
-: A TT-101 távadó egyszerűsített FMEDA-ja (1 FIT $=10^{-9}\,\text{h}^{-1}$) {#tbl-fmeda-tt101}
+: A TT-101 távadó egyszerűsített FMEDA-ja (1 FIT $=10^{-9}\,\text{h}^{-1}$) {#tbl-fmeda-tt101 tbl-colwidths="[14,18,7,16,21,8,8,8]"}
 
 Az eredmények ([-@fig-fmeda]. ábra):
 
@@ -206,7 +222,7 @@ $$
 A $\lambda_{DU} = 4\cdot 10^{-7}\,\text{h}^{-1}$ és a $\lambda_{DD} = 6\cdot 10^{-7}\,\text{h}^{-1}$ érték a [-@sec-sil]. fejezet PFD-számításának bemenete. A legnagyobb rejtett veszélyes hozzájárulás az érzékelőelem lassú driftje (250 FIT). Ezt a diagnosztika nem fedi fel, de a két távadó jelének összevetése (eltérésfigyelés a biztonsági logikában) felfedné. Ez jó példája annak, hogyan javíthatja egy architektúraszintű döntés az eszközszintű mérőszámokat.
 :::
 
-![A TT-101 távadó meghibásodási rátájának megoszlása blokkok és kategóriák szerint.](../abrak/gen/fmeda-tt101.svg){#fig-fmeda width=90%}
+![A TT-101 távadó meghibásodási rátájának megoszlása blokkok és kategóriák szerint. A piros szakaszok a veszélyes, rejtett meghibásodások: a legnagyobb közülük az érzékelőelem lassú driftje, amelyet a beépített diagnosztika nem lát.](../abrak/gen/fmeda-tt101.svg){#fig-fmeda width=90%}
 
 ::: {.hiba title="Az FMEDA eredménye a felhasználástól is függ"}
 Ugyanaz a meghibásodási mód az egyik alkalmazásban biztonságos, a másikban veszélyes lehet. A TT-101 felső tartományon kívüli jele magas hőmérsékletű kioldásnál biztonságos, de egy *alacsony* hőmérsékletű védelemnél (például fagyásvédelem) veszélyes. Ugyanígy a „0 mA” jel csak akkor biztonságos, ha a logika valóban kiold rá, és nem csak riaszt. Egy tanúsítvány FMEDA-adatai tehát mindig a tanúsítványban rögzített feltételek (*safety manual*) mellett érvényesek.
@@ -228,10 +244,13 @@ Az FMEA szoftverre is alkalmazható, de másképp, mint a hardverre. A szoftvere
 
 **Hátrányok:** nagy időigény; szubjektív kockázatbecslés; a költségek és a haszon nehezen becsülhetők; jelentős utógondozást igényel; a többszörös meghibásodásokat, a közös okú hibákat és a komponensek közötti dinamikus kölcsönhatásokat nem kezeli. Az FMEA ott vált be leginkább, ahol a veszély mechanikai berendezésekből vagy villamos meghibásodásokból ered, és kevésbé a folyamatok dinamikájából. Ez utóbbira a HAZOP, a komplex irányítási kölcsönhatásokra az STPA alkalmasabb.
 
-Az FMEA és a hibafa egymás kiegészítői: az FMEA alulról felfelé feltárja az egyes meghibásodási módokat, a hibafa felülről lefelé a kombinációikat. A gyakorlatban az FMEA eredménye gyakran a hibafa alapeseményeinek forrása.
+Az FMEA és a hibafa egymás kiegészítői: az FMEA alulról felfelé feltárja az egyes meghibásodási módokat, a hibafa felülről lefelé a kombinációikat. A gyakorlatban az FMEA eredménye gyakran a hibafa alapeseményeinek forrása. Az Apollo 13 balesete is két hiba kombinációja volt: egy korábbi sérülés (a próbán túlhevült szigetelés) és egy későbbi aktiválás (a ventilátor bekapcsolása). Az FMEA az első hibát külön-külön is megtalálhatta volna, a kettő kombinációját egy hibafa mutatja meg.
 
-::: {.labor}
-A gyakorlati útmutató 4. laborjában egy böngészős FMEA-munkalappal dolgozol, amely ugyanarra a táblázatra egyszerre számol RPN-t és cselekvési prioritást, és megjelöli azokat a sorokat, ahol a két rangsor ellentmond egymásnak. A hozzá tartozó notebook az FMEDA-mérőszámokat számolja, és megmutatja, hogyan változik a DC és az SFF a diagnosztika fejlesztésével.
+::: {.eszkoz}
+- **Gyakorlat és alkalmazás:** a [4. gyakorlat: FMEA](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/laborok/04-fmea.html) böngészős [FMEA-munkalapja](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/alkalmazasok/fmea.html) ugyanarra a táblázatra egyszerre számol RPN-t és cselekvési prioritást, és megjelöli azokat a sorokat, ahol a két rangsor ellentmond egymásnak.
+- **Notebook:** a [04_fmeda](https://colab.research.google.com/github/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/blob/main/gyakorlat/notebookok/04_fmeda.ipynb) Colab-notebook a TT-101 FMEDA-ját számolja végig, és megmutatja, hogyan változik a DC és az SFF a diagnosztika fejlesztésével.
+- **Diasor és teszt:** [6. diasor (PDF)](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/diasorok/06-fmea.pdf) és [6. önellenőrző teszt](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/tesztek/06.html).
+- **Továbbvezetés:** az AP-táblázatok teljes változata az AIAG–VDA kézikönyvben [@aiagvda2019], az FMEDA részletes tárgyalása Rausand könyvének 7–8. fejezetében [@rausand2014] található.
 :::
 
 ::: {.osszefoglalo}
@@ -248,17 +267,13 @@ A gyakorlati útmutató 4. laborjában egy böngészős FMEA-munkalappal dolgozo
 2. Két meghibásodási mód: (a) $S=9$, $O=3$, $D=3$; (b) $S=3$, $O=6$, $D=6$. Számold ki az RPN-t! Melyiket rangsorolja előbbre az RPN, és melyiket kellene?
 3. Egy eszköz meghibásodási rátái: $\lambda_S = 300$ FIT, $\lambda_{DD} = 450$ FIT, $\lambda_{DU} = 250$ FIT. Mekkora a DC és az SFF?
 4. Miért függ az FMEDA eredménye attól, hogy milyen biztonsági funkcióban használjuk az eszközt?
+5. Írd fel az Apollo 13 termosztatikus kapcsolójának meghibásodási láncát (funkció, mód, hatás, ok), és pontozd S, O, D szerint! Melyik pontszám a legárulkodóbb?
 
 ::: {.megoldas}
 1. A meghibásodási mód az, *ahogyan* az elem nem teljesíti a funkcióját (például a tekercsszigetelés átüt, testzárlat alakul ki). A hatás az, amit a magasabb szinten vagy a felhasználó érzékel (a motor leáll, kiold a védelem, a hajtott berendezés megáll). Az ok a módot kiváltó jelenség (például túlmelegedés miatti szigetelésöregedés).
 2. (a) $RPN = 81$, (b) $RPN = 108$. Az RPN a (b)-t rangsorolja előbbre, holott az (a) súlyossága 9 (a felhasználóra veszélyes), így annak kellene magasabb prioritást kapnia; a cselekvési prioritás logikája szerint is az (a) a fontosabb.
 3. $DC = 450/(450+250) = 64{,}3\%$; $SFF = (300+450)/(300+450+250) = 75\%$.
 4. Mert a meghibásodási mód biztonságos vagy veszélyes jellege a biztonsági funkció irányától függ (magas vagy alacsony határérték, energiával vagy energiamentesítéssel működő kioldás), és a diagnosztika hatása is attól függ, hogy a logika hogyan reagál a hibajelzésre (kiold vagy csak riaszt).
+5. Funkció: a fűtőkör bontása 80 °F-nál. Mód: az érintkezők 65 voltos bontáskor összehegednek, a kör nem bont. Hatás: a fűtés nem kapcsol le, a vezetékszigetelés károsodik, később zárlat, tűz és a tartály robbanása; a küldetés és a legénység elvesztése fenyeget ($S=10$). Ok: a tápfeszültség megváltozását nem vezették át a kapcsoló specifikációján ($O$ magas). Észlelés: a hőmérséklet-kijelző a veszélyes tartományban vak ($D=10$). A legárulkodóbb az észlelés: a meghibásodás órákon át fennállt, és senki sem láthatta.
 :::
-:::
-
-::: {.forras}
-- AIAG, VDA (2019): *Failure Mode and Effects Analysis – FMEA Handbook* – a harmonizált autóipari módszertan, az AP-táblázatokkal [@aiagvda2019].
-- IEC 60812:2018 – az FMEA és FMECA általános szabványa [@iec60812].
-- Rausand, M. (2014): *Reliability of Safety-Critical Systems*, 7–8. fejezet – az FMEDA és a meghibásodási ráták felosztása [@rausand2014].
 :::

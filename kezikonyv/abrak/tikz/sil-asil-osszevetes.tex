@@ -1,0 +1,20 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm, l/.style={doboz=48mm, font=\scriptsize, minimum height=10mm}, lk/.style={kiemeltdoboz=48mm, font=\scriptsize, minimum height=10mm}]
+  \node[alcim] at (0,0.9) {SIL (IEC 61508, 61511)};
+  \node[alcim] at (7.2,0.9) {ASIL (ISO 26262)};
+  \node[l] (a1) at (0,0) {veszélyes esemény a folyamatban};
+  \node[l] (a2) at (0,-1.5) {\textbf{kvantitatív}: védelem nélküli gyakoriság és a tolerálható gyakoriság};
+  \node[l] (a3) at (0,-3.0) {szükséges kockázatcsökkentés (RRF)};
+  \node[lk] (a4) at (0,-4.5) {\textbf{SIL 1--4}: egy PFD- vagy PFH-tartomány};
+  \node[l] (a5) at (0,-6.0) {célérték + architekturális korlátok + szisztematikus képesség};
+  \node[l] (b1) at (7.2,0) {veszélyes esemény: meghibásodás egy közlekedési helyzetben};
+  \node[l] (b2) at (7.2,-1.5) {\textbf{kvalitatív}: súlyosság (S), kitettség (E), irányíthatóság (C)};
+  \node[l] (b3) at (7.2,-3.0) {besorolási táblázat ($s+e+c$)};
+  \node[lk] (b4) at (7.2,-4.5) {\textbf{QM, ASIL A--D}: a fejlesztési szigor szintje};
+  \node[l] (b5) at (7.2,-6.0) {folyamatkövetelmények + hardvermetrikák (SPFM, LFM, PMHF csak B--D)};
+  \foreach \i/\j in {1/2,2/3,3/4,4/5} {\draw[nyil] (a\i) -- (a\j); \draw[nyil] (b\i) -- (b\j);}
+  \draw[ketnyil, draw=pePiros, szaggatott] (a4.east) -- node[above, font=\scriptsize, text=pePiros] {nincs hivatalos} node[below, font=\scriptsize, text=pePiros] {megfeleltetés} (b4.west);
+\end{tikzpicture}
+\end{document}

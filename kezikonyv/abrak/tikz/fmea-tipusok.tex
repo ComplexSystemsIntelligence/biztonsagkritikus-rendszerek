@@ -1,0 +1,27 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  t/.style={doboz=36mm, font=\scriptsize, minimum height=13mm},
+  k/.style={kiemeltdoboz=36mm, font=\scriptsize, minimum height=13mm},
+  zk/.style={zolddoboz=34mm, font=\scriptsize, minimum height=11mm},
+  cim/.style={font=\scriptsize, text=peSzurke, align=center}]
+  \node[sotetdoboz=36mm, font=\scriptsize\bfseries, minimum height=13mm] (r) at (0,0) {rendszer-FMEA\\ {\mdseries a funkciók és interfészek szintjén}};
+  \node[t] (d) at (0,-2.4) {\textbf{tervezési FMEA (DFMEA)}\\ a termék konstrukciója,\\ alrendszer és alkatrész};
+  \node[t] (p) at (6.2,-2.4) {\textbf{folyamat-FMEA (PFMEA)}\\ a gyártás és a szerelés\\ lépései};
+  \node[t] (msr) at (-6.2,-2.4) {\textbf{FMEA-MSR}\\ üzem közbeni felügyelet\\ és rendszerválasz};
+  \node[k] (c) at (0,-5.0) {\textbf{FMECA}\\ + kritikusság:\\ $C_m=\lambda_p\,\alpha\,\beta\,t$};
+  \node[k] (f) at (-6.2,-5.0) {\textbf{FMEDA}\\ + meghibásodási ráták\\ és diagnosztika};
+  \node[zk] (ht) at (6.2,-5.0) {gyártásellenőrzési terv\\ (\emph{control plan})};
+  \node[zk] (hf) at (0,-7.4) {hibafa alapeseményei};
+  \node[zk] (pf) at (-6.2,-7.4) {$\lambda_{DU}$, $\lambda_{DD}$, DC, SFF $\rightarrow$ PFD, SIL};
+  \draw[nyil] (r) -- node[right, cim] {a rendszerszintű hatás\\ a lenti szint módja} (d);
+  \draw[nyil] (d) -- node[above, cim] {különleges jellemzők} (p);
+  \draw[nyil] (d) -- node[above, cim] {diagnosztika} (msr);
+  \draw[nyil] (d) -- node[right, cim] {mennyiségi\\ kiterjesztés} (c);
+  \draw[nyil] (msr) -- node[right, cim] {biztonsági\\ eszközre} (f);
+  \draw[nyil] (p) -- (ht);
+  \draw[nyil] (c) -- (hf);
+  \draw[nyil] (f) -- (pf);
+\end{tikzpicture}
+\end{document}

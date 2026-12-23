@@ -1,0 +1,27 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  elt/.style={draw=pePiros, fill=pePirosH, rounded corners=2pt, line width=0.7pt, font=\scriptsize, align=left, text width=50mm, inner sep=3pt, minimum height=9mm},
+  vsz/.style={font=\scriptsize\bfseries, text=pePiros}]
+  % a csomópont: egy csővezeték-szakasz a szándékkal
+  \draw[peSotet, line width=5pt] (-2.4,0) -- (2.4,0);
+  \draw[white, line width=3pt] (-2.4,0) -- (2.4,0);
+  \draw[-{Stealth[length=3mm]}, peKek, line width=1.4pt] (-1.6,0) -- (1.6,0);
+  \node[font=\scriptsize\bfseries, text=peSotet, anchor=south] at (0,0.25) {csomópont: hűtővíz a köpenybe};
+  \node[zolddoboz=54mm, font=\scriptsize, anchor=north] (sz) at (0,-0.4) {\textbf{tervezési szándék:} áramlás legalább 12 m³/h,\\ a köpeny felé, tiszta hűtővíz, 15--25 °C};
+  \node[font=\scriptsize, text=peSzurke, anchor=north] at (0,-1.45) {paraméter: \textbf{áramlás}};
+  % eltérések köröskörül
+  \node[elt, anchor=east] (e1) at (-3.6,1.9) {\textbf{NINCS} áramlás\\ szivattyúleállás, zárt szelep};
+  \node[elt, anchor=east] (e2) at (-3.6,0.45) {\textbf{KEVESEBB} áramlás\\ részben zárt szelep, lerakódás};
+  \node[elt, anchor=east] (e3) at (-3.6,-1.0) {\textbf{TÖBB} áramlás\\ beragadt, nyitott szabályozószelep};
+  \node[elt, anchor=east] (e7) at (-3.6,-2.45) {\textbf{KÉSŐN} induló áramlás\\ a hűtés az adagolás után indul};
+  \node[elt, anchor=west] (e4) at (3.6,1.9) {\textbf{FORDÍTOTT} áramlás\\ felcserélt bekötés javítás után};
+  \node[elt, anchor=west] (e5) at (3.6,0.45) {\textbf{IS} (szándék mellett más is)\\ szennyeződés a hűtővízben};
+  \node[elt, anchor=west] (e6) at (3.6,-1.0) {\textbf{MÁS MINT} víz\\ termék szivárog a köpenybe};
+  \node[elt, anchor=west] (e8) at (3.6,-2.45) {\textbf{RÉSZBEN}\\ a köpeny egy része nem kap vizet};
+  \foreach \e in {e1,e2,e3,e7} \draw[nyilv] (-2.5,0) -- (-3.0,0) |- (\e.east);
+  \foreach \e in {e4,e5,e6,e8} \draw[nyilv] (2.5,0) -- (3.0,0) |- (\e.west);
+  \node[font=\scriptsize, text=peSzurke, align=center] at (0,-2.85) {vezérszó $\times$ paraméter = eltérés};
+\end{tikzpicture}
+\end{document}

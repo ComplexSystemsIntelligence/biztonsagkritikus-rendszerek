@@ -1,0 +1,37 @@
+\documentclass[tikz,border=6pt]{standalone}
+\usepackage{peabra}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  ig/.style={draw=peSotet, fill=peSotet, regular polygon, regular polygon sides=3, shape border rotate=180, inner sep=1.4pt},
+  fel/.style={font=\scriptsize, align=left, anchor=west}]
+  % a) alacsony igénybevétel
+  \node[panelcim] at (-0.3,2.3) {a) Alacsony igénybevétel: az igény ritka (legfeljebb évi egy)};
+  \draw[nyilv] (0,0) -- (13.2,0) node[anchor=north east, font=\scriptsize, text=peSzurke] {idő};
+  \fill[peZoldH] (0,0) rectangle (4.5,0.7);
+  \fill[pePirosH] (4.5,0) rectangle (8.0,0.7);
+  \fill[peZoldH] (8.0,0) rectangle (13,0.7);
+  \node[font=\scriptsize] at (2.25,0.35) {működőképes};
+  \node[font=\scriptsize, text=pePiros] at (6.25,0.35) {rejtett veszélyes hiba};
+  \node[font=\scriptsize] at (10.5,0.35) {javítás után ismét működőképes};
+  \draw[peSzurke, szaggatott] (8.0,0) -- (8.0,1.15);
+  \node[font=\scriptsize, text=peSzurke, anchor=south] at (8.0,1.15) {ismétlődő vizsgálat};
+  \node[font=\small\bfseries, text=pePiros] at (4.5,0.95) {$\times$};
+  \foreach \x in {1.6, 11.6} \node[ig] at (\x,1.0) {};
+  \node[fel] at (0,-0.5) {Csak az számít, hogy \emph{éppen egy igény pillanatában} hibás-e a funkció: ennek valószínűsége a \textbf{PFD}.};
+  \node[fel] at (0,-0.95) {Ha az igény a piros szakaszba esne, a funkció nem működne; a maradó kockázat gyakorisága $F_{\text{igény}}\cdot\text{PFD}$.};
+  % b) nagy igénybevétel
+  \begin{scope}[shift={(0,-4.0)}]
+  \node[panelcim] at (-0.3,2.3) {b) Nagy igénybevétel vagy folyamatos üzem: az igény gyakori vagy állandó};
+  \draw[nyilv] (0,0) -- (13.2,0) node[anchor=north east, font=\scriptsize, text=peSzurke] {idő};
+  \fill[peZoldH] (0,0) rectangle (6.2,0.7);
+  \fill[pePiros] (6.2,0) rectangle (6.45,0.7);
+  \node[font=\scriptsize] at (3.1,0.35) {működőképes};
+  \node[font=\small\bfseries, text=pePiros] at (6.2,0.95) {$\times$};
+  \foreach \x in {0.6,1.4,2.1,2.9,3.7,4.4,5.2,5.9,6.6} \node[ig] at (\x,1.0) {};
+  \node[font=\scriptsize, text=pePiros, anchor=west, align=left] at (6.8,0.45) {a meghibásodás szinte azonnal\\ veszélyes eseménnyé válik};
+  \node[fel] at (0,-0.5) {Nincs idő arra, hogy a hiba „kivárja” az igényt: a veszélyes események gyakoriságát közvetlenül};
+  \node[fel] at (0,-0.95) {a veszélyes meghibásodások gyakorisága adja, ennek mérőszáma a \textbf{PFH} (1/óra).};
+  \end{scope}
+  \node[ig] at (10.3,-5.6) {}; \node[fel, text=peSzurke] at (10.5,-5.6) {igény a funkcióra};
+\end{tikzpicture}
+\end{document}
