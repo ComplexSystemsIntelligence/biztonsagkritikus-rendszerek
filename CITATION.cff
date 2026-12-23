@@ -20,6 +20,12 @@ identifiers:
     value: "10.5281/zenodo.24413011"
     description: "A kiadások közös (concept) DOI-azonosítója a Zenodón"
   - type: doi
+    value: "10.5281/zenodo.25566271"
+    description: "Az 1.1.0 kiadás DOI-azonosítója"
+  - type: doi
+    value: "10.5281/zenodo.25566433"
+    description: "Az 1.1.0 kiadás a kézikönyv és a gyakorlati útmutató önálló PDF-jével"
+  - type: doi
     value: "10.5281/zenodo.24413012"
     description: "Az 1.0.0 kiadás DOI-azonosítója"
 date-released: "2026-12-23"
