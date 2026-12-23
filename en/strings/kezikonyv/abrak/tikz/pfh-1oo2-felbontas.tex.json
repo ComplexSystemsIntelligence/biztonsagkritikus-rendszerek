@@ -1,0 +1,16 @@
+{
+ "a veszélyes meghibásodás három útja": "the three routes to dangerous failure",
+ "hogyan hibásodik meg veszélyesen egy 1oo2 funkció": "how does a 1oo2 function fail dangerously",
+ "egyik csatorna meghibásodik": "one channel fails",
+ "a másik rejtetten hibásodik meg, mielőtt az elsőt javítják": "the other fails undetected before the first is repaired",
+ "közös okú felfedett hiba": "common cause detected failure",
+ "közös okú rejtett hiba": "common cause undetected failure",
+ "0,0.6) {veszélyes\\\\ meghibásodás": "3,0.6) {dangerous\\\\ failure",
+ "\\coordinate (J) at ([xshift=-7mm]v.west);": "\\coordinate (J) at ([xshift=-5mm]v.west);",
+ "vagy": "or",
+ "független kettős meghibásodás": "independent double failure",
+ "számok": "numbers",
+ "független, $\\beta_D\\lambda_{DD}$, $\\beta\\lambda_{DU}$, összesen": "independent, $\\beta_D\\lambda_{DD}$, $\\beta\\lambda_{DU}$, total",
+ "a KoboCella 1oo2 megállítási funkciójának PFH-ja": "PFH of CobotCell’s 1oo2 stopping function",
+ "felső határa": "upper limit"
+}

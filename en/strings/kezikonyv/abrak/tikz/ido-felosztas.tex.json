@@ -1,0 +1,13 @@
+{
+ "Nem javítható elem: az élettartam az első meghibásodásig tart": "Non-repairable component: life lasts until the first failure",
+ "\\draw[nyilv] (0,0) -- (14.2,0) node[anchor=north east, font=\\scriptsize, text=peSzurke] {idő $t$};": "\\draw[nyilv] (0,0) -- (14.2,0) node[anchor=north east, font=\\scriptsize, text=peSzurke] {time $t$};",
+ "működik": "working",
+ "meghibásodás": "failure",
+ "élettartam $T$; várható értéke az": "lifetime $T$; its expected value is the",
+ "\\node[font=\\scriptsize, anchor=west, text=peSzurke] at (-1.25,0.9) {fel};": "\\node[font=\\scriptsize, anchor=west, text=peSzurke] at (-1.25,0.9) {up};",
+ "\\node[font=\\scriptsize, anchor=west, text=peSzurke] at (-1.25,0.0) {le};": "\\node[font=\\scriptsize, anchor=west, text=peSzurke] at (-1.25,0.0) {down};",
+ "Javítható elem: működés és javítás váltakozik": "Repairable component: operation and repair alternate",
+ "két meghibásodás között: $D_1+U_2$, várható értéke az": "between two failures: $D_1+U_2$, its expected value is the",
+ "60mm, align=left] at (3.4,-0.3) {$U_i$: működési (fel-)idő, várható értéke az \\textbf{MTTF}\\\\ $D_i$: kiesési (javítási) idő, várható értéke az": "76mm, align=left] at (3.8,-0.3) {$U_i$: operating (up) time, its expected value is the \\textbf{MTTF}\\\\ $D_i$: down (repair) time, its expected value is the",
+ "64mm, align=left] at (10.6,-0.3) {$\\text{MTBF}=\\text{MTTF}+\\text{MTTR}$\\\\[1pt] tartós rendelkezésre állás": "62mm, align=left] at (11.1,-0.3) {$\\text{MTBF}=\\text{MTTF}+\\text{MTTR}$\\\\[1pt] steady-state availability"
+}

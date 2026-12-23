@@ -1,0 +1,12 @@
+{
+ "meghibásodási lánc}\\\\ hatás -- mód -- ok": "failure chain}\\\\ effect -- mode -- cause",
+ "súlyosság}\\\\ a legsúlyosabb hatás\\\\ (csak tervmódosítás csökkenti": "severity}\\\\ of the most serious effect\\\\ (only a design change lowers it",
+ "előfordulás}\\\\ az ok bekövetkezése a\\\\ megelőző intézkedésekkel": "occurrence}\\\\ of the cause, given the\\\\ prevention controls",
+ "észlelés}\\\\ az észlelő intézkedések\\\\ \\emph{nem} szűrik ki": "detection}\\\\ the detection controls\\\\ do \\emph{not} catch it",
+ "cselekvési prioritás (AP)}\\\\ táblázat: előbb S, aztán O,\\\\ végül D számít\\\\[2pt] {\\color{peSzurke} (régen": "action priority (AP)}\\\\ table: S counts first, then O,\\\\ and D last\\\\[2pt] {\\color{peSzurke} (formerly",
+ "vagy": "or",
+ "intézkedés kell, vagy indokolni, miért elég a meglévő": "act, or justify why the existing controls suffice",
+ "mérlegelés, dokumentálás": "consider, document",
+ "intézkedés: előbb a súlyosság, aztán az előfordulás, végül az észlelés": "action: severity first, then occurrence, detection last",
+ "újraértékelés az intézkedés után": "re-assessment after the action"
+}

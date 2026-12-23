@@ -1,0 +1,10 @@
+{
+ "készségalapú}/{begyakorolt, automatikus mozdulatok; kevés tudatos figyelem}/{\\textbf{csúszás:} rossz kivitelezés\\\\ \\textbf{kihagyás:} egy lépés elmarad}/{rossz kapcsolót nyom meg; elfelejti visszaállítani a kiiktatást": "skill-based}/{practised, automatic movements; little conscious attention}/{\\textbf{slip:} faulty execution\\\\ \\textbf{lapse:} a step is omitted}/{presses the wrong switch;\\\\ forgets to reset a bypass",
+ "szabályalapú}/{ismerős helyzet, betanult szabály: ha X, akkor Y}/{\\textbf{szabályalapú tévedés:} jó szabály rossz helyzetben, vagy rossz szabály}/{a szokásos riasztásnak véli a valódi veszélyt": "rule-based}/{familiar situation, learned rule:\\\\ if X, then Y}/{\\textbf{rule-based mistake:} good rule in the wrong situation, or a bad rule}/{takes the real hazard for the usual alarm",
+ "tudásalapú}/{új, ismeretlen helyzet; tudatos következtetés, mentális modell}/{\\textbf{tudásalapú tévedés:} hiányos mentális modell, téves diagnózis}/{nem ismeri fel az átesést, mert a figyelmeztetés ellentmondásos": "knowledge-based}/{new, unfamiliar situation; conscious reasoning, mental model}/{\\textbf{knowledge-based mistake:} incomplete mental model, wrong diagnosis}/{fails to recognise the stall because the warnings are contradictory",
+ "viselkedési szint": "level",
+ "hibatípus": "error type",
+ "példa": "example",
+ "nő a tudatos figyelem és a hiba valószínűsége": "conscious attention and error probability increase",
+ "szabályszegés:} szándékos eltérés az előírástól (rutinszerű, helyzeti vagy kivételes); nem tévedés, ezért más eszközök kezelik: az előírások gyakorlatiassága, a szervezeti kultúra, a munkakörülmények": "violation:} deliberate departure from a rule (routine, situational or exceptional); not an error, so it is tackled by other means: workable procedures, organisational culture, working conditions"
+}

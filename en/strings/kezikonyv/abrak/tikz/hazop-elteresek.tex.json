@@ -1,0 +1,14 @@
+{
+ "csomópont: hűtővíz a köpenybe": "node: cooling water to the jacket",
+ "tervezési szándék:} áramlás legalább 12 m³/h,\\\\ a köpeny felé, tiszta hűtővíz": "design intent:} flow of at least 12 m³/h,\\\\ towards the jacket, clean cooling water",
+ "paraméter: \\textbf{áramlás": "parameter: \\textbf{flow",
+ "NINCS} áramlás\\\\ szivattyúleállás, zárt szelep": "NO} flow\\\\ pump stops, valve shut",
+ "KEVESEBB} áramlás\\\\ részben zárt szelep, lerakódás": "LESS} flow\\\\ valve partly closed, fouling",
+ "TÖBB} áramlás\\\\ beragadt, nyitott szabályozószelep": "MORE} flow\\\\ control valve stuck open",
+ "KÉSŐN} induló áramlás\\\\ a hűtés az adagolás után indul": "LATE} flow\\\\ cooling starts after dosing",
+ "FORDÍTOTT} áramlás\\\\ felcserélt bekötés javítás után": "REVERSE} flow\\\\ connections swapped after repair",
+ "IS} (szándék mellett más is)\\\\ szennyeződés a hűtővízben": "AS WELL AS}\\\\ contamination in the cooling water",
+ "MÁS MINT} víz\\\\ termék szivárog a köpenybe": "OTHER THAN} water\\\\ product leaks into the jacket",
+ "RÉSZBEN}\\\\ a köpeny egy része nem kap vizet": "PART OF}\\\\ part of the jacket gets no water",
+ "vezérszó $\\times$ paraméter = eltérés": "guide word $\\times$ parameter = deviation"
+}

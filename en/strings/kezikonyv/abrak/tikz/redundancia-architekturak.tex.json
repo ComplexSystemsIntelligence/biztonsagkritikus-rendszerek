@@ -1,0 +1,16 @@
+{
+ "bemenet": "input",
+ "csatorna": "channel",
+ "szavazó": "voter",
+ "kimenet": "output",
+ "egy hibás csatornát kiszavaz; a szavazó maga is egypontos hiba lehet, ezért egyszerű vagy redundáns": "outvotes one faulty channel; the voter itself can be a single point of failure, so it is kept simple or made redundant",
+ "csatorna A}; \\node[cs] (b) at (0.6,-0.7) {csatorna": "channel A}; \\node[cs] (b) at (0.6,-0.7) {channel",
+ "kölcsönös\\\\diagnosztika": "mutual\\\\diagnostics",
+ "beavatkozó": "actuator",
+ "mindkét csatorna leállíthat; felfedett hibánál a hibás csatorna kimenetét lekapcsolják, és a rendszer 1oo1-ként fut tovább": "either channel can trip; on a detected fault the faulty channel’s output is disconnected and the system carries on as 1oo1",
+ "kettős lockstep mag": "dual lockstep core",
+ "mag 1}; \\node[cs] (m2) at (0.6,-0.7) {mag 2 (késleltetve": "core 1}; \\node[cs] (m2) at (0.6,-0.7) {core 2 (delayed",
+ "összeha\\-sonlító": "compar\\-ator",
+ "hibajelzés,\\\\biztonságos\\\\állapot": "fault signal,\\\\safe state",
+ "ugyanaz a program két magon, órajel-eltolással; eltérésnél hibajelzés (hibára elnémuló számítóegység": "the same program on two cores with a clock offset; a mismatch raises a fault (fail-silent computing unit"
+}

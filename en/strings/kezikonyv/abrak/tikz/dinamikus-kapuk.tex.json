@@ -1,0 +1,5 @@
+{
+ "a funkció elvész}/{az átkapcsoló\\\\ elromlik}/{a fő egység\\\\ elromlik}/{csak akkor baj, ha az átkapcsoló \\textbf{előbb} hibásodik meg, mint a fő egység: a sorrend számít": "the function is lost}/{the changeover\\\\ switch fails}/{the primary unit\\\\ fails}/{a problem only if the switch fails \\textbf{before} the primary unit: order matters",
+ "a szivattyúzás leáll}/{fő szivattyú}/{hideg tartalék}/{a tartalék csak a fő egység kiesése után kezd működni (és öregedni); a Boole-algebra ezt nem tudja kifejezni": "pumping stops}/{main pump}/{cold standby}/{the spare starts to run (and to age) only once the primary unit has failed; Boolean algebra cannot express this",
+ "a vezérlés elvész}/{a közös táp\\\\ kiesik (kiváltó)}/{a tőle függő\\\\ elemek}/{a kiváltó esemény a tőle függő elemeket \\textbf{funkcionálisan} is meghibásítja": "control is lost}/{common supply\\\\ fails (trigger)}/{the dependent\\\\ components}/{the trigger event also disables the dependent components \\textbf{functionally}"
+}

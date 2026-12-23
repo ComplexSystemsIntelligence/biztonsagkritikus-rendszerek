@@ -1,0 +1,12 @@
+{
+ "Tervezés,\\\\előkészítés}/{cél, határ,\\\\csapat, ütemezés": "Planning,\\\\preparation}/{goal, scope,\\\\team, timing",
+ "Struktúra-\\\\elemzés}/{rendszer,\\\\elemek, interfészek": "Structure\\\\analysis}/{system,\\\\elements, interfaces",
+ "Funkció-\\\\elemzés}/{funkciók,\\\\követelmények": "Function\\\\analysis}/{functions,\\\\requirements",
+ "Meghibásodás-\\\\elemzés}/{hatás -- mód --\\\\ok lánc": "Failure\\\\analysis}/{effect -- mode --\\\\cause chain",
+ "Kockázat-\\\\elemzés}/{S, O, D,\\\\cselekvési prioritás": "Risk\\\\analysis}/{S, O, D,\\\\action priority",
+ "Optimali-\\\\zálás}/{intézkedések,\\\\felelős, határidő": "Optimisation}/{actions,\\\\owner, deadline",
+ "Dokumentálás}/{eredmények\\\\közlése": "Documentation}/{communicating\\\\the results",
+ "rendszer-meghatározás": "system definition",
+ "kockázatelemzés": "risk analysis",
+ "kockázatcsökkentés, közlés": "risk reduction, communication"
+}

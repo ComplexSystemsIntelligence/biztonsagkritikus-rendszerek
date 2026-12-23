@@ -1,0 +1,15 @@
+{
+ "\\foreach \\y/\\nev in {0/{alkatrész\\\\(érzékelő)},-2.0/{alrendszer\\\\(biztonsági funkció)},-4.0/{rendszer\\\\(reaktor, jármű)}}": "\\foreach \\y/\\nev in {0/{component\\\\(sensor)},-2.0/{subsystem\\\\(safety function)},-4.0/{system\\\\(reactor, vehicle)}}",
+ "\\node[f] (f1) at (1.2,0) {\\textbf{hibaok}\\\\öregedő\\\\kondenzátor};": "\\node[f] (f1) at (1.2,0) {\\textbf{fault}\\\\ageing\\\\capacitor};",
+ "\\node[e] (e1) at (4.9,0) {\\textbf{hiba}\\\\elcsúszott\\\\mért érték};": "\\node[e] (e1) at (4.9,0) {\\textbf{error}\\\\drifted\\\\measured value};",
+ "\\node[m] (m1) at (8.6,0) {\\textbf{meghibásodás}\\\\a távadó\\\\alacsony értéket ad};": "\\node[m] (m1) at (8.6,0) {\\textbf{failure}\\\\transmitter\\\\reads low};",
+ "\\node[f] (f2) at (4.9,-2.0) {\\textbf{hibaok}\\\\hibás bemenő\\\\jel};": "\\node[f] (f2) at (4.9,-2.0) {\\textbf{fault}\\\\wrong input\\\\signal};",
+ "\\node[e] (e2) at (8.6,-2.0) {\\textbf{hiba}\\\\a logika nem\\\\érzékel túllépést};": "\\node[e] (e2) at (8.6,-2.0) {\\textbf{error}\\\\logic does not\\\\see the excess};",
+ "\\node[m] (m2) at (12.3,-2.0) {\\textbf{meghibásodás}\\\\igénykor nincs\\\\leállítás};": "\\node[m] (m2) at (12.3,-2.0) {\\textbf{failure}\\\\no trip\\\\on demand};",
+ "\\node[f] (f3) at (8.6,-4.0) {\\textbf{hibaok}\\\\elmaradó\\\\védelmi funkció};": "\\node[f] (f3) at (8.6,-4.0) {\\textbf{fault}\\\\missing\\\\protection};",
+ "\\node[e] (e3) at (12.3,-4.0) {\\textbf{hiba}\\\\megfutó\\\\reakció};": "\\node[e] (e3) at (12.3,-4.0) {\\textbf{error}\\\\runaway\\\\reaction};",
+ "\\node[m] (m3) at (16.0,-4.0) {\\textbf{baleset}\\\\túlnyomás,\\\\kibocsátás};": "\\node[m] (m3) at (16.0,-4.0) {\\textbf{accident}\\\\overpressure,\\\\release};",
+ "\\foreach \\a/\\b/\\t in {f1/e1/{aktiválás},e1/m1/{terjedés},f2/e2/{},e2/m2/{},f3/e3/{igény},e3/m3/{}}": "\\foreach \\a/\\b/\\t in {f1/e1/{activation},e1/m1/{propagation},f2/e2/{},e2/m2/{},f3/e3/{demand},e3/m3/{}}",
+ "\\draw[nyil] (\\a) -- node[above, font=\\scriptsize, text=peSzurke] {\\t} (\\b);": "\\draw[nyil] (\\a) -- node[above, font=\\tiny, text=peSzurke] {\\t} (\\b);",
+ "\\node[font=\\scriptsize, text=peKek, align=left, anchor=west] at (9.9,-0.85) {az alacsonyabb szint meghibásodása\\\\a magasabb szint hibaoka};": "\\node[font=\\scriptsize, text=peKek, align=left, anchor=west] at (9.9,-0.85) {a failure at the lower level\\\\is a fault at the higher level};"
+}

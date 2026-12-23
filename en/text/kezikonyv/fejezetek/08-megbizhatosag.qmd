@@ -1,0 +1,330 @@
+# Reliability theory and lifetime data {#sec-megbizhatosag}
+
+![](../abrak/gen/terkep-08.svg){width=100%}
+
+::: {.nyito title="The Comet: the fatigue that the tests did not reveal (1954)"}
+The de Havilland Comet was the world's first jet airliner. It entered service on 2 May 1952, and at a stroke it put the British aircraft industry ahead of the rest of the world [@cohen1955]. On 10 January 1954, BOAC Flight 781, the Comet registered G-ALYP, broke up in the air near the island of Elba on its way from Rome to London; the 35 people on board died. The fleet was inspected, and at the end of March it was flying again. On 8 April another Comet, G-ALYY, fell into the sea near Naples in the same way. The certificate of airworthiness was withdrawn [@faacomet].
+
+At Farnborough, Britain's Royal Aircraft Establishment (RAE) immersed a complete Comet fuselage in a huge water tank and filled it with water, over and over again, to the pressure it would experience in flight; each filling simulated one flight. After about 3060 “flights”, counting the cycles in the air and in the tank together, the fuselage burst open along a fatigue crack that started from the corner of a window opening [@faacomet]. On the section of roof recovered from the wreck off Elba, at the corner of the direction-finding aerial window, traces of the same fatigue were found. The court of inquiry established that the cause of the accident was structural failure of the pressure cabin, brought about by fatigue [@cohen1955]. The fatigue life of the fuselage was far shorter than the earlier tests had indicated [@faacomet].
+:::
+
+The tragedy of the Comet raises the basic question of reliability theory: how long will a structure go on working, and how do we know? The lifetime of a single test specimen does not say enough, because lifetime is a **random variable**: even specimens of the same design and the same material last for different lengths of time. Fatigue, moreover, is a failure mechanism whose risk **grows** with time: a young structure fails rarely, one that has flown a great deal fails more and more often. You need to describe these two things (the scatter and the time-dependent risk) mathematically before you can calculate anything about the integrity of a safety function.
+
+Part III deals with the tools for quantifying safety, and their foundation is reliability theory. In this chapter we treat lifetime as a random variable, derive the reliability function, the failure rate and the mean lifetime, and then you will meet the distributions that matter most in practice (exponential, Weibull, lognormal). The second half of the chapter shows how these characteristics can be estimated from real, often incomplete (censored) data, and with what uncertainty. The chapters that follow (block diagram, fault tree, Markov model, PFD calculation) are all built on this foundation. The background in probability theory is summarised in Appendix [-@sec-valoszinuseg].
+
+::: {.cel}
+By the end of this chapter you will be able to
+
+- define the functions $F(t)$, $R(t)$, $f(t)$, $h(t)$ and $H(t)$ and derive them from one another, along with the MTTF;
+- interpret the bathtub curve and what the shape of the failure rate over time implies for maintenance;
+- apply the exponential, Weibull and lognormal distributions, and know their assumptions;
+- distinguish between MTTF, MTBF, MTTR and MTTFF, and calculate availability;
+- estimate a failure rate from field data with a confidence limit, and fit a Weibull distribution to censored data.
+:::
+
+## Lifetime as a random variable {#sec-elettartam}
+
+Consider a non-repairable item that starts operating at time $t=0$ and works until its first failure. The time elapsed until failure, the **time to failure** $\tau$, is a non-negative, continuous random variable. We cannot say in advance when a particular item will fail, but the behaviour of a population of many identical items can be described well statistically.
+
+::: {.fogalom title="Functions that characterise lifetime"}
+- **Distribution function** (probability of failure): $F(t) = P(\tau \le t)$, the probability that the item fails by time $t$.
+- **Reliability function** (survival function): $R(t) = P(\tau > t) = 1 - F(t)$, the probability that the item works without failure up to time $t$.
+- **Probability density function:** $f(t) = \dfrac{\mathrm{d}F(t)}{\mathrm{d}t} = -\dfrac{\mathrm{d}R(t)}{\mathrm{d}t}$.
+:::
+
+IEC 61508 denotes the probability of failure by PF, Hungarian standards by $Q(t)$; in this book we use the notation $F(t)$. With the density function, the probability of a failure falling in any time interval can be calculated:
+
+$$
+P(a < \tau \le b) = \int_a^b f(t)\,\mathrm{d}t = F(b) - F(a) = R(a) - R(b) .
+$$ {#eq-intervallum}
+
+Figure [-@fig-elettartam] shows the course of the functions for an item with a Weibull distribution. $R(t)$ starts from 1 and decreases monotonically to zero; $F(t)$ is its mirror image.
+
+![The functions characterising the lifetime of an item with a Weibull distribution ($\beta = 2$, $\eta = 1000$ h).](../abrak/gen/eletartam-fuggvenyek.svg){#fig-elettartam width=94%}
+
+### Mean time to failure {#sec-mttf}
+
+The expected value of the failure-free operating time is the **mean time to failure** (MTTF):
+
+$$
+\text{MTTF} = E[\tau] = \int_0^\infty t\, f(t)\,\mathrm{d}t .
+$$ {#eq-mttf-def}
+
+Since $f(t) = -R'(t)$, integration by parts gives a form that is often more convenient:
+
+$$
+\text{MTTF} = \int_0^\infty t\,\bigl(-R'(t)\bigr)\,\mathrm{d}t = \bigl[-t\,R(t)\bigr]_0^\infty + \int_0^\infty R(t)\,\mathrm{d}t = \int_0^\infty R(t)\,\mathrm{d}t ,
+$$ {#eq-mttf}
+
+because, if the expected value is finite, $t\,R(t) \to 0$ as $t \to \infty$. The MTTF is thus the area under the reliability curve.
+
+### The failure rate {#sec-meghibasodasi-rata}
+
+Perhaps the most important concept in reliability theory is the **failure rate** (also called the hazard rate). The question is this: if an item has worked without failure up to time $t$, what is the probability that it fails in the next interval $\Delta t$? Let $A$ be the event of a failure in the interval $(t, t+\Delta t]$, and $B$ the event of failure-free operation up to time $t$. By the definition of conditional probability:
+
+$$
+P(A \mid B) = \frac{P(A \cap B)}{P(B)} = \frac{P(t < \tau \le t+\Delta t)}{P(\tau > t)} = \frac{R(t) - R(t+\Delta t)}{R(t)} .
+$$ {#eq-felteteles}
+
+Dividing by the length of the interval and taking the limit $\Delta t \to 0$, we obtain the failure rate:
+
+$$
+h(t) = \lim_{\Delta t \to 0} \frac{R(t) - R(t+\Delta t)}{\Delta t \, R(t)} = \frac{-R'(t)}{R(t)} = \frac{f(t)}{R(t)} .
+$$ {#eq-rata}
+
+The product $h(t)\,\Delta t$ is thus approximately the probability that an item *still working at that point* fails in the next short interval $\Delta t$. What distinguishes it from the density function is that it is conditional: $f(t)\,\Delta t$ refers to the original population, $h(t)\,\Delta t$ to the items that are still working.
+
+Equation ([-@eq-rata]) is a simple differential equation for $R(t)$: $R'(t) = -h(t)\,R(t)$, $R(0)=1$. Its solution is
+
+$$
+R(t) = \exp\!\left( -\int_0^t h(u)\,\mathrm{d}u \right) = e^{-H(t)} ,
+$$ {#eq-r-h}
+
+where $H(t)$ is the **cumulative failure rate**. This relationship shows that the failure rate uniquely determines the lifetime distribution: it is enough to know the shape of $h(t)$.
+
+## The bathtub curve {#sec-kadgorbe}
+
+Over their lifetime, the failure rate of many component populations follows the “bathtub curve” shown in Figure [-@fig-kadgorbe]. The name comes from its shape: the failure rate is high at the beginning, then falls and stays low for a long time, and finally rises again, like the cross-section of a bathtub.
+
+![The bathtub curve: the typical shape of the failure rate over time, with three phases. In the early phase the weak items drop out, in the middle phase random external stresses dominate, and at the end wear-out does.](../abrak/gen/kadgorbe.svg){#fig-kadgorbe width=92%}
+
+- **Phase I: early failures** (decreasing rate). Weak items with manufacturing defects drop out quickly, so the rate decreases. Typical causes: inadequate quality control or manufacturing process, poor-quality material, assembly errors, insufficient debugging, poor handling or packaging. Remedy: burn-in, environmental stress screening, strict acceptance testing.
+- **Phase II: random failures** (nearly constant rate). The failures result from random external stresses (overload, voltage spike, impact) that do not depend on the age of the item. This is the phase of useful life; most safety calculations refer to it.
+- **Phase III: wear-out** (increasing rate). Irreversible physical and chemical processes (wear, fatigue, corrosion, ageing) make the rate increase. Typical causes: insufficient maintenance, wear due to friction, material fatigue, corrosion, poor inspection practice. Remedy: preventive replacement before the rate starts to rise steeply.
+
+::: {.pelda title="The bathtub curve of a variable-frequency drive"}
+We model the failure rate of the variable-frequency drive of a pump as the sum of three mechanisms (the parameters are illustrative, but of the order of magnitude usual in the literature):
+
+- **early failures** (defective solder joints, weak components): Weibull rate with shape parameter $\beta_1 = 0.5$ and scale parameter $\eta_1 = 6.25\cdot10^{7}$ h;
+- **random failures** (voltage spikes, overload): constant rate, $\lambda_0 = 2\cdot10^{-6}\,\text{h}^{-1}$;
+- **wear-out** (drying out of the electrolytic capacitors): Weibull rate with $\beta_3 = 4$, $\eta_3 = 120{,}000$ h.
+
+The total failure rate is the sum of the three terms (in the notation of Section [-@sec-weibull]):
+
+$$
+h(t) = \frac{\beta_1}{\eta_1}\left(\frac{t}{\eta_1}\right)^{\beta_1-1} + \lambda_0 + \frac{\beta_3}{\eta_3}\left(\frac{t}{\eta_3}\right)^{\beta_3-1}.
+$$
+
+The result is shown in Figure [-@fig-kadgorbe-pelda]. The early term is above the random level up to 1000 hours: at 100 hours the total rate is $8.3\cdot10^{-6}\,\text{h}^{-1}$, four times the level of the useful life. Between 1000 and about 47,000 hours (5.4 years) random failures dominate, and the total rate stays between $2.6$ and $4.3\cdot10^{-6}\,\text{h}^{-1}$. After that, wear-out takes the lead: at 80,000 hours (9.1 years) the rate is already $1.2\cdot10^{-5}\,\text{h}^{-1}$, six times the level of the useful life.
+
+![Modelled bathtub curve of a variable-frequency drive as the sum of three failure mechanisms (with illustrative parameters). Both axes are logarithmic. The dashed lines are the individual terms, the thick line is the sum; the vertical lines mark the time of burn-in and of planned replacement.](../abrak/gen/kadgorbe-pelda.svg){#fig-kadgorbe-pelda width=100%}
+
+What can you do with this knowledge? A 500-hour burn-in screens out most of the units prone to early failure: according to the model, 0.28% of the units fail within this time because of the early mechanism, and they drop out in the factory, not next to the reactor. Planned replacement protects against wear-out: if you replace the drive at 47,000 hours, 13.5% of the units fail before then, but only a smaller part of this (2.3%) is due to wear-out. If you leave it in service until 100,000 hours, 51% of the units fail, 38% because of wear-out. The shape of the bathtub curve therefore determines the maintenance strategy directly.
+:::
+
+The bathtub curve is an illustrative model, but it does not hold for every component. For most electronic components phase III would begin long after the useful life, and phase II dominates. Mechanical components (bearings, seals, valves), on the other hand, often have no truly constant phase, and wear-out appears early. For software the bathtub curve has no meaning at all, because software does not age (Chapter [-@sec-szoftver]).
+
+The shape of the failure rate determines the maintenance strategy. **Preventive replacement reduces the number of failures only if the failure rate is increasing.** With a constant rate, replacement has no effect (the new item is just as likely to fail as the old one), and with a decreasing rate it is positively harmful, because it puts a fresh, higher-risk item in the place of one that has been well run in.
+
+## Lifetime distributions {#sec-eloszlasok}
+
+### The exponential distribution {#sec-exponencialis}
+
+If the failure rate is constant, $h(t) = \lambda$, then from Equation ([-@eq-r-h])
+
+$$
+R(t) = e^{-\lambda t}, \qquad F(t) = 1 - e^{-\lambda t}, \qquad f(t) = \lambda e^{-\lambda t}, \qquad t \ge 0 .
+$$ {#eq-exponencialis}
+
+The mean time to failure and the variance are
+
+$$
+\text{MTTF} = \int_0^\infty e^{-\lambda t}\,\mathrm{d}t = \frac{1}{\lambda}, \qquad \mathrm{Var}(\tau) = \frac{1}{\lambda^2} .
+$$ {#eq-exp-mttf}
+
+The failure rate is thus the reciprocal of the mean time to failure. It is worth remembering that $R(\text{MTTF}) = e^{-1} \approx 0.368$: almost two thirds of the items fail before reaching the mean time to failure.
+
+The most important property of the exponential distribution is that it is **memoryless**:
+
+$$
+P(\tau > t + s \mid \tau > t) = \frac{e^{-\lambda (t+s)}}{e^{-\lambda t}} = e^{-\lambda s} = P(\tau > s) .
+$$ {#eq-emlekezetnelkuli}
+
+The remaining lifetime of an item that has worked without failure for a time $t$ has the same distribution as that of a new one: the item “does not age”. This is how the random failures of phase II are to be interpreted. The property is convenient (calculations become simple, and Markov models are built on it), but using it is always an assumption that has to be checked.
+
+The failure rate of an exponential distribution can also be expressed in FIT, the unit customary in the electronics industry: 1 FIT is one failure per $10^9$ hours. The dangerous failure rate $\lambda_D = 1000$ FIT of transmitter TT-101 (Section [-@sec-fmeda]) is therefore $10^{-6}\,\text{h}^{-1}$, which means one dangerous failure every 114 years on average for a single unit. This does not mean that a transmitter works for 114 years (wear-out appears much earlier). It means that, in a large population during its useful life, random failures appear with this frequency.
+
+### The Weibull distribution {#sec-weibull}
+
+In reliability practice, especially for mechanical components and maintenance planning, the most frequently used distribution is the one named after the Swedish engineer Waloddi Weibull [@weibull1951]:
+
+$$
+F(t) = 1 - \exp\!\left[ -\left( \frac{t}{\eta} \right)^{\beta} \right], \qquad h(t) = \frac{\beta}{\eta}\left( \frac{t}{\eta} \right)^{\beta-1}, \qquad t \ge 0,
+$$ {#eq-weibull}
+
+where $\eta > 0$ is the **scale parameter** (characteristic life: $F(\eta) = 1 - e^{-1} \approx 63.2\%$) and $\beta > 0$ is the **shape parameter**. The 2014 lecture notes used the form $F(t) = 1 - e^{-a t^b}$; the two correspond through $b = \beta$, $a = \eta^{-\beta}$.
+
+The failure rate is a power function (Figure [-@fig-weibull-alakok]): for $\beta < 1$ it decreases monotonically (early failures), for $\beta = 1$ it is constant (exponential distribution), and for $\beta > 1$ it increases monotonically (wear-out). The Weibull distribution can thus describe all three phases of the bathtub curve; around $\beta \approx 3.5$ its shape resembles the normal distribution.
+
+![Probability density function and failure rate of the Weibull distribution for different shape parameters.](../abrak/gen/weibull-alakok.svg){#fig-weibull-alakok width=96%}
+
+The mean time to failure and the variance can be expressed with Euler's gamma function ($\Gamma$):
+
+$$
+\text{MTTF} = \eta\,\Gamma\!\left(1 + \frac{1}{\beta}\right), \qquad
+\mathrm{Var}(\tau) = \eta^2 \left[ \Gamma\!\left(1 + \frac{2}{\beta}\right) - \Gamma^2\!\left(1 + \frac{1}{\beta}\right) \right].
+$$ {#eq-weibull-mttf}
+
+A useful quantity in practice is the $B_p$ life: the time by which $p$ per cent of the population has failed. For a Weibull distribution, $B_p = \eta\,[-\ln(1-p/100)]^{1/\beta}$. In the bearing industry, for example, the $B_{10}$ life is the usual design parameter.
+
+### Other distributions {#sec-tovabbi-eloszlasok}
+
+- The **lognormal distribution** ($\ln \tau$ is normally distributed) describes repair times well, and also certain failures due to fatigue and crack propagation. Its failure rate first increases, then decreases.
+- The **normal distribution** can be applied to failures that are clearly due to wear-out (such as wearing parts) if the standard deviation is small compared with the mean.
+- The **gamma distribution** describes the lifetime of a system that fails after $k$ successive, exponentially distributed “shocks” (such as cold standby systems, Chapter [-@sec-rbd]).
+
+| Distribution | Shape of $h(t)$ | Typical application |
+|:--|:--|:--|
+| exponential | constant | electronics during useful life; basic assumption of safety calculations |
+| Weibull, $\beta<1$ | decreasing | early failures, manufacturing defects |
+| Weibull, $\beta>1$ | increasing | wear, fatigue, ageing; maintenance planning |
+| lognormal | increases, then decreases | repair times, crack propagation |
+| normal | rapidly increasing | components with pronounced wear-out |
+| gamma | increasing for $k>1$ | cold standby systems |
+
+: The most important lifetime distributions {#tbl-eloszlasok}
+
+## Characteristics of repairable systems {#sec-javithato}
+
+Repairable (restorable) systems are put back into service by repair after a failure. Their life history is an alternation of operating and repair periods, as shown by Figure [-@fig-ido-felosztas] in Section [-@sec-ido-felosztas]. The following quantities, which are often confused, are used to characterise it:
+
+- **MTTF** (mean time to failure): the mean failure-free operating time (for a repairable system: between two failures, if repair restores an “as good as new” condition);
+- **MTTFF** (mean time to first failure): the mean time to the first failure; for redundant systems it may differ from the MTTF;
+- **MTTR** (mean time to restoration/repair): the mean time to restoration, which includes detecting the fault, troubleshooting, obtaining the part, the repair and the restart;
+- **MTBF** (mean time between failures): the mean time between two consecutive failures, including the repair: $\text{MTBF} = \text{MTTF} + \text{MTTR}$.
+
+In practice, especially on component data sheets, MTBF is often used as a synonym for MTTF, because the repair time is negligible compared with the operating time. It is always worth checking which definition is being applied.
+
+A basic characteristic of a process made up of failures and restorations is the **availability**: the probability that the system is working at an arbitrary, sufficiently late point in time. If the mean of the operating times is $T_1 = \text{MTTF}$ and the mean of the restoration times is $T_2 = \text{MTTR}$, then the steady-state availability is
+
+$$
+A = \frac{\text{MTTF}}{\text{MTTF} + \text{MTTR}} .
+$$ {#eq-rendelkezesre-allas}
+
+It is important to stress once more that reliability expresses correct operation *continuously* up to time $t$, while availability expresses correct operation *at* time $t$. Figure [-@fig-rendelkezesre-allas-ido] illustrates the difference for an item with an MTTF of 2000 hours and an MTTR of 10 hours. Reliability tends to zero with time: after 2000 hours there is only a 37% chance that the item has not failed even once. Availability, by contrast, settles at 0.995 within a few tens of hours and stays there, because after every failure the item is quickly repaired.
+
+![Reliability and availability over time for a repairable item ($\text{MTTF} = 2000$ h, $\text{MTTR} = 10$ h, logarithmic time axis). Reliability is about the time to the first failure, and tends to zero; availability, thanks to the repairs, tends to a high, constant value.](../abrak/gen/rendelkezesre-allas-ido.svg){#fig-rendelkezesre-allas-ido width=92%}
+
+The time dependence of availability, $A(t)$, and the derivation of the long-term value from a Markov model are given in Chapter [-@sec-markov].
+
+## Reliability data and their estimation {#sec-adatbecsles}
+
+### Data sources {#sec-adatforrasok}
+
+The input data of reliability calculations come from three main sources:
+
+- **Component databases and handbooks:** for example Siemens SN 29500, IEC 61709 (reference conditions for components and models of stress dependence), the French FIDES methodology, the process industry's OREDA handbook (field data for offshore equipment) or SINTEF's PDS data handbook. The old US military handbook (MIL-HDBK-217F) is still cited today, but is strongly criticised for being outdated: for modern components it often gives an estimate that is pessimistic by orders of magnitude.
+- **Manufacturer data:** certificates, FMEDA reports, results of accelerated life tests.
+- **Field data:** the plant's own maintenance and failure records. These are the most relevant, but they are often incomplete (the failure mode, the operating time or the environment is not recorded), and the population is small.
+
+The uncertainty of the data is large: for the same type of component, different sources often differ by an order of magnitude. Good practice is therefore to document the data source, to use conservative (upper limit) values, and to carry out a sensitivity analysis.
+
+### Estimating the failure rate from field data {#sec-lambda-becsles}
+
+Assuming a constant failure rate, if a population has accumulated a total of $T$ operating hours and $r$ failures occurred during that time, the maximum likelihood (ML) estimate of the failure rate is
+
+$$
+\hat{\lambda} = \frac{r}{T} .
+$$ {#eq-lambda-ml}
+
+The point estimate alone can be misleading if there are few failures. For time-censored observation (observation lasts until a point in time fixed in advance), the one-sided upper confidence limit of $\lambda$ at level $1-\alpha$ can be expressed with the chi-square distribution [@rausand2020]:
+
+$$
+\lambda_{U} = \frac{\chi^2_{1-\alpha}(2r+2)}{2T} ,
+$$ {#eq-lambda-felso}
+
+where $\chi^2_{1-\alpha}(\nu)$ is the $1-\alpha$ quantile of the chi-square distribution with $\nu$ degrees of freedom. If there was no failure at all ($r = 0$), the upper limit is $\lambda_U = -\ln\alpha / T$; at the 95% level this is $\approx 3/T$ (“the rule of three”).
+
+::: {.eset eset="A" title="ReactorGuard: field data for the transmitters"}
+At its various sites, the operating company has 250 temperature transmitters of the same type working in safety functions. Over four years, proof tests revealed three dangerous undetected failures (all three were a downward drift of the sensing element). The total operating time is $T = 250 \cdot 4 \cdot 8760 = 8.76 \cdot 10^6$ hours.
+
+$$
+\hat{\lambda}_{DU} = \frac{3}{8.76 \cdot 10^6} = 3.4\cdot 10^{-7}\,\text{h}^{-1} .
+$$
+
+The 70% upper confidence limit (on what is known as Route 2H, which is based on field data, IEC 61508 requires a confidence level of at least 70%), using $\chi^2_{0.7}(8) = 9.52$, is
+
+$$
+\lambda_{DU,U} = \frac{9.52}{2 \cdot 8.76\cdot 10^6} = 5.4\cdot 10^{-7}\,\text{h}^{-1},
+$$
+
+and the 90% upper limit is $7.6\cdot 10^{-7}\,\text{h}^{-1}$. The value of $4\cdot 10^{-7}\,\text{h}^{-1}$ from the manufacturer's FMEDA (Section [-@sec-fmeda]) lies between the point estimate from the field and the 70% limit, so field experience supports it. Had the field data been much less favourable, the SIL verification would have had to be recalculated with the field value.
+:::
+
+### Censored data {#sec-cenzura}
+
+Life tests and field observations rarely end with every item having failed. It is common for some units to be still working at the end of the observation, or to leave the observation for another reason (such as preventive replacement). We do not know the lifetime of these units, only that it is *greater* than a certain value. Such data are called **right-censored** (Figure [-@fig-cenzura]).
+
+![Censored lifetime data: nine units have failed, three are still working at the end of the observation. All we know about the censored units is that their lifetime is longer than the time observed, and that is information too.](../abrak/gen/cenzurazott-adatok.svg){#fig-cenzura width=92%}
+
+Omitting the censored data and treating them as failures both cause serious bias: the former leaves out the best units (and underestimates the lifetime), the latter assumes a failure where there was none. Two families of methods are available for handling them correctly:
+
+- **Non-parametric estimation:** the Kaplan–Meier estimator [@kaplan1958] estimates the reliability function by a step function, corrected at every failure time by the number of units still under observation: $\hat{R}(t) = \prod_{t_i \le t} \left(1 - d_i/n_i\right)$, where $d_i$ is the number of failures at time $t_i$ and $n_i$ is the number of units still at risk at that time.
+- **Parametric estimation:** the parameters of an assumed distribution (such as the Weibull) are estimated by the method of maximum likelihood, in which the failed units contribute to the likelihood with the density function and the censored ones with the reliability function:
+
+$$
+L(\beta, \eta) = \prod_{i \in \text{failed}} f(t_i;\beta,\eta) \; \prod_{j \in \text{cens.}} R(t_j;\beta,\eta) .
+$$ {#eq-likelihood}
+
+::: {.eset eset="C" title="CobotCell: lifetime of the bearings in the robot drives"}
+For the bearings in one of the drives of CobotCell-type robots, a fleet monitoring system collected 12 data points (Figure [-@fig-cenzura]): nine bearings failed between 4100 and 10,500 operating hours, and three were still working at 12,000 hours. Numerical maximisation of the Weibull likelihood (see the notebook of the practical guide) gives the following estimate:
+
+$$
+\hat{\beta} = 2.73, \qquad \hat{\eta} = 10{,}170~\text{h}, \qquad \widehat{\text{MTTF}} = \hat{\eta}\,\Gamma(1 + 1/\hat{\beta}) \approx 9050~\text{h} .
+$$
+
+The shape parameter is clearly above 1, so these are wear-out failures, and preventive replacement is a sensible strategy. The $B_{10}$ life is $\hat{\eta}\,(-\ln 0.9)^{1/\hat{\beta}} \approx 4460$ hours: 10% of the bearings fail within this time. The probability that a bearing which has already completed 6000 hours survives another 2000 hours is
+
+$$
+R(8000 \mid 6000) = \frac{R(8000)}{R(6000)} \approx 0.75 ,
+$$
+
+compared with $R(2000) \approx 0.99$ for a new bearing. The memoryless property of the exponential distribution clearly does not hold here.
+
+The estimate can be checked graphically on **Weibull paper** (Figure [-@fig-weibull-papir]): in the coordinate system $x = \ln t$, $y = \ln[-\ln(1-F)]$ the Weibull distribution is a straight line with slope $\beta$. The points are plotted at the median ranks (Benard's approximation: $F_i \approx (i - 0.3)/(n + 0.4)$). The difference between rank regression ($\beta = 3.19$) and the ML estimate ($\beta = 2.73$) shows clearly that, for a small sample, the choice of method has a real influence on the result. For censored data, the likelihood method has the firmer theoretical basis [@meeker1998; @abernethy2006].
+:::
+
+![The bearing data on Weibull paper. The points are the median ranks of the failed units; the lines are the results of the two estimation methods.](../abrak/gen/weibull-papir.svg){#fig-weibull-papir width=80%}
+
+::: {.kitekintes title="Analysing lifetime data with the survml package"}
+The open-source Python package *survml* [@survml], developed by our research group (`pip install survml`), offers most of the methods of this chapter in one place. With the Kaplan–Meier estimator and the Nelson–Aalen cumulative rate you can plot the reliability function and the cumulative failure rate from censored data without assuming a distribution; from the curvature of the cumulative rate you can see at a glance whether the failure rate is decreasing, constant or increasing, that is, which phase of the bathtub curve you are in. The package fits Weibull, exponential, lognormal and log-logistic lifetime models to censored data, and its mixture models built from local Weibull models (in which the likelihood also handles censoring) can be used to separate, for example, a subpopulation prone to early failure from the rest of the population. The package also contains the capacitor data of an accelerated life test, on which the whole process can be tried out. The documentation and an open access book are available at [complexsystemsintelligence.github.io/survml](https://complexsystemsintelligence.github.io/survml).
+:::
+
+::: {.hiba title="MTBF as a guaranteed lifetime"}
+It is a common misunderstanding that a device “with an MTBF of 100,000 hours” works for 100,000 hours (11 years). The MTBF is an average characteristic of a *population* during its useful life, assuming a constant failure rate. With an exponential distribution, 63% of the devices fail before the MTBF has elapsed, and wear-out (which the MTBF does not include) may in reality appear much earlier. For a device with a planned lifetime of 5 years, the MTBF tells you only how frequently random failures can be expected in a large population during those 5 years.
+:::
+
+::: {.eszkoz}
+- **Exercise and app:** in the [distributions app](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/alkalmazasok/eloszlasok.html) of [Exercise 6: Reliability](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/laborok/06-megbizhatosag.html) you can use sliders to explore the functions of the exponential, Weibull and lognormal distributions and the bathtub curve.
+- **Notebook:** the Colab notebook [06_megbizhatosag_weibull](https://colab.research.google.com/github/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/blob/main/gyakorlat/notebookok/06_megbizhatosag_weibull.ipynb) works through the two cases of the chapter ($\lambda$ estimation from field data, Weibull fitting to censored data), with a bootstrap confidence interval.
+- **survml:** with the Kaplan–Meier, Nelson–Aalen and mixture models of the [survml](https://complexsystemsintelligence.github.io/survml) package you can analyse lifetime data of your own.
+- **Slide deck and quiz:** [Slide deck 8 (PDF)](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/diasorok/08-megbizhatosag.pdf) and [self-check quiz 8](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/tesztek/08.html).
+- **Further reading:** a comprehensive textbook of reliability theory is the work of Rausand, Barros and Høyland [@rausand2020], and for the statistical analysis of lifetime data, the book by Meeker and Escobar [@meeker1998]; Modarres and co-authors give an overview from an engineering viewpoint [@modarres2016].
+:::
+
+::: {.osszefoglalo}
+- Lifetime is a random variable; it is characterised by the functions $F(t)$, $R(t)=1-F(t)$ and $f(t)$, and by the conditional failure rate $h(t)=f(t)/R(t)$. Because $R(t) = \exp(-\int_0^t h)$, the rate uniquely determines the distribution.
+- The mean time to failure is the area under the reliability curve: $\text{MTTF} = \int_0^\infty R(t)\,\mathrm{d}t$.
+- The three phases of the bathtub curve: early (decreasing), random (constant) and wear-out (increasing) failures; the total rate is often the sum of the rates of several mechanisms. Burn-in protects against the early phase, planned replacement against wear-out; preventive replacement is useful only if the rate is increasing.
+- The exponential distribution is memoryless, $\text{MTTF}=1/\lambda$; the shape parameter of the Weibull distribution allows it to describe all three phases of the bathtub curve.
+- For repairable systems, $A = \text{MTTF}/(\text{MTTF} + \text{MTTR})$; the MTBF is not a guaranteed lifetime.
+- A rate estimated from field data must be accompanied by a confidence limit; censored data must enter the likelihood through the reliability function.
+:::
+
+::: {.onell}
+1. Show that for an exponential distribution the failure rate is constant.
+2. The lifetime of an item is exponential, with $\lambda = 2\cdot10^{-5}\,\text{h}^{-1}$. What is the probability that it fails within one year (8760 h)? What is the MTTF?
+3. A component with a Weibull distribution has $\beta = 0.7$. Is preventive replacement worthwhile? Why?
+4. A population of 40 devices has produced no failure in 5 years. Give a 95% upper limit for the failure rate.
+5. Why does it cause bias if we simply omit the censored units from the analysis?
+6. Why was a single test specimen not enough to decide on the fatigue life of the Comet's fuselage?
+
+::: {.megoldas}
+1. $h(t) = f(t)/R(t) = \lambda e^{-\lambda t} / e^{-\lambda t} = \lambda$.
+2. $F(8760) = 1 - e^{-2\cdot10^{-5}\cdot 8760} = 1 - e^{-0.1752} \approx 0.161$, that is, 16.1%. $\text{MTTF} = 1/\lambda = 50{,}000$ hours.
+3. No, it is not. $\beta < 1$ means a decreasing failure rate (early failures): a new component is more likely to fail than one already run in. Preventive replacement would increase the number of failures; burn-in or better manufacturing quality helps instead.
+4. $T = 40 \cdot 5 \cdot 8760 = 1.752\cdot10^6$ hours, $\lambda_U = -\ln 0.05 / T \approx 3.0/1.752\cdot10^6 \approx 1.7\cdot10^{-6}\,\text{h}^{-1}$.
+5. Because the censored units are precisely the ones with longer lifetimes (they lasted until the end of the observation). Omitting them biases the sample towards shorter lifetimes, so we underestimate the mean lifetime and overestimate the failure rate.
+6. Because lifetime is a random variable: the fatigue lives of structures of the same design show a large scatter, and the lifetime of a test specimen is only one sample from the distribution of the population. The safe service life must be set by the lower range of the distribution (not by its mean), and this requires more samples or a well-founded assumption about the scatter, and realistic load cycles in the tests.
+:::
+:::

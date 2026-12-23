@@ -1,0 +1,292 @@
+# System reliability: block diagrams and k-out-of-n systems {#sec-rbd}
+
+![](../abrak/gen/terkep-09.svg){width=100%}
+
+::: {.nyito title="United 232: three independent systems, one single cause (1989)"}
+On 19 July 1989, at cruising altitude, the fan disc of the No. 2 engine, built into the tail of the DC-10 flying as United Airlines Flight 232, broke into pieces. The flying fragments cut through all three of the hydraulic systems that moved the aircraft's control surfaces [@ntsb1990]. The DC-10 had been designed to remain controllable after the loss of one or two hydraulic systems; for the loss of all three there was neither a procedure nor a backup [@ntsb1990].
+
+The crew, joined by a training pilot who was travelling as a passenger, steered the aircraft with the difference in thrust between the two remaining engines, and made it to the airport at Sioux City. On landing the aircraft broke up and caught fire. Of the 296 people on board, 184 survived the accident [@ntsb1990]. According to the investigation, a hidden material defect in the fan disc, dating from its manufacture, had started a fatigue crack.
+:::
+
+To the eye of a reliability engineer, the hydraulics of the DC-10 were exemplary: three independent, parallel systems, any one of which was enough to control the aircraft. If one system fails during a flight with a probability of $10^{-2}$, all three fail together with a probability of $10^{-6}$. But the calculation rested on an assumption: that the three systems fail **independently**. In the tail, where the lines of all three systems ran close to one another, a single event reached all three. In this chapter you will learn how a reliability block diagram describes redundancy, and also how to build into the model what happened above Sioux City.
+
+The previous chapter described the lifetime of a single item. Real systems consist of many items, and the reliability of the system depends on how the items are connected *according to the logic of operation*. The reliability block diagram (RBD) is the clearest description of this logic. In this chapter you will meet the concepts of the block diagram and the structure function, the relationships for series and parallel systems, the most important family of redundant systems, the k-out-of-n (koon) systems, the treatment of systems that are not series-parallel, the modelling of common cause failure, cold and hot standby, and finally the effect of uncertain component data on the reliability of the system.
+
+::: {.cel}
+By the end of this chapter you will be able to
+
+- write down the reliability block diagram and the structure function of a system;
+- calculate the reliability and MTTF of series and parallel systems and of their combinations;
+- calculate the reliability of k-out-of-n systems with the binomial model, and interpret the 1oo2, 2oo2 and 2oo3 architectures of safety systems;
+- handle systems that are not series-parallel by state enumeration, decomposition and minimal path sets;
+- compare hot and cold standby;
+- carry the uncertainty of component data over to system level by interval estimation and Monte Carlo simulation.
+:::
+
+## The reliability block diagram {#sec-rbd-alapok}
+
+A reliability block diagram is a graphical, logical model of the *correct operation* of the system (IEC 61078 [@iec61078]). Every block represents an item or a function that either works or does not. The diagram has one input and one output; the system works if there is a path from the input to the output on which every block works.
+
+The RBD is easy to grasp, but it rests on three important assumptions:
+
+1. **Two states:** every item either works or has failed; partial operation or degradation cannot be represented.
+2. **Independence:** the failures of the items are independent of each other, and the failure of one item does not change the reliability characteristics of the others. Common cause failures have to be modelled separately (Chapters [-@sec-hibafa] and [-@sec-sil]).
+3. **Static logic:** the order of the failures does not matter. Order-dependent behaviour (for example, a standby that starts only after the main item has failed) requires a Markov model (Chapter [-@sec-markov]).
+
+::: {.hiba title="A block diagram is not a circuit diagram"}
+A reliability block diagram shows the *logical* connection, not the physical one. Two resistors connected electrically in parallel may be in series from a reliability point of view (if an open circuit in either of them causes loss of the function), and two valves connected in series may be in parallel from a reliability point of view (if closing either of them is enough to stop the flow). What is more, the same system may have different block diagrams for different functions or failure modes: valves connected in series are in parallel for the function “close” and in series for the function “open”.
+:::
+
+### The structure function {#sec-strukturafuggveny}
+
+The mathematical counterpart of the block diagram is the **structure function**. Let $x_i$ denote the state of item $i$ ($x_i = 1$ if it works, $x_i = 0$ if it does not), and $\phi(\mathbf{x})$ the state of the system. For series and parallel systems:
+
+$$
+\phi_{\text{series}}(\mathbf{x}) = \prod_{i=1}^{n} x_i , \qquad
+\phi_{\text{parallel}}(\mathbf{x}) = 1 - \prod_{i=1}^{n} (1 - x_i) .
+$$ {#eq-struktura}
+
+If the items are independent and the reliability of item $i$ is $p_i = P(x_i = 1)$, then the reliability of the system is the expected value of the structure function: $R = E[\phi(\mathbf{x})]$. Systems that make sense in practice are **coherent**: every item matters (there is a state in which the state of the item decides that of the system), and the improvement of an item cannot make the system worse.
+
+## Series and parallel systems {#sec-soros-parhuzamos}
+
+Figure [-@fig-rbd-alapok] shows the basic structures and their reliability.
+
+![The basic block diagram structures and their reliability for independent items. In the series structure every block has to work, in the parallel structure one is enough, and in the k-out-of-n structure at least $k$ must work.](../abrak/gen/rbd-alapok.svg){#fig-rbd-alapok width=100%}
+
+A **series system** works if all its items work; its reliability is the product of the reliabilities of the items, so it decreases as the number of items grows. A **parallel system** fails if all its items have failed; its probability of failure is the product of the failure probabilities of the items, so its reliability grows with the number of items.
+
+### Systems of exponential items {#sec-exp-rendszerek}
+
+If the lifetimes of the items are exponential, the lifetime of the series system is also exponential, with the sum of the rates:
+
+$$
+R_s(t) = \prod_{i=1}^n e^{-\lambda_i t} = e^{-\left(\sum_i \lambda_i\right) t}, \qquad \text{MTTF}_s = \frac{1}{\sum_i \lambda_i} .
+$$ {#eq-soros-exp}
+
+This “adding of rates” is the basis of parts count reliability prediction: the failure rate of an electronic module is approximately the sum of the rates of its components.
+
+The lifetime of a parallel system is no longer exponential. For $n$ identical items with rate $\lambda$
+
+$$
+R_p(t) = 1 - \left(1 - e^{-\lambda t}\right)^n , \qquad \text{MTTF}_p = \frac{1}{\lambda} \sum_{k=1}^{n} \frac{1}{k} .
+$$ {#eq-parhuzamos-exp}
+
+For two items $\text{MTTF}_p = 1.5/\lambda$, for three $1.83/\lambda$. Redundancy thus increases the MTTF only moderately. Its real advantage is the gain in reliability at the beginning of the mission, when $\lambda t \ll 1$: then $1 - R_p \approx (\lambda t)^n$, that is, the probability of failure falls to the $n$-th power of the single-channel value.
+
+### Combined systems {#sec-osszetett}
+
+A system made up of series and parallel parts is simplified step by step: we calculate the reliability of the simplest series or parallel parts, replace each of them by a single block, and continue until only one block is left.
+
+::: {.pelda title="A series-parallel system"}
+A system works if, in addition to an item with reliability $R_3 = 0.95$, at least one of two items with reliabilities $R_1 = 0.8$ and $R_2 = 0.9$ works. The reliability of the parallel part is $1 - 0.2 \cdot 0.1 = 0.98$, and that of the system is
+
+$$
+R = 0.95 \cdot 0.98 = 0.931 .
+$$
+
+The same result can be obtained by **state enumeration** (a truth table): from the 2³ = 8 possible states we select those in which the system works, and add up their probabilities.
+
+| $x_1$ | $x_2$ | $x_3$ | system | probability of the state |
+|:--:|:--:|:--:|:--:|--:|
+| 1 | 0 | 1 | works | $0.8\cdot 0.1\cdot 0.95 = 0.076$ |
+| 0 | 1 | 1 | works | $0.2\cdot 0.9\cdot 0.95 = 0.171$ |
+| 1 | 1 | 1 | works | $0.8\cdot 0.9\cdot 0.95 = 0.684$ |
+| | | | **total** | **0.931** |
+
+: State enumeration: the working states of the system {#tbl-allapotfelsorolas}
+
+State enumeration can be applied to any system of independent two-state items, but for $n$ items $2^n$ states have to be examined, so for large systems it can be used only with a computer.
+:::
+
+## k-out-of-n systems {#sec-koon}
+
+The most important family of redundant systems is the **k-out-of-n system** (koon): of $n$ channels with the same function, at least $k$ must work for the system to work. The series system is the special case n-out-of-n, the parallel system the special case 1-out-of-n. If the channels are independent and have the same reliability $p$, the number of working channels follows a binomial distribution, and
+
+$$
+R_{k\text{oo}n} = \sum_{j=k}^{n} \binom{n}{j} p^j (1-p)^{n-j} .
+$$ {#eq-koon}
+
+The most common cases:
+
+$$
+R_{1\text{oo}2} = 2p - p^2, \qquad R_{2\text{oo}2} = p^2, \qquad R_{2\text{oo}3} = 3p^2 - 2p^3 .
+$$ {#eq-koon-esetek}
+
+Figure [-@fig-koon] compares them. One surprising lesson is that the 2oo3 system is better than a single channel only if $p > 0.5$. Over a long time (when $p$ is small) it can even be worse. For exponential channels, the mean time to failure of the 2oo3 system is $\text{MTTF}_{2\text{oo}3} = 5/(6\lambda)$, *less* than that of a single channel. The advantage of 2oo3 is therefore not a long lifetime. It is that it provides high reliability over a short period (such as the time between proof tests), and at the same time tolerates spurious operation.
+
+![Reliability of k-out-of-n systems as a function of channel reliability. The curves intersect at the point $p = 0.5$: above it redundancy improves reliability, below it redundancy makes it worse, so 2oo3 is advantageous only with good channels.](../abrak/gen/koon-gorbek.svg){#fig-koon width=82%}
+
+::: {.kitekintes title="What does the “number of fault combinations” mean?"}
+The 2014 lecture notes discussed redundant systems by counting the possible fault combinations (in how many ways a 1oo3 system can have faults and still work). The counting is a good exercise in combinatorics, but in itself it does not give a reliability: the combinations have different probabilities, and the reliability of the system requires precisely the sum weighted by the probabilities. This is what the binomial model gives (Equation [-@eq-koon]), and the number of combinations appears in the binomial coefficients.
+:::
+
+### Voting architectures in safety systems {#sec-szavazo}
+
+In safety systems the koon notation has a special meaning: an **MooN** architecture means that at least $M$ of $N$ channels must *signal* (demand a trip) for the safety function to be carried out. A safety system can fail in two ways (Section [-@sec-biztonsagos-veszelyes]): **dangerously** (it does not trip on demand) and **safely** (it trips without a demand, that is, it causes a spurious trip). The voting logic strikes a balance between the two (Table [-@tbl-szavazo]).
+
+| Architecture | To carry out the function | Dangerous faults tolerated (HFT) | Spurious trips tolerated | Characteristic |
+|:--|:--|:--:|:--:|:--|
+| 1oo1 | the single channel signals | 0 | 0 | simple, no redundancy |
+| 1oo2 | either channel signals | 1 | 0 | safe, but twice the spurious trip rate |
+| 2oo2 | both channels signal | 0 | 1 | few spurious trips, but poorer safety |
+| 2oo3 | at least two channels signal | 1 | 1 | balance between safety and availability |
+| 1oo3 | any channel signals | 2 | 0 | very high safety, many spurious trips |
+
+: Properties of voting architectures in safety systems {#tbl-szavazo}
+
+In the process industries, 1oo2 and 2oo3 are the most common for sensors and final elements. 1oo2 is excellent for safety, but since a false signal from either channel causes a shutdown, the spurious trip rate is doubled. Where a spurious trip is expensive or dangerous in itself (for example the shutdown of a large power station or a delicate chemical process), 2oo3 has become widespread.
+
+::: {.eset eset="A" title="ReactorGuard: block diagram of the safety function"}
+The safety function of ReactorGuard succeeds if the feed stops on demand (Figure [-@fig-reaktorved-rbd]). For this, at least one temperature transmitter must signal (1oo2), the safety PLC must work (1oo1), and at least one of the quick-closing shut-off valves must close (1oo2, because the two valves are in series on the line).
+
+![Reliability block diagram of the ReactorGuard safety function for the function “stop the feed on demand”.](../abrak/gen/reaktorved-rbd.svg){#fig-reaktorved-rbd width=92%}
+
+If we characterise the blocks by their probability of failure on demand ($q = 1 - p$), the failure probability of the function with independent items is
+
+$$
+q_{\text{SIF}} \approx q_{TT}^2 + q_{L} + q_{V}^2 ,
+$$
+
+where the products of small terms have been neglected. With $q_{TT} = 1.76\cdot 10^{-3}$ for the transmitters, $q_L = 5\cdot10^{-5}$ for the logic and $q_V = 1.10\cdot10^{-2}$ for the valves (these are the single-channel average PFD values, Chapter [-@sec-sil]) we obtain
+
+$$
+q_{\text{SIF}} \approx 3.1\cdot 10^{-6} + 5\cdot 10^{-5} + 1.2\cdot 10^{-4} = 1.7\cdot 10^{-4} .
+$$
+
+This result is *far too optimistic*, for two reasons. The block diagram assumes that the two valves and the two transmitters fail independently of each other, although they may also have common cause failures. Furthermore, the product of the average failure probabilities is not the same as the time average of the product if the channels are tested at the same time. Chapter [-@sec-sil] takes both effects into account and obtains a value roughly eight times greater ($1.37\cdot10^{-3}$). The block diagram is thus good for understanding the structure, but on its own it is not sufficient for verifying safety functions.
+:::
+
+## Systems that are not series-parallel {#sec-nem-sp}
+
+Not every system can be broken down into series and parallel parts. The classic example is the **bridge network** (Figure [-@fig-hid]): item E connects the two branches, so the paths A–E–D and C–E–B are also possible. The failure of E does not make operation impossible, but it changes the possible paths. The 2014 lecture notes presented a similar, “not truly parallel” arrangement. Such systems can be handled by three methods.
+
+![The bridge network and its decomposition with respect to item E.](../abrak/gen/hid-halozat.svg){#fig-hid width=100%}
+
+**State enumeration.** We examine all $2^5 = 32$ states; simple, but unmanageable for large systems.
+
+**Decomposition (conditional probability).** We select a key item (here E) and apply the law of total probability:
+
+$$
+R = p_E \cdot R(\text{system} \mid E \text{ works}) + (1 - p_E) \cdot R(\text{system} \mid E \text{ failed}) .
+$$ {#eq-dekompozicio}
+
+If E works, the system is a series connection of two parallel pairs: $[1-(1-p_A)(1-p_C)]\,[1-(1-p_B)(1-p_D)]$. If E has failed, it is a parallel connection of two series branches: $1-(1-p_A p_B)(1-p_C p_D)$. This step is also called Shannon expansion; the binary decision diagrams of fault trees (Chapter [-@sec-hibafa]) are built on the same idea.
+
+::: {.pelda title="Reliability of the bridge network"}
+If the reliability of every item is $p = 0.9$:
+
+$$
+R(\text{E works}) = (1 - 0.1^2)^2 = 0.9801, \qquad R(\text{E failed}) = 1 - (1 - 0.81)^2 = 0.9639,
+$$
+
+$$
+R = 0.9 \cdot 0.9801 + 0.1 \cdot 0.9639 = 0.97848 .
+$$
+
+For identical items the closed form is $R = 2p^2 + 2p^3 - 5p^4 + 2p^5$, which gives the same result.
+:::
+
+**Minimal path sets and cut sets.** A **path set** is a set of items whose operation ensures the operation of the system; it is **minimal** if none of its items can be left out. A **cut set** is a set of items whose failure causes the failure of the system; it is **minimal** if none of its items can be left out. The minimal path sets of the bridge are {A,B}, {C,D}, {A,E,D}, {C,E,B}; its minimal cut sets are {A,C}, {B,D}, {A,E,D}, {C,E,B}. The reliability of the system is the probability of the union of the minimal path sets, which can be calculated exactly with the inclusion–exclusion formula, or approximately with bounds. Minimal cut sets are the central concept of fault tree analysis; Chapter [-@sec-hibafa] discusses them in detail.
+
+## Common cause failure in the block diagram {#sec-rbd-kozos-ok}
+
+The second assumption of the block diagram, independence, is the one that is violated most often in redundant systems, and with the most serious consequences. The hydraulics of United 232, the two inertial units of Ariane 5 and the thirteen generators of Fukushima all show the same thing: the parallel branches drop out together because of a common cause (Section [-@sec-kozos-ok]).
+
+The simplest model, also used in the standards (IEC 61508-6), is the **beta-factor model**. It says that a fraction $\beta$ of the failure probability (or failure rate) of a channel is due to common cause, in which case all channels fail together; the remaining fraction $(1-\beta)$ is independent. In the block diagram this appears as a “common cause” block in series after the parallel branches (Figure [-@fig-rbd-kozos-ok]).
+
+![Common cause failure in the block diagram, for the hydraulics of United 232. a) The assumption of independent parallel branches. b) The beta-factor model: the independent part of the channels is in parallel, and the common cause part is a single series block that takes out all three branches at once. The failure probability of the system is dominated by the series block.](../abrak/gen/rbd-kozos-ok.svg){#fig-rbd-kozos-ok width=100%}
+
+If the failure probability of a channel is $Q$, then for $n$ parallel channels
+
+$$
+Q_{\text{system}} \approx \big((1-\beta)\,Q\big)^{n} + \beta\, Q .
+$$ {#eq-beta-rbd}
+
+In numbers, with $Q = 10^{-2}$ and $\beta = 10\%$, for two channels $Q_{\text{system}} \approx 1.1\cdot10^{-3}$ instead of the naive $10^{-4}$, almost eleven times as much. For three channels $Q_{\text{system}} \approx 1.0\cdot10^{-3}$ instead of the naive $10^{-6}$, a thousand times as much. The third channel brings almost no improvement, because the reliability of the system is now determined by the common cause and no longer by the independent failures.
+
+An important design rule follows: beyond a certain point it is not worth adding redundancy, and attention must turn to reducing $\beta$. The means for this are **physical separation** (the lines and equipment of the redundant branches should run on different routes, far from each other), **diversity** (channels with different technology, from different manufacturers) and **elimination of common causes** (common supply, common maintenance procedure, common software). For estimating $\beta$, IEC 61508-6 gives a scoring procedure, which is discussed in Chapter [-@sec-sil].
+
+## Hot and cold standby {#sec-tartalekolas}
+
+Parallel redundancy can be implemented in two ways:
+
+- **Hot (active) standby:** the standby item operates continuously together with the main item, so it ages and can fail in the same way. This is the parallel system.
+- **Cold (passive) standby:** the standby item waits switched off, and comes into operation only when the main item fails. In the meantime (ideally) it does not fail.
+
+A cold standby system of two identical items with rate $\lambda$ and an ideal (fault-free) changeover switch works until both items have failed one after the other; its lifetime is the sum of the two exponential lifetimes, that is, it has a gamma (Erlang) distribution:
+
+$$
+R_{\text{cold}}(t) = e^{-\lambda t}(1 + \lambda t), \qquad \text{MTTF}_{\text{cold}} = \frac{2}{\lambda} .
+$$ {#eq-hideg-tartalek}
+
+This is better than the $1.5/\lambda$ of hot standby (Figure [-@fig-tartalek]). In reality, however, the changeover switch itself can fail, the cold standby can age while it waits (its insulation or lubricant, for example), and it may not start when switched on (failure to start). The diesel generators of Fukushima were cold standbys: they started, but the water, as a common cause, reached every one of them. These effects often cancel out the advantage of cold standby. The Markov model is suitable for modelling them accurately (Chapter [-@sec-markov]).
+
+![Reliability of a single item, a hot standby system and an ideal cold standby system ($\lambda = 10^{-4}\,\text{h}^{-1}$).](../abrak/gen/meleg-hideg-tartalek.svg){#fig-tartalek width=84%}
+
+::: {.eset eset="C" title="CobotCell: a two-channel safety function"}
+Because of the requirement PL~r~ = e, the speed monitoring of CobotCell has to be implemented with a two-channel architecture (Category 4 of ISO 13849-1): two independent speed measurements and two independent shutdown paths, either of which stops the robot (1oo2). In terms of the block diagram, this is parallel for the function “safe stop” but series for the function “continue production”. A false signal from either channel stops the cell, so the designers must also check the spurious trip rate (hazard H4, Section [-@sec-stpa-kobocella]).
+:::
+
+## Uncertain component data {#sec-bizonytalan-adatok}
+
+The reliability of components is rarely known exactly. The 2014 lecture notes used an illustrative example to show how the uncertainty can be carried over to system level by **interval estimation**: we give a lower and an upper bound for every item, and since the reliability of a coherent system increases monotonically in every item, we calculate the lower bound of the system from the lower component bounds and its upper bound from the upper ones.
+
+::: {.pelda title="Interval estimation and Monte Carlo simulation"}
+A system consists of two subsystems. $S_2$ is the standby of $S_1$ (the two are in parallel). In $S_1$ at least one of three components (A, B, C) must work (parallel); in $S_2$ all three components (D, E, F) must work (series). From ten years of field data, the reliabilities of the components are known as ranges:
+
+| Component | A | B | C | D | E | F |
+|:--|:--:|:--:|:--:|:--:|:--:|:--:|
+| lower bound | 0.70 | 0.80 | 0.60 | 0.98 | 0.96 | 0.98 |
+| upper bound | 0.72 | 0.84 | 0.62 | 0.99 | 0.97 | 0.99 |
+
+: Reliability ranges of the components {#tbl-intervallum}
+
+Lower bounds: $S_1 = 1 - 0.30\cdot0.20\cdot0.40 = 0.976$, $S_2 = 0.98\cdot0.96\cdot0.98 = 0.922$, the system $1-(1-0.976)(1-0.922) = 0.9981$. Upper bounds: $S_1 = 0.983$, $S_2 = 0.951$, the system $0.9992$. The reliability of the system thus falls in the interval $[0.998,\ 0.999]$.
+
+Interval estimation is conservative, because it assumes that all components take their worst (or best) value at the same time. **Monte Carlo simulation** gives a more realistic picture: we choose the reliability of every component at random within its range (for example from a uniform distribution), calculate the reliability of the system, and repeat this many times. After 200,000 repetitions, the mean of the system reliability is 0.99870, and its 5% and 95% quantiles are 0.99848 and 0.99891. This interval is much narrower than the one given by the conservative bounds, because the extreme values are unlikely to occur together.
+:::
+
+The advantage of the Monte Carlo method is that it can be applied to systems of any complexity and to any input distribution. Its disadvantage is that the choice of the input distributions is itself uncertain, and that many repetitions are needed to study rare events.
+
+## Strengths and limitations {#sec-rbd-korlatai}
+
+The block diagram is the first tool worth reaching for when you estimate the reliability of a system, but you need to know where its scope ends.
+
+**Advantages:** a reliability block diagram allows design concepts to be compared early; it is easier to take in than most other logical models; the arrangement of the items can reflect their role in the system; it is easily converted into a fault tree and an event tree (Chapter [-@sec-esemenyfa]).
+
+**Limitations:** the system has to be broken down into its parts and the reliability of every part estimated, which takes considerable resources for large systems; component data are often incomplete, subjective and of varying confidence; not every system can be modelled with a series-parallel structure; the assumptions of independence and two states are often violated, and common cause has to be built in separately, for example with the beta-factor model; order-dependent and repairable behaviour cannot be represented.
+
+::: {.eszkoz}
+- **Exercise and app:** with the browser-based [block diagram editor](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/alkalmazasok/rbd.html) of [Exercise 7: Block diagrams](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/laborok/07-rbd.html) you can build series, parallel and k-out-of-n structures, and see how the reliability and MTTF of the system change over time.
+- **Notebook:** the Colab notebook [07_rbd_hid_mc](https://colab.research.google.com/github/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/blob/main/gyakorlat/notebookok/07_rbd_hid_mc.ipynb) calculates the bridge network by state enumeration, decomposition and Monte Carlo simulation, and shows the effect of common cause failure on the 1oo2 structure.
+- **Slide deck and quiz:** [Slide deck 9 (PDF)](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/diasorok/09-rbd.pdf) and [self-check quiz 9](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/tesztek/09.html).
+- **Further reading:** the theory of structure functions and coherent systems is covered in Chapters 4–6 of Rausand, Barros and Høyland [@rausand2020], the standard notation of block diagrams in IEC 61078 [@iec61078], and a wide range of reliability and availability models in the book by Trivedi and Bobbio [@trivedi2017].
+:::
+
+::: {.osszefoglalo}
+- The block diagram is a logical model of correct operation; its assumptions are two-state items, independence and static logic. A block diagram is not a circuit diagram.
+- In a series system the reliabilities are multiplied, in a parallel system the failure probabilities; for exponential items, the rate of the series system is the sum of the rates.
+- The reliability of a k-out-of-n system is a binomial sum; 2oo3 is better than a single channel only above $p > 0.5$, and its MTTF is smaller.
+- The voting architectures of safety systems strike a balance between tolerance of dangerous failures and tolerance of safe failures.
+- Systems that are not series-parallel can be handled by state enumeration, by decomposition, or with minimal path sets and cut sets.
+- With the beta-factor model, common cause failure can be built in as a block in series with the parallel branches; with a high degree of redundancy, the common cause dominates the failure probability of the system.
+- Cold standby is better than hot standby in principle, but failures of the changeover switch and failures to start reduce this advantage.
+- The uncertainty of component data can be carried over to system level by interval estimation (conservative) or Monte Carlo simulation (more realistic).
+:::
+
+::: {.onell}
+1. A series system consists of 50 items, each with a reliability of 0.999. What is the reliability of the system? What would the reliability of one item have to be for the system to reach 0.99?
+2. Two identical items with rate $\lambda = 10^{-4}\,\text{h}^{-1}$ are connected in parallel. What is the MTTF of the system, and what is its reliability after 1000 hours?
+3. Calculate the reliability of a 2oo3 system for $p = 0.95$. Compare it with the 1oo2 and 1oo1 systems.
+4. Why do we say that two quick-closing shut-off valves connected in series are in parallel from a reliability point of view? When would they be in series?
+5. Why does Monte Carlo simulation give a narrower interval than interval estimation based on bounds?
+
+::: {.megoldas}
+1. $R = 0.999^{50} \approx 0.951$. For the target, $p^{50} = 0.99$, that is, $p = 0.99^{1/50} \approx 0.9998$.
+2. $\text{MTTF} = 1.5/\lambda = 15{,}000$ hours. $R(1000) = 1 - (1 - e^{-0.1})^2 = 1 - 0.0952^2 \approx 0.9909$.
+3. $R_{2\text{oo}3} = 3\cdot0.9025 - 2\cdot0.857 = 0.99275$; $R_{1\text{oo}2} = 1 - 0.05^2 = 0.9975$; $R_{1\text{oo}1} = 0.95$. The 2oo3 system is much better than a single channel, but somewhat worse than 1oo2 (in exchange, it tolerates false signals).
+4. For the function “close” (stopping the flow), closing either valve is enough, so they are in parallel. For the function “open” (maintaining the flow), both valves must be open, so for this function they are in series; this matters for spurious trips.
+5. Because estimation based on bounds assumes that all components are at their extreme value at the same time, which is very unlikely. Monte Carlo simulation takes account of the simultaneous, mutually independent variation of the components, and so gives the likely range of the system reliability.
+:::
+:::

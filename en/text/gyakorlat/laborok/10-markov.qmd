@@ -1,0 +1,64 @@
+# Markov models and availability {#sec-gy-markov}
+
+::: {.cel}
+By the end of this exercise you will be able to
+
+- describe the behaviour of a system with states and transition rates;
+- calculate instantaneous and steady-state availability as well as MTTF;
+- assess the effect of repair, common cause failure, failure to start and periodic testing.
+:::
+
+**Background:** [Chapter 12 of the handbook](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/12-markov.html).
+
+## The problem
+
+Two cooling water pumps operate in parallel (1oo2); the failure rate of each is $\lambda = 10^{-4}\,\text{h}^{-1}$, the mean repair time is 8 hours, and there is one repair crew (Figure [-@fig-gy-markov]). Common cause failure of the pumps is described by the beta-factor model ($\beta = 5\%$). The questions are: what are the steady-state unavailability and the mean time to failure of the system, how much is repair worth, how much harm does the common cause do, and when is a cold standby better than a hot one?
+
+![Markov model of the repairable 1oo2 system with common cause failure. The states show the number of failed units; the turquoise arrow is the common cause transition.](../abrak/gen/markov-1oo2.svg){#fig-gy-markov width=88%}
+
+## App: Markov editor
+
+```{=html}
+<iframe class="alkalmazas" src="../alkalmazasok/markov.html" title="Markov model editor" loading="lazy" style="width:100%;height:1200px;border:1px solid #d8dee6;border-radius:4px"></iframe>
+```
+
+[Open the app in a new tab](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/alkalmazasok/markov.html)
+
+## Tasks with the app
+
+1. Load the illustrative version of the repairable item, and watch how the availability approaches its steady-state value. What does the time constant depend on?
+2. In the 1oo2 example, check the values given in the handbook ($U = 4.1\cdot10^{-5}$, MTTF $= 1.94\cdot10^5$ h). Set the common cause transition to zero: how much does the MTTF increase?
+3. Model two repair crews: set the rate of the transition “system failure → one good” to $2\mu = 0.25$/h. What changes and what does not? Why does this modification have much less effect than reducing the common cause transition?
+4. In the cold standby example, the rate $\lambda = 10^{-4}$/h of element A is split between two transitions: successful switchover $(1-p)\lambda$ and failure to start $p\lambda$ (in the example $p = 0.02$). Vary $p$, and find the probability of failure to start at which the MTTF of the cold standby becomes smaller than that of the hot standby ($1.5/\lambda$). How does a hidden failure of the standby (the state “B hidden failure”) alter the result?
+
+## Notebook: Markov models and multiphase PFD
+
+[Open in Google Colab](https://colab.research.google.com/github/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/blob/main/gyakorlat/notebookok/10_markov.ipynb) · [download the notebook](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/notebookok/10_markov.ipynb)
+
+::: {.prompt title="Sample prompt"}
+*“I have written the Markov model of a repairable system with 2oo3 voting: [states and transitions]. Check that the row sums of the transition rate matrix are zero, that I have included every physically possible transition, and that I have modelled common cause failure correctly. Do not calculate the solution.”*
+:::
+
+## Model solution
+
+**1. A single repairable item.** The availability settles at its steady-state value with a time constant of $1/(\lambda + \mu)$; since repair is much faster than failure, the time constant is close to the MTTR. With the pump data the time constant is about 8 hours and the steady-state availability is 0.99920.
+
+**2. The 1oo2 system.** The values in the handbook: for $\beta = 5\%$, $U = 4.1\cdot10^{-5}$ and $\text{MTTF} = 1.94\cdot10^{5}$ hours. With the common cause transition set to zero, $U = 1.28\cdot10^{-6}$ and $\text{MTTF} = 6.27\cdot10^{6}$ hours: the MTTF increases by a factor of 32. Without repair the MTTF would be only $1.5/\lambda = 15{,}000$ hours. The power of redundancy therefore lies in fast repair, and the common cause takes away most of it.
+
+**3. Two repair crews.** The rate of $2\mu$ for the transition “system failure → one good” cuts the steady-state unavailability almost in half, but it does not change the MTTF, because the MTTF lasts until the *first* system failure and the second crew works only after a system failure. Reducing the common cause transition, by contrast, improves both measures, because it narrows precisely the most frequent route to system failure.
+
+**4. Cold standby.** With failure to start ($p$) and a hidden failure of the standby ($\lambda_d = r\lambda$), the MTTF of the cold standby is
+
+$$
+\text{MTTF} = \frac{2 - p + r}{\lambda\,(1 + r)} .
+$$
+
+Without hidden failure ($r = 0$), $\text{MTTF} = (2 - p)/\lambda$, which falls below the hot standby’s $1.5/\lambda$ when $p > 0.5$. Hidden failure lowers this limit: with $r = 0.2$, $p > 0.4$ is already enough. In practice much smaller probabilities of failure to start also matter, because the advantage of cold over hot standby melts away quickly: with $p = 0.05$ and $r = 0.2$ the MTTF is $1.79/\lambda$ ([Chapter 12 of the handbook](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/12-markov.html)).
+
+**Notebook.** The multiphase model gives the sawtooth curve of the PFD of the quick-closing shut-off valves: with a perfect annual test the time average is $1.22\cdot10^{-3}$, while the formula of IEC 61508-6 gives $1.23\cdot10^{-3}$. With an imperfect test (90% coverage, overhaul every ten years) the baseline of the sawtooth rises from year to year.
+
+**Question for discussion.** When is it worth using a Markov model instead of the formulas? (When the assumptions of the formulas are violated: staggered tests, imperfect testing, state-dependent repair, limited repair resources.)
+
+## What to check
+
+In a good model the physical meaning of every state is clear, the transition rates are tied to sources, the type of question (transient, steady-state, with absorbing states) is chosen correctly, and the interpretation of the result also considers the limits of the model’s assumptions (exponential sojourn times).

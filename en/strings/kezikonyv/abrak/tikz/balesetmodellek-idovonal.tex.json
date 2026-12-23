@@ -1,0 +1,15 @@
+{
+ "cimke/.style={font=\\scriptsize, text width=31mm, align=left, anchor=north west, inner sep=1pt},": "cimke/.style={font=\\scriptsize, text width=42mm, align=left, anchor=north west, inner sep=1pt},",
+ "\\node[font=\\tiny, text=peSzurke, anchor=west] at (17.65,0) {idő};": "\\node[font=\\tiny, text=peSzurke, anchor=west] at (17.65,0) {time};",
+ "egyszerű okláncok": "simple causal chains",
+ "összetett, epidemiológiai modellek": "complex, epidemiological models",
+ "rendszerszintű modellek": "systemic models",
+ "dominóelv: egyetlen\\\\láncszem kiemelése": "domino theory: remove\\\\a single link",
+ "energia--gát modell,\\\\tíz ellenstratégia": "energy--barrier model,\\\\ten countermeasures",
+ "normál balesetek:\\\\komplexitás, csatolás": "normal accidents:\\\\complexity, coupling",
+ "sajtszelet: aktív hibák\\\\és latens feltételek": "Swiss cheese: active failures\\\\and latent conditions",
+ "sodródás a biztonságos\\\\működés határa felé": "drift towards the boundary\\\\of safe operation",
+ "a biztonság\\\\irányítási feladat": "safety is\\\\a control problem",
+ "rezilienciamérnökség": "resilience engineering",
+ "és Safety-II:\\\\a jól működő esetekből is tanulni": "and Safety-II:\\\\learning from what goes right too"
+}

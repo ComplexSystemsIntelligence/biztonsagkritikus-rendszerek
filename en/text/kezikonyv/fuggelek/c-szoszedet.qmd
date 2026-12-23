@@ -1,0 +1,110 @@
+# English–Hungarian glossary {#sec-szoszedet}
+
+The book uses the English technical terms. This glossary collects the more important ones in alphabetical order, together with their Hungarian equivalents, which are used in the original edition of the book. Where an abbreviation is common in the literature, that is given too.
+
+| English | Hungarian | Abbreviation |
+|:--|:--|:--|
+| action priority | intézkedési prioritás | AP |
+| alarm flood | riasztásáradat | |
+| automation bias | automatizálási torzítás | |
+| availability | rendelkezésre állás | |
+| average frequency of dangerous failure per hour | veszélyes meghibásodás átlagos gyakorisága | PFH |
+| average probability of dangerous failure on demand | igénykori meghibásodás átlagos valószínűsége | PFD~avg~ |
+| basic event | alapesemény | |
+| basic process control system | alapfolyamat-irányító rendszer | BPCS |
+| binary decision diagram | bináris döntési diagram | BDD |
+| bow-tie diagram | csokornyakkendő-diagram | |
+| common cause failure | közös okú meghibásodás | CCF |
+| conditional modifier | feltételes módosító | |
+| confirmation measures | megerősítő intézkedések | |
+| control structure | irányítási struktúra | |
+| cut set | vágat | |
+| dangerous detected failure | felfedett veszélyes meghibásodás | DD |
+| dangerous undetected failure | rejtett veszélyes meghibásodás | DU |
+| development assurance level | fejlesztési biztosítottsági szint | DAL |
+| diagnostic coverage | diagnosztikai lefedettség | DC |
+| distributional shift | eloszláseltolódás | |
+| enabling condition | feltételt teremtő tényező | |
+| energy–barrier model | energia–gát modell | |
+| error factor | hibatényező | EF |
+| escalation factor | eszkalációs tényező | |
+| event tree analysis | eseményfa-elemzés | ETA |
+| fail-operational | hibatűrő (működőképes) | |
+| fail-safe | hibabiztos | |
+| fail-silent | hibára elnémuló | |
+| failure mode and effects analysis | hibamód- és hatáselemzés | FMEA |
+| failure modes, effects and diagnostic analysis | hibamód-, hatás- és diagnosztikai elemzés | FMEDA |
+| failure rate, hazard rate | meghibásodási ráta | $\lambda$, $h(t)$ |
+| fault tolerant time interval | hibatűrési időkeret | FTTI |
+| fault tree analysis | hibafa-elemzés | FTA |
+| functional hazard assessment | funkcionális veszélyelemzés | FHA |
+| functional safety | funkcionális biztonság | |
+| functional safety assessment | funkcionális biztonsági értékelés | FSA |
+| goal structuring notation | célstruktúra-jelölés | GSN |
+| hardware fault tolerance | hardveres hibatűrés | HFT |
+| hazard | veszély | |
+| hazard analysis and risk assessment | veszélyelemzés és kockázatbecslés | HARA |
+| hazard and operability study | veszély- és működőképesség-vizsgálat | HAZOP |
+| hazardous event | veszélyes esemény | |
+| hazardous situation | veszélyes helyzet | |
+| high demand mode | nagy igénybevételű üzemmód | |
+| human error probability | emberi hibavalószínűség | HEP |
+| human reliability analysis | emberi megbízhatóság elemzése | HRA |
+| independent protection layer | független védelmi réteg | IPL |
+| inherent safety | inherens biztonság | |
+| initiating event | kezdő esemény | IE |
+| k-out-of-n system | k-ból-n rendszer | koon |
+| latent condition | látens feltétel | |
+| layer of protection analysis | rétegzett védelem elemzése | LOPA |
+| low demand mode | alacsony igénybevételű üzemmód | |
+| machine learning | gépi tanulás | ML |
+| mean time to failure | átlagos meghibásodásig eltelt idő | MTTF |
+| mean time to restoration | átlagos javítási (helyreállítási) idő | MTTR |
+| minimal cut set | minimális vágat | MCS |
+| modified condition/decision coverage | módosított feltétel/döntés lefedettség | MC/DC |
+| operational design domain | működési tervezési tartomány | ODD |
+| partial stroke testing | részleges löketpróba | PST |
+| partitioning | particionálás | |
+| performance level | teljesítményszint | PL |
+| prior use | korábbi használat | |
+| process safety time | folyamatbiztonsági idő | |
+| proof test | proof teszt | |
+| proof test coverage | proof teszt lefedettsége | PTC |
+| proven in use | üzemi tapasztalattal igazolt | |
+| random hardware failure | véletlenszerű hardvermeghibásodás | |
+| rare event approximation | ritkaesemény-közelítés | |
+| reliability | megbízhatóság | |
+| reliability block diagram | megbízhatósági blokkdiagram | RBD |
+| risk | kockázat | |
+| risk achievement worth | kockázatnövelési érték | RAW |
+| risk graph | kockázati gráf | |
+| risk matrix | kockázati mátrix | |
+| risk reduction factor | kockázatcsökkentési tényező | RRF |
+| risk reduction worth | kockázatcsökkentési érték | RRW |
+| safe failure fraction | biztonságos meghibásodási hányad | SFF |
+| safety case | biztonsági érvelés | |
+| safety function | biztonsági funkció | |
+| safety instrumented function | biztonsági műszeres funkció | SIF |
+| safety instrumented system | biztonsági műszeres rendszer | SIS |
+| safety integrity level | biztonsági integritási szint | SIL |
+| safety of the intended functionality | rendeltetésszerű funkció biztonsága | SOTIF |
+| safety performance indicator | biztonsági teljesítménymutató | SPI |
+| safety requirements specification | biztonsági követelményspecifikáció | SRS |
+| situation awareness | helyzetismeret | |
+| spurious trip | téves leállás | |
+| spurious trip rate | téves leállási gyakoriság | STR |
+| structure function | struktúrafüggvény | |
+| success tree | sikerfa | |
+| Swiss cheese model | sajtszelet-modell | |
+| system-theoretic process analysis | rendszerelméleti folyamatelemzés | STPA |
+| systematic capability | szisztematikus képesség | SC |
+| systematic failure | szisztematikus meghibásodás | |
+| systems-theoretic accident model and processes | rendszerelméleti baleseti modell | STAMP |
+| tolerable risk | tolerálható kockázat | |
+| top event | csúcsesemény | |
+| triggering condition | kiváltó feltétel | |
+| unsafe control action | nem biztonságos irányítási művelet | UCA |
+| violation | szabályszegés | |
+| zone and conduit | zóna és csatorna | |
+
+: English–Hungarian glossary {#tbl-szoszedet}

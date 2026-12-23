@@ -1,0 +1,94 @@
+# Accident analysis through three lenses {#sec-gy-baleset}
+
+::: {.cel}
+By the end of this exercise you will be able to
+
+- extract the sequence of events, the active failures and the latent conditions from a public accident investigation report;
+- interpret the same accident with both the Swiss cheese model and STAMP, and explain how the two explanations differ;
+- turn the lessons into verifiable design and organisational requirements;
+- use a large language model as a critical reader whose statements can be traced back to the source.
+:::
+
+**Background:** [Chapter 1 of the handbook](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/01-balesetek.html) (accident models) and [Chapter 7](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/07-stpa.html) (STAMP and STPA).
+
+## The problem
+
+In this exercise you analyse a real accident at system level. You can do the task with any of the reports listed below; the model solution covers the 2005 explosion at the Buncefield oil storage depot, because technical, maintenance and organisational failures can be separated particularly clearly in that accident (Figure [-@fig-gy-buncefield]). Tank 912 was being filled from a pipeline at night. It had two level protections: the alarms of the automatic tank gauge (ATG), on which the operators relied to supervise the filling, and an independent high-level switch (IHLS), which should have stopped the feed in the event of overfilling. Neither worked, the tank overflowed, and the vapour cloud that formed from the escaping petrol exploded [@buncefield2008; @hsebuncefield2011].
+
+![Tank 912 at Buncefield and its protections. The tank had two level protections intended to be independent of each other; both were operating with a hidden fault, and the operators did not know it.](../abrak/gen/buncefield-tartaly.svg){#fig-gy-buncefield width=100%}
+
+So the question is not *what* went wrong (the report tells us that) but *why* two hidden faults could persist for months in a system whose safety depended on precisely these two protections.
+
+## Reports to choose from
+
+Choose one of the following publicly available investigation reports (or another of similar length, agreed with your instructor):
+
+- the CSB report on the 2005 explosion at the Texas City refinery [@csb2007];
+- the final report of the investigation board on the 2005 explosion at the Buncefield oil storage depot [@buncefield2008];
+- the BEA final report on the 2009 loss of Air France flight 447 [@bea2012];
+- the NTSB report on the 2018 accident involving Uber’s automated test vehicle in Tempe [@ntsb2019];
+- the inquiry board’s report on Ariane 5 flight 501 [@lions1996].
+
+## Tasks
+
+1. **Sequence of events.** Draw up a chronological table of what immediately preceded the accident (at least ten events): time, event, actor, source (page number in the report).
+2. **Swiss cheese model.** Collect the active failures at the front line and the latent conditions (design, maintenance, organisational, regulatory). Arrange them in layers and mark how long each “hole” had existed.
+3. **Control structure.** Draw the relevant control structure with at least four levels (for example operator, shift supervisor, plant management, corporate management, regulator). Give the control actions and the feedback at every level.
+4. **Unsafe control.** Identify one unsafe control action at each of at least three levels, and explain why the decision maker’s process model was wrong (what information was missing, distorted or late).
+5. **Comparison.** Compare the two explanations in a short paragraph: what does STAMP make visible that the Swiss cheese model does not, and vice versa?
+6. **Requirements.** Formulate at least five lessons as verifiable requirements (“The … shall …, as verified by …”). Include at least one organisational, one human factors and one technical requirement.
+
+::: {.prompt title="The model as a critical reader"}
+*“I am analysing an accident investigation report: [title of the report]. My own summary of the sequence of events is pasted below. Please (1) mark which of my statements do not follow clearly from the report, (2) ask where a source is missing, (3) suggest further latent conditions, but for each one say which part of the report you infer it from; if you can’t, write that it is an assumption. Do not invent quotations or page numbers.”*
+
+*“I have drawn the following control structure for the accident: […]. What feedback is missing from it? At which level do you see a control action that has no adequate feedback?”*
+:::
+
+## Model solution: Buncefield
+
+The solution below shows what a good analysis looks like and what line of reasoning is worth following. The facts are taken from the reports of the investigation board and the competent authorities [@buncefield2008; @hsebuncefield2011; @ichemebuncefield]; in your own solution, note the relevant paragraph of the report next to every statement.
+
+**1. Sequence of events (extract).** The table shows the format; a complete solution needs at least ten events.
+
+| Time | Event | Actor |
+|:--|:--|:--|
+| August 2005 | maintenance of tank 912; afterwards the ATG level gauge sticks several times | maintenance contractor |
+| 10 December, evening | filling of the tank from the pipeline begins | control room |
+| 11 December, early hours | the ATG level reading sticks, the measured value does not change, filling continues | ATG |
+| early hours | the alarms based on the level gauge do not sound, because the measured level is not rising | ATG, operators |
+| early hours | the level reaches the independent switch, which does not trip | IHLS |
+| early hours | petrol spills out through the vents in the roof and a vapour cloud forms | – |
+| morning | the vapour cloud ignites and explodes; the fire spreads to 23 tanks | – |
+
+: Format of the sequence of events, using the Buncefield accident {#tbl-gy-esemenysor tbl-colwidths="[22,56,22]"}
+
+**2. Swiss cheese model.** Instead of active failures at the front line, what you mainly find here are latent conditions, and this is the most important insight:
+
+- *technical layer:* the ATG had stuck repeatedly since the maintenance; the operator interface showed little information at a time for supervising the filling [@ichemebuncefield];
+- *maintenance layer:* the lever used for testing the IHLS should have been secured in its operating position with a padlock after the test; nobody understood the significance of this, so the switch was left inoperative [@hsebuncefield2011];
+- *supplier layer:* the supplier of the switch did not communicate the critical role of the padlock to the installer, the maintainer or the operating company [@hsebuncefield2011];
+- *organisational layer:* neither the site management nor the maintenance contractors responded effectively to the obvious unreliability of the level gauge; the management of change (the replacement of the switch) was deficient [@hsebuncefield2011; @ichemebuncefield].
+
+Some of the “holes” had existed for months (the fault of the level gauge since August, that of the switch since an earlier test). This is the essence of Reason’s model: the accident was not caused by the events of that night, but by holes that had been open for months and let those events through.
+
+**3–4. Control structure and unsafe control.** A four-level structure: the authority assesses the operating company’s safety report; corporate management provides the site with resources and procedures; the site management and the maintenance contractor are responsible for the condition of the equipment; the operators control the filling on the basis of feedback from the level gauge. Three unsafe control actions with their context:
+
+- *operator level:* continuing to fill while the actual level in the tank was unknown; the process model was wrong because the feedback (the level reading) had stuck and nothing indicated this;
+- *maintenance level:* returning the switch to service with its lever unsecured; the process model lacked the fact that the position of the lever is a condition of operation, because this information had never arrived from the supplier;
+- *management level:* accepting the recurring faults of the level gauge without taking exceptional measures; the feedback (fault reports) was there, but the decision maker did not interpret it as a safety risk.
+
+**5. Comparison.** The Swiss cheese model shows *which* protection had a hole and *for how long*. STAMP shows *why* the holes were not closed: which controller decided without which feedback, and where the flow of information between supplier, maintainer and operating company broke down. Conversely, the Swiss cheese model shows more vividly that the two protections were independent on paper, while in practice the same organisational weakness affected both.
+
+**6. Requirements (sample).**
+
+1. *Technical:* the level gauge shall detect and raise an alarm if the measured level does not change within a set time during filling; this shall be verified in the test by simulating a stuck gauge.
+2. *Maintenance:* after testing the independent level switch, the maintainer shall secure the lever in its operating position and document this with a photograph; this shall be verified by the test record and the signature of a second person.
+3. *Supplier:* for every safety device the supplier shall provide a safety manual that includes the critical steps of testing and resetting; this shall be verified by the acceptance inspection at procurement.
+4. *Human factors:* to supervise the filling, the operator shall be able to see the tank level, the filling rate and the expected time to full at the same time; this shall be verified by an ergonomic review of the operator interface.
+5. *Organisational:* management shall investigate all recurring faults of safety functions (two within three months) and track the outcome among the indicators of the safety case; this shall be verified by the minutes of the quarterly management review.
+
+**Questions for discussion.** To what extent were the two protections truly independent? What does this mean for the LOPA in [Exercise 9](09-lopa.qmd)? How would requirement 2 appear in the PFD calculation of [Chapter 13 of the handbook](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/13-sil.html)?
+
+## What to check
+
+In a good solution, every item in the sequence of events can be traced to a source; the latent conditions reach beyond the front line; the control structure includes feedback; the unsafe control actions are stated with their context; and the requirements are verifiable rather than general good intentions (“safety culture should be better”).

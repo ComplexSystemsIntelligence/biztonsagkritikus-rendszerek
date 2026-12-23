@@ -1,0 +1,14 @@
+{
+ "Kockázati térkép": "Risk map",
+ "következmény súlyossága": "severity of consequence",
+ "gyakoriság": "frequency",
+ "nem tolerálható": "intolerable",
+ "tolerálható, ha": "tolerable if",
+ "elfogadható": "acceptable",
+ "kockázati görbe: $F\\cdot C^{\\alpha}=\\text{áll": "risk curve: $F\\cdot C^{\\alpha}=\\text{const",
+ "A görbék közelítése cellákkal": "Approximating the curves with cells",
+ "sor (gyakoriság 1..5 alulról), oszlop (súlyosság 1..5 balról": "row (frequency 1..5 from the bottom), column (severity 1..5 from the left",
+ "elhanya-\\\\golható,1/csekély,2/jelentős,3/súlyos,4/katasztro-\\\\fális": "negli-\\\\gible,1/minor,2/significant,3/severe,4/catastro-\\\\phic",
+ "valószínűtlen},1/{távoli},2/{alkalmi},3/{valószínű},4/{gyakori": "improbable},1/{remote},2/{occasional},3/{probable},4/{frequent",
+ "elfogadható, 1.15/peSargaH/{tolerálható, ha ALARP}, 4.35/pePirosH/{nem tolerálható": "acceptable, 1.15/peSargaH/{tolerable if ALARP}, 4.35/pePirosH/{intolerable"
+}

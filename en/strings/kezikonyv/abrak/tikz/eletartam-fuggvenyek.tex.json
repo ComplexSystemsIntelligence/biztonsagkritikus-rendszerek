@@ -1,0 +1,7 @@
+{
+ "sűrűségfüggvény": "density function",
+ "\\node[font=\\tiny, text=peKek, align=left] at (axis cs:1900,0.0006) {$P(600<\\tau\\le 1200)$\\\\$=\\int_{600}^{1200} f(t)\\,dt$};": "\\node[font=\\tiny, text=peKek, align=left] at (axis cs:1900,0.0006) {$P(600<\\tau\\le 1200)$\\\\[4pt]$=\\int_{600}^{1200} f(t)\\,dt$};",
+ "\\begin{axis}[name=b, at={(a.east)}, anchor=west, xshift=1.2cm, title={$F(t)$ és $R(t)=1-F(t)$}, ymin=0, ymax=1.05]": "\\begin{axis}[name=b, at={(a.east)}, anchor=west, xshift=1.2cm, title={$F(t)$ and $R(t)=1-F(t)$}, ymin=0, ymax=1.05]",
+ "ráta": "rate",
+ "-eloszlás": " distribution"
+}

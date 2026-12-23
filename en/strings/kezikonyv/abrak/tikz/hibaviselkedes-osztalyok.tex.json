@@ -1,0 +1,10 @@
+{
+ "cím, állapot2 név, szín, leírás, példa": "title, state 2 name, colour, description, example",
+ "normál\\\\működés": "normal\\\\operation",
+ "hiba\\\\észlelve": "fault\\\\detected",
+ "hibabiztos}{biztonságos\\\\állapot}{peZold}{a rendszer leáll vagy egy előírt, biztonságos tartalékmódba kerül}{vasúti jelző tilosra vált; folyamatleállítás; teherautó-fék pneumatikus vészköre": "fail-safe}{safe\\\\state}{peZold}{the system stops or enters a prescribed safe fallback mode}{a railway signal turns to stop; process shutdown; pneumatic back-up circuit of a lorry brake",
+ "hibára elnémuló}{kikapcsolt\\\\funkció}{peSzurke}{a hibás funkció kikapcsol és jelez; az alapfunkció megmarad}{ABS vagy vészfékező asszisztens kikapcsol, a hagyományos fék működik": "fail-silent}{function\\\\switched off}{peSzurke}{the faulty function switches off and says so; the basic function remains}{ABS or emergency brake assist switches off, the conventional brake works",
+ "csökkentett működésű}{korlátozott\\\\működés}{peSarga}{a funkció korlátozott teljesítménnyel folytatódik}{motor-vészüzem korlátozott nyomatékkal; robot csökkentett sebességgel": "fail-degraded}{limited\\\\operation}{peSarga}{the function continues with limited performance}{engine limp-home mode with limited torque; robot at reduced speed",
+ "hibatűrő (működőképes)}{teljes\\\\működés}{peKek}{a funkció a hiba ellenére teljes egészében megmarad}{repülésvezérlés többszörös redundanciával; automatizált jármű kormánya és fékje": "fail-operational}{full\\\\operation}{peKek}{the function is fully retained despite the fault}{flight control with multiple redundancy; steering and brakes of an automated vehicle",
+ "növekvő redundancia, diagnosztika és költség": "increasing redundancy, diagnostics and cost"
+}

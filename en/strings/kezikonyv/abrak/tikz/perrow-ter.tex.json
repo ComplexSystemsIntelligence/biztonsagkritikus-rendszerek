@@ -1,0 +1,15 @@
+{
+ "kölcsönhatások: lineáris $\\longrightarrow$ komplex": "interactions: linear $\\longrightarrow$ complex",
+ "csatolás: laza $\\longrightarrow$ szoros": "coupling: loose $\\longrightarrow$ tight",
+ "gát, vasút": "dam, railway",
+ "] at (b.east) {futószalagos gyártás": ", align=left] at (b.east) {assembly-line\\\\ production",
+ "atomerőmű": "nuclear power plant",
+ "vegyipari üzem": "chemical plant",
+ "repülőgép": "aircraft",
+ "] at (f.east) {egyetem, kutatóintézet": ", align=left] at (f.east) {university,\\\\ research institute",
+ "] at (g.east) {posta, hivatal": ", align=left] at (g.east) {post office,\\\\ public office",
+ "„normál baleset” veszélye": "“normal accident” hazard",
+ "szoros, de átlátható": "tight but transparent",
+ "laza és átlátható": "loose and transparent",
+ "komplex, de van idő beavatkozni": "complex, but time to intervene"
+}

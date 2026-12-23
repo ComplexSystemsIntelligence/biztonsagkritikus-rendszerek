@@ -1,0 +1,23 @@
+{
+ "központi kérdés": "central question",
+ "Elvégzi-e a rendszer a dolgát akkor is, ha valami elromlik -- és honnan tudjuk": "Does the system still do its job when something breaks -- and how do we know",
+ "három képesség": "three capabilities",
+ "Látni a veszélyt": "Seeing the hazard",
+ "II. rész (5--7.": "Part II (Chs 5--7",
+ "Mi romolhat el, és mi történik akkor": "What can go wrong, and what happens then",
+ "Számolni a kockázattal": "Quantifying the risk",
+ "III. rész (8--13.)\\\\ megbízhatóság \\textperiodcentered{} hibafa \\textperiodcentered{} LOPA\\\\ Markov-modell": "Part III (Chs 8--13)\\\\ reliability \\textperiodcentered{} fault tree \\textperiodcentered{} LOPA\\\\ Markov model",
+ "Mekkora a maradó kockázat": "How large is the residual risk",
+ "Érvelni a biztonságról": "Arguing for safety",
+ "IV--V. rész (14--18.)\\\\ architektúra \\textperiodcentered{} szoftver \\textperiodcentered{} ember\\\\ érvelés \\textperiodcentered{} SOTIF \\textperiodcentered{} MI,": "Parts IV--V (Chs 14--18)\\\\ architecture \\textperiodcentered{} software \\textperiodcentered{} people\\\\ safety case \\textperiodcentered{} SOTIF \\textperiodcentered{} AI\\\\",
+ "Hogyan igazoljuk, hogy elég": "How do we show it is enough",
+ "alapok": "foundations",
+ "I. rész -- Alapok (1--4.):}\\quad balesetek \\textperiodcentered{} fogalmak \\textperiodcentered{} a kockázat elfogadhatósága \\textperiodcentered{} életciklus, szabványok": "Part I -- Foundations (1--4):}\\quad accidents \\textperiodcentered{} concepts \\textperiodcentered{} acceptability of risk \\textperiodcentered{} life cycle, standards",
+ "futó esetek": "running cases",
+ "Futó esetek": "Running cases",
+ "ReaktorVéd": "ReactorGuard",
+ "VészFék": "AutoBrake",
+ "KoboCella": "CobotCell",
+ "eszköztár": "toolkit",
+ "Eszköztár:}\\quad 12 gyakorlat \\textperiodcentered{} böngészős alkalmazások \\textperiodcentered{} Colab-notebookok \\textperiodcentered{} survml \\textperiodcentered{} diasorok, tesztek \\textperiodcentered{} mintapromptok": "Toolkit:}\\quad 12 exercises \\textperiodcentered{} apps \\textperiodcentered{} Colab notebooks \\textperiodcentered{} survml \\textperiodcentered{} slide decks, quizzes \\textperiodcentered{} sample prompts"
+}

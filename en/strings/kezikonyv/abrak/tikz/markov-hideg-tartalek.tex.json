@@ -1,0 +1,13 @@
+{
+ "üzemel\\\\B tartalék": "running\\\\B standby",
+ "üzemel\\\\B rejtett hiba": "running\\\\B hidden fault",
+ "üzemel": "running",
+ "\\\\rendszer-\\\\hiba": "\\\\system\\\\failure",
+ "56mm] at (6.4,-1.8) {$p_s$: indulási hiba valószínűsége igénykor\\\\$\\lambda_d$: a tartalék rejtett (alvó) meghibásodási rátája": "62mm] at (6.4,-1.8) {$p_s$: probability of failure to start on demand\\\\$\\lambda_d$: hidden (dormant) failure rate of the standby",
+ "változat": "variant",
+ "ideális hideg tartalék & $2{,}": "\\rule{0pt}{2.5ex}ideal cold standby & $2.",
+ "$p_s = 0{,}02$ & $1{,}98/\\lambda$\\\\": "$p_s = 0.02$ & $1.98/\\lambda$\\\\",
+ "{,}02$, $\\lambda_d = 0{,}1\\lambda$ & $1{,}": ".02$, $\\lambda_d = 0.1\\lambda$ & $1.",
+ "{,}05$, $\\lambda_d = 0{,}2\\lambda$ & $1{,}": ".05$, $\\lambda_d = 0.2\\lambda$ & $1.",
+ "meleg tartalék (aktív 1oo2) & $1{,}": "hot standby (active 1oo2) & $1."
+}

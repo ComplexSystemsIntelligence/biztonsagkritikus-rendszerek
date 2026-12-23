@@ -1,0 +1,14 @@
+{
+ "híd: 1-2 felső ág (A,B), alsó (C,D), középső E; utak": "bridge: 1-2 upper branch (A,B), lower (C,D), middle E; paths",
+ "híd p=0.9:', R, ' képlet": "bridge p=0.9:', R, ' formula",
+ "dekompozíció E szerint": "decomposition on E",
+ "működik: (A||C) sorosan": "works: (A||C) in series with",
+ "hibás": "failed",
+ "dekompozíció": "decomposition",
+ "eredeti intervallumos példa": "the original interval example",
+ "alsó'),(1,'felső": "lower'),(1,'upper",
+ "átlag": "mean",
+ "hideg tartalék vs meleg párhuzamos": "cold standby vs hot parallel",
+ "meleg', 1-(1-np.exp(-lam*t))**2, 'hideg', np.exp(-lam*t)*(1+lam*t), 'egy": "hot', 1-(1-np.exp(-lam*t))**2, 'cold', np.exp(-lam*t)*(1+lam*t), 'single",
+ "eredeti 4.13: R3 soros": "original 4.13: R3 in series with"
+}

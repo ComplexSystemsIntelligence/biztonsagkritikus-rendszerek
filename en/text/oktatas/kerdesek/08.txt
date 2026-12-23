@@ -1,0 +1,124 @@
+# 8. Reliability theory and lifetime data
+
+@ sec-elettartam
+P: Match each function with its meaning!
+~ F(t) :: the probability that the item fails by time t
+~ R(t) :: the probability that the item operates without failure up to time t
+~ h(t) :: the conditional failure rate of an item that has survived to t
+~ H(t) :: the cumulative hazard, R(t) = e^(−H(t))
+= R(t) = 1 − F(t), f(t) = −R′(t), h(t) = f(t)/R(t).
+
+E: What is the difference between f(t)·Δt and h(t)·Δt?
++ f(t)·Δt is related to the original population, h(t)·Δt to the units still operating at time t
+- the two are the same
+- h(t)·Δt is related to the original population
+- f(t) is defined only for the exponential distribution
+= The failure rate is a conditional quantity.
+
+E: What does the relationship MTTF = ∫₀^∞ R(t) dt express?
++ the mean lifetime is the area under the reliability curve
+- the MTTF is the maximum of the density function
+- the MTTF is the integral of the failure rate
+- the MTTF is always 1/λ
+= It follows from the definition E[τ] = ∫ t f(t) dt by integration by parts.
+
+I+: The failure rate uniquely determines the lifetime distribution.
+= R(t) = exp(−∫₀ᵗ h(u) du), so it is enough to know the shape of h(t).
+
+@ sec-kadgorbe
+P: Match each section of the bathtub curve with the shape of the failure rate and its remedy!
+~ I. early failures :: decreasing rate; burn-in, screening
+~ II. random failures :: nearly constant rate; the basis of safety calculations
+~ III. wear-out :: increasing rate; preventive replacement
+= The bathtub curve has no meaning for software.
+
+E: When does preventive replacement reduce the number of failures?
++ only when the failure rate is increasing
+- always
+- when the rate is constant
+- when the rate is decreasing
+= With a constant rate it has no effect, and with a decreasing rate it is positively harmful: it puts a new, higher-risk unit in place of a run-in one.
+
+@ sec-exponencialis
+S: For an exponential distribution, what is R(MTTF), the probability that an item survives to its mean lifetime? (to three decimal places)
+> 0.368 ± 0.002
+= R(1/λ) = e⁻¹ ≈ 0.368: almost two thirds of the items fail before reaching the mean lifetime.
+
+S: The lifetime of an item is exponential with λ = 2·10⁻⁵ 1/h. What is the probability, in per cent, that it fails within one year (8760 h)?
+> 16.1 ± 0.2 per cent
+= F(8760) = 1 − e^(−0.1752) ≈ 0.161; the MTTF = 1/λ = 50,000 h.
+
+S: The dangerous failure rate of a transmitter is 1000 FIT. How many 10⁻⁶ 1/h is that?
+> 1 ± 0
+= 1 FIT = one failure per 10⁹ hours, so 1000 FIT = 10⁻⁶ 1/h (on average about one dangerous failure per unit every 114 years).
+
+E: What does the memorylessness of the exponential distribution mean?
++ the remaining lifetime of an item that has operated without failure for time t has the same distribution as that of a new one
+- the item does not remember its failures
+- the failure rate increases with time
+- the item becomes new after repair
+= P(τ > t+s | τ > t) = P(τ > s); this is an assumption that must be checked.
+
+@ sec-weibull
+P: Match each Weibull shape parameter with the behaviour of the failure rate!
+~ β < 1 :: decreasing rate, early failures
+~ β = 1 :: constant rate, exponential distribution
+~ β > 1 :: increasing rate, wear-out
+= Around β ≈ 3.5 the shape resembles the normal distribution.
+
+E: What does the scale parameter η of the Weibull distribution mean?
++ the characteristic life: about 63.2% of the population fails within time η
+- the mean lifetime
+- the median lifetime
+- the failure rate
+= F(η) = 1 − e⁻¹ ≈ 0.632.
+
+S: CobotCell bearings: β = 2.73, η = 10,170 h. What is the B₁₀ life in hours? (±50 h)
+> 4460 ± 50 h
+= B₁₀ = η(−ln 0.9)^(1/β) ≈ 10,170 · 0.1054^0.366 ≈ 4460 h.
+
+@ sec-tovabbi-eloszlasok
+P: Match each distribution with its typical application!
+~ lognormal :: repair times, crack propagation
+~ gamma distribution :: cold standby systems
+~ exponential :: electronics during the useful life
+= The failure rate of the lognormal distribution first increases and then decreases.
+
+@ sec-javithato
+S: The MTTF of a system is 10,000 h and its MTTR is 10 h. What is the steady-state availability? (to four decimal places)
+> 0.9990 ± 0.0001
+= A = MTTF/(MTTF + MTTR) = 10,000/10,010 ≈ 0.9990.
+
+E: What is the difference between reliability and availability?
++ reliability is the probability of correct operation continuously up to time t, availability that of correct operation at time t
+- the two are the same
+- availability is always smaller
+- reliability is defined only for repairable systems
+= For a repairable system availability tends to a steady-state value, while reliability tends to zero.
+
+I-: A device with an MTBF of 100,000 hours is guaranteed to run for 100,000 hours.
+= The MTBF is an average characteristic of the population at a constant rate; with an exponential distribution, 63% of the devices fail before the MTBF.
+
+@ sec-lambda-becsles
+S: ReactorGuard: 250 transmitters showed 3 dangerous undetected failures in 4 years (T = 8.76·10⁶ h). What is the maximum likelihood estimate of λ_DU in units of 10⁻⁷ 1/h?
+> 3.4 ± 0.1
+= λ̂ = r/T = 3/8.76·10⁶ ≈ 3.4·10⁻⁷ 1/h; the 70% upper bound is 5.4·10⁻⁷ 1/h.
+
+S: 40 devices produced not a single failure in 5 years. What is the 95% upper bound of the failure rate in units of 10⁻⁶ 1/h?
+> 1.7 ± 0.1
+= T = 40·5·8760 = 1.752·10⁶ h; λ_U = −ln 0.05/T ≈ 3/T ≈ 1.7·10⁻⁶ 1/h (the “rule of three”).
+
+@ sec-cenzura
+E: Why is it biased simply to drop the right-censored units?
++ because it is precisely the longer-lived ones that are left out, so the mean lifetime is underestimated
+- because the lifetime is overestimated
+- it is not biased
+- because the sample becomes too large
+= In the likelihood, censored units contribute through the reliability function.
+
+E: How do the data contribute to the Weibull likelihood for a censored sample?
++ the failed units through the density function, the censored ones through the reliability function
+- all through the density function
+- the censored ones are left out
+- all through the reliability function
+= L(β, η) = ∏ f(tᵢ) · ∏ R(tⱼ); a non-parametric alternative is the Kaplan–Meier estimator.

@@ -1,0 +1,258 @@
+# Markov models and availability {#sec-markov}
+
+![](../abrak/gen/terkep-12.svg){width=100%}
+
+::: {.nyito title="Deepwater Horizon: two redundant control units, two hidden faults (2010)"}
+On 20 April 2010, on the Deepwater Horizon rig drilling at the Macondo well in the Gulf of Mexico, gas and oil surged up from the well, and an explosion and fire followed. Eleven people died and seventeen were seriously injured [@csb2014dwh]. The blowout preventer (BOP) standing on the seabed should have closed off the well as the last line of defence: in an emergency its blind shear ram cuts through the drill pipe and seals the bore.
+
+The blind shear ram could be actuated by either of two identical control units backing each other up (the “blue” and the “yellow” pod). In its post-accident examinations the US Chemical Safety Board (CSB) found hidden faults in both. In the blue pod a wiring fault had drained the backup battery and disabled the unit; the yellow pod had a different wiring fault and a different battery fault, which by good fortune cancelled each other out, so this unit was probably able to actuate the shear ram. By then, however, the drill pipe had buckled in the bore, and instead of sealing the well the ram punctured the pipe [@csb2014dwh]. The CSB regarded the multiple wiring and battery faults as evidence that safety-critical elements must be identified, tested and supervised far more rigorously [@csb2014dwh].
+:::
+
+The lesson is the central idea of this chapter. A protection on standby can accumulate hidden faults, and these come to light only on demand or during a thorough test. The probability that the protection will not work on demand depends on how much time has passed since the last effective test, and on what that test covered. Static models cannot describe this; Markov models can.
+
+The block diagram and the fault tree are static models: they describe *which* combinations of failures cause trouble, but not *when* or *in what order*. This leaves many important questions unanswered. What is the availability of a repairable system? How much is it worth to repair a redundant unit quickly after it fails? How far does a start-up failure erode the advantage of a cold standby? How does the failure probability of a protection prone to hidden faults evolve between tests, and what happens if the test does not reveal all the faults? These are the questions Markov models answer. In this chapter we first look at how to write down a Markov model step by step: states, rates, transition rate matrix, equations. We then discuss the concepts of availability and the models of repairable and standby systems, and finally the multiphase Markov models that describe the periodic testing of safety systems and capture situations like the hidden faults of Deepwater Horizon.
+
+::: {.cel}
+By the end of this chapter you will be able to
+
+- describe the behaviour of a system by states and transition rates, and write down the transition rate matrix;
+- calculate the instantaneous and steady-state availability of a repairable system, and its mean time to failure;
+- use a Markov model to assess the effect of repair, common cause failure, start-up failure and hidden standby failure;
+- calculate the PFD of periodically tested safety systems with a multiphase Markov model, and interpret the effect of an imperfect proof test;
+- recognise the limitations of Markov models, and know when simulation or another model is needed.
+:::
+
+## Why do we need Markov models? {#sec-markov-miert}
+
+Static logical models rest on three assumptions: components have two states, they are independent of one another, and the order of failures does not matter (Chapter [-@sec-rbd]). In real systems these assumptions are often violated:
+
+- **Repair:** the failed component is repaired and the system returns to the working state. The state of the system then switches back and forth over time.
+- **Order:** a cold standby starts only after the main unit has been lost; a fault in a changeover switch matters only if it occurs before the main unit fails.
+- **State-dependent load:** if one channel of a two-channel system is lost, the other carries a greater load and may fail at a higher rate.
+- **Testing:** hidden faults are revealed only at the times of the tests, so the state of the system changes in step with the tests.
+
+A Markov model represents these directly. The possible states of the system are nodes, and the transitions between states are arrows labelled with rates. Markov models are standardised in IEC 61165 [@iec61165], and IEC 61508-6 also describes them as an accepted method for calculating the PFD and PFH of safety functions [@iec61508].
+
+## The continuous-time Markov chain {#sec-markov-lanc}
+
+The state of the system is described by a random variable $X(t)$, which takes one of finitely many values. According to the **Markov property**, future behaviour depends only on the present state, not on how the system got there:
+
+$$
+P\bigl(X(t+s) = j \mid X(t) = i,\; X(u),\, u < t\bigr) = P\bigl(X(t+s) = j \mid X(t) = i\bigr) .
+$$ {#eq-markov-tulajdonsag}
+
+What does this mean in practice? Imagine that you watch the system for a long time and note at every moment which state it is in. The **state variable** $X(t)$ is a step function: it stays in one state for a long time and then jumps (Figure [-@fig-markov-allapotvaltozo]). Between two jumps the system “sojourns” in a state, and in a Markov model the length of this sojourn is random and exponentially distributed. The right side of the figure shows a single possible history of a two-unit repairable system: the system spends a long time in state 0 (both units good), after a failure it is briefly in state 1 (one unit is being repaired), and then it returns. Occasionally the second unit is also lost during the repair: the system then jumps to state 2, system failure. A Markov model does not describe one such history but the probability that the system is in each of its states at a given time.
+
+![State graph of a two-unit repairable system and one possible path of its state variable. The state graph tells you from where to where the system can jump and at what rate; the state variable is a step function that jumps at the end of each sojourn time.](../abrak/gen/markov-allapotvaltozo.svg){#fig-markov-allapotvaltozo width=100%}
+
+If the transition probabilities do not change over time (a **homogeneous** chain), the time spent in each state is exponentially distributed, and the transition from state $i$ to state $j$ is characterised by a constant rate $q_{ij}$. This is the natural extension of the exponential lifetime model (Chapter [-@sec-megbizhatosag]): the memoryless property at the level of lifetimes and the Markov property at the level of system states mean the same thing. The matrix formed from the rates is the **transition rate matrix** (generator matrix) $\mathbf{Q}$: its off-diagonal elements are the transition rates, and its diagonal contains $q_{ii} = -\sum_{j \ne i} q_{ij}$, so every row sums to zero.
+
+### Step by step: from the graph to the equations {#sec-markov-lepesek}
+
+Writing down a Markov model always follows the same four steps. Let us go through them for the two-unit repairable system of Figure [-@fig-markov-allapotvaltozo] ($\lambda$ is the failure rate per unit, $\mu$ the repair rate, with one repair crew).
+
+**1. The states.** Since the two units are identical, it is enough to keep track of *how many* units are faulty: 0, 1 or 2. That is three states. (Two different units would need four states, because then it also matters *which* one is faulty.)
+
+**2. The transitions and rates.** From state 0 either unit can fail, so the rate is $2\lambda$. In state 1 there is only one good unit left, and the rate is $\lambda$. The repair crew repairs one unit at a time, so the rate of both transitions backwards is $\mu$.
+
+**3. The transition rate matrix.** Every arrow of the graph is an off-diagonal element of the matrix: the rate of the transition $i \to j$ goes into row $i$, column $j$, and where there is no arrow, there is a zero. The diagonal receives minus the sum of the rates pointing out of the row (Figure [-@fig-markov-egyenletek], part a):
+
+$$
+\mathbf{Q} =
+\begin{pmatrix}
+-2\lambda & 2\lambda & 0 \\
+\mu & -(\lambda+\mu) & \lambda \\
+0 & \mu & -\mu
+\end{pmatrix} .
+$$ {#eq-q-1oo2}
+
+**4. The equations.** You obtain the equations from a “balance” of probability. During a short time $dt$ the system passes along an arrow of rate $\lambda$ with probability $\lambda\,dt$. The probability of state 1 therefore increases when something enters it from 0 or 2, and decreases when something moves on from it:
+
+$$
+p_1(t+dt) = p_1(t)\bigl(1 - (\lambda+\mu)\,dt\bigr) + p_0(t)\,2\lambda\,dt + p_2(t)\,\mu\,dt .
+$$
+
+Subtracting $p_1(t)$, dividing by $dt$ and taking the limit $dt \to 0$ gives you the equation of state 1: the rate of change is the difference between inflow and outflow (Figure [-@fig-markov-egyenletek], part b). The other two states follow in the same way:
+
+$$
+\begin{aligned}
+\frac{dp_0}{dt} &= -2\lambda\,p_0 + \mu\,p_1 ,\\
+\frac{dp_1}{dt} &= 2\lambda\,p_0 - (\lambda+\mu)\,p_1 + \mu\,p_2 ,\\
+\frac{dp_2}{dt} &= \lambda\,p_1 - \mu\,p_2 .
+\end{aligned}
+$$ {#eq-kolmogorov-1oo2}
+
+If you look closely, the right-hand sides of the equations contain exactly the *columns* of the matrix $\mathbf{Q}$: the coefficients of the equation for $dp_j/dt$ are the elements of column $j$. This is why the whole system of equations can be written in a single matrix form.
+
+![How the equations of a Markov model are built up. The transition rate matrix arranges the arrows of the graph in a table, and the equations of the individual states follow from the balance of probability flowing in and out.](../abrak/gen/markov-egyenletek.svg){#fig-markov-egyenletek width=100%}
+
+::: {.pelda title="The transition rate matrix of the two-pump system in numbers"}
+Let $\lambda = 10^{-4}\,\text{h}^{-1}$ (the MTTF, or mean time to failure, of the pumps is 10,000 hours) and $\text{MTTR} = 8$ hours, so $\mu = 1/8 = 0.125\,\text{h}^{-1}$. Then
+
+$$
+\mathbf{Q} =
+\begin{pmatrix}
+-0.0002 & 0.0002 & 0 \\
+0.125 & -0.1251 & 0.0001 \\
+0 & 0.125 & -0.125
+\end{pmatrix} \text{h}^{-1} .
+$$
+
+The matrix immediately shows the “time scales” of the system: failures take place on a scale of thousands to tens of thousands of hours, repairs on a scale of a few hours. *In the steady state* the probabilities no longer change, the derivatives are zero, and in every state the inflow equals the outflow. At the boundary of states 0 and 1 this means $2\lambda\,\pi_0 = \mu\,\pi_1$, and at the boundary of 1 and 2, $\lambda\,\pi_1 = \mu\,\pi_2$. Hence
+
+$$
+\pi_1 = \frac{2\lambda}{\mu}\,\pi_0 = 1.6\cdot10^{-3}\,\pi_0, \qquad
+\pi_2 = \frac{2\lambda^2}{\mu^2}\,\pi_0 = 1.28\cdot10^{-6}\,\pi_0 ,
+$$
+
+and from the condition $\pi_0 + \pi_1 + \pi_2 = 1$ we get $\pi_0 = 0.9984$, while the steady-state unavailability of the system is $\pi_2 = 1.28\cdot10^{-6}$. That is about 40 seconds of downtime a year. In Section [-@sec-markov-redundancia] we shall recover the same result and see how much common cause failure spoils it.
+:::
+
+### The general form of the Kolmogorov equations {#sec-kolmogorov}
+
+For the row vector of state probabilities $\mathbf{p}(t) = [p_0(t), p_1(t), \dots]$, the general form of the equations above holds, known as the **Kolmogorov equations**:
+
+$$
+\frac{d\mathbf{p}(t)}{dt} = \mathbf{p}(t)\,\mathbf{Q}, \qquad \mathbf{p}(t) = \mathbf{p}(0)\,e^{\mathbf{Q}t} .
+$$ {#eq-kolmogorov}
+
+Three types of question are usually asked (Figure [-@fig-markov-lepesek]):
+
+- **transient behaviour:** the time dependence of the state probabilities, for example the availability $A(t)$ or the probability of failure $\text{PFD}(t)$;
+- **steady-state behaviour:** after a long time the state probabilities tend to a limiting distribution $\boldsymbol{\pi}$, which is the solution of the system of linear equations $\boldsymbol{\pi}\mathbf{Q} = \mathbf{0}$, $\sum_i \pi_i = 1$;
+- **first passage time:** if there is no way back from the system failure state (an **absorbing state**), the expected time to reach it is the MTTF of the system. If $\mathbf{Q}_T$ is the matrix restricted to the non-absorbing states, element $(i,j)$ of the **fundamental matrix** $\mathbf{N} = -\mathbf{Q}_T^{-1}$ is the expected time spent in state $j$ when starting from state $i$, so the MTTF is the sum of the row of $\mathbf{N}$ belonging to the initial state.
+
+![Steps of Markov modelling. Depending on the question, the transient, the steady-state, the absorbing-state or the multiphase solution is needed.](../abrak/gen/markov-lepesek.svg){#fig-markov-lepesek width=100%}
+
+## Availability {#sec-rendelkezesre-allas}
+
+The most important characteristic of repairable systems is **availability**: the ability of the system to perform its function at a given time or over a given period, provided that the necessary external resources are available [@iec60050]. We distinguish three versions:
+
+- **instantaneous availability** $A(t)$: the probability that the system is in working order at time $t$;
+- **average availability** over a period $[0, T]$: $\bar{A}(T) = \frac{1}{T}\int_0^T A(t)\,dt$, the expected proportion of time in working order;
+- **steady-state availability** $A_\infty = \lim_{t\to\infty} A(t)$.
+
+Availability is not the same as reliability. The reliability $R(t)$ is the probability that the system does not fail *even once* during $[0,t]$; availability allows it to fail in the meantime and be repaired. Hence $A(t) \ge R(t)$ always holds. The unavailability $U = 1 - A$ is often easier to picture, because it can also be expressed as downtime per year (in hours).
+
+In practice the components of the repair time matter too. **Inherent** availability takes into account only the actual repair time; **operational** availability also includes the time needed to recognise the fault, for the technician to arrive, to obtain the spare part and to complete the administration [@rausand2020]. When calculating the PFD of a safety system, the MTTR has to include all the time during which the safety function is not available.
+
+### A single repairable component {#sec-ket-allapot}
+
+The simplest Markov model has two states: in state 0 the component works, in state 1 it is being repaired (Figure [-@fig-markov-ket-allapot]). The failure rate is $\lambda$, the repair rate $\mu = 1/\text{MTTR}$. With the initial condition $p_0(0) = 1$, the solution of the Kolmogorov equations is
+
+$$
+A(t) = \frac{\mu}{\lambda + \mu} + \frac{\lambda}{\lambda + \mu}\, e^{-(\lambda + \mu)t}, \qquad
+A_\infty = \frac{\mu}{\lambda + \mu} = \frac{\text{MTTF}}{\text{MTTF} + \text{MTTR}} .
+$$ {#eq-ket-allapot}
+
+Availability settles exponentially to its steady-state value, with a time constant of $1/(\lambda+\mu)$. Since repair is usually much faster than failure ($\mu \gg \lambda$), this time constant is close to the MTTR, so the steady state is reached quickly. For a small product $\lambda\,\text{MTTR}$ the unavailability is $U_\infty \approx \lambda\,\text{MTTR}$. The quantity $\text{MTBF} = \text{MTTF} + \text{MTTR}$ is the mean time between two successive failures.
+
+![Markov model and availability of a single repairable component. Availability tends to its steady-state value, reliability to zero; the curves were drawn with illustrative rates.](../abrak/gen/markov-ket-allapot.svg){#fig-markov-ket-allapot width=100%}
+
+::: {.pelda title="The availability of a pump"}
+A cooling water pump has a failure rate of $\lambda = 10^{-4}\,\text{h}^{-1}$ (MTTF = 10,000 hours) and a mean repair time of 8 hours. Its steady-state availability is $A_\infty = 0.125/(0.125 + 0.0001) = 0.99920$ and its unavailability $U_\infty = 7.99\cdot10^{-4}$, only slightly less than the approximation $\lambda\,\text{MTTR} = 8\cdot10^{-4}$. The average downtime per year is $7.99\cdot10^{-4}\cdot 8760 \approx 7$ hours. The time constant is $1/(\lambda + \mu) \approx 8$ hours, so the steady-state value is reached within a day or two.
+:::
+
+## Redundant repairable systems {#sec-markov-redundancia}
+
+The Markov model of two identical units operating in parallel (1oo2) has three states: both units good, one unit good, system failed (Figure [-@fig-markov-1oo2]). With one repair crew, the system passes from state 0 to state 1 at rate $2\lambda$, and from there to system failure at rate $\lambda$, while repair reverses both steps at rate $\mu$. Following the β-factor model (Section [-@sec-ccf-hibafa]), common cause failure is described by a direct transition from state 0 to system failure at rate $\beta\lambda$; the rate of independent failure is then $2(1-\beta)\lambda$.
+
+![Markov model of a repairable 1oo2 system with common cause failure. The table shows the effect of repair and of common cause failure.](../abrak/gen/markov-1oo2.svg){#fig-markov-1oo2 width=88%}
+
+If we treat state 2 as absorbing, that is, if we delete the third row and column of the matrix in Equation ([-@eq-q-1oo2]), the inverse of the remaining $2\times2$ matrix $\mathbf{Q}_T$ gives the MTTF of the system for $\beta = 0$:
+
+$$
+\text{MTTF}_{1\text{oo}2} = \frac{3\lambda + \mu}{2\lambda^2} .
+$$ {#eq-mttf-1oo2-javitas}
+
+Without repair ($\mu = 0$) this is the $1.5/\lambda$ familiar from Chapter [-@sec-rbd], but with repair it can be orders of magnitude larger. With the data of the pump ($\lambda = 10^{-4}\,\text{h}^{-1}$, $\text{MTTR} = 8$ hours), the MTTF of the two-pump system is 15,000 hours without repair and $6.3\cdot10^{6}$ hours, more than seven hundred years, with repair. The real power of redundancy therefore lies in *fast repair*: the system fails only if the second unit is lost during precisely those few hours of repair.
+
+Common cause failure reduces this advantage dramatically. Even at $\beta = 5\%$ the MTTF falls to $1.9\cdot10^{5}$ hours (22 years), one thirty-second of its former value, and the steady-state unavailability rises from $1.3\cdot10^{-6}$ to $4.1\cdot10^{-5}$. The explanation is simple: the rate of independent double failure is about $2\lambda^2\,\text{MTTR} = 1.6\cdot10^{-7}\,\text{h}^{-1}$, while that of common cause failure is $\beta\lambda = 5\cdot10^{-6}\,\text{h}^{-1}$, thirty times higher. In repairable redundant systems, common cause failure almost always dominates system failure.
+
+::: {.kitekintes title="One repair crew or two?"}
+The model also shows how much a second repair crew is worth. If two crews work simultaneously in the system failure state, the system returns from state 2 to state 1 at rate $2\mu$. This halves the steady-state unavailability but does not change the MTTF, because the MTTF lasts until the first system failure. Availability and reliability are thus sensitive to different measures, and which of them governs depends on how the question is put.
+:::
+
+### A realistic model of cold standby {#sec-markov-tartalek}
+
+According to Section [-@sec-tartalekolas], the MTTF of an ideal cold standby is $2/\lambda$, better than that of a hot one ($1.5/\lambda$). In reality, however, the standby unit does not always start when it is switched on, and it can also fail while waiting, in a way that is revealed only on demand. The Markov model of Figure [-@fig-markov-hideg-tartalek] includes both effects: the start-up failure $p_s$ leads directly to system failure, while the dormant (hidden) failure $\lambda_d$ leads to a state in which the main unit still works but no longer has a standby behind it.
+
+![Markov model of a cold standby with start-up failure and hidden standby failure (without repair). Even a start-up failure probability of a few per cent and a small dormant failure rate considerably reduce the advantage of the cold standby.](../abrak/gen/markov-hideg-tartalek.svg){#fig-markov-hideg-tartalek width=100%}
+
+A two per cent start-up failure probability hardly reduces the MTTF ($1.98/\lambda$), but if the standby also fails while waiting at a tenth of the rate of the main unit, the MTTF is already down to $1.89/\lambda$, and with a five per cent start-up failure probability and a dormant rate of one fifth it is $1.79/\lambda$. The advantage of the cold standby over the hot one thus shrinks to about half. If the standby is tried out regularly, the hidden faults are revealed in time; the multiphase models of the next section serve to model this.
+
+## Safety systems: hidden faults and periodic testing {#sec-markov-teszteles}
+
+Most safety systems are dormant and have to operate only on demand. Some of their dangerous failures are revealed immediately by the diagnostics (DD, *dangerous detected*); others remain hidden (DU, *dangerous undetected*) until a **proof test** or a real demand reveals them (Section [-@sec-fmeda]). The state of the system thus changes on two different time scales: failures occur randomly, in continuous time, while tests take place deterministically, at fixed times.
+
+The two control pods of Deepwater Horizon were in exactly this situation: the hidden wiring faults caused no symptoms on standby. This is what a **multiphase Markov model** describes. In the period between tests the system evolves as an ordinary Markov chain in which there is no repair from the DU states. At the moment of the test a rearrangement matrix maps the states with hidden faults to the under-repair or the fault-free state, and the next period starts from this distribution. The probability of failure on demand, $\text{PFD}(t)$, is the sum of the probabilities of the dangerous states; it has a characteristic **sawtooth** curve, which drops back to zero (or close to zero) after every test and grows until the next one. The safety function is characterised by the time average of this curve, $\text{PFD}_{\text{avg}}$ [@rausand2014; @iec61508].
+
+::: {.eset eset="A" title="ReactorGuard: multiphase Markov model of the shut-off valves"}
+The two quick-closing shut-off valves (1oo2, $\lambda_{DU} = 2.5\cdot10^{-6}\,\text{h}^{-1}$, $\beta = 10\%$, annual proof test) can be described by three states: both valves good; one valve with a hidden fault; both faulty (dangerous). From state 0 the system passes to state 1 at rate $2(1-\beta)\lambda_{DU}$ and to state 2 at rate $\beta\lambda_{DU}$; from state 1 it passes to state 2 at rate $\lambda_{DU}$. The test resets the system to state 0.
+
+According to the Markov model, $\text{PFD}(t)$ rises to $2.57\cdot10^{-3}$ just before the test, and its time average is $1.22\cdot10^{-3}$. The simplified formulas of IEC 61508-6 (Chapter [-@sec-sil]) give $1.23\cdot10^{-3}$; the difference is below half a per cent, and the formula is on the safe side. The advantage of the Markov model shows not in this simple case but where the assumptions of the formulas are violated: with staggered tests, an imperfect test, bypassing during the test, state-dependent repair, or several interdependent subsystems.
+:::
+
+### The imperfect proof test {#sec-nem-tokeletes-teszt}
+
+A proof test rarely reveals every hidden fault. The annual test of a shut-off valve, for example, may check that the valve closes, but not necessarily that it closes tightly under the real operating pressure difference. The **proof test coverage** (PTC) is the fraction of dangerous undetected failures that the test reveals. The faults it misses come to light only during a more thorough examination, such as an overhaul or replacement at intervals of $T_M$. For a single-channel component the average PFD is then approximately
+
+$$
+\text{PFD}_{\text{avg}} \approx \text{PTC}\cdot\lambda_{DU}\left(\frac{T_1}{2} + \text{MTTR}\right) + (1 - \text{PTC})\cdot\lambda_{DU}\,\frac{T_M}{2} .
+$$ {#eq-ptc}
+
+The second term is the “slowly accumulating” contribution of the untested faults, which because of the long $T_M$ can be significant even when $1 - \text{PTC}$ is small [@rausand2014; @iec61508].
+
+![Probability of failure of a single-channel shut-off valve with a perfect annual proof test and with one of 90% coverage, with an overhaul every ten years. Because of the unrevealed faults the baseline of the sawtooth rises steadily, and the average PFD nearly doubles.](../abrak/gen/pfd-fureszfog.svg){#fig-pfd-fureszfog width=100%}
+
+For a single-channel ReactorGuard valve ($\lambda_{DU} = 2.5\cdot10^{-6}\,\text{h}^{-1}$, $T_1 = 1$ year, $T_M = 10$ years), $\text{PFD}_{\text{avg}} = 1.10\cdot10^{-2}$ with a perfect test, $2.08\cdot10^{-2}$ at 90% coverage and $4.05\cdot10^{-2}$ at 70% (Figure [-@fig-pfd-fureszfog]). A seemingly minor detail, the way the test is carried out, can thus increase the PFD by a factor of up to four. IEC 61511 therefore requires the proof test procedures to state in writing which failures they reveal, and the PFD calculation to use the actual coverage [@iec61511].
+
+## Solution methods and limitations {#sec-markov-korlatai}
+
+Small models (two or three states) can be solved in closed form, as we did by hand in Section [-@sec-markov-lepesek] and as in Equations ([-@eq-ket-allapot]) and ([-@eq-mttf-1oo2-javitas]). For larger models we use numerical methods: direct computation of the matrix exponential, uniformisation, or numerical integration of the system of differential equations; for the steady-state distribution we solve a system of linear equations [@trivedi2017].
+
+The main limitation of Markov models is **state explosion**: $n$ two-state components give $2^n$ states, so ten components already give 1024 and twenty more than a million. This can be handled by exploiting symmetries (merging identical components), by dividing the model into modules (static parts with fault trees, dynamic parts with Markov models), or by dropping states of low probability. The second limitation is the assumption of exponential sojourn times. Deterministic durations (such as a fixed repair time or the periodic test) can be handled with multiphase models, and general distributions with phase-type approximations or semi-Markov models. For the most complicated behaviours (state-dependent strategies, limited repair resources, ageing), stochastic Petri nets and Monte Carlo simulation are the more flexible tools [@trivedi2017; @rausand2014].
+
+::: {.eset eset="C" title="CobotCell: safety versus availability"}
+In the collaborative cell the safety functions not only prevent injuries but also affect production. If the laser scanner triggers a *safety stop* at every entry, the assembly worker enters six times an hour and the robot stops for 20 seconds each time, then according to a simple two-state model the availability is $1/(1 + 6\cdot 20/3600) = 0.968$, so more than 3% of the shift is lost. Speed and separation monitoring, by contrast, only slows the robot down while the worker is nearby, so the loss is smaller [@isots15066]. What is more, false or too frequent interventions by the safety functions can encourage workers to bypass the protection. Modelling safety and availability together is therefore part of good safety design, not merely an economic question.
+:::
+
+::: {.eszkoz}
+- **Exercise and app:** in the browser-based [Markov editor](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/alkalmazasok/markov.html) of [Exercise 10: Markov models](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/laborok/10-markov.html) you can draw a state graph; the app writes down the transition rate matrix and calculates the instantaneous and steady-state availability and the MTTF. Try entering the two-pump example of this chapter and checking the value $\pi_2 = 1.28\cdot10^{-6}$.
+- **Colab notebook:** the [Markov models notebook](https://colab.research.google.com/github/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/blob/main/gyakorlat/notebookok/10_markov.ipynb) implements the repairable 1oo2 system, the cold standby and the multiphase model of the shut-off valves, and shows the effect of an imperfect proof test on the sawtooth curve of the PFD.
+- **Slide deck and quiz:** [Slide deck 12 (PDF)](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/diasorok/12-markov.pdf) and [Self-check quiz 12](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/tesztek/12.html).
+- **Going further:** Markov models of safety systems, multiphase models and the imperfect proof test are covered in Rausand's book [@rausand2014]; the theory of Markov chains, semi-Markov models and Petri nets by Trivedi and Bobbio [@trivedi2017]; and the standard description of the method in IEC 61165 [@iec61165]; Chapters 11–12 of the book by Rausand, Barros and Høyland give a textbook summary [@rausand2020].
+:::
+
+::: {.osszefoglalo}
+- A Markov model describes the system by states and transition rates; the homogeneous chain extends the exponential lifetime model to system level.
+- The four steps of writing it down: the states, the transitions and rates, the transition rate matrix (the arrows of the graph, with minus the sum of the outgoing rates in the diagonal), and finally the equations from the balance of inflow and outflow.
+- The state probabilities can be calculated from the Kolmogorov equations; the steady-state distribution follows from the system of equations $\boldsymbol{\pi}\mathbf{Q} = \mathbf{0}$, and the MTTF from the fundamental matrix of the absorbing-state model.
+- Availability allows for failure and repair, so it is always at least as large as reliability; for a single component $A_\infty = \text{MTTF}/(\text{MTTF}+\text{MTTR})$, and $U_\infty \approx \lambda\,\text{MTTR}$.
+- The MTTF of repairable redundant systems is orders of magnitude larger than without repair, but common cause failure greatly reduces this advantage.
+- Start-up failure and hidden standby failure can largely cancel out the advantage of a cold standby.
+- The PFD of periodically tested safety systems has a sawtooth shape; the multiphase Markov model describes it exactly and also shows the effect of an imperfect proof test.
+- The main limitations are state explosion and the assumption of exponential sojourn times; in complicated cases Petri nets and Monte Carlo simulation help.
+:::
+
+::: {.onell}
+1. A piece of equipment has a failure rate of $2\cdot10^{-4}\,\text{h}^{-1}$ and a mean repair time of 12 hours. What are its steady-state availability and its downtime per year?
+2. Two identical repairable units operate in parallel, with $\lambda = 10^{-3}\,\text{h}^{-1}$, $\mu = 0.1\,\text{h}^{-1}$ and one repair crew. What is the MTTF of the system with and without repair?
+3. Why does a second repair crew not change the MTTF of a 1oo2 system, although it improves its availability?
+4. The proof test of a valve has a coverage of 80%, $\lambda_{DU} = 2.5\cdot10^{-6}\,\text{h}^{-1}$, the test is annual, the overhaul takes place every ten years, and the MTTR is 8 hours. What is the average PFD? Which term is larger?
+5. Write down the transition rate matrix of a three-unit 2oo3 voting system (rate per unit $\lambda$, one repair crew, repair rate $\mu$), where the state is the number of faulty units and the system fails when two units are faulty. What is the first balance equation of the steady state?
+6. The two control pods of the Deepwater Horizon blowout preventer contained hidden wiring and battery faults. What states would you add to the Markov model of a two-channel protection to describe these, and what determines when the model returns to the fault-free state?
+7. How many states does the Markov model of a system of six different two-state components have? Why are there fewer if the components are identical?
+
+::: {.megoldas}
+1. $\lambda\,\text{MTTR} = 2.4\cdot10^{-3}$, $U_\infty = 2.4\cdot10^{-3}/1.0024 = 2.39\cdot10^{-3}$, $A_\infty = 0.99761$. The downtime per year is $2.39\cdot10^{-3}\cdot 8760 \approx 21$ hours.
+2. With repair $\text{MTTF} = (3\cdot10^{-3} + 0.1)/(2\cdot10^{-6}) = 51{,}500$ hours; without repair $1.5/\lambda = 1500$ hours.
+3. Because the MTTF is the time to the first system failure; the second crew works only once the system has already failed (both units are down), so it does not influence the time of the first system failure. It does affect availability, however, because it shortens the time spent in the system failure state.
+4. $0.8\cdot 2.5\cdot10^{-6}\cdot(4380 + 8) + 0.2\cdot 2.5\cdot10^{-6}\cdot 43{,}800 = 8.78\cdot10^{-3} + 2.19\cdot10^{-2} = 3.07\cdot10^{-2}$. The term for the untested faults is the larger one, although these make up only a fifth of the faults: because of the ten-year overhaul interval they stay hidden ten times longer.
+5. The states are 0, 1, 2 and 3 faulty units. The system moves on from 0 at rate $3\lambda$, from 1 at rate $2\lambda$ and from 2 at rate $\lambda$, and every transition backwards has rate $\mu$:
+   $$\mathbf{Q} = \begin{pmatrix} -3\lambda & 3\lambda & 0 & 0\\ \mu & -(2\lambda+\mu) & 2\lambda & 0\\ 0 & \mu & -(\lambda+\mu) & \lambda\\ 0 & 0 & \mu & -\mu \end{pmatrix}.$$
+   At the boundary of states 0 and 1 the balance is $3\lambda\,\pi_0 = \mu\,\pi_1$. The system is failed in states 2 and 3, so the unavailability is $\pi_2 + \pi_3$.
+6. Every channel needs a “hidden fault” state from which there is no continuous-time repair, because the fault causes no symptoms; and the common cause failure of the channels needs a direct transition to the “both have hidden faults” state. The model returns to the fault-free state only at the moment of the test (at the rearrangement of the multiphase model) or on a real demand, and only if the test covers the fault. Wiring faults are not covered by a test that does not check the complete signal path, including backup operation on battery.
+7. $2^6 = 64$ states. With identical components we need not know *which* component is faulty, only *how many*; this reduces the model to $n + 1 = 7$ states.
+:::
+:::

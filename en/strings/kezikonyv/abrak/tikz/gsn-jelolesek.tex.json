@@ -1,0 +1,11 @@
+{
+ "állítás};}{cél (állítás)}{egy állítás a rendszerről, amelyet igazolni kell": "claim};}{goal (claim)}{a statement about the system that has to be shown to be true",
+ "stratégia};}{stratégia}{hogyan bontjuk az állítást részállításokra": "strategy};}{strategy}{how the claim is broken down into sub-claims",
+ "] {Sn: bizonyíték};}{megoldás (bizonyíték)}{elemzés, teszt, tanúsítvány, üzemi adat": ", align=center, inner sep=0pt] {Sn:\\\\ evidence};}{solution (evidence)}{analysis, test, certificate, operating data",
+ "kontextus};}{kontextus}{a hatókör, a definíciók, a környezet": "context};}{context}{scope, definitions, environment",
+ "feltevés}; \\node[font=\\scriptsize\\bfseries, text=peSarga] at (1.25,-0.45) {A};}{feltevés / indoklás}{elfogadott, de nem igazolt állítás; egy döntés indoka": "assumption}; \\node[font=\\scriptsize\\bfseries, text=peSarga] at (1.25,-0.45) {A};}{assumption / justification}{a statement accepted without proof; the reason for a choice",
+ "állítás": "claim",
+ "kifejtetlen állítás": "undeveloped claim",
+ "alátámasztja (állítás, stratégia, bizonyíték felé": "supported by (towards claim, strategy, evidence",
+ "összefüggésben van (kontextus, feltevés felé": "in context of (towards context, assumption"
+}

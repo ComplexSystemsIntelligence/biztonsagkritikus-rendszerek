@@ -1,0 +1,18 @@
+{
+ "forgatókönyv kiválasztása\\\\(HAZOP, veszélyelemzés": "select a scenario\\\\(HAZOP, hazard analysis",
+ "következmény és tolerálható gyakoriság": "consequence and tolerable frequency",
+ "kezdő esemény és gyakorisága": "initiating event and its frequency",
+ "feltételt teremtő tényezők és feltételes módosítók": "enabling conditions and conditional modifiers",
+ "független védelmi rétegek (IPL) azonosítása": "identify independent protection layers (IPLs)",
+ "a csökkentett gyakoriság": "mitigated frequency",
+ "dokumentálás, az IPL-ek fenntartásának előírása": "document, require the IPLs to be maintained",
+ "további IPL vagy biztonsági funkció; a SIF szükséges PFD-je": "another IPL or safety function; required PFD of the SIF",
+ "igen": "yes",
+ "\\draw[nyil] (d) -- node[above, font=\\scriptsize]{nem} (uj);": "\\draw[nyil] (d) -- node[above, font=\\scriptsize]{no} (uj);",
+ "-kritériumok": " criteria",
+ "48mm, anchor=west, align=left, font=\\scriptsize] (krit) at ([xshift=14mm]s4.east) {\\textbf{IPL-kritériumok": "54mm, anchor=west, align=left, font=\\scriptsize] (krit) at ([xshift=14mm]s4.east) {\\textbf{IPL criteria",
+ "hatásos:} megakadályozza a következményt, időben": "effective:} prevents the consequence in time",
+ "független:} a kezdő eseménytől és a többi rétegtől": "independent:} of initiating event, other layers",
+ "megbízható:} a beszámított PFD igazolható": "reliable:} the PFD claimed can be justified",
+ "auditálható:} tesztelhető, karbantartott, dokumentált": "auditable:} testable, maintained, documented"
+}

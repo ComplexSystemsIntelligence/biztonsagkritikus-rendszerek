@@ -1,0 +1,114 @@
+# 9. System reliability: block diagrams and k-out-of-n systems
+
+@ sec-rbd-alapok
+T: On which assumptions is the reliability block diagram based?
++ every component has two states: working or failed
++ component failures are independent
++ static logic: the order of failures does not matter
+- the degradation of components can also be represented
+= Sequence-dependent behaviour needs a Markov model, and common cause failures need a separate model.
+
+E: In reliability terms, how are two shut-off valves in series connected for the “close” function?
++ in parallel, because the closing of either one is enough to stop the flow
+- in series, because they are physically connected in series
+- as 2oo3
+- not at all, because valves cannot be modelled
+= A block diagram shows a logical relationship, not a wiring diagram. For the “open” function the two valves are in series.
+
+@ sec-strukturafuggveny
+I+: For independent components, the reliability of the system is the expected value of the structure function.
+= R = E[φ(x)], where xᵢ is the binary state of the i-th component.
+
+@ sec-soros-parhuzamos
+S: A series system consists of 50 components, each with a reliability of 0.999. What is the reliability of the system? (to three decimal places)
+> 0.951 ± 0.001
+= R = 0.999⁵⁰ ≈ 0.951; for a system target of 0.99 a component would need a reliability of about 0.9998.
+
+@ sec-exp-rendszerek
+S: Two identical components with a rate of λ = 10⁻⁴ 1/h are connected in parallel (hot standby). What is the MTTF of the system in hours?
+> 15000 ± 1 h
+= MTTF = (1/λ)(1 + 1/2) = 1.5/λ = 15,000 h.
+
+S: What is the reliability of the same system after 1000 hours? (to four decimal places)
+> 0.9909 ± 0.0002
+= R = 1 − (1 − e^(−0.1))² = 1 − 0.0952² ≈ 0.9909.
+
+E: What is the real advantage of redundancy with exponential components?
++ early in the mission (λt ≪ 1) the failure probability falls to the n-th power of the single-channel value
+- the MTTF increases n-fold
+- the rate falls to one n-th
+- the lifetime of the system remains exponential
+= The MTTF increases only moderately: 1.5/λ for two components, 1.83/λ for three.
+
+E: What is parts count reliability prediction based on?
++ the rate of a series system of exponential components is the sum of the component rates
+- the MTTF formula of a parallel system
+- the Weibull distribution
+- the binomial distribution
+= R_s(t) = exp(−Σλᵢ t), MTTF_s = 1/Σλᵢ.
+
+@ sec-osszetett
+S: A component with reliability R₃ = 0.95 is connected in series with the parallel combination of components with reliabilities R₁ = 0.8 and R₂ = 0.9. What is the reliability of the system? (to three decimal places)
+> 0.931 ± 0.001
+= The parallel part is 1 − 0.2·0.1 = 0.98; the system is 0.95·0.98 = 0.931.
+
+@ sec-koon
+S: What is the reliability of a 2oo3 system with a channel reliability of p = 0.95? (to four decimal places)
+> 0.9928 ± 0.0003
+= R = 3p² − 2p³ = 2.7075 − 1.7148 ≈ 0.99275; 1oo2 gives 0.9975, 1oo1 gives 0.95.
+
+E: When is a 2oo3 system better than a single channel?
++ only if the channel reliability is p > 0.5
+- always
+- never
+- only if p < 0.5
+= For exponential channels MTTF₂ₒₒ₃ = 5/(6λ), smaller than that of a single channel.
+
+@ sec-szavazo
+P: Match each voting architecture with its characteristic!
+~ 1oo2 :: tolerates one dangerous fault, but the spurious trip rate is doubled
+~ 2oo2 :: few spurious trips, but poorer safety
+~ 2oo3 :: a balance between safety and availability
+~ 1oo3 :: tolerates two dangerous faults, many spurious trips
+= MooN: at least M out of N channels must demand a trip for the function to be carried out.
+
+E: Why is q_SIF ≈ 1.7·10⁻⁴, calculated from the ReactorGuard block diagram, too optimistic?
++ because it ignores common cause failures, and for channels tested at the same time the product of the average PFDs is not the same as the time average of the product
+- because the PFD of the logic solver is too large
+- because the block diagram treats every element as being in series
+- it is not optimistic but pessimistic
+= The accurate calculation uses the methods of the SIL chapter (β-factor, time average).
+
+@ sec-nem-sp
+S: A bridge network in which every component has reliability p = 0.9. Using decomposition on the key component (E), what is the reliability of the system? (to five decimal places)
+> 0.97848 ± 0.00002
+= R = 0.9 · 0.9801 + 0.1 · 0.9639 = 0.97848; in closed form 2p² + 2p³ − 5p⁴ + 2p⁵.
+
+P: Match each concept with its definition!
+~ minimal path :: a set of components whose functioning ensures that the system functions, and from which no element can be removed
+~ minimal cut set :: a set of components whose failure causes system failure, and from which no element can be removed
+~ decomposition :: the law of total probability applied to the state of a key component (Shannon expansion)
+= The binary decision diagrams of fault trees are also built on the Shannon expansion.
+
+@ sec-tartalekolas
+E: What is the MTTF of a cold standby system of two identical components with rate λ and a perfect switch?
++ 2/λ
+- 1.5/λ
+- 1/λ
+- 1/(2λ)
+= Its lifetime is the sum of two exponentials (Erlang distribution); hot standby gives 1.5/λ.
+
+T: What reduces the advantage of cold standby in reality?
++ the switch itself may fail
++ the standby unit may age while waiting
++ it does not start when called upon (failure to start)
+- the standby unit is in continuous operation
+= Modelling these accurately requires a Markov model.
+
+@ sec-bizonytalan-adatok
+E: Why does Monte Carlo simulation give a narrower range than interval estimation based on bounds?
++ because interval estimation assumes that every component is at its extreme value at the same time, which is very unlikely
+- because it needs less computation
+- because it looks only at the worst case
+- because it ignores uncertainty
+= Monte Carlo takes into account the simultaneous, independent variation of the components.

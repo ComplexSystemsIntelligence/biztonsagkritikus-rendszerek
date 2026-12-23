@@ -1,0 +1,10 @@
+{
+ "független elemek": "independent components",
+ "mindkét szelep zárási hibája": "both valves fail to close",
+ "\\node[font=\\scriptsize, align=center, text width=40mm] at (1.5,-3.0) {$Q \\approx q_V^2 = 1{,}20\\cdot10^{-4}$};": "\\node[font=\\scriptsize, align=center, text width=40mm] at (1.5,-3.0) {$Q \\approx q_V^2 = 1.20\\cdot10^{-4}$};",
+ "-tényező": " factor",
+ "közös okú meghibásodással": "with common cause failure",
+ "f}$}; \\node[fa alap, font=\\tiny\\bfseries] (bi) at (-0.8,-3.1) {V2$_\\text{f": "i}$}; \\node[fa alap, font=\\tiny\\bfseries] (bi) at (-0.8,-3.1) {V2$_\\text{i",
+ "{,}7\\cdot10^{-5} + 1{,}": ".7\\cdot10^{-5} + 1.",
+ "$\\beta = 10\\%$ mellett a közös okú tag tizenegyszer nagyobb, mint a független kombináció": "with $\\beta = 10\\%$ the common cause term is eleven times larger than the independent combination"
+}

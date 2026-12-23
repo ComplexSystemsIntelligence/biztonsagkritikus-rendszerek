@@ -1,0 +1,136 @@
+# 13. Demonstrating safety integrity: PFD, PFH and SIL
+
+@ sec-sil-menet
+T: What are the pillars of a SIL demonstration?
++ the numerical target (PFD_avg or PFH)
++ the architectural constraints (hardware fault tolerance)
++ systematic capability
+- the purchase price of the device
+= The assumptions of the calculation (proof test interval, repair time, coverage) become requirements on operation.
+
+@ sec-meghibasodasi-kategoriak
+S: A transmitter has λ_S = 3·10⁻⁷, λ_DD = 9·10⁻⁷, λ_DU = 3·10⁻⁷ 1/h. What is the diagnostic coverage (DC) in per cent?
+> 75 ± 0.1 per cent
+= DC = λ_DD/λ_D = 9/12 = 75%.
+
+S: What is the safe failure fraction (SFF) of the same transmitter in per cent?
+> 80 ± 0.1 per cent
+= SFF = (λ_S + λ_DD)/λ = 12/15 = 80%.
+
+E: Which failure category primarily determines the PFD?
++ dangerous undetected (λ_DU), because these come to light only in a proof test or on a real demand
+- safe (λ_S)
+- dangerous detected (λ_DD)
+- all three equally
+= Detected faults degrade the PFD only during the repair time.
+
+@ sec-pfd-szamitas
+S: What is the average PFD of a 1oo1 valve in units of 10⁻² if λ_DU = 2.5·10⁻⁶ 1/h, T₁ = 2 years (17,520 h), MTTR = 8 h? (to two decimal places)
+> 2.19 ± 0.02
+= PFD ≈ λ_DU(T₁/2 + MTTR) = 2.5·10⁻⁶ · 8768 ≈ 2.19·10⁻²: this is the SIL 1 band.
+
+E: Why are the PFDs of the subsystems of a safety function added together?
++ because the function fails if any of its subsystems (sensors, logic, final elements) fails: a series connection, with small probabilities
+- because the function fails only when all subsystems fail at the same time
+- because legislation prescribes it
+- they are not added but multiplied
+= PFD_SIF ≈ PFD_sensors + PFD_logic + PFD_final elements.
+
+E: The PFD of the ReactorGuard function is 1.369·10⁻³ (RRF = 731). What accounts for 90% of the PFD?
++ the shut-off valves, and in particular their common cause failure
+- independent double failure of the transmitters
+- the safety PLC
+- the power supplies
+= The common cause term of the valves is 1.097·10⁻³ out of a total of 1.227·10⁻³.
+
+P: Match each mistake in a PFD calculation with its consequence!
+~ calculating with λ_D and T₁/2 :: a very pessimistic result
+~ leaving out the common cause term :: the PFD of the redundant subsystem is underestimated by orders of magnitude
+~ multiplying the average PFDs of redundant channels :: optimistic, because the product of the averages is not the average of the product
+~ assuming a perfect proof test :: optimistic, because tests rarely reveal every fault
+= SIL is a property of the function; a device is at most suitable for use in a function of a given SIL.
+
+@ sec-architekturalis-korlatok
+E: What does a hardware fault tolerance of HFT = 1 mean?
++ two faults can cause the loss of the function (for example a 1oo2 subsystem)
+- one fault is enough to lose the function
+- the system is fault-free for one year
+- the diagnostics of the subsystem are 100%
+= HFT = N: N + 1 faults can cause the loss of the function.
+
+E: According to Route 1H of IEC 61508-2, up to which SIL can a type B transmitter with an SFF of 80% be used in a function at HFT = 0?
++ SIL 1
+- SIL 2
+- SIL 3
+- it cannot be used
+= Type B, SFF 60–90%, HFT = 0: SIL 1; with HFT = 1, SIL 2.
+
+P: Match each element type with its characteristic!
+~ type A element :: its failure modes are well defined, and its behaviour under fault conditions can also be determined (valve, relay)
+~ type B element :: at least one of its failure modes is not well understood (microprocessor-based smart transmitter)
+~ Route 2H :: data based on field experience, with a confidence level of at least 70%
+= IEC 61511-1:2016 ties the minimum HFT only to the SIL and the demand mode.
+
+@ sec-szisztematikus-kepesseg
+I-: Systematic faults can be described well by a failure rate, so the PFD calculation covers them too.
+= The protection against systematic faults is the rigour of the development process (systematic capability: routes 1S, 2S, 3S; prior use in IEC 61511).
+
+@ sec-pst-ptc
+E: What does partial stroke testing (PST) check?
++ whether the valve has stuck, by moving it only partly during operation, so that some undetected faults are revealed much more often than by the full test
+- the tightness of closure at the operating differential pressure
+- the software of the logic solver
+- the calibration of the transmitters
+= The coverage of PST (for example 60%) must be substantiated by a careful FMEDA.
+
+E: What happens to the PFD of ReactorGuard if the annual test of the valves reveals only 90% of the faults and the overhaul takes place every ten years?
++ the PFD rises to 2.69·10⁻³ and does not meet the LOPA requirement of 2·10⁻³
+- it does not change
+- it is halved
+- it falls below 10⁻⁴
+= A monthly PST (60% coverage), on the other hand, would reduce the PFD to 6.63·10⁻⁴.
+
+@ sec-sil-erzekenyseg
+T: Which changes are enough for the ReactorGuard function to fail its requirement?
++ a two-year proof test interval
++ valve data twice as bad
++ a proof test coverage of 90%
+- logic solver data 20% better
+= The safety of ReactorGuard hinges on the valves; the demonstration must concentrate on their selection and testing.
+
+@ sec-teves-leallas
+E: Why do spurious trips matter for safety too?
++ because shutdowns and restarts are themselves hazardous transient states, and frequent spurious trips tempt people to bypass the protection
+- because they increase the PFD
+- they do not matter, they are only costly
+- because they lower the SIL
+= A fail-safe design increases the spurious trip rate.
+
+E: Which design reduced the spurious trip rate of ReactorGuard the most?
++ redundant power supply and 2oo3 transmitters (0.026/year, about one in 38 years)
+- two single power supplies with 1oo2 transmitters (0.133/year)
+- a single transmitter
+- energise-to-trip valves
+= With the single power supplies there would be a spurious trip about every seven years, two thirds of them because of the power supplies.
+
+@ sec-pfh
+E: What is the surprising lesson of the PFH calculation for the two-channel safe stop of CobotCell?
++ the PFH comes almost entirely from the common cause fraction of the detected failures (β_D·λ_DD)
+- undetected failures dominate
+- diagnostics do not matter
+- independent double failure dominates
+= In high demand, diagnostics protect only if detecting the fault and reaching the safe state are faster than the next demand.
+
+P: Match each ISO 26262-5 hardware metric with its meaning!
+~ SPFM :: coverage against single-point and residual faults
+~ LFM :: coverage against latent (multiple-point, hidden) faults
+~ PMHF :: probabilistic measure of safety goal violation due to random hardware failures
+= For ASIL D the targets are SPFM ≥ 99%, LFM ≥ 90%, PMHF < 10⁻⁸ 1/h.
+
+@ sec-pfh
+E: Why does only one time period (t_CE) appear in the independent term of the 1oo2 PFH formula, whereas there are two in the PFD formula?
++ because PFH is a frequency: the frequency of the first failure is multiplied by the probability of the second fault while the first persists
+- because there is no proof test with PFH
+- because PFH is always smaller than PFD
+- it is a misprint in the standard
+= PFD is a probability, so it contains the product of two time periods.

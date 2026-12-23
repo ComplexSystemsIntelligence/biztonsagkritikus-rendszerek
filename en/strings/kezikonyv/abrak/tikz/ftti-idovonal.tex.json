@@ -1,0 +1,9 @@
+{
+ "\\draw[nyilv] (0,0) -- (14.2,0) node[anchor=north east, text=peSzurke] {idő};": "\\draw[nyilv] (0,0) -- (14.2,0) node[anchor=north east, text=peSzurke] {time};",
+ "\\foreach \\x/\\t/\\c in {0.6/{hiba\\\\ keletkezik}/pePiros, 5.0/{hiba\\\\ felismerve}/peKek, 9.0/{biztonságos\\\\ állapot}/peZold, 12.4/{veszélyes esemény\\\\ lehetséges}/pePiros} {": "\\foreach \\x/\\t/\\c in {0.6/{fault\\\\ occurs}/pePiros, 5.0/{fault\\\\ detected}/peKek, 9.0/{safe\\\\ state}/peZold, 12.4/{hazardous event\\\\ possible}/pePiros} {",
+ "\\node[align=center] at (2.8,0.75) {hibafelismerési idő (FDTI)\\\\ benne a tesztek gyakorisága};": "\\node[align=center] at (2.8,0.75) {fault detection time (FDTI)\\\\ incl. the test interval};",
+ "\\node[align=center] at (7.0,0.75) {hibareakciós idő (FRTI)\\\\ a biztonságos állapot eléréséig};": "\\node[align=center] at (7.0,0.75) {fault reaction time (FRTI)\\\\ until the safe state};",
+ "\\draw[peSotet, line width=0.8pt, {Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}] (0.6,1.55) -- node[above] {hibatűrési időkeret (FTTI): $\\text{FDTI} + \\text{FRTI} \\le \\text{FTTI}$} (12.4,1.55);": "\\draw[peSotet, line width=0.8pt, {Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}] (0.6,1.55) -- node[above] {fault tolerant time interval (FTTI): $\\text{FDTI} + \\text{FRTI} \\le \\text{FTTI}$} (12.4,1.55);",
+ "\\draw[peZold, line width=0.8pt, {Stealth[length=1.4mm]}-{Stealth[length=1.4mm]}] (9.0,0.75) -- node[above, text=peZold] {tartalék} (12.4,0.75);": "\\draw[peZold, line width=0.8pt, {Stealth[length=1.4mm]}-{Stealth[length=1.4mm]}] (9.0,0.75) -- node[above, text=peZold] {margin} (12.4,0.75);",
+ "\\node[anchor=west, text=peSzurke, align=left] at (0.6,-1.35) {folyamatiparban: a biztonsági funkció válaszideje $<$ folyamatbiztonsági idő (\\textit{process safety time})};": "\\node[anchor=west, text=peSzurke, align=left] at (0.6,-1.35) {process industry: response time of the safety function $<$ \\textit{process safety time}};"
+}

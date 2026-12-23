@@ -1,0 +1,16 @@
+{
+ "0.1,5.15)}{peSzurke}{vállalati zóna": "9.5,5.15)}{peSzurke}{enterprise zone",
+ "0.1,3.55)}{peSarga}{demilitarizált zóna": "8.1,3.55)}{peSarga}{demilitarised zone",
+ "-zóna": " zone",
+ "-zóna (biztonsági funkció": " zone (safety function",
+ "vállalatirányítás, iroda": "enterprise systems, office",
+ "adattörténet-tükör, távoli hozzáférés": "historian mirror, remote access",
+ "kezelői állomás": "operator station",
+ "biztonsági": "safety",
+ "mérnöki állomás (lekapcsolva": "engineering station (disconnected",
+ "8.6,3.95) {tűzfal": "7.4,3.8) {firewall",
+ "8.6,2.2) {tűzfal": "6.0,2.05) {firewall",
+ "egyirányú kapu": "one-way gateway",
+ "\\draw[peSotet, line width=0.8pt] (hist.east) -- (fw2 |- hist) -- (fw2); \\draw[peSotet, line width=0.8pt] (fw2) -- ++(0,-0.7) -| (hmi.north);": "\\draw[peSotet, line width=0.8pt] (hist.east) -- (fw2 |- hist) -- (fw2); \\draw[peSotet, line width=0.8pt] (fw2) -- ++(0,-0.6) -| (hmi.north);",
+ "A zónák közötti kapcsolatok (csatornák) ellenőrzöttek; a SIS-zónából a BPCS felé csak állapotadat megy ki, befelé nincs írási út; a mérnöki állomás csak engedélyezett módosításkor csatlakozik": "Connections between zones (conduits) are controlled; only status data leaves the SIS zone towards the BPCS, with no write path inwards; the engineering station is connected only for authorised modifications"
+}

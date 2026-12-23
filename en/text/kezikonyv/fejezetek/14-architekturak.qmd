@@ -1,0 +1,177 @@
+# Safe architectures and design principles {#sec-architekturak}
+
+![](../abrak/gen/terkep-14.svg){width=100%}
+
+::: {.nyito title="Qantas 72: when one of the three is lying (2008)"}
+On 7 October 2008, Qantas flight 72, an Airbus A330, was on its way from Singapore to Perth. At cruising altitude, one of the aircraft's three air data inertial reference units (ADIRUs) began to send intermittently faulty data, short “spikes” in several parameters including the angle of attack. The flight control computers compared the data of the three units and filtered out most of the faulty values. The algorithm, however, had a design limitation: in one very rare and particular situation, when a single unit sent several angle-of-attack spikes in succession, the computers issued a nose-down command [@atsb2011qf72]. Twice the aircraft suddenly pitched down. One crew member and eleven passengers were seriously injured, more than a hundred others suffered minor injuries, and the crew made an emergency landing at Learmonth [@atsb2011qf72].
+
+According to the investigation, this was the only known occasion in the tens of millions of hours flown by the type on which this design limitation had led to a nose-down command, and the manufacturer subsequently redesigned the processing of angle-of-attack data [@atsb2011qf72]. The redundancy, then, worked: two units supplied good data throughout. The trouble lay in the logic that should have picked the good channels out of the three.
+:::
+
+The Qantas case illustrates one of the main ideas of this chapter: redundancy is not simply a matter of having more channels. Deciding between the channels (voting, filtering, comparison) is a design task in its own right, with its own failure modes, and a fault-tolerant architecture is only as good as the assumptions it makes about faults.
+
+The chapters so far have shown how to identify hazards and how to assess the risk and reliability of a given design. This chapter belongs to the designer: which principles and architectures lead to systems that are safe from the outset? The order matters. The most effective approach is to eliminate or reduce the hazard itself (inherent safety); next come passive protections, which protect without having to operate, and then active ones. For active protections, we have to decide what should happen when a fault occurs: should the system stop safely, should a function switch off, should the system carry on with reduced performance, or should it remain fully operational? These decisions determine how much redundancy, diagnostics and defence against common cause failures is needed. The chapter works through examples from the process industry, machinery, road vehicles and aviation, among them an updated analysis of the commercial vehicle braking system presented in the 2014 lecture notes.
+
+::: {.cel}
+By the end of this chapter you will be able to
+
+- apply the hierarchy of risk reduction measures and the principles of inherent safety;
+- distinguish fail-safe, fail-silent, fail-degraded and fail-operational systems, and select the failure behaviour that a given function requires;
+- characterise the forms of hardware, information, time and software redundancy, and evaluate homogeneous and diverse redundancy;
+- choose diagnostic solutions, and match diagnostic times to the fault tolerant time interval;
+- recognise the sources of common cause failures and propose design measures against them;
+- analyse multi-level monitoring concepts and redundant braking system architectures.
+:::
+
+## The hierarchy of risk reduction and inherent safety {#sec-inherens-biztonsag}
+
+In Chapter [-@sec-kockazatertekeles] we saw that the three-step method of ISO 12100 begins risk reduction with inherently safe design, and only then turns to safeguards and information for use [@iso12100]. The process industry expresses the same idea in four levels (Figure [-@fig-vedelmi-strategia-hierarchia]): **inherent** measures (eliminating or reducing the hazard), **passive** measures (devices that protect without having to operate, such as barriers and containment bunds), **active** measures (protections that sense, decide and act) and **procedural** measures (actions by people) [@kletz2010]. As we move down the list, protection depends on the correct operation of more and more elements, and increasingly on people, so it becomes less and less reliable.
+
+![The hierarchy of risk reduction strategies with examples from ReactorGuard. The upper levels depend on the correct operation of fewer elements and are therefore more reliable.](../abrak/gen/vedelmi-strategia-hierarchia.svg){#fig-vedelmi-strategia-hierarchia width=100%}
+
+The concept of **inherent safety** was introduced by Trevor Kletz in the 1970s, with the thought, still quoted today, that what you don't have can't leak. Its main principles are [@kletz2010]:
+
+- **minimisation (intensification):** less hazardous material, smaller equipment, smaller inventories;
+- **substitution:** a less hazardous material or process (for example, a water-based solvent instead of a flammable one);
+- **moderation (attenuation):** milder conditions (lower temperature and pressure, dilution), or an arrangement that limits the available energy;
+- **limitation of effects:** a design that confines the consequences of a failure to a small area (for example through spacing, walls, or a physical limit on the feed);
+- **simplification:** fewer opportunities for error, states that are easy to understand and check, and making incorrect assembly impossible.
+
+Inherent safety has the greatest effect, but it can be achieved cheaply only in the early phase of design (Chapter [-@sec-eletciklus]). Later, changes become ever more expensive, and the designers are forced to compensate with active protections for what they missed in the concept. In terms of the energy–barrier model (Section [-@sec-energia-gat]), inherent safety means reducing the energy source, whereas every further measure builds barriers between the source and the asset to be protected.
+
+::: {.eset eset="A" title="ReactorGuard: examining inherent solutions"}
+ReactorGuard is a semi-batch reactor: reactant B is fed continuously. After the HAZOP, the design team also examined inherent solutions. The most important one is a restriction orifice that physically limits the maximum feed flow, so that the amount of unreacted B accumulating in the reactor is not enough for a runaway even if cooling is lost (limitation of effects). Another possibility is a solvent whose boiling point lies below the decomposition temperature, so that boiling removes the heat (moderation); this, however, would impair product quality. If the inherent solutions eliminate the scenario or reduce the severity of its consequence, the risk reduction requirement from the LOPA (Section [-@sec-lopa]), and with it the SIL of the safety function, also decreases. The safety function is still needed, but the larger safety margin and the simpler justification are the result of a decision made at the start of the design.
+:::
+
+## Failure behaviour: what should happen when a fault occurs? {#sec-hibaviselkedes}
+
+The key question in the design of every active safety system is how the system should behave when a fault arises in one of its elements. We distinguish four basic strategies (Figure [-@fig-hibaviselkedes-osztalyok]). The 2014 lecture notes presented them using the electronic braking systems of commercial vehicles.
+
+![The four basic strategies of failure behaviour. The redundancy, diagnostics and cost required increase from left to right.](../abrak/gen/hibaviselkedes-osztalyok.svg){#fig-hibaviselkedes-osztalyok width=100%}
+
+A **fail-safe** system enters a predefined safe state when a fault occurs. The classic examples are the railway signal, which is moved to danger by gravity or a spring when power is lost, and the de-energise-to-trip principle, in which current keeps the protection in its ready state and any break in the circuit causes a shutdown. ReactorGuard's valves, which close when de-energised, are also fail-safe (Section [-@sec-ccf-hibafa]). The fail-safe strategy presupposes that a safe state *exists* and can be reached quickly and reliably. In a chemical reactor this is stopping the feed. An aircraft has no such state: an aircraft “shut down” in flight is not safe.
+
+A **fail-silent** system switches off the faulty function when a fault occurs and signals that it has done so; the basic function is retained through another, simpler system. If the anti-lock braking system (ABS) fails, the brakes still work, only without anti-lock control; if the emergency braking assistant fails, the driver receives a warning, and the conventional brakes remain available exactly as before. The essence of the fail-silent strategy is that the faulty system should not intervene wrongly: “silence” is safer than an erroneous intervention.
+
+A **fail-degraded** (*fail-soft*) system continues to operate with limited performance when a fault occurs. In limp-home mode, engine control lets the vehicle reach the garage with limited torque; a collaborative robot works at reduced speed after a sensor fault; and a two-channel process control system carries on with a single channel, but under stricter supervision, when the other channel is lost.
+
+A **fail-operational** (fault-tolerant) system performs its function in full despite the fault. This is needed where there is no safe state, or where the safe state can be reached only if the function continues to operate: in flight control; in the steering and braking systems of highly automated vehicles, where the system must bring the vehicle to a safe place even after the fault (*minimal risk manoeuvre*); or in those parts of railway signalling systems that require availability [@unr157].
+
+The choice depends on the function and on whether a safe state exists, not on engineering taste. The SAE J3016 levels of driving automation (Chapter [-@sec-ember]) mark a boundary in this respect too: as long as the driver is the fallback (up to Level 2), the automated function may be fail-silent; if the system has to take over the role of the fallback as well (from Level 3), it must be fail-operational for at least a transitional period [@sae3016].
+
+## Redundancy {#sec-redundancia}
+
+Redundancy is the surplus that is not needed for the function itself, but makes it possible to maintain the function or detect the fault when a fault occurs [@avizienis2004]. It has four forms:
+
+- **hardware redundancy:** several physical channels (sensors, computing units, actuators);
+- **information redundancy:** additional information in the data (parity, checksum, error-correcting code, a safety communication protocol with sequence numbers and time stamps);
+- **time redundancy:** repeating an operation (for example performing a calculation twice, or sending a message repeatedly), which protects against transient faults;
+- **software redundancy:** different implementations of the same function (N-version programming, recovery blocks).
+
+Hardware redundancy may be **static** (the channels operate simultaneously and voting decides the output) or **dynamic** (the fault is detected and the system switches over to the standby). The best-known static architecture is **triple modular redundancy** (TMR): three channels and a majority voter that “votes out” one faulty channel (Figure [-@fig-redundancia-architekturak]). TMR is the computing counterpart of the 2oo3 structure (Section [-@sec-koon]). Its weak point is the voter, which can be a single point of failure; the voter is therefore either designed to be very simple and easy to verify, or is itself redundant. In the **1oo2D** architecture, widespread in the process industry, two channels diagnose each other; when a fault is detected, the output of the faulty channel is disconnected, and the system continues to operate with a single channel but under stricter supervision. Common in motor vehicles is the **dual lockstep** microcontroller, in which two processor cores run the same program with a small time offset, and a comparator circuit signals a fault at the first discrepancy: this is a fail-silent computing unit.
+
+![Three characteristic redundant architectures: TMR with majority voting, 1oo2D with mutual diagnostics, and the dual lockstep processor.](../abrak/gen/redundancia-architekturak.svg){#fig-redundancia-architekturak width=100%}
+
+A peculiar hazard of multichannel systems is the **Byzantine fault**: a faulty channel reports *different* values to the other channels, so that they cannot reach agreement. According to the classic result of Lamport, Shostak and Pease, tolerating $f$ such faults requires at least $3f + 1$ channels and a suitable communication protocol if the messages are not authenticated [@lamport1982]. This is why high-integrity flight control and space systems have four or more channels, or a carefully designed, authenticated exchange of data.
+
+**Homogeneous and diverse redundancy.** **Homogeneous** redundancy uses identical channels. It is effective against random hardware failures, but not against common cause failures, and especially not against systematic faults (design and software faults): if the fault is in the design, it is in every channel. **Diverse** redundancy uses channels of different technology, different design or a different operating principle, so that a design fault is less likely to affect them all.
+
+Diversity is most highly developed in aviation. The Airbus flight control system uses two different types of computer, with different processors and with software developed by different teams using different tools [@traverse2004]. The primary flight computer of the Boeing 777 has “triple-triple” redundancy: three channels, each with three computing lanes based on different processor families [@yeh1996]. The effectiveness of software diversity, however, is limited. In the experiment by Knight and Leveson, independently developed program versions failed on the same inputs far more often than would have been expected had they been independent [@knight1986]; programmers tend to get the same difficult cases wrong. N-version programming is therefore no substitute for careful development [@avizienis1985], and diversity is most effective when it rests on different *principles* (for example, a complex controller accompanied by a simple monitor that watches a physical limit).
+
+## Diagnostics and timing {#sec-diagnosztika}
+
+Diagnostics turns undetected failures into detected ones: it reduces $\lambda_{DU}$ and thereby the PFD or the PFH (Chapter [-@sec-sil]). Common diagnostic solutions are:
+
+- **plausibility checks:** whether the measured value is physically possible (range, rate of change) and consistent with other measurements;
+- **comparison of channels:** whether the discrepancy between two sensors exceeds a limit (mutual diagnostics);
+- **live zero and line monitoring:** in a 4–20 mA loop, a current below 3.6 mA indicates an open circuit, and one above 21 mA a short circuit;
+- **test pulses:** the outputs are checked with short pulses to see whether they are able to switch off;
+- **memory and processor tests:** checksum of the program memory, RAM tests, instruction set tests;
+- **program sequence monitoring:** a simple watchdog checks only that the program reports in on time, a windowed watchdog also that it does not do so too early, and logical program sequence monitoring that the program passes through the checkpoints in the correct order.
+
+Annex A of IEC 61508-2 gives the achievable diagnostic coverage for every solution (low: 60%, medium: 90%, high: 99%) [@iec61508]. A simple watchdog, for example, provides only low coverage, whereas logical program sequence monitoring provides medium or high.
+
+Diagnostics is worth something only if it detects the fault *in time* and the system reaches the safe state in time. ISO 26262 expresses this through the **fault tolerant time interval** (FTTI): the time that may elapse between the occurrence of a fault and the occurrence of the hazardous event if the safety mechanisms do not intervene. The fault detection time interval (FDTI) and the fault reaction time interval (FRTI) together must not exceed the FTTI [@iso26262] (Figure [-@fig-ftti-idovonal]). How often the diagnostic test runs also counts towards the detection time: in the worst case, a test that runs every ten milliseconds notices the fault with a delay of almost ten milliseconds. In the process industry the same idea is expressed by the **process safety time**, within which the safety function must stop the process; ReactorGuard's response time of 10 seconds (Chapter [-@sec-eletciklus]) follows from this. If a diagnostic test runs only once an hour but the fault can create a hazardous situation within a few seconds, the test cannot be regarded as diagnostics in the PFD calculation.
+
+![The timing of diagnostics in ISO 26262 terms. The time from the occurrence of the fault to its detection and to reaching the safe state must stay within the fault tolerant time interval; if it does not, the fault can lead to a hazardous event before the safety mechanism intervenes.](../abrak/gen/ftti-idovonal.svg){#fig-ftti-idovonal width=100%}
+
+The Qantas case illuminates this idea from the opposite direction as well. The filter in the flight control computers held suspicious values for a while precisely so that a brief disturbance would not cause a false alarm; the timing of the filter and the repetition interval of the spikes together created the rare situation in which the faulty data got through [@atsb2011qf72]. The time constants of diagnostics and filtering must therefore be matched not only to the fault tolerant time interval, but also to the temporal patterns of the possible failure modes.
+
+## Defence against common cause failures {#sec-ccf-vedekezes}
+
+The calculations in Chapters [-@sec-hibafa]–[-@sec-sil] made it clear that common cause failure often dominates the risk in redundant systems. Table [-@tbl-ccf-forrasok] summarises the main sources of common causes and the measures that have proved effective against them [@mosleh1988; @iec61508].
+
+| Source | Example | Measure |
+|:--|:--|:--|
+| environment | temperature, vibration, humidity, electromagnetic interference, fire, flooding | physical separation, environmental qualification, protective enclosure |
+| shared support systems | power supply, instrument air, cooling, communication network | independent supplies, fail-safe design |
+| design | identical design or software fault, identical component weakness | diversity (technology, manufacturer, operating principle) |
+| manufacture and installation | same production batch, same installation error | different batches, independent acceptance test |
+| operation and maintenance | the same incorrect calibration on every channel, the same person | staggered maintenance by different people, independent checking |
+
+: Sources of common cause failures and the measures that can be applied against them {#tbl-ccf-forrasok tbl-colwidths="[22,42,36]"}
+
+The measures that can be applied fall into three groups: **separation** (physical segregation, separate cable routes, separate power supplies, separate cabinets), **diversity** (different technology, manufacturer, principle or development team) and **independence in the processes** (staggered maintenance by different people, independent checking, careful management of change). The scoring procedure in Annex D of IEC 61508-6 evaluates exactly these measures and derives the β-factor from the score (Section [-@sec-ccf-hibafa]). In the machinery sector, ISO 13849-1 uses a similar list, on which at least 65 points must be achieved [@iso13849]. Defence against common cause failures is therefore not only a matter of calculation: every point stands for a specific design or organisational decision.
+
+## Multi-level monitoring concepts: the example of E-Gas {#sec-egas}
+
+With the introduction of the electronic accelerator pedal (*drive-by-wire*), the engine torque is calculated by software, and a software fault can cause unintended acceleration. The German automotive industry therefore developed a standardised three-level monitoring concept, which predates ISO 26262 but remains to this day one of the model examples of safe vehicle electronics (Figure [-@fig-egas-harom-szint]) [@egas2015].
+
+![The three-level E-Gas monitoring concept. The function is checked by diverse function monitoring and by independent hardware monitoring, and both can bring the engine to a safe state by a path independent of the function.](../abrak/gen/egas-harom-szint.svg){#fig-egas-harom-szint width=100%}
+
+- **Level 1 (function):** the full functionality of engine control, calculating torque and injection from the driver's request and the many other inputs. This is the complex, frequently changing software.
+- **Level 2 (function monitoring):** a simplified *permissible* torque, calculated in a different way from the function, which is compared with the actual torque (the torque requested by Level 1). A discrepancy leads to torque limitation or to the inhibition of injection. Level 2 runs on the same processor, but in a separate memory area with protected data.
+- **Level 3 (controller monitoring):** an independent monitoring module (separate hardware) uses question-and-answer communication to check whether the main processor is working correctly: whether it executes the instructions correctly and whether the Level 2 program runs. If a fault occurs, the monitoring module switches off the actuators independently of the main processor.
+
+The concept embodies three general design principles: the complex function is checked by a simpler, *diverse* monitor; the monitor is supervised by *independent* hardware; and the path to the safe state is *independent* of the monitored function. ReactorGuard follows the same pattern, with a simple, independent safety function supervising the complex BPCS, and so do the safety controls of machines, in which a safety controller alongside the functional controller ensures a safe stop.
+
+## Case study: commercial vehicle braking systems {#sec-fekrendszer}
+
+The chapters written by Tímea Fülep in the 2014 lecture notes used the electronic braking systems of commercial vehicles to present the strategies of failure behaviour. The example is still instructive today; indeed, automated driving has made it more topical than ever.
+
+The main element of the **electronic braking system** (EBS), widespread in Europe since the second half of the 1990s, is the central control unit, which controls the brake modulators of the axles and the trailer control module over a dedicated brake CAN network (Figure [-@fig-fekrendszer-1e2p]). In normal operation, the foot brake module transmits the driver's braking demand as an electrical signal, and the electronics calculates the brake force distribution and the ABS and stability interventions. In terms of redundancy, the system has a **1E+2P** structure: one electronic circuit and two pneumatic backup circuits. If a fault occurs in the electronic circuit, the system switches to partial or full pneumatic backup operation, depending on the severity of the fault. Basic braking is then fully effective, but the electronic functions (ABS, brake force distribution, stability control) are not available. This braking system is **fail-safe**: it delivers the braking performance prescribed by regulation even with a single fault [@unr13]. ABS and stability control on their own are **fail-silent**: they switch off when a fault occurs, and the basic brakes remain.
+
+![Outline of the 1E+2P electronic braking system of commercial vehicles. The pneumatic backup circuits transmit the driver's braking demand, but not an external (automated) braking demand.](../abrak/gen/fekrendszer-1e2p.svg){#fig-fekrendszer-1e2p width=100%}
+
+The 2014 lecture notes already pointed out that, for reasons of cost, there was a debate about omitting one of the pneumatic circuits (1E+1P), a solution that still satisfies the regulations and retains the fail-safe property. From the point of view of automated driving, however, both versions have the same weakness: the pneumatic backup circuit transmits only the command from the driver's foot, not an external, electronic braking demand. If the driver is not paying attention (because the system is driving), there is nobody to brake after a fault in the electronic circuit. In a highly automated vehicle the braking system must therefore be **fail-operational**: a second, independent electronic control circuit is needed, with its own power supply and communication, which carries out the external braking demand even after the first circuit has been lost, at least until the vehicle has come safely to a stop by means of a minimal risk manoeuvre [@unr157]. The strategy of failure behaviour is thus a property not of the system, but of the *function and the division of responsibility*: the same brake may be fail-safe with a driver, but must be fail-operational without one.
+
+::: {.eset eset="B" title="AutoBrake: fail-silent assistant, fail-operational brakes"}
+The emergency braking assistant supplements the driver (up to Level 2), so it is fail-silent: if the radar or the camera is faulty, or if perception is unreliable (for example in heavy rain), the function switches off, a warning appears on the dashboard, and the driver brakes with the conventional brakes. Protection against erroneous braking is critical at the same time (Chapter [-@sec-hibafa]): the system must also fall silent when it is not sure of itself. The braking system itself (the brake booster, the hydraulics of the stability controller) is fail-safe together with the driver. If the same function is performed by a highly automated vehicle in which the driver is not the fallback, both the braking system and the perception of the environment must be fail-operational: redundant sensing, a redundant computing unit and redundant brake actuation.
+:::
+
+::: {.eset eset="C" title="CobotCell: inherent safety and monitored motion"}
+The safety of the collaborative robot is primarily inherent: thanks to the light arm with rounded edges and the limited mass and speed, the force of a collision is lower from the outset (Chapter [-@sec-eletciklus]). The active functions build on this: power and force limiting, speed and separation monitoring, and the safety-rated monitored stop, which the safety-related part of the robot controller implements in two channels with mutual diagnostics [@iso10218; @isots15066]. When a fault occurs, the robot stops in a fail-safe manner (safe torque off of the drives, STO). The main question in designing the cell is how to keep the safety functions from stopping work unnecessarily (Section [-@sec-markov-korlatai]), because frequent stops encourage people to bypass the protection.
+:::
+
+::: {.osszefoglalo}
+- The hierarchy of risk reduction is inherent, passive, active, procedural; the upper levels depend on the operation of fewer elements and are therefore more reliable. Inherent safety is cheapest at the start of the design.
+- The four strategies of failure behaviour are fail-safe (safe state), fail-silent (the faulty function switches off), fail-degraded and fail-operational (the function is retained). The choice depends on whether a safe state exists and on who is the fallback.
+- Redundancy may be hardware, information, time or software redundancy, static or dynamic; homogeneous redundancy does not protect against systematic faults, diverse redundancy does, but the effectiveness of software diversity is limited.
+- Diagnostics turns undetected failures into detected ones; the detection and reaction times must stay within the fault tolerant time interval or the process safety time.
+- Separation, diversity and the independence of processes protect against common cause failures.
+- The pattern of multi-level monitoring (E-Gas): diverse monitoring, an independent hardware monitor, an independent switch-off path.
+- Automated driving requires a fail-operational braking system with dual electronic control instead of the fail-safe 1E+2P system.
+:::
+
+::: {.onell}
+1. Give one example each of a fail-safe, a fail-silent, a fail-degraded and a fail-operational system from your own field. Why is that particular strategy the right one?
+2. Why can the flight control system of an aircraft not be fail-safe?
+3. The channels of a TMR system run identical software. Which faults does it protect against, and which not?
+4. A fault in a temperature transmitter is detected by a test that runs once an hour. The process safety time is 2 minutes. Can this test be regarded as diagnostics in the PFD calculation?
+5. List five specific measures against the common cause failure of ReactorGuard's two shut-off valves, and assign them to the groups of separation, diversity and independence of processes.
+
+::: {.megoldas}
+1. For example: the brake of a lift is fail-safe (a spring applies it when power is lost); the electric assistance of a bicycle is fail-silent (it switches off when a fault occurs, and you can still pedal); the RAID array of a server is fail-degraded (after the loss of a disk it works, only more slowly); the uninterruptible power supply of a hospital is fail-operational. The choice always depends on what happens when the function is lost and whether there is a safe state.
+2. Because in flight there is no safe state in which the system could simply “stop”; the aircraft must remain controllable after the fault until it has landed. Flight control is therefore fail-operational, with multiple and diverse redundancy.
+3. It protects against independent random hardware failures (it votes out the failure of one channel) and against transient faults that are not common to the channels. It does not protect against design faults in the software (all three channels fail in the same way), against common cause hardware failures (for example a shared power supply or overheating), or against failure of the voter.
+4. No. The time to detect the fault (up to one hour) is much longer than the process safety time, so a demand occurring before the fault is detected can lead to a hazardous event. In the calculation this failure must be treated as undetected, or much more frequent diagnostics is needed.
+5. Separation: a separate solenoid valve and a separate air supply for the two actuators; separate cable routes and power supplies. Diversity: valves of different types or from different manufacturers (for example a ball valve and a butterfly valve). Independence of processes: staggered maintenance and proof testing, carried out by different technicians; a functional test after maintenance with independent checking.
+:::
+:::
+
+::: {.eszkoz}
+- **Exercise and apps:** you can try out the reliability of redundant architectures with the [block diagram app](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/alkalmazasok/rbd.html) of [Exercise 7: reliability block diagram](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/laborok/07-rbd.html), the effect of repair, diagnostics and standby with the [Markov editor](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/alkalmazasok/markov.html), and the PFD of voting architectures with the [SIL calculator](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/alkalmazasok/sil.html).
+- **Colab notebook:** the [block diagram notebook](https://colab.research.google.com/github/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/blob/main/gyakorlat/notebookok/07_rbd_hid_mc.ipynb) uses Monte Carlo simulation to show the effect of common cause failures on redundant channels.
+- **Slide deck and quiz:** [Slide deck 14 (PDF)](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/diasorok/14-architekturak.pdf) and [Self-check quiz 14](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/tesztek/14.html).
+- **Further reading:** the handbook of inherent safety is the work of Kletz and Amyotte [@kletz2010], and the conceptual framework of fault tolerance is set out in the paper by Avižienis and co-authors [@avizienis2004]; the reference for multi-level monitoring is the E-Gas concept [@egas2015], for the diversity of flight control systems the studies by Traverse [@traverse2004] and Yeh [@yeh1996], and for the limits of software diversity the experiment by Knight and Leveson [@knight1986].
+:::

@@ -1,0 +1,12 @@
+{
+ "rendszer}\\\\VészFék (jármű szint": "system}\\\\AutoBrake (vehicle level",
+ "alrendszer}\\\\radarérzékelő": "subsystem}\\\\radar sensor",
+ "alkatrész}\\\\antennamodul burkolata": "component}\\\\antenna module cover",
+ "meghibásodás hatása (FE)}\\\\elmaradó vagy késve induló vészfékezés": "failure effect (FE)}\\\\emergency braking missing or late",
+ "meghibásodási mód (FM)}\\\\az érzékelő nem észleli az akadályt\\\\a megkövetelt távolságban": "failure mode (FM)}\\\\the sensor does not detect the obstacle\\\\at the required distance",
+ "meghibásodás oka (FC)}\\\\jég vagy sár a burkolaton csillapítja a jelet": "failure cause (FC)}\\\\ice or mud on the cover attenuates the signal",
+ "súlyosság (S): a hatás alapján": "severity (S): based on the effect",
+ "a mód a vizsgált elem szintjén\\\\fogalmazódik meg": "the mode is formulated at the level\\\\of the element analysed",
+ "előfordulás (O): az ok alapján\\\\észlelés (D): a meglévő ellenőrzések alapján": "occurrence (O): based on the cause\\\\detection (D): based on current controls",
+ "Az alsóbb szint meghibásodási módja a felsőbb szint szemszögéből meghibásodási ok, a felsőbb szint hatása az alsóbb szint meghibásodási módja": "Seen from the level above, a lower-level failure mode is a failure cause; a higher-level effect is the failure mode of the level below"
+}

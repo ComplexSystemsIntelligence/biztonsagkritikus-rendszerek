@@ -1,0 +1,217 @@
+# Event trees, layers of protection and the bow-tie model {#sec-esemenyfa}
+
+![](../abrak/gen/terkep-11.svg){width=100%}
+
+::: {.nyito title="Bhopal: four protection layers, and not one of them worked (1984)"}
+On the night of 2–3 December 1984, at the pesticide plant of Union Carbide India Limited in Bhopal, India, water got into a tank storing methyl isocyanate (MIC). The MIC and the water reacted violently, giving off heat; pressure and temperature rose in the tank, the relief valve opened, and more than 40 tonnes of MIC escaped into the air [@nas2012mic]. The toxic cloud settled on the densely populated districts around the plant. The disaster killed more than 3,800 people and damaged the health of several hundred thousand [@broughton2005].
+
+The plant had been designed with several protection layers for just this case. A refrigeration system kept the stored MIC cold, so that any reaction would be slow; a scrubber was to neutralise the escaping vapour; whatever got through that was to be burnt by a flare; and as a last barrier there was a water curtain to wash down the cloud. That night the refrigeration was not working, the scrubber was not in operation, the flare was out for maintenance while a corroded pipe was being repaired, and the water curtain did not reach as high as the release [@nas2012mic; @broughton2005]. According to the investigations, the plant was operating at a reduced level of safety, with protections switched off or incomplete [@nas2012mic].
+:::
+
+![The Bhopal release represented as an event tree. The upper branches mean the success of the protection layers, the lower ones their failure; the red line is the actual event sequence, in which all four layers failed. Each layer was one chance to stop the accident.](../abrak/gen/bhopal-esemenyfa.svg){#fig-bhopal-esemenyfa width=100%}
+
+Bhopal is the gravest failure of layered protection. If you draw the four layers on an event tree (Figure [-@fig-bhopal-esemenyfa]), you can see that the designers gave themselves four chances to stop the accident, and that all four were lost because the layers were not kept in operation. A protection with four layers on paper had zero layers in reality. This chapter is about how to describe the paths that lead to the consequences, how to calculate the effect of the layers, and how to decide which layer really counts.
+
+A fault tree breaks down the causes of a single undesired event. The other half of safety analysis concerns the *consequences*: once the undesired event has occurred, what outcomes can it lead to, and which protections prevent or mitigate them? This question is answered by the event tree, which starts from an initiating event and describes the possible event sequences by branching on the success or failure of the protections. In the process industries a simplified, semi-quantitative version of the event tree, layer of protection analysis (LOPA), has become the most widely used method for determining the integrity requirements of safety functions. The bow-tie model, in turn, brings the logic of the fault tree and the event tree together in a single, vivid picture. At the end of the chapter we also review how the models you have met so far are related to one another.
+
+::: {.cel}
+By the end of this chapter you will be able to
+
+- construct an event tree for an initiating event and calculate the frequencies of the outcomes;
+- recognise and handle dependencies between the branches of an event tree, and link the event tree to fault trees;
+- carry out a LOPA: identify the independent protection layers and determine the required PFD and SIL of a safety function;
+- draw a bow-tie diagram with preventive and mitigating barriers and escalation factors;
+- choose the right model for an analysis question (block diagram, fault tree, event tree, bow tie, Markov model).
+:::
+
+## The event tree {#sec-esemenyfa-alapok}
+
+Event tree analysis (ETA) is an **inductive, forward-looking** method: it starts from an **initiating event** and follows in chronological order what **event sequences** and **outcomes** result from the success or failure of the successive safety functions, barriers or conditions. The method became a pillar of probabilistic safety assessment in the nuclear industry's 1975 reactor safety study (WASH-1400, an NRC report), in which the fault trees of the safety systems were attached to the branches of event trees starting from the initiating events [@nrc1975]. Its international standard is IEC 62502 [@iec62502].
+
+The steps in constructing an event tree are as follows [@iec62502; @rausand2020]:
+
+1. **Defining the initiating event:** an event that would lead to an undesired consequence if no protection intervened (for example loss of cooling, a pipe rupture, a person entering the workspace of a robot). The initiating events come from the hazard analysis (HAZOP, FMEA; Chapter [-@sec-veszelyazonositas]); their frequency is given in occurrences per year.
+2. **Identifying the safety functions and conditions:** the barriers (automatic protections, operator intervention, passive devices) and conditions (for example the presence of an ignition source or of people) that influence the outcome. These form the **headings** of the event tree, *in chronological order*.
+3. **Constructing the tree:** two branches at each heading (success and failure, or yes and no); by convention the upper branch is the favourable one. If, after the failure of a function, the remaining headings no longer influence the outcome, the branch does not split any further.
+4. **Describing and classifying the outcomes:** one outcome at the end of each branch (for example safe shutdown, loss of production, release, fatal injury).
+5. **Quantification:** the frequency of an event sequence is the product of the frequency of the initiating event and the *conditional* probabilities of the branches,
+
+$$
+f_{\text{seq}} = f_{\mathrm{IE}} \cdot \prod_{k} P(\text{branch}_k \mid \text{the preceding branches}) .
+$$ {#eq-esemenyfa}
+
+6. **Evaluation:** comparing the frequencies of the outcomes with the risk criteria (Chapter [-@sec-kockazatertekeles]), summing the frequencies of identical outcomes, and identifying the dominant sequences.
+
+::: {.eset eset="A" title="ReactorGuard: the event tree for loss of cooling"}
+The initiating event is the loss of cooling water, with a frequency of $0.1$ per year (Figure [-@fig-esemenyfa-reaktorved]). The first heading is a *condition*: half of the time the reactor is not in the exothermic phase, and then the loss of cooling is not dangerous. The second heading is the high-temperature alarm and operator intervention (the operator stops the feed and starts the standby cooling water pump), which fails one time in ten. The third is the safety function, whose probability of failure on demand is $1.37\cdot10^{-3}$ according to Chapter [-@sec-sil]. In this version we take no credit for the rupture disc (RD-101) as a protection, because according to the HAZOP its sizing for two-phase flow has not been verified (Chapter [-@sec-veszelyazonositas]). If the safety function fails too, the reactor may rupture; the consequence depends on whether an operator is in the reactor hall (25% of the time), and if so, the injury is fatal in 90% of cases.
+
+![Event tree of the ReactorGuard loss-of-cooling scenario. The upper branch is always the favourable outcome; the frequency of reactor rupture is the sum of the last three outcomes.](../abrak/gen/esemenyfa-reaktorved.svg){#fig-esemenyfa-reaktorved width=100%}
+
+The frequency of reactor rupture is $0.1 \cdot 0.5 \cdot 0.1 \cdot 1.37\cdot10^{-3} = 6.8\cdot10^{-6}$ per year, and that of a fatal injury is $6.8\cdot10^{-6} \cdot 0.25 \cdot 0.9 = 1.5\cdot10^{-6}$ per year. These are the values used in the individual risk calculation of Chapter [-@sec-kockazatertekeles] (Table [-@tbl-irpa-pelda]). The event tree also shows the outcomes that are more frequent but less severe: the frequency of automatic shutdown, $5\cdot10^{-3}$ per year, is needed for example to estimate production losses and the demand rate of the safety function.
+:::
+
+### Dependencies between the branches {#sec-esemenyfa-fuggoseg}
+
+The probabilities in Equation ([-@eq-esemenyfa]) are *conditional*. If the headings are independent of one another, the conditional probability is simply the function's own probability of failure. In reality, however, the headings often rely on shared support systems (power supply, instrument air, cooling, a shared sensor or shared software), and then the independence assumption leads to a serious underestimate.
+
+The correct solution is to construct a fault tree for every heading and to calculate the probability of the event sequence from the minimal cut sets of the *linked* fault trees (Figure [-@fig-esemenyfa-hibafa-csatolas]). In nuclear practice this approach is known as “small event tree, large fault tree”: the event tree contains only the main functions, and the dependencies are carried by the common basic events of the fault trees [@nrc1975; @rausand2020]. The alternative, “large event tree, small fault tree”, includes the support systems as separate headings and calculates the subsequent branches according to their state.
+
+![Fault trees linked to the headings of an event tree. If two headings rely on a shared support system, the probability of the event sequence has to be calculated from the linked fault trees; in this example the independence assumption underestimates the risk by a factor of five.](../abrak/gen/esemenyfa-hibafa-csatolas.svg){#fig-esemenyfa-hibafa-csatolas width=92%}
+
+This is the same phenomenon that we met in Chapter [-@sec-hibafa] with the ReactorGuard power supplies: redundancy is worth only as much as the independence of the layers. That is why one of the most important requirements of layer of protection analysis is to demonstrate that the layers are independent.
+
+::: {.eset eset="C" title="CobotCell: an event tree with frequent demands"}
+In the collaborative robot cell the initiating event is that the assembly worker enters the shared workspace while the robot is moving fast. This can happen several times a shift, so the frequency of the initiating event may be several hundred or even several thousand a year. The first heading is speed and separation monitoring (the laser scanner detects the worker and the robot slows down); the second is power and force limiting (if there is a collision after all, the force stays below the biomechanical limit of ISO/TS 15066) [@isots15066]. The outcomes are: no contact; contact with a permitted force; contact at high speed (injury).
+
+The logic of the event tree is the same as for ReactorGuard, but the nature of the numbers is different. If the initiating event occurs a thousand times a year, a protection with a probability of failure on demand of $10^{-3}$ would fail once a year. With demands this frequent, the protection operates in **high demand** or **continuous mode**, and the governing characteristic is the *frequency* of dangerous failure (PFH, per hour), not the probability of failure on demand (Chapter [-@sec-sil]). In machinery safety, the performance level (PL) and the SIL are therefore also specified by an hourly failure frequency [@iso13849; @iec62061].
+:::
+
+## Layer of protection analysis (LOPA) {#sec-lopa}
+
+The abbreviation LOPA stands for *layer of protection analysis*. It is one of the most important results of process safety thinking after Bhopal: a simple but strict set of rules on how much credit may be taken for which protection layer.
+
+In the process industries, hazardous scenarios are guarded against by several independent protection layers (Figure [-@fig-vedelmi-retegek]). The innermost layer is the process design itself (inherent safety), followed by the basic process control system (BPCS), alarms and operator intervention, the safety instrumented system (SIS), physical protection (relief valve, rupture disc), post-release protection (dikes, containment basins), and finally plant and community emergency response [@iec61511; @ccps2001]. The layers fall into three groups, prevention, mitigation and emergency response, which is the engineering counterpart of the energy–barrier model (Section [-@sec-energia-gat]) and of Reason's Swiss cheese model (Chapter [-@sec-balesetek]).
+
+![Typical protection layers of process plants (after IEC 61511 and the CCPS). LOPA takes credit only for layers that meet the criteria of an independent protection layer.](../abrak/gen/vedelmi-retegek.svg){#fig-vedelmi-retegek width=92%}
+
+**Layer of protection analysis** (LOPA) became common practice with the 2001 handbook of the Center for Chemical Process Safety (CCPS) in the United States [@ccps2001], and Annex F of IEC 61511-3 describes it as one of the accepted methods of SIL determination [@iec61511]. LOPA is essentially an event tree narrowed down to a single branch and working with order-of-magnitude estimates: it follows the scenario from one initiating event to one severe consequence, and asks only whether the independent protection layers together provide sufficient risk reduction. It is a semi-quantitative method: the numbers are accurate to an order of magnitude, but the conclusions can be checked and are consistent, which is a great advantage over risk matrices (Section [-@sec-kockazati-matrix]).
+
+The steps of LOPA are summarised in Figure [-@fig-lopa-lepesek]. The scenario usually comes from the HAZOP. The tolerable frequency is set by the company's risk criteria according to the severity of the consequence. The frequency of the initiating event and the PFDs of the protection layers are taken from company or industry tables (Table [-@tbl-lopa-ertekek]). **Enabling conditions** give the probability that the system is in the hazardous state (for example, that the reactor is in the exothermic phase), while **conditional modifiers** give the conditions for the consequence to occur (probability of ignition, presence of people, probability of a fatal outcome) [@ccps2015].
+
+![Steps of LOPA. If the independent protection layers do not reduce the frequency of the scenario sufficiently, the missing risk reduction has to be provided by a safety function, and this gives the required SIL.](../abrak/gen/lopa-lepesek.svg){#fig-lopa-lepesek width=88%}
+
+### Independent protection layers {#sec-ipl}
+
+The key concept of LOPA is the **independent protection layer** (IPL). A device, system or action counts as an IPL only if it meets four conditions [@ccps2001; @ccps2015]:
+
+- **effective:** it is capable by itself of preventing the consequence under study, and it acts fast enough to stop the process before the hazardous state is reached;
+- **independent:** its operation does not depend on the initiating event or on the other IPLs credited in the scenario (no shared sensor, logic, final element, power supply or source of human error);
+- **reliable:** the PFD credited can be justified on the basis of design, testing and experience;
+- **auditable:** it is regularly tested and maintained, and this is documented.
+
+Operator intervention is an IPL only if the alarm is independent of the initiating event, if the operator has enough time (typically at least ten minutes) to recognise the situation, decide and act, and if the response is laid down in a written instruction that is regularly practised [@ccps2015]. IEC 61511 also stipulates that the risk reduction credited to the BPCS may be at most tenfold if the BPCS has not been designed to the functional safety standards [@iec61511]. Procedures, training and supervision alone are not IPLs; they are important, but their effect cannot be quantified in the way that of a physical layer can.
+
+| Initiating event | Typical frequency [1/year] |
+|:--|--:|
+| failure of a BPCS control loop | $10^{-1}$ |
+| loss of cooling water | $10^{-1}$ |
+| pump seal failure | $10^{-1}$–$10^{-2}$ |
+| operator error in a routine task (per opportunity) | $10^{-1}$–$10^{-3}$ |
+| catastrophic failure of a pressure vessel | $10^{-5}$–$10^{-7}$ |
+| **Independent protection layer** | **Typical PFD** |
+| BPCS control loop (if not part of the initiating event) | $10^{-1}$ |
+| alarm and operator intervention (at least 10 minutes) | $10^{-1}$ |
+| relief valve, rupture disc (adequately sized) | $10^{-2}$ |
+| dike, containment basin | $10^{-2}$ |
+| safety function (SIL 1 / SIL 2 / SIL 3) | $10^{-1}$ / $10^{-2}$ / $10^{-3}$ |
+
+: Typical LOPA values after the CCPS literature; companies use their own justified values [@ccps2001; @ccps2015] {#tbl-lopa-ertekek}
+
+::: {.eset eset="A" title="ReactorGuard: LOPA and SIL allocation"}
+We now record the estimate of Chapter [-@sec-kockazatertekeles] in the form of a LOPA (Table [-@tbl-lopa-reaktorved]).
+
+| LOPA element | Description | Value |
+|:--|:--|--:|
+| consequence | runaway reaction, rupture of the reactor, possible fatality | – |
+| tolerable frequency | company criterion for a scenario with a fatal outcome | $10^{-5}$/year |
+| initiating event | loss of cooling water (pump stoppage, power cut, stuck valve) | $0.1$/year |
+| enabling condition | the reactor is in the exothermic phase | $0.5$ |
+| conditional modifiers | not applied (company rule) | 1 |
+| IPL 1 | TAH-103 alarm and operator intervention (the temperature rise takes at least 20 minutes) | $0.1$ |
+| not an IPL | TIC-103 temperature control: one of the causes of the initiating event | – |
+| not an IPL | RD-101 rupture disc: two-phase sizing not verified | – |
+| mitigated frequency without SIF | $0.1 \cdot 0.5 \cdot 0.1$ | $5\cdot10^{-3}$/year |
+| **required SIF** | $\text{PFD} \le 10^{-5}/(5\cdot10^{-3})$, $\text{RRF} \ge 500$ | **SIL 2** |
+
+: LOPA table of the ReactorGuard loss-of-cooling scenario {#tbl-lopa-reaktorved}
+
+The TAH-103 alarm is part of the same BPCS as the TIC-103 control loop. It can be credited because the devices of the alarm (the TT-103 transmitter and the display) do not feature among the initiating events of the scenario; the team examines the failure of the BPCS controller as a separate scenario. This kind of deliberation is typical of LOPA: independence has to be demonstrated afresh for every scenario.
+
+The table is also the starting point of the safety requirements specification: the safety function has to operate at SIL 2, but in the stricter half of the range, with $\text{PFD} \le 2\cdot10^{-3}$. Chapter [-@sec-sil] checks whether the planned architecture achieves this.
+:::
+
+::: {.hiba title="Use conditional modifiers with care"}
+If we also took credit in the ReactorGuard scenario for operator presence (0.25) and for the probability of a fatal outcome (0.9), the mitigated frequency would be $1.1\cdot10^{-3}$/year, and the safety function would only have to satisfy $\text{PFD} \le 8.9\cdot10^{-3}$. The SIL would still be 2, but the requirement would be four and a half times weaker. Occupancy probabilities are hard to verify and change easily (during a start-up or maintenance, for example, there are far more people in the hall), so many companies do not allow conditional modifiers at all, or only under strict conditions [@ccps2015]. It is equally forbidden to count the same effect twice: if the tolerable frequency already refers to a fatal outcome, the probability of a fatal outcome must not be applied again as a multiplier; if it refers to the scenario, the opposite holds.
+:::
+
+::: {.kitekintes title="Buncefield through the eyes of LOPA"}
+In the 2005 Buncefield accident, presented in Chapter [-@sec-balesetek], two layers that were regarded as independent both failed to prevent the overfilling of a petrol tank. The automatic level gauge of the tank stuck during the night (according to the investigation this had happened several times before), and the independent high-level switch against overfilling did not work because the padlock that holds its test lever in the operating position had not been fitted; the manufacturer had not clearly communicated the need for it either to the installer and maintenance contractor or to the site operator [@buncefield2008].
+
+Seen through LOPA, both faults were *hidden*, and both violated the requirement of auditability. The repeated sticking of the level gauge did not prompt anyone to find the cause of the fault, while the level switch was disabled precisely by insufficient knowledge of its test mechanism. The lesson is that a layer is worth what we credit it with only if its testing really reveals its hidden faults and its maintenance does not create a common source of error. Following the recommendations of the investigation board, overfill protection of storage tanks has to be designed and verified to the functional safety standards [@buncefield2008].
+:::
+
+### Strengths and limitations of LOPA {#sec-lopa-korlatai}
+
+LOPA has become the most widely used method of SIL allocation in the process industries, and for good reasons:
+
+- it is simple and quick, and it builds directly on the results of the HAZOP: the severe rows of the HAZOP worksheet turn straight into LOPA scenarios;
+- it is more consistent than a risk graph or an uncalibrated risk matrix, because every step works with order-of-magnitude numbers;
+- the criteria for independent protection layers force the team to examine every credited protection critically. Not one of the four layers at Bhopal would have met the criteria in the condition in which it was operating on the night of the accident.
+
+Its limitations stem from the fact that it is a simplification: it examines a single initiating event and a single consequence per scenario; the tabulated values are accurate only to an order of magnitude; it does not model the subtler dependencies between layers or common cause failures; and if the same protection appears in many scenarios, summing the total risk is a separate task. If LOPA gives a borderline result, or the scenario is complicated, a detailed event tree and fault tree analysis is needed [@ccps2001; @ccps2015].
+
+## The bow-tie model {#sec-csokornyakkendo}
+
+A **bow-tie diagram** shows in a single figure the causes and consequences of an undesired event and the barriers placed between them (Figure [-@fig-csokornyakkendo-reaktorved]). The method appeared in the chemical industry at the end of the 1970s; from the 1990s it was adopted by the oil and gas industry, and then by aviation and healthcare [@ccps2018]. At the centre of the diagram is the **top event**: the moment when control over the hazard is lost (for example “runaway reaction”, “the vehicle leaves its lane”). Above it is the **hazard**, the source of harm (Chapter [-@sec-fogalmak]). On the left are the **causes** (threats), on the right the **consequences**. **Preventive barriers** are placed between the causes and the top event, **mitigating barriers** between the top event and the consequences. **Escalation factors** are circumstances that weaken a barrier or render it ineffective; further measures protect against these.
+
+![Bow-tie diagram of the runaway reaction in ReactorGuard. The safety function is a barrier against three causes, so its common cause failure is particularly serious; the escalation factors show the possible reasons for the barriers weakening.](../abrak/gen/csokornyakkendo-reaktorved.svg){#fig-csokornyakkendo-reaktorved width=100%}
+
+Logically, the left side of the diagram is a fault tree with an OR gate below its top (any one cause is enough) and an AND gate below each cause (the cause and the failure of all its barriers are needed together). The right side is logically an event tree whose headings are the mitigating barriers. The bow tie is therefore not a new mathematical model but a vivid link between the two existing ones, made for *communication*. This is both its strength and its limitation: managers, operators and maintenance staff can understand it, and it shows which barrier protects against which hazard and what maintenance, training and inspection have to pay attention to. It yields a numerical risk, however, only if the two sides are turned into a real fault tree and a real event tree.
+
+Some rules for a good bow-tie diagram [@ccps2018]:
+
+- A **barrier** is a complete protection that is effective on its own. An active barrier consists of three elements: it detects, decides and acts (for example transmitter, logic and valve); if any of these is missing, it is not a barrier but part of one.
+- **Activities** (training, maintenance, procedures) are not barriers; they serve to maintain the barriers, and they appear as controls on the escalation factors.
+- Every cause should have at least one, and preferably several, independent barriers, and the barriers should be independent of the cause and of one another.
+- If the same barrier protects against several causes (as the ReactorGuard safety function does against three), its failure opens up several paths; such barriers deserve special attention.
+
+The bow-tie diagram is also suitable for **monitoring the condition of the barriers**. If we assign a performance indicator to each barrier (test coverage, overdue maintenance, time spent bypassed), the diagram becomes a living map of the risk of the operating plant. The safety case (Chapter [-@sec-biztonsagi-erveles]) generalises this idea.
+
+## How the models are related and which to choose {#sec-modellek-kapcsolata}
+
+The chapters so far have presented five logical models. They are not competitors but different views of the same system (Table [-@tbl-modellek]).
+
+| Model | Direction | Main question | Strength | Limitation |
+|:--|:--|:--|:--|:--|
+| reliability block diagram | paths of operation | when does the function work? | vivid, quick | independence, static |
+| fault tree | deductive, towards causes | what causes the top event? | combinations, common causes | one top event, static |
+| event tree | inductive, towards consequences | what follows the initiating event? | chronology, outcomes | dependencies between branches |
+| bow tie | causes and consequences | which barriers protect us? | communication, barrier management | not quantitative by itself |
+| Markov model | states and transitions | how does the system change over time? | repair, order, testing | state explosion |
+
+: Comparison of the analysis models {#tbl-modellek}
+
+The models can be converted into one another. A series connection in the block diagram is an OR gate in the fault tree and a parallel connection is an AND gate (at the level of failures), while the minimal path sets of the fault tree are the paths of the block diagram (Section [-@sec-sikerfa]). Every event sequence of an event tree can be written as the top event of a fault tree: the AND of the initiating event and the fault trees of the headings that failed. The left side of the bow tie is a fault tree, the right side an event tree. Order-dependent, repairable or time-varying behaviour begins where the static logical models end; it is described by the Markov models of Chapter [-@sec-markov].
+
+The practical choice depends on the question. In the early phase of design, the block diagram is the quickest way to compare concepts. To uncover the causes of a severe top event in depth and to verify safety functions, the fault tree is the right one. To determine the outcomes of scenarios and their frequencies, use the event tree; for SIL allocation, LOPA; for communicating with managers and operators and for tracking the barriers during operation, the bow tie. Often the full picture emerges only when the models are used together.
+
+::: {.eszkoz}
+- **Exercise and app:** with the browser-based [event tree and LOPA app](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/alkalmazasok/lopa.html) of [Exercise 9: LOPA](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/laborok/09-lopa.html) you can analyse the ReactorGuard scenarios: as you change the initiating event, the conditions and the independent protection layers, you immediately see the frequencies of the outcomes and the required SIL of the safety function; the app warns you if a protection cannot be credited because it violates the independence criteria.
+- **Slide deck and quiz:** [Slide deck 11 (PDF)](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/diasorok/11-esemenyfa.pdf) and [Self-check quiz 11](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/tesztek/11.html).
+- **Going further:** the fundamental work on LOPA is the 2001 CCPS handbook [@ccps2001]; tabulated values for initiating events and independent layers are given in the 2015 guidelines [@ccps2015], and bow-tie diagrams are covered in the joint book by the CCPS and the Energy Institute [@ccps2018]; the standard for event tree analysis is IEC 62502 [@iec62502], and that for SIL determination methods is IEC 61511-3 [@iec61511].
+:::
+
+::: {.osszefoglalo}
+- The event tree is an inductive method: from an initiating event it follows the event sequences in chronological order, branching on the success and failure of the protections; the frequency of a sequence is the product of the frequency of the initiating event and the conditional probabilities.
+- Dependencies between the branches (shared support systems) have to be handled with fault trees linked to the headings; the independence assumption can lead to underestimates of an order of magnitude.
+- LOPA is an order-of-magnitude event tree narrowed down to a single branch; it compares the risk reduction of the independent protection layers (effective, independent, reliable, auditable) with the tolerable frequency, and from this gives the required SIL of the safety function.
+- Conditional modifiers have to be used with care, and no effect may be counted twice.
+- The bow-tie diagram shows the causes and consequences of an undesired event, its preventive and mitigating barriers, and the escalation factors; its left side is a fault tree, its right side an event tree.
+- The block diagram, the fault tree, the event tree, the bow tie and the Markov model are different views of the same system and can be converted into one another.
+:::
+
+::: {.onell}
+1. The frequency of a flammable liquid leak is $10^{-2}$ per year. The probability of immediate ignition is 0.1; that of delayed ignition (if there is no immediate ignition) is 0.3. Draw the event tree and calculate the frequencies of a jet fire (immediate ignition), a vapour cloud explosion (delayed ignition) and a release without ignition.
+2. Why can a BPCS control loop not be credited as an independent protection layer if the initiating event is the failure of that very loop?
+3. Suppose that the two-phase sizing of the ReactorGuard rupture disc has been verified, and the disc can be credited as an independent protection layer with $\text{PFD} = 10^{-2}$. What PFD does the safety function then have to achieve? Is a SIL-rated function needed at all?
+4. What is the difference between a barrier and an activity on a bow-tie diagram? Where does “operator training” go?
+5. Two headings rely on a shared power supply. The probability of losing the power supply is $10^{-3}$, and the probabilities of the headings failing for other reasons are $10^{-2}$ and $10^{-2}$. What is the probability that both headings fail? What would it be under the independence assumption?
+
+::: {.megoldas}
+1. Jet fire: $10^{-2}\cdot 0.1 = 10^{-3}$/year. Delayed ignition: $10^{-2}\cdot 0.9 \cdot 0.3 = 2.7\cdot10^{-3}$/year. Release without ignition: $10^{-2}\cdot 0.9 \cdot 0.7 = 6.3\cdot10^{-3}$/year. Check: the three add up to $10^{-2}$.
+2. Because it is not independent of the initiating event: if the control loop has failed, the same loop cannot protect against the consequences of its own failure. Only another loop with an independent sensor, logic and final element can be an IPL.
+3. The mitigated frequency without the SIF is $5\cdot10^{-3}\cdot 10^{-2} = 5\cdot10^{-5}$/year, so the requirement is $\text{PFD} \le 10^{-5}/(5\cdot10^{-5}) = 0.2$, $\text{RRF} \ge 5$. This is weaker even than the SIL 1 range ($\text{PFD} < 10^{-1}$), so a SIL-rated function is not strictly necessary; but the risk reduction then rests on the rupture disc and the blowdown system, whose sizing, maintenance and testing have to be managed rigorously. The decision also has to take into account that the rupture disc releases the toxic material into the blowdown system, so the consequence is different but not necessarily negligible.
+4. A barrier is a protection that is effective on its own (it detects, decides and acts); an activity serves to maintain the barrier but does not itself stop the event sequence. Operator training is an activity: it appears among the controls on the escalation factors (for example next to the operator barrier, as a control on the escalation factor “alarm flood”).
+5. With a shared supply: $P \approx 10^{-3} + 10^{-2}\cdot10^{-2} = 1.1\cdot10^{-3}$. With independence: $(1.1\cdot10^{-2})^2 \approx 1.2\cdot10^{-4}$, which is almost an order of magnitude smaller.
+:::
+:::

@@ -1,0 +1,15 @@
+{
+ "Hatókör és környezet}\\\\{\\scriptsize rendszerhatár, üzemmódok, kritériumok": "Scope and context}\\\\{\\scriptsize system boundary, modes, criteria",
+ "Veszélyazonosítás}\\\\{\\scriptsize HAZOP, FMEA, STPA, ellenőrzőlisták": "Hazard identification}\\\\{\\scriptsize HAZOP, FMEA, STPA, checklists",
+ "Kockázatbecslés}\\\\{\\scriptsize gyakoriság- és következményelemzés": "Risk estimation}\\\\{\\scriptsize frequency and consequence analysis",
+ "Kockázatkiértékelés}\\\\{\\scriptsize összevetés a tolerálható kockázattal": "Risk evaluation}\\\\{\\scriptsize comparison with tolerable risk",
+ "Kockázatcsökkentés}\\\\{\\scriptsize intézkedések, maradó kockázat": "Risk reduction}\\\\{\\scriptsize measures, residual risk",
+ "elfogadott maradó kockázat, dokumentáció": "accepted residual risk, documentation",
+ "nem tolerálható": "not tolerable",
+ "új vagy módosult\\\\veszélyek": "new or changed\\\\hazards",
+ "25, right, font=\\scriptsize]{tolerálható": "42, right, font=\\scriptsize]{tolerable",
+ "kockázat-\\\\elemzés": "risk\\\\analysis",
+ "kockázat-\\\\értékelés": "risk\\\\assessment",
+ "kockázat-\\\\kezelés": "risk\\\\management",
+ "kommunikáció és konzultáció \\quad\\textperiodcentered\\quad nyomon követés és felülvizsgálat": "communication and consultation \\quad\\textperiodcentered\\quad monitoring and review"
+}

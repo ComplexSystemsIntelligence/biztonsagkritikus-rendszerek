@@ -1,0 +1,8 @@
+{
+ "A böngészős alkalmazások összeállítása: a src/ mappa sablonjaiba beilleszti a közös CSS-t és JS-t": "Builds the browser apps: inserts the common CSS and JS into the templates in the src/ folder",
+ "valamint a fejlécbe a Pannon Egyetem logóját, így minden alkalmazás egyetlen, önálló HTML-fájl lesz": "and the University of Pannonia logo into the header, so that each app becomes a single, self-contained HTML file",
+ "internetkapcsolat nélkül is fut": "it also runs without an internet connection",
+ "Pannon Egyetem": "University of Pannonia",
+ "a Pannon Egyetem logója a fejléc elején, a cím és a leírás mellett": "University of Pannonia logo at the start of the header, next to the title and the description",
+ "alkalmazás": "app"
+}

@@ -1,0 +1,13 @@
+{
+ "az intenzitásmátrix a gráfból": "the transition rate matrix from the graph",
+ "a gráfból az intenzitásmátrix": "from the graph to the rate matrix",
+ "kék}: meghibásodás (balról jobbra), \\textcolor{peZold}{zöld}: javítás (jobbról balra), \\textcolor{peSzurke}{szürke}: a főátló, a sorból kifelé mutató ráták összegének mínusza; minden sor összege nulla": "blue}: failure (left to right), \\textcolor{peZold}{green}: repair (right to left), \\textcolor{peSzurke}{grey}: the diagonal, minus the sum of the rates leaving that row’s state; every row sums to zero",
+ "egy állapot mérlege": "balance of one state",
+ "az 1 állapot valószínűségének mérlege": "probability balance of state 1",
+ "egy jó": "one up",
+ "\\draw[nyil, peKek] ([yshift=2mm]s0.east) -- node[above, lab, text=peKek] {be: $2\\lambda\\,p_0$} ([yshift=2mm]s1.west);": "\\draw[nyil, peKek] ([yshift=2mm]s0.east) -- node[above, lab, text=peKek] {in: $2\\lambda\\,p_0$} ([yshift=2mm]s1.west);",
+ "\\draw[nyil, peZold] ([yshift=-2mm]s2.west) -- node[below, lab, text=peZold] {be: $\\mu\\,p_2$} ([yshift=-2mm]s1.east);": "\\draw[nyil, peZold] ([yshift=-2mm]s2.west) -- node[below, lab, text=peZold] {in: $\\mu\\,p_2$} ([yshift=-2mm]s1.east);",
+ "\\draw[nyil, pePiros] ([yshift=-2mm]s1.west) -- node[below, lab, text=pePiros] {ki: $\\mu\\,p_1$} ([yshift=-2mm]s0.east);": "\\draw[nyil, pePiros] ([yshift=-2mm]s1.west) -- node[below, lab, text=pePiros] {out: $\\mu\\,p_1$} ([yshift=-2mm]s0.east);",
+ "\\draw[nyil, pePiros] ([yshift=2mm]s1.east) -- node[above, lab, text=pePiros] {ki: $\\lambda\\,p_1$} ([yshift=2mm]s2.west);": "\\draw[nyil, pePiros] ([yshift=2mm]s1.east) -- node[above, lab, text=pePiros] {out: $\\lambda\\,p_1$} ([yshift=2mm]s2.west);",
+ "beáramlás}} \\;-\\; \\underbrace{(\\lambda+\\mu)\\,p_1}_{\\text{kiáramlás": "inflow}} \\;-\\; \\underbrace{(\\lambda+\\mu)\\,p_1}_{\\text{outflow"
+}

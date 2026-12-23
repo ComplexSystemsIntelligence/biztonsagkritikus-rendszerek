@@ -1,0 +1,72 @@
+# The three case studies {#sec-esettanulmanyok}
+
+The methods in the book are linked by three case studies, which are fictitious but model real engineering problems. This appendix summarises their descriptions, the data used in the calculations and the results obtained in the chapters. The numerical values are of the orders of magnitude usual in the literature; every ReactorGuard figure is produced by a single Python script, which is available in the book’s source (`_shared/esetek/`) and in the notebooks of the practical guide, so all results can be reproduced.
+
+## A – ReactorGuard: protection system of an exothermic reactor {#sec-b-reaktorved}
+
+**The process.** A semi-batch stirred reactor in which an exothermic reaction takes place. Reactant B is fed by pump P-101 through two quick-closing shut-off valves in series (XV-101, XV-102). The heat of reaction is removed by cooling water flowing through the jacket; controller TIC-103 keeps the temperature at its set point. The reactor also has a rupture disc (RD-101), whose sizing for two-phase flow has not been verified at the time of the analysis (Chapter [-@sec-veszelyazonositas]).
+
+![Simplified process flow diagram of ReactorGuard.](../abrak/gen/reaktorved-folyamatabra.svg){width=90%}
+
+**The hazardous scenario.** Loss of cooling water (with a frequency of 0.1 per year) in the exothermic phase (half of the cases) can lead to a runaway reaction, rupture of the reactor, a toxic release and fatal injury. According to the company criterion, the tolerable frequency of a scenario with a fatal outcome is $10^{-5}$/year.
+
+**The safety function.** Two temperature transmitters (TT-101/102, 1oo2) measure the temperature of the reactor; above 95 °C the certified safety PLC closes both quick-closing shut-off valves (1oo2 for the “close” function) within 10 seconds. The final design is fail-safe: the valves close on loss of power, the transmitters are connected by a live-zero current loop, and the power supply is redundant.
+
+| Parameter | Value | Chapter |
+|:--|:--|:--|
+| initiating event (loss of cooling water) | $0.1$/year | [-@sec-kockazatertekeles], [-@sec-esemenyfa] |
+| enabling condition (exothermic phase) | $0.5$ | [-@sec-esemenyfa] |
+| alarm and operator intervention (IPL) | PFD $= 0.1$ (≈ 0.04 according to SPAR-H) | [-@sec-esemenyfa], [-@sec-ember] |
+| tolerable frequency | $10^{-5}$/year | [-@sec-kockazatertekeles] |
+| required PFD of the SIF | $\le 2\cdot10^{-3}$ (SIL 2, RRF ≥ 500) | [-@sec-esemenyfa] |
+| transmitters | $\lambda_{DU} = 4\cdot10^{-7}$, $\lambda_{DD} = 6\cdot10^{-7}$, $\lambda_S = 5\cdot10^{-7}\,\text{h}^{-1}$; $\beta = 5\%$, $\beta_D = 2.5\%$ | [-@sec-sil] |
+| safety PLC | PFD $= 5\cdot10^{-5}$, certified to SIL 3 | [-@sec-sil] |
+| quick-closing shut-off valves | $\lambda_{DU} = 2.5\cdot10^{-6}\,\text{h}^{-1}$, $\beta = 10\%$ | [-@sec-sil] |
+| proof test interval, repair time | $T_1 = 8760$ h, MTTR $= 8$ h | [-@sec-sil] |
+| power supply unit (energise-to-trip variant) | loss on demand $10^{-3}$ | [-@sec-hibafa] |
+
+: Main data of ReactorGuard {#tbl-b-reaktorved-adatok}
+
+**Overview of the results.** Table [-@tbl-b-reaktorved-eredmenyek] shows how the assessment of the safety function was refined in the course of the book. The sequence is a lesson in itself: the naive block diagram is an order of magnitude more optimistic than the correct result, the first design variant contained hidden single points of failure, and the quality of the tests has a decisive influence on the result.
+
+| Model, variant | Result | Chapter |
+|:--|--:|:--|
+| reliability block diagram (independent elements) | PFD $\approx 1.7\cdot10^{-4}$ | [-@sec-rbd] |
+| fault tree, energise-to-trip valves, shared power supply units | PFD $= 2.17\cdot10^{-3}$ | [-@sec-hibafa] |
+| fault tree, fail-safe design, without common causes | PFD $= 1.73\cdot10^{-4}$ | [-@sec-hibafa] |
+| fault tree, fail-safe design, with common causes (beta-factor model) | PFD $= 1.335\cdot10^{-3}$ | [-@sec-hibafa] |
+| multiphase Markov model (valves only) | PFD $= 1.22\cdot10^{-3}$ | [-@sec-markov] |
+| IEC 61508-6 formulas (the final verification) | PFD $= 1.369\cdot10^{-3}$, RRF $= 731$ | [-@sec-sil] |
+| with 90% proof test coverage | PFD $= 2.69\cdot10^{-3}$ (not met) | [-@sec-sil] |
+| with monthly partial stroke testing | PFD $= 6.63\cdot10^{-4}$, RRF $= 1508$ | [-@sec-sil] |
+| frequency of reactor rupture (event tree) | $6.8\cdot10^{-6}$/year | [-@sec-esemenyfa] |
+| resulting individual risk of one operator | $1.5\cdot10^{-6}$/year | [-@sec-kockazatertekeles] |
+| spurious trips (single → redundant power supply → 2oo3 transmitters) | $0.133 \to 0.046 \to 0.026$/year | [-@sec-sil] |
+
+: Assessment of the ReactorGuard safety function in the chapters of the book {#tbl-b-reaktorved-eredmenyek}
+
+## B – AutoBrake: automatic emergency braking assistant {#sec-b-veszfek}
+
+**The function.** The emergency braking assistant (AEB) of a passenger car, which uses radar and camera data to recognise obstacles in front of the vehicle (vehicles, pedestrians, cyclists), warns the driver and, if the driver does not react, brakes on its own. The elements of the system are a front radar (77 GHz), a front camera, a control unit for sensor fusion and decision, and the electrohydraulic brake actuator and stability controller that carry out the braking. The function supplements the driver (at most Level 2 according to SAE J3016), so it is designed to be fail-silent: in the event of a fault it switches off and gives an indication (Chapter [-@sec-architekturak]).
+
+**The two hazards.** The function can cause harm in two ways: by unintended hard braking (rear-end collision) and by failing to brake (collision). According to the HARA, unjustified full-force braking on a motorway with a vehicle following is S3, E4, C3, that is, **ASIL D** (Chapter [-@sec-eletciklus]); the safety goal is that the function shall not initiate unintended braking with a deceleration above a limit value at speeds over 60 km/h.
+
+**In the chapters.** AutoBrake appears in the lessons from accidents (the Tempe accident, Chapter [-@sec-balesetek]), the functional hazard assessment (Chapter [-@sec-veszelyazonositas]), the FMEA of the radar sensor (Chapter [-@sec-fmea]), the unsafe control actions of STPA (Chapter [-@sec-stpa]), the fault trees with two top events (Chapter [-@sec-hibafa]), the hardware metrics (Chapter [-@sec-sil]), the failure behaviour strategies (Chapter [-@sec-architekturak]), the boundary between software and machine learning (Chapter [-@sec-szoftver]), the question of the human as fallback (Chapter [-@sec-ember]), the two-branch safety case (Chapter [-@sec-biztonsagi-erveles]) and the triggering conditions of SOTIF (Section [-@sec-sotif]).
+
+## C – CobotCell: collaborative robot cell {#sec-b-kobocella}
+
+**The cell.** An assembly cell in which a lightweight collaborative robot arm and an assembler work in a shared workspace. The main hazards are the kinetic energy of the robot arm (impact) and the clamping force of the gripper (trapping).
+
+**The safety functions.** Speed and separation monitoring: if the laser scanner detects a person within 1.2 m of the robot, the speed of the robot is at most 250 mm/s; within 0.5 m the robot comes to a safe stop. Power and force limiting according to the biomechanical limits of ISO/TS 15066. In the event of a fault, safe torque off (STO) of the drives.
+
+| Characteristic | Value | Chapter |
+|:--|:--|:--|
+| required performance level for speed monitoring | PL~r~ = e (S2, S2, P2); with inherently safe design (S1), PL~r~ = c would be possible | [-@sec-eletciklus] |
+| architecture | Category 4, two-channel (1oo2), cross-monitoring | [-@sec-rbd], [-@sec-architekturak] |
+| PFH of the safe stop | $1.01\cdot10^{-8}\,\text{h}^{-1}$ (PL e) | [-@sec-sil] |
+| Weibull parameters of the robot drive bearings | $\beta = 2.73$, $\eta = 10{,}170$ h, MTTF ≈ 9050 h | [-@sec-megbizhatosag] |
+| availability with frequent safety stops | 0.968 (6 entries per hour, 20 s stop) | [-@sec-markov] |
+
+: Main data of CobotCell {#tbl-b-kobocella-adatok}
+
+**In the chapters.** CobotCell features in the three-step risk reduction method (Chapter [-@sec-kockazatertekeles]), the preliminary hazard analysis (Chapter [-@sec-veszelyazonositas]), the determination of PL~r~ (Chapter [-@sec-eletciklus]), the detailed STPA example (Chapter [-@sec-stpa]), the Weibull analysis (Chapter [-@sec-megbizhatosag]), the high demand event tree (Chapter [-@sec-esemenyfa]), the relationship between safety and availability (Chapter [-@sec-markov]), the PFH calculation (Chapter [-@sec-sil]), the human factors of human–robot collaboration (Chapter [-@sec-ember]), the technical documentation (Chapter [-@sec-biztonsagi-erveles]) and the regulatory questions of person detection by machine learning (Chapter [-@sec-uj-kihivasok]).

@@ -1,0 +1,12 @@
+{
+ "veszély}\\\\[1pt]{\\scriptsize potenciális kárforrás\\\\(energia, anyag, mozgás": "hazard}\\\\[1pt]{\\scriptsize potential source of harm\\\\(energy, material, motion",
+ "veszélyes helyzet}\\\\[1pt]{\\scriptsize ember, érték vagy környezet ki van téve a veszélynek": "hazardous situation}\\\\[1pt]{\\scriptsize people, property or environment exposed to the hazard",
+ "veszélyes esemény}\\\\[1pt]{\\scriptsize a kár bekövetkezésére képes esemény": "hazardous event}\\\\[1pt]{\\scriptsize event that can result in harm",
+ "kár}\\\\[1pt]{\\scriptsize sérülés, egészség-\\\\károsodás, környezeti\\\\vagy anyagi kár": "harm}\\\\[1pt]{\\scriptsize injury, damage\\\\to health, to the\\\\environment or property",
+ "gátak": "barriers",
+ "elkerülés:\\\\kevesebb energia},5.4/{megelőzés:\\\\védelmi funkció},9.0/{következmény-\\\\csökkentés": "avoidance:\\\\less energy},5.4/{prevention:\\\\protective function},9.0/{mitigation",
+ "valószínűség és súlyosság": "probability and severity",
+ "a bekövetkezés valószínűsége vagy gyakorisága": "probability or frequency of occurrence",
+ "súlyosság": "severity",
+ "kockázat $=$ a kár valószínűségének és súlyosságának együttese": "risk $=$ combination of the probability of harm and its severity"
+}

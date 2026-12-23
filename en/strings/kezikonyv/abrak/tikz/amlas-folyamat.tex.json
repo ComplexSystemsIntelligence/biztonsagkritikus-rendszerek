@@ -1,0 +1,10 @@
+{
+ "a gépi tanulás biztonsági hatóköre": "scoping the safety of the machine learning",
+ "biztonsági követelmények a gépi tanulási komponensre": "safety requirements for the machine learning component",
+ "adatkezelés: relevancia, teljesség, pontosság, egyensúly": "data management: relevance, completeness, accuracy, balance",
+ "a modell tanítása": "model learning",
+ "a modell verifikációja: teszt, robusztusság, formális módszerek": "model verification: testing, robustness, formal methods",
+ "telepítés: integráció, üzem közbeni megfigyelés": "deployment: integration, in-service monitoring",
+ "minden lépés kimenete: a lépés biztonsági érvelése és bizonyítékai (GSN-minta": "output of every stage: its safety argument and evidence (GSN pattern",
+ "visszacsatolás": "feedback"
+}

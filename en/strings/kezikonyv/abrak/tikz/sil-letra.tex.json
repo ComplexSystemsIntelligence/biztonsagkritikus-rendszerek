@@ -1,0 +1,12 @@
+{
+ "függőleges tengely: log10 PFD -1 (fent) ... -5 (lent); 1 egység": "vertical axis: log10 PFD -1 (top) ... -5 (bottom); 1 unit",
+ "skála balra": "scale on the left",
+ "alacsony igénybevétel": "low demand",
+ "jobbra": "on the right",
+ "\\foreach \\r/\\k in {10/0,100/1,{1\\,000}/2,{10\\,000}/3,{100\\,000}/4} {": "\\foreach \\r/\\k in {10/0,100/1,{1{,}000}/2,{10{,}000}/3,{100{,}000}/4} {",
+ "szükséges kockázatcsökkentés": "necessary risk reduction",
+ "oszlop": "column",
+ "óra] (nagy igénybevétel": "h] (high demand",
+ "ReaktorVéd pont": "ReactorGuard point",
+ "ReaktorVéd": "ReactorGuard"
+}

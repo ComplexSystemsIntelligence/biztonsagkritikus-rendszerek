@@ -1,0 +1,78 @@
+# Project: complete safety analysis of a system {#sec-gy-projekt}
+
+::: {.cel}
+By the end of this project you will be able to
+
+- carry out the safety analysis of a system of your choice on your own, from hazard identification to the safety case;
+- select methods to suit the question and link them together;
+- organise the results into a verifiable safety case, and turn the operational assumptions into indicators;
+- use large language models responsibly, and with documentation, in every step of the work.
+:::
+
+**Background:** the whole handbook, especially Chapters [14](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/14-architekturak.html), [15](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/15-szoftver.html), [16](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/16-ember.html), [17](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/17-biztonsagi-erveles.html) and [18](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/18-uj-kihivasok.html).
+
+## The problem
+
+The project takes a single system through a complete safety life cycle, from defining the system boundaries to the safety case. What the systems on offer have in common is that each has a clearly delimited hazard (a space shared by people and machines, overdose, trains meeting road traffic, overpressure), one or more safety functions, and an aspect (software, people, cybersecurity, machine learning) that failure-based methods do not cover on their own. The model solution deals with the first system, an automated warehouse transport vehicle.
+
+## Systems to choose from
+
+- an automated warehouse transport vehicle (AMR) in a space shared with people;
+- a medical infusion pump;
+- the control of a railway level crossing barrier;
+- the overpressure protection of a hydrogen refuelling station;
+- a system of your own from work or research (agreed with your instructor).
+
+## How the work proceeds
+
+The project consists of seven steps (Figure [-@fig-projekt]). The steps build on one another but, as is the nature of design, they are iterative: if the quantitative verification fails, you have to return to the architecture.
+
+![The steps of the project. Iteration takes place between the architecture and the verification until every requirement is met.](../abrak/gen/projekt-folyamat.svg){#fig-projekt width=100%}
+
+| Step | Expected result | Handbook |
+|:--|:--|:--|
+| 1. system and boundaries | description of the functions, operating states, environment and boundaries; assumptions | Chapters 2, 4 |
+| 2. hazard identification | PHA, and HAZOP, FHA/HARA or STPA as appropriate to the system | Chapters 5–7 |
+| 3. risk and integrity | risk assessment; integrity requirement of the safety functions based on LOPA, HARA or PL~r~ | Chapters 3, 4, 11 |
+| 4. architecture | failure behaviour strategy, redundancy, diagnostics, measures against common causes | Chapter 14 |
+| 5. quantitative verification | fault tree or block diagram, Markov model if necessary; PFD or PFH, sensitivity | Chapters 8–13 |
+| 6. software, people, cybersecurity, AI | analysis of the relevant aspects and the measures taken | Chapters 15–18 |
+| 7. safety case | GSN outline with the main claims, evidence and assumptions; the operational indicators | Chapter 17 |
+
+: Steps and expected results of the project {#tbl-projekt}
+
+## Sample prompts for the steps
+
+::: {.prompt title="Steps 1–2: system description and hazard identification"}
+*“I am starting the safety analysis of a [system]. My system description: […]. Ask me about the boundaries, operating states and external conditions that I have not given and that are needed for hazard identification. Then suggest a preliminary hazard list, but for each hazard state whether it follows from my description or is general experience.”*
+:::
+
+::: {.prompt title="Steps 3–5: integrity requirement and verification"}
+*“I have determined a [SIL/PL] requirement for the following safety function, with this justification: […]. Check the reasoning: does it contain double counting, a safeguard that is not independent, or an unjustified assumption? Do not recalculate the PFD/PFH value I obtained for my architecture; examine my assumptions.”*
+:::
+
+::: {.prompt title="Step 6: software, people, cybersecurity, AI"}
+*“My system also has a [software / human / network / machine learning] element: […]. List the sources of hazard that a traditional failure-based analysis does not reveal (for example limitations of the intended functionality, the ironies of automation, attack paths), and suggest a design measure for each of them.”*
+:::
+
+::: {.prompt title="Step 7: safety case"}
+*“I have prepared the following GSN outline for my safety case: […]. Look for hidden assumptions, gaps between the evidence and the claim, and claims that cannot be verified. Suggest a more precise wording for each one.”*
+:::
+
+## Model solution: automated warehouse transport vehicle (outline)
+
+The outline shows the depth and structure of the result we expect in each step. The numbers are *illustrative*: in your own project you must justify every one of them from a source or a calculation.
+
+1. **System and boundaries.** An autonomous mobile robot (AMR) carries pallets in a warehouse where workers on foot and forklift trucks also move about. Functions: navigation, obstacle detection, speed control, emergency stop. Operating states: transport, docking, charging, manual movement. Assumptions: the warehouse floor is level, the pedestrians are trained, visitors keep to the designated route.
+2. **Hazard identification.** With a preliminary hazard analysis (PHA) and STPA. Main hazards: H1: the vehicle travels near a pedestrian at a speed above the safe limit; H2: the vehicle hits a pedestrian at a narrow intersection; H3: the load falls off. A typical UCA: the vehicle does not slow down when a pedestrian steps out from behind a load (occlusion in the field of view of the laser scanner).
+3. **Risk and integrity.** Under the rules for machinery, an illustrative classification with the risk graph (severe injury, frequent presence, avoidance possible under certain conditions) gives PL~r~ = d for the person detection and speed limitation function.
+4. **Architecture.** Two-channel safety laser scanner and safety controller (Category 3), independent measurement of speed at the wheels, fail-safe brakes (applied on loss of power). Against common causes: two channels with separate power supplies, and logged, password-protected changes to the zone configuration of the scanner.
+5. **Quantitative verification.** The PFH of the safety function can be calculated from the MTTF~D~ of each channel, the diagnostic coverage and the score for measures against common cause failure; the limit of PL d is $10^{-6}\,\text{h}^{-1}$. The sensitivity analysis should show whether the PFH is dominated by common cause failure or by weak diagnostics.
+6. **Software, people, cybersecurity, AI.** The navigation software is not part of the safety function (the safety envelope is independent of it); the behaviour of pedestrians is included in the scenarios; the wireless link of the fleet management system must not be able to issue a command that weakens the safety function (zones and conduits). If the vehicle also uses camera-based person detection with machine learning, this may only improve productivity within the certified safety envelope.
+7. **Safety case.** The top-level claim: the vehicle is acceptably safe within the defined operational domain of the warehouse. Branches: failures (PL d verification), functional insufficiencies (occlusion, reflective surfaces, triggering conditions), attacks (wireless link), assumptions about operation. Indicators: completion of scanner cleaning and testing, the number of emergency stops and near misses, changes to the zone configuration.
+
+**Question for discussion.** In which step was the uncertainty greatest, and how does this appear among the assumptions of the safety case?
+
+## What to check
+
+The project is good if the steps build consistently on one another (hazards lead to requirements, requirements to architecture, and architecture to verification); the choice of methods is justified; every number and assumption is tied to a source; the quantitative result is accompanied by sensitivity and uncertainty; the safety case honestly shows its weak points too; and you have documented what you used large language models for and how.

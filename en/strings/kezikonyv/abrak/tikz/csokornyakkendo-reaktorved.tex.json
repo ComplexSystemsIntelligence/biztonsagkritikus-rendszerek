@@ -1,0 +1,19 @@
+{
+ "megfutó\\\\reakció": "runaway\\\\reaction",
+ "veszély}\\\\exoterm reakció a reaktorban\\\\(reakcióhő, mérgező anyag": "hazard}\\\\exothermic reaction in the reactor\\\\(heat of reaction, toxic material",
+ "hűtővíz-kiesés}/{TAH-103 riasztás és kezelő}/{biztonsági funkció": "loss of cooling water}/{TAH-103 alarm and operator}/{safety function",
+ "túladagolás (FIC-hiba)}/{adagolási korlát, FAH riasztás}/{biztonsági funkció": "overfeeding (FIC fault)}/{feed limit, FAH alarm}/{safety function",
+ "keverő leállása}/{keverő-áram\\-felvétel retesz}/{biztonsági funkció": "agitator stops}/{agitator current inter\\-lock}/{safety function",
+ "reaktáns felhal\\-mozódása túlhűtéskor}/{alacsony hőmér\\-séklet retesz}/{adagolt mennyiség felügyelete": "reactant accumu\\-lation on overcooling}/{low tempera\\-ture inter\\-lock}/{monitoring of quantity fed",
+ "reaktor felhasadása, mérgező kibocsátás}/{hasadótárcsa és lefúvató tartály}/{gázérzékelés, riasztás, kiürítés": "reactor rupture, toxic release}/{rupture disc and catch tank}/{gas detection, alarm, evacua\\-tion",
+ "tűz a kiömlött anyagból}/{felfogó medence}/{tűzjelző és oltórendszer": "fire from spilt material}/{containment basin}/{fire alarm, extinguishing system",
+ "környezet\\-szennyezés}/{zárt csatorna\\-rendszer}/{üzemi vész\\-helyzeti terv": "environ\\-mental pollution}/{closed drain\\-age system}/{on-site emer\\-gency plan",
+ "eszkalációs tényező:} riasztásáradat zavar idején\\\\\\textit{kezelése:} riasztáskezelés, prioritások": "escalation factor:} alarm flood during an upset\\\\\\textit{control:} alarm management, priorities",
+ "eszkalációs tényező:} a gyorszáró szelepek közös okú meghibásodása\\\\\\textit{kezelése:} részleges löketpróba, proof teszt": "escalation factor:} common cause failure of the quick-closing shut-off valves\\\\\\textit{control:} partial stroke testing, proof test",
+ "megelőző gátak": "preventive barriers",
+ "következménycsökkentő gátak": "mitigating barriers",
+ "okok (fenyegetések": "causes (threats",
+ "következmények": "consequences",
+ "a bal oldal logikája a hibafáé": "the left side follows fault tree logic",
+ "a jobb oldal logikája az eseményfáé": "the right side follows event tree logic"
+}

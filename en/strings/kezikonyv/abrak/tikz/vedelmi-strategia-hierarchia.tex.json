@@ -1,0 +1,13 @@
+{
+ "9.0/peKek/{inherens}/{a veszély megszüntetése vagy csökkentése a tervben": "10.6/peKek/{inherent}/{remove or reduce the hazard in the design",
+ "7.4/peZold/{passzív}/{működés nélkül véd: gát, felfogó, nyomásálló kialakítás": "9.0/peZold/{passive}/{protects without acting: dike, basin, pressure-resistant design",
+ "5.8/peSarga/{aktív}/{érzékel, dönt, beavatkozik: biztonsági funkció, riasztás": "7.4/peSarga/{active}/{senses, decides, acts: safety function, alarm",
+ "4.2/peKiemel/{eljárási}/{emberi teendők: utasítás, engedélyezés, képzés": "5.8/peKiemel/{procedural}/{people: instructions, permits, training",
+ "4,0) -- node[left, font=\\scriptsize, align=right, text width=22mm]{csökkenő megbízhatóság, növekvő emberi függés} (-5.4": "7,0) -- node[left, font=\\scriptsize, align=right, text width=22mm]{decreasing reliability, increasing dependence on people} (-5.7",
+ "ReaktorVéd példák": "ReactorGuard examples",
+ "6,0.05) {\\textbf{ReaktorVéd": "8,0.05) {\\textbf{ReactorGuard",
+ "inherens:} a B reaktáns adagolása szűkítőperemmel korlátozva, hogy felhalmozódás se okozhasson megfutást; kisebb töltet": "inherent:} reactant B feed limited by a restriction orifice so that even accumulation cannot cause a runaway; smaller charge",
+ "passzív:} a teljes reakcióhőt elviselő nyomásállóság vagy igazolt méretezésű hasadótárcsa és lefúvató tartály": "passive:} pressure rating that withstands the full heat of reaction, or a rupture disc of verified size and a catch tank",
+ "aktív:} SIL 2 biztonsági funkció; riasztás és kezelői beavatkozás": "active:} SIL 2 safety function; alarm and operator intervention",
+ "eljárási:} indítási utasítás, kiiktatások engedélyezése": "procedural:} start-up instruction, authorisation of bypasses"
+}

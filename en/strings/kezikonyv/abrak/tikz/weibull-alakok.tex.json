@@ -1,0 +1,6 @@
+{
+ "sűrűségfüggvény": "density function",
+ "\\addplot[peKiemel, line width=1.3pt] {0.5*x^(-0.5)*exp(-x^0.5)}; \\addlegendentry{$\\beta=0{,}5$}": "\\addplot[peKiemel, line width=1.3pt] {0.5*x^(-0.5)*exp(-x^0.5)}; \\addlegendentry{$\\beta=0.5$}",
+ "\\addplot[pePiros, line width=1.3pt] {3.5*x^2.5*exp(-x^3.5)}; \\addlegendentry{$\\beta=3{,}5$}": "\\addplot[pePiros, line width=1.3pt] {3.5*x^2.5*exp(-x^3.5)}; \\addlegendentry{$\\beta=3.5$}",
+ "meghibásodási ráta": "failure rate"
+}

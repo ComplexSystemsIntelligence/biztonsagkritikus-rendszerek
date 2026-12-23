@@ -1,0 +1,125 @@
+# 14. Safe architectures and design principles
+
+@ sec-inherens-biztonsag
+E: What is the correct order of the hierarchy of risk reduction, starting with the most effective?
++ inherent → passive → active → procedural
+- procedural → active → passive → inherent
+- active → inherent → procedural → passive
+- passive → procedural → inherent → active
+= The upper levels depend on fewer elements working, so they are more reliable.
+
+P: Match each of Kletz's principles of inherent safety with its example!
+~ minimisation :: less hazardous material, a smaller inventory
+~ substitution :: a water-based solvent instead of a flammable one
+~ moderation :: lower temperature and pressure, dilution
+~ simplification :: making incorrect assembly impossible
+= “What you don't have, can't leak.”
+
+E: When can inherent safety be achieved cheaply?
++ in the early phase of design
+- after commissioning
+- before decommissioning
+- it costs the same at any time
+= Later, changes become more and more expensive, and the shortcomings of the concept have to be compensated for by active safeguards.
+
+@ sec-hibaviselkedes
+P: Match each failure behaviour strategy with its example!
+~ fail-safe :: a railway signal that shows stop when the power fails
+~ fail-silent :: with an ABS fault the brakes work, but without anti-lock control
+~ degraded operation :: engine control in emergency mode with limited torque (limp home)
+~ fault-tolerant :: flight control that works with full functionality even after a fault
+= The choice depends on whether there is a safe state and who the backup is.
+
+E: Why can the flight control system of an aircraft not be fail-safe?
++ because in flight there is no safe state into which it could shut down; controllability must be maintained until landing
+- because it would be too expensive
+- because legislation forbids it
+- it can be fail-safe
+= This is why it is built to be fault-tolerant, with multiple and diverse redundancy.
+
+@ sec-redundancia
+P: Match each form of redundancy with its example!
+~ hardware :: several physical channels (sensor, computing unit, final element)
+~ information :: checksum, error-correcting code, sequence number and time stamp
+~ time :: performing the computation twice against transient faults
+~ software :: N-version programming, recovery blocks
+= Hardware redundancy can be static (voting) or dynamic (switch-over).
+
+S: According to the result of Lamport, Shostak and Pease, what is the minimum number of channels needed to tolerate a single Byzantine fault?
+> 4 ± 0
+= Tolerating f Byzantine faults needs at least 3f + 1 channels; for f = 1 this is 4.
+
+@ sec-redundancia
+E: Against which faults does a TMR system whose channels run identical software give no protection?
++ against design faults in the software and common cause hardware faults
+- against independent random hardware faults
+- against a transient fault in one channel
+- against the failure of one channel
+= Homogeneous redundancy does not protect against systematic faults: if the fault is in the design, it is in every channel.
+
+E: What did Knight and Leveson's 1986 experiment show about N-version programming?
++ the faults of independently developed software versions are not independent: developers often make mistakes in the same places
+- software diversity gives perfect protection
+- N-version programming is cheaper
+- the versions never fail at the same time
+= The effectiveness of software diversity is therefore limited.
+
+@ sec-diagnosztika
+P: Match each diagnostic technique with the way it works!
+~ live zero and line monitoring :: in a 4–20 mA loop, a current below 3.6 mA indicates an open circuit
+~ windowed watchdog :: also checks that the program does not report too early
+~ logical program flow monitoring :: whether the program passes the checkpoints in the right order
+~ plausibility check :: whether the measured value is physically possible
+= Annex A of IEC 61508-2 gives the achievable coverage for each technique (60%, 90%, 99%).
+
+E: What does diagnostics do from the point of view of PFD?
++ it turns undetected faults into detected ones and so reduces λ_DU
+- it increases the rate of safe failures
+- it reduces λ_S
+- nothing
+= This reduces the PFD or the PFH.
+
+@ sec-diagnosztika
+E: A transmitter fault is detected by a test that runs once an hour, and the process safety time is 2 minutes. Can this be regarded as diagnostics in the PFD calculation?
++ no, because the detection time is much longer than the process safety time; the fault must be treated as undetected
+- yes, every test is diagnostics
+- yes, if the test is automatic
+- only for SIL 3
+= The detection and reaction time must stay within the fault tolerant time interval (FTTI) or the process safety time.
+
+@ sec-ccf-vedekezes
+P: Match each measure against common cause failures with its group!
+~ separate cable routes and separate power supplies for the two valves :: separation
+~ a ball valve and a butterfly valve in the two branches :: diversity
+~ maintenance staggered in time, by different people :: independence in processes
+= Common cause failure often dominates the risk of redundant systems.
+
+T: What are the typical sources of common cause failure?
++ an environmental influence that hits several channels at once (temperature, vibration, EMC)
++ shared support systems (power supply, instrument air)
++ an identical design or software fault
++ the same calibration error on every channel
+- different manufacturers for the channels
+= Different manufacturers are precisely diversity, which protects against common causes.
+
+@ sec-egas
+P: Match each level of the E-Gas monitoring concept with its task!
+~ Level 1 :: the complete engine control function, calculation of the torque
+~ Level 2 :: comparison of a permissible torque, computed in a simplified, diverse way, with the actual torque
+~ Level 3 :: an independent monitoring module checks the main processor by question-and-answer communication
+= The principles: diverse monitoring, an independent hardware monitor, an independent shut-off path.
+
+@ sec-fekrendszer
+E: Why is a 1E+2P braking system (one electronic and two pneumatic circuits) not sufficient for automated driving?
++ because it is fail-safe: with an electronic fault the pneumatic backup is operated by the driver, whom an automated vehicle cannot assume to be there
+- because it has too many pneumatic circuits
+- because it does not comply with legislation
+- it is sufficient
+= Automated driving needs a fault-tolerant brake with duplicated electronic control.
+
+E: Why is the AutoBrake emergency braking assistant fail-silent?
++ because it supplements the driver (up to Level 2): in the event of a fault the function switches off and signals, and the driver brakes with the conventional brake
+- because it has no safe state
+- because it is fault-tolerant
+- because legislation prescribes this for every brake
+= As long as the driver is the backup, the automated function may be fail-silent.

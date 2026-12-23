@@ -1,0 +1,219 @@
+# Systems-theoretic hazard analysis: STAMP and STPA {#sec-stpa}
+
+*STAMP: Systems-Theoretic Accident Model and Processes; STPA: System-Theoretic Process Analysis.*
+
+![](../abrak/gen/terkep-07.svg){width=100%}
+
+::: {.nyito title="Air France 447: when the aircraft and the pilots believed different things (2009)"}
+On the night of 1 June 2009, an Air France Airbus A330 flying from Rio de Janeiro to Paris entered a zone of cloud rich in ice crystals over the Atlantic Ocean. The ice crystals temporarily blocked the Pitot tubes that measure airspeed, and the measured speeds became inconsistent. The flight control system responded as it had been designed to: the autopilot disconnected, and control switched to an “alternate” law in which the aircraft no longer automatically protects the limits of the flight envelope [@bea2012].
+
+The icing lasted barely more than a minute, and not a single component was damaged. The pilot who took over the controls, however, made large, sustained nose-up inputs. The aircraft began to climb, its speed fell, and the pilots did not connect the loss of airspeed data with the situation: they did not apply the procedure prescribed for unreliable airspeed [@bea2012]. The aircraft stalled, and for more than three minutes it fell towards the ocean, stalled, with its nose up. All 228 people on board died. The investigation also found that the flight director, working from unreliable data, was suggesting a nose-up command, and that the stall warning fell silent at very low measured speeds, which made it even harder for the pilots to interpret the situation [@bea2012].
+:::
+
+The Air France 447 accident is a textbook example for STAMP. What failed was not the components but the control: the aircraft's automation, the displays and the two pilots each acted on a **process model**, and these models differed from each other and from reality. The aircraft “knew” that the airspeed data were unreliable, and so handed back control; the pilots did not know what this meant or what they should do. The feedback (the displays and the warnings) was least reliable at the very moment when it was needed most.
+
+FMEA and fault trees rest on the assumption that accidents arise from component failures or combinations of them. In software-intensive, automated systems that work together with people, however, accidents are increasingly common in which no component fails at all, or the failure is transient and harmless, and the trouble comes from unsafe interactions between components, from flawed requirements, or from a misunderstanding between the human and the automation. The Mars Polar Lander, the Boeing 737 MAX and the Uber accident presented in Chapter [-@sec-balesetek] are all of this kind. Nancy Leveson's answer to this challenge was the STAMP model and the hazard analysis method built on it, STPA. You already know the basic idea of the model from Section [-@sec-stamp-bevezetes]; this chapter presents the method in detail, working through it on CobotCell, a collaborative robot cell.
+
+::: {.cel}
+By the end of this chapter you will be able to
+
+- explain why methods based on component failure are not sufficient for software-intensive and human–automation systems;
+- describe the concepts of STAMP: safety constraint, hierarchical control structure, process model, feedback;
+- carry out the four steps of STPA: define losses and hazards, model the control structure, identify unsafe control actions, identify loss scenarios;
+- derive safety requirements from the results of STPA;
+- compare STPA with the traditional methods, and know when to apply which.
+:::
+
+## Why do we need a new method? {#sec-miert-stpa}
+
+The traditional hazard analysis methods (FMEA, fault tree, HAZOP) were created for the electromechanical systems of the 1950s to 1970s. In those systems an accident did typically result from the failure of one or more components, and the interactions between components were relatively simple and transparent. In today's systems three things have changed [@leveson2011]:
+
+1. **Software does not fail, yet it can cause accidents.** Software does exactly what the code prescribes. If the requirement is wrong or incomplete (it did not consider some operating situation), the software will do something dangerous “correctly”. The notion of a software failure rate makes no sense, and the right category is “unsafe behaviour” rather than “failure”.
+2. **The interaction of components has become complicated.** A modern vehicle or production cell consists of dozens of control units communicating over networks. The hazard lies not in one component but in the interaction: two functions that each work correctly on their own are unsafe together.
+3. **The human role has changed.** The human is no longer a direct operator but a supervisor, who interprets the state of the automation and intervenes when necessary. The typical error is not “pressing the wrong button”; it is believing the system to be in a different state from the one it is in (mode confusion), or not understanding what the automation is doing.
+
+Methods based on component failure handle these phenomena poorly. In an FMEA, software has no failure mode in the sense in which a valve has one; and the basic events of a fault tree do not include “the requirement did not take account of the vibration produced when the legs deploy”.
+
+## The STAMP model {#sec-stamp}
+
+The abbreviation in the heading stands for Systems-Theoretic Accident Model and Processes (STAMP). The model builds on systems theory and control theory [@leveson2011], and has three basic concepts.
+
+**Safety constraints.** Safety is an emergent property of the system: it appears not in the individual components but in the rules that constrain their behaviour. A safety constraint is a condition that must hold if the system is not to enter a hazardous state (“the speed of the robot shall be below 250 mm/s when there is a person near it”).
+
+**Hierarchical control structure.** Safety constraints are enforced by controllers arranged in a hierarchy: from the legislator and the regulator, through company management, the engineering organisation and the operator, down to the automatic controllers. Every level controls the one below it (with requirements, instructions, control commands) and receives feedback from it (through reports, measurements).
+
+**Process model.** Every controller, human and machine alike, makes its decisions on the basis of its own **process model**: its picture of the state of the controlled process (Figure [-@fig-iranyitasi-hurok]). The process model of a human operator is their mental model; that of a piece of software is its internal variables. A significant share of accidents arises because the process model differs from reality: the software of the Therac-25 “believed” in a different setting from the actual one; the MCAS function of the 737 MAX “believed”, because of a faulty sensor signal, that the angle of attack was too high; Uber's software “believed” the pedestrian to be a new object at every reclassification; the pilots of Air France 447 did not recognise that the aircraft was stalled.
+
+![The general control loop according to STAMP, with the possible sources of error. The controller makes its decisions on the basis of its process model, which is updated from the feedback. On Air France 447, feedback was the weak point in the loops of both controllers (the automation and the pilots).](../abrak/gen/iranyitasi-hurok.svg){#fig-iranyitasi-hurok width=92%}
+
+According to STAMP, the cause of an accident is always that a safety constraint was not enforced. The possible reasons can be tied to the elements of the control loop: the controller does not issue a necessary command, or issues an unsafe one; it issues the command at the wrong time or for the wrong duration; the command is not executed; the feedback is missing, late or wrong, and the process model is therefore incorrect.
+
+## The steps of STPA {#sec-stpa-lepesek}
+
+STPA (System-Theoretic Process Analysis) is a hazard analysis method built on STAMP. It is described in detail in the freely available *STPA Handbook* by researchers at MIT [@leveson2018]. The method consists of four steps (Figure [-@fig-stpa-lepesek]).
+
+![The four steps of STPA. The first two are about understanding the system (what we want to prevent, who controls what), the third and fourth are the analysis proper (which actions can be unsafe, and why). The result is a list of safety requirements and design changes.](../abrak/gen/stpa-lepesek.svg){#fig-stpa-lepesek width=100%}
+
+### Step 1: define the purpose of the analysis {#sec-stpa-1}
+
+The first step defines what we want to prevent.
+
+- **Losses** (L): outcomes that are unacceptable to the stakeholders, such as human injury or death, environmental damage, loss of the mission or of production, damage to reputation.
+- **System-level hazards** (H): system states or conditions that, together with worst-case environmental conditions, will lead to a loss. It is important that the hazard should be a state of the *system* (which the designer can influence), not of the environment, and not the failure of a component. “The robot arm fails” is not a system-level hazard; “the robot arm moves close to the assembler at a speed above the safe limit” is.
+- **System-level safety constraints** (SC): the hazards inverted, that is, the conditions that must hold in order to prevent the hazards, or to reduce the loss if the hazard occurs after all.
+
+For every hazard we record which loss(es) it can lead to, so traceability is ensured throughout the analysis.
+
+### Step 2: model the control structure {#sec-stpa-2}
+
+The second step is to draw the **control structure** of the system: the controllers (people, organisations, automatic units), the control actions they issue and the feedback they receive. The model is neither a physical drawing nor a data flow diagram. It is functional: it shows *who controls what, and what they know* about the controlled process. For every controller we record its responsibilities (which safety constraint it is responsible for enforcing) and the important variables of its process model.
+
+### Step 3: identify unsafe control actions {#sec-stpa-3}
+
+The third step examines, for every control action, under what circumstances it can be an **unsafe control action** (UCA). STPA distinguishes four types (Figure [-@fig-uca-tipusok]):
+
+![The four types of UCA for a single control action, the speed limiting of CobotCell. Note that the second type can be dangerous too: spurious stops tempt operators to bypass the protection. The four types are the systems-theoretic relatives of the HAZOP guide words.](../abrak/gen/uca-negy-tipus.svg){#fig-uca-tipusok width=100%}
+
+1. **not providing** the action leads to a hazard;
+2. **providing** the action leads to a hazard;
+3. the action is provided **too early, too late or out of order**;
+4. the action is **stopped too soon or applied too long** (for continuous actions).
+
+The four types are in fact a set of guide words which, like the guide words of HAZOP (Section [-@sec-hazop]), force you to think through every action from every side. Every UCA must be formulated together with its **context**: an action is rarely dangerous in itself, only in a particular situation. The five elements of a well-formulated UCA are the controller, the type of the action, the action itself, the context and the link to the hazard. For example: “*The safety controller does not* activate *the speed limit* when *a person is in the monitored zone* [H1].”
+
+### Step 4: identify loss scenarios {#sec-stpa-4}
+
+The fourth step examines *why* a UCA can occur, and why a correct action may not be executed. There are two types of scenario:
+
+Air France 447 is a clear example of a type (a) scenario: the pilots commanded nose-up (an unsafe action) because of their incorrect process model, which was fed by unreliable feedback (airspeed indication, flight director, a warning that fell silent).
+
+- **(a) Why does the controller issue the unsafe action?** The control algorithm is flawed or incomplete; the process model is incorrect (the controller has a wrong picture of the state of the process) because the feedback is missing, late, inaccurate or misinterpreted; the controller receives conflicting commands from other controllers.
+- **(b) Why is the correct action not executed, or why does it not have its effect?** The actuator is faulty or slow; the controlled process behaves differently from what was assumed; a disturbance or the action of another controller cancels it out.
+
+The scenarios lead directly to **requirements and design decisions**: redundant or diverse feedback, checking the validity of the process model, mode indication, interlocks, changes to the user interface, organisational procedures.
+
+## A worked STPA for the CobotCell case {#sec-stpa-kobocella}
+
+### Losses, hazards, constraints {#sec-stpa-kobocella-1}
+
+The first step of the STPA of CobotCell is shown in Table [-@tbl-stpa-lhc].
+
+| Identifier | Statement | Link |
+|:--|:--|:--|
+| L1 | injury to the assembler | – |
+| L2 | damage to the equipment or the workpiece | – |
+| L3 | loss of production | – |
+| H1 | the robot arm moves close to the assembler at a speed above the safe limit | L1 |
+| H2 | the robot exerts a force or pressure on the assembler's body above the biomechanical limit | L1 |
+| H3 | the robot releases the gripped workpiece in an uncontrolled way above the assembler | L1, L2 |
+| H4 | the cell stops without justification, or cannot be restarted | L3 |
+| SC1 | the speed of the robot arm shall not exceed the safe limit for its distance from the assembler | H1 |
+| SC2 | the force and pressure exerted by the robot shall not exceed the limits of ISO/TS 15066 | H2 |
+| SC3 | the gripper shall open only when the workpiece is at the set-down position | H3 |
+| SC4 | the safety functions shall not cause spurious stops that disrupt production disproportionately | H4 |
+
+: Losses, system-level hazards and safety constraints in the STPA of CobotCell {#tbl-stpa-lhc}
+
+The pair H4–SC4 is worth noticing. STPA does not examine safety alone; it also makes the conflict with productivity visible. Too many spurious stops are a classic trigger of the drift described in Section [-@sec-rasmussen]: the operators start to bridge the “inconvenient” protection.
+
+### The control structure {#sec-stpa-kobocella-2}
+
+The control structure of CobotCell is shown in Figure [-@fig-kobocella-struktura]. The manufacturing execution system (MES) issues orders to the cell controller; the cell controller (PLC) runs the sequence of operations and gives a speed set point to the robot controller; the robot controller plans the path and drives the robot arm. The safety controller monitors the distance between the assembler and the robot from the signals of the laser scanner, and imposes a speed limit or a safety stop on the robot controller. The assembler starts, approves and acknowledges operations at the operator panel, and is also, with their own body, part of the controlled process.
+
+![The control structure of CobotCell. Control actions point downwards, feedback (blue) upwards; the green elements belong to the safety function, the purple ones to the assembler.](../abrak/gen/kobocella-iranyitasi-struktura.svg){#fig-kobocella-struktura width=100%}
+
+The team noticed one important detail of the model while still drawing it: the assembler can see the operating mode (collaborative or non-collaborative) and the current speed limit only on a small display on the operator panel, which they do not look at while working. Their process model can therefore become outdated.
+
+### Unsafe control actions {#sec-stpa-kobocella-3}
+
+Table [-@tbl-uca-kobocella] shows the UCA analysis for two control actions: “activate speed limit” by the safety controller and “approve next step” by the assembler.
+
+| Action | Not provided | Provided | Wrong timing or order | Wrong duration |
+|:--|:--|:--|:--|:--|
+| **safety controller: speed limit** | UCA-1: does not limit the speed when a person is in the monitored zone [H1] | UCA-2: limits the speed when there is nobody in the zone (spurious stop) [H4] | UCA-3: the limit takes effect only after the assembler is already in the robot's path [H1] | UCA-4: releases the limit before the person has left the zone [H1] |
+| **assembler: approval** | (not hazardous; the cell waits) | UCA-5: approves the next step while their hand is still near the gripper [H2] | UCA-6: approves opening the gripper before the workpiece has been set down [H3] | – |
+
+: UCA analysis of two control actions of CobotCell {#tbl-uca-kobocella}
+
+### Loss scenarios and requirements {#sec-stpa-kobocella-4}
+
+For UCA-1 (no speed limit although a person is in the zone) the team identified the following scenarios:
+
+- **S-1 (incorrect process model, occlusion):** the assembler is standing behind the large workpiece and the laser scanner does not see them, so the safety controller “knows” that the zone is empty. → *Requirement:* the scanner must be positioned so that the workpiece does not hide any possible position of the assembler, whatever position it is in itself; an occlusion analysis (simulation) is needed to verify this.
+- **S-2 (incorrect process model, configuration):** the zone configuration of the scanner was changed during maintenance (the monitored zone was made smaller because of spurious stops), and nobody checked it. → *Requirement:* the safety configuration can be changed only with a password, with logging and after verification; the safety controller checks the checksum of the configuration at every start-up.
+- **S-3 (the action has no effect):** the safety controller issues the limit, but after a software update the robot controller applies it only from the next motion segment. → *Requirement:* the safety controller must verify the execution of the speed limit with an independent speed measurement and initiate a safe stop if there is a deviation; the safety function must be validated after every robot controller update.
+- **S-4 (delayed feedback):** the response time of the scanner and the stopping distance of the robot together exceed what the zone size allows. → *Requirement:* the protective distance must be sized using the robot's worst-case stopping distance and the total response time (see the exercise in the practical guide).
+
+For UCA-5 (the assembler approves the next step with a hand in a dangerous position) the scenario is of an entirely different kind: the assembler's process model is incorrect (they believe that the robot is moving in collaborative mode, with force limiting, while for one special operation it is in non-collaborative mode). → *Requirement:* the operating mode must be indicated in a way that is clearly visible from the work area (for example with a coloured light strip on the robot); in non-collaborative mode, approval is possible only with a two-hand control.
+
+These scenarios show the strength of STPA well. None of S-2 (a configuration change during maintenance), S-3 (a change of behaviour after a software update) and UCA-5 (mode confusion) is a component failure, so they would hardly appear in a traditional FMEA or fault tree. All three are typical patterns in real industrial accidents.
+
+::: {.eset eset="B" title="AutoBrake: a quick application of STPA"}
+UCA analysis of the AutoBrake braking command:
+
+- *not provided:* does not initiate braking when there is an obstacle in the path and the collision is unavoidable [H: frontal collision];
+- *provided:* initiates braking when there is no real obstacle [H: rear-end collision];
+- *too late:* braking starts when the collision can no longer be mitigated appreciably;
+- *stopped too soon:* braking is interrupted when the software reclassifies the obstacle (for example from a pedestrian to an “unknown object”).
+
+One scenario of the last UCA corresponds directly to the mechanism described in the report on the Uber accident: because the classification fluctuated, the system lost the object's motion history at every reclassification (Section [-@sec-hat-baleset]). The derived requirement: the object must be tracked and the braking decision made independently of the classification, on the basis of path and motion as well.
+:::
+
+## The place of STPA among the methods {#sec-stpa-hely}
+
+STPA does not replace the traditional methods; it complements them. Table [-@tbl-stpa-osszevetes] summarises the main differences.
+
+| Aspect | FMEA, fault tree | HAZOP | STPA |
+|:--|:--|:--|:--|
+| accident model | component failure, chain of failures | deviation from the design intent | safety constraint not enforced |
+| starting point | components or top event | P&ID nodes | losses, control structure |
+| software, requirement errors | weak | moderate (CHAZOP) | strong |
+| human and automation | weak | moderate | strong (process model) |
+| quantitative result | yes (probability, frequency) | no (semi-quantitative with extensions) | no |
+| applicability | detailed design | detailed design | from the concept phase onwards |
+
+: Comparison of STPA with the traditional methods {#tbl-stpa-osszevetes}
+
+STPA is especially recommended if the system is like Air France 447: software-intensive, made up of many controllers, and dependent on human and automation working together. More generally, it is recommended if the system is of this kind or uses new, little-known technology. Since it can be carried out in the concept phase (without knowledge of the detailed design), it can influence the architecture early. For quantitative verification (PFD, PMHF), however, the methods of Part III are still needed: STPA tells you *what* has to be ensured, while the fault tree and the Markov model tell you *how reliably* you have succeeded.
+
+The method has several variants and extensions. **CAST** (Causal Analysis based on STAMP) is an accident investigation method built on STAMP; **STPA-Sec** applies the same approach to the analysis of cybersecurity hazards. In the automotive industry, the application of STPA is described in recommended practice J3187 (2022) of the American engineering society SAE, and ISO 21448, which covers the safety of the intended functionality, also mentions it among the possible methods.
+
+::: {.hiba title="STPA as a checklist"}
+STPA is sometimes applied as an exercise in filling in tables: four UCAs are entered mechanically for every action, and the scenarios are left out. This loses the most valuable part of the method, the fourth step, where the real causes and the design requirements emerge. The UCAs answer only the question “what”, the scenarios the question “why”, and only the “why” leads to a design change.
+:::
+
+### Strengths and limitations {#sec-stpa-korlatai}
+
+**Strengths:** it handles specification and requirement errors, interactions between components, and the role of software and humans in a single framework; it can be applied in the concept phase; it leads directly to design requirements; it also analyses the organisational and regulatory levels.
+
+**Limitations:** the method is relatively new, and its standardisation and industrial practice are still taking shape; for large systems, the control structure and the number of scenarios grow quickly; as with HAZOP, the quality of the result depends on the knowledge of the team; it gives no numerical measure of risk.
+
+::: {.eszkoz}
+- **Exercise and app:** in the browser-based [STPA worksheet](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/alkalmazasok/stpa.html) of [Exercise 5: STPA](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/laborok/05-stpa.html) you draw the control structure of a system, fill in the UCA table, and assign a scenario and a requirement to every UCA; the sample solution is for AutoBrake.
+- **Handbook:** the *STPA Handbook* by the MIT researchers [@leveson2018], free to download, contains many more worked examples; the biomechanical limits for the robot cell are given in ISO/TS 15066 [@isots15066].
+- **Slide deck and quiz:** [Slide deck 7 (PDF)](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/diasorok/07-stpa.pdf) and [self-check quiz 7](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/tesztek/07.html).
+:::
+
+::: {.osszefoglalo}
+- In software-intensive and human–automation systems, accidents often arise without any failure, from unsafe interactions and flawed requirements.
+- According to STAMP, safety is an emergent property, maintained by the hierarchical control structure through enforcing the safety constraints; the cause of accidents is a constraint that is not enforced.
+- Controllers decide on the basis of their process model; an incorrect process model is a frequent cause of accidents.
+- The four steps of STPA: losses, hazards and constraints; control structure; unsafe control actions (four types, with context); loss scenarios and requirements.
+- STPA complements the traditional methods; it can be applied early, but it gives no quantitative result.
+:::
+
+::: {.onell}
+1. Why is “the laser scanner fails” not a system-level hazard? Formulate correctly the hazard behind it.
+2. List the four types of UCA, and give an example of each for the action “open door” of a lift door.
+3. What is the process model, and why is it important in STAMP? Show with an example how an incorrect process model can lead to an accident.
+4. Which step of STPA yields the design requirements, and why?
+5. Formulate a UCA, and a type (a) scenario for it, for the “nose-up” action of the pilots of Air France 447.
+
+::: {.megoldas}
+1. Because it is a component failure, not a state of the system; moreover, a scanner failure does not necessarily lead to a hazard (it may be a safe failure). The correct hazard is “the robot arm moves close to the assembler at a speed above the safe limit”. The scanner failure is one possible cause of this, among the scenarios of the fourth step.
+2. *Not provided:* the door is not opened when the car is at a landing and people must escape from a fire. *Provided:* the door is opened when the car is not at a landing. *Wrong timing:* it opens too early, while the car is still moving. *Wrong duration:* it closes too soon, while somebody is still standing in the doorway.
+3. The process model is the controller's picture of the state of the controlled process (for a human the mental model, for software the internal variables). The controller decides on this basis, so if the model differs from reality, it makes an unsafe decision even with a correct algorithm. Example: the MCAS function of the 737 MAX “believed”, from the signal of a single faulty angle-of-attack sensor, that the angle of attack was too high, and repeatedly trimmed the aircraft nose-down.
+4. The fourth step (loss scenarios), because it reveals *why* an unsafe action can occur, and why a correct action is not executed. Specific causes (occlusion, configuration change, delay, mode confusion) can be given a design response.
+5. UCA: the pilot provides a nose-up command when the aircraft is flying at a high angle of attack, close to the stall or stalled [H: the aircraft loses lift]. Scenario (a): the pilot's process model is incorrect (they believe that the aircraft is too fast or is descending, and that it has to climb), because the airspeed indication is unreliable, the flight director suggests nose-up, and the stall warning falls silent at low speed. Requirements: a clear indication of unreliable airspeed data and of what to do, inhibiting the flight director when data are unreliable, reviewing the logic of the stall warning, practice in manual flying at high altitude.
+:::
+:::

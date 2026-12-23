@@ -1,0 +1,17 @@
+{
+ "{\\textbf{energiaforrás}\\\\[2pt]\\footnotesize nyomás, hő, vegyi,\\\\ villamos, mozgási,\\\\ sugárzási energia};": "{\\textbf{energy source}\\\\[2pt]\\footnotesize pressure, heat,\\\\ chemical, electrical,\\\\ kinetic, radiation};",
+ "{\\textbf{védendő érték}\\\\[2pt]\\footnotesize ember, környezet,\\\\ berendezés, vagyon};": "{\\textbf{what is protected}\\\\[2pt]\\footnotesize people, environment,\\\\ equipment, property};",
+ "\\node[font=\\scriptsize, text=peSotet, anchor=south] at (6,1.3) {gátak (\\emph{barriers})};": "\\node[font=\\scriptsize, text=peSotet, anchor=south] at (6,1.3) {barriers};",
+ "\\node[font=\\small\\bfseries, text=pePiros] at (6.0,0.45) {$\\times$};": "\\node[font=\\small\\bfseries, text=white] at (6.0,0.45) {$\\times$};",
+ "\\node[font=\\scriptsize, text=pePiros, anchor=north, align=center] at (8.9,-0.62) {ha minden gát\\\\ átengedi: kár};": "\\node[font=\\scriptsize, text=pePiros, anchor=north, align=center] at (9.15,-0.62) {if all barriers\\\\ fail: harm};",
+ "\\node[font=\\scriptsize, text=pePiros, anchor=south] at (2.85,0.85) {nem kívánt};": "\\node[font=\\scriptsize, text=pePiros, anchor=south] at (2.85,0.85) {unwanted};",
+ "\\node[font=\\scriptsize, text=pePiros, anchor=south] at (2.85,0.5) {energiaátadás};": "\\node[font=\\scriptsize, text=pePiros, anchor=south] at (2.85,0.5) {energy transfer};",
+ "\\node[alcim, anchor=west] at (-1.7,-2.4) {Haddon tíz ellenstratégiája aszerint, hol hat};": "\\node[alcim, anchor=west] at (-1.7,-2.4) {Haddon's ten countermeasures, by where they act};",
+ "\\node[str] at (-1.8,-2.85) {\\textbf{\\color{pePiros}A forrásnál}\\\\": "\\node[str] at (-1.8,-2.85) {\\textbf{\\color{pePiros}At the source}\\\\",
+ "1. ne hozd létre a veszélyt\\\\ 2. csökkentsd a mennyiségét\\\\ 3. akadályozd meg a felszabadulását\\\\": "1. do not create the hazard\\\\ 2. reduce the amount of it\\\\ 3. prevent its release\\\\",
+ "4. lassítsd vagy oszlasd el a felszabadulást\\\\ 7. változtasd meg a veszély jellegét};": "4. slow or spread out the release\\\\ 7. change the nature of the hazard};",
+ "\\node[str] at (4.2,-2.85) {\\textbf{\\color{peKek}Elválasztással}\\\\": "\\node[str] at (4.2,-2.85) {\\textbf{\\color{peKek}By separation}\\\\",
+ "5. válaszd el térben vagy időben\\\\ 6. tegyél közé fizikai gátat};": "5. separate in space or time\\\\ 6. put a physical barrier between};",
+ "\\node[str] at (9.4,-2.85) {\\textbf{\\color{peZold}A védendő értéknél}\\\\": "\\node[str] at (9.4,-2.85) {\\textbf{\\color{peZold}At what is protected}\\\\",
+ "8. tedd ellenállóbbá\\\\ 9. kezdd el elhárítani a kárt\\\\ 10. stabilizálj, javíts, állítsd helyre};": "8. make it more resistant\\\\ 9. start countering the damage\\\\ 10. stabilise, repair, restore};"
+}

@@ -1,0 +1,23 @@
+{
+ "-modellek a 12. fejezethez -- a könyvben szereplő számértékek forrása": " models for Chapter 12 -- the source of the numerical values in the book",
+ "Futtatás": "Run with",
+ "stac": "steady",
+ "egyetlen javítható elem": "a single repairable element",
+ "állásidő {p[1]*8760:.2f} h/év, időállandó": "downtime {p[1]*8760:.2f} h/year, time constant",
+ "egy javítócsapat, közös ok nélkül és béta=5%-kal": "one repair crew, without common cause and with beta=5%",
+ "állapotok: 0 = mindkettő jó, 1 = egy jó, 2 = rendszerhiba": "states: 0 = both good, 1 = one good, 2 = system failure",
+ "béta={beta:.2f}: U_rendszer = {p[2]:.3e}, MTTF_rendszer = {m:.4e} h ({m/8760:.0f} év": "beta={beta:.2f}: U_system = {p[2]:.3e}, MTTF_system = {m:.4e} h ({m/8760:.0f} years",
+ "javítás nélkül: MTTF = 1.5/lambda = {1.5/lam:.0f} h; képlet": "without repair: MTTF = 1.5/lambda = {1.5/lam:.0f} h; formula",
+ "hideg tartalék: indulási hiba p_s, alvó meghibásodás lambda_d, javítás nélkül": "cold standby: start failure p_s, dormant failure lambda_d, no repair",
+ "üzemel, B tartalékban jó; 1: A üzemel, B tartalékban hibás; 2: B üzemel; 3: rendszerhiba": "running, B good on standby; 1: A running, B failed on standby; 2: B running; 3: system failure",
+ "meleg tartalék (1oo2 aktív": "hot standby (1oo2 active",
+ "többfázisú Markov: 1oo2 szelep, béta": "multiphase Markov: 1oo2 valves, beta",
+ "állapotok: 0 OK-OK, 1 egy DU, 2 mindkettő DU (veszélyes": "states: 0 OK-OK, 1 one DU, 2 both DU (dangerous",
+ "javítási idő hozzájárulás: proof teszt után a hibás szelepek MTTR-ig nem állnak rendelkezésre": "repair time contribution: after the proof test the failed valves are unavailable for MTTR",
+ "egy hibás szelep javítás alatt a másik véd": "while one failed valve is being repaired, the other still protects",
+ "szelep, többfázisú Markov: PFDavg (a periódus alatt) = {pfd_markov:.4e}, javítással": "valves, multiphase Markov: PFDavg (over the interval) = {pfd_markov:.4e}, with repair",
+ "képlet (reaktorved.py): 1.227e-03; közös ok {lc*(T1/2+MTTR):.4e}, független": "formula (reaktorved.py): 1.227e-03; common cause {lc*(T1/2+MTTR):.4e}, independent",
+ "a próba előtt": "just before the test",
+ "nem tökéletes proof teszt: 1oo1 szelep, PTC=0.9, T_M = 10 év": "imperfect proof test: 1oo1 valve, PTC=0.9, T_M = 10 years",
+ "közelítés = {approx:.3e}, numerikus (MTTR nélkül) = {np.trapezoid(pfd_t, t)/TM:.3e}, PFD a 10. év végén": "approximation = {approx:.3e}, numerical (without MTTR) = {np.trapezoid(pfd_t, t)/TM:.3e}, PFD at the end of year 10"
+}

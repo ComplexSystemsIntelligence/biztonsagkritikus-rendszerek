@@ -1,0 +1,383 @@
+# Concepts: hazard, risk, safety, reliability {#sec-fogalmak}
+
+![](../abrak/gen/terkep-02.svg){width=100%}
+
+::: {.nyito title="Fukushima Daiichi: the shutdown worked, the cooling did not (2011)"}
+On the afternoon of 11 March 2011 a magnitude 9 earthquake struck off the Tohoku coast of Japan. The three operating reactors of the Fukushima Daiichi nuclear power plant responded exactly as designed: the control rods were inserted and the chain reaction stopped. The plant lost its external power supply, but the emergency diesel generators started and supplied the cooling systems [@iaea2011].
+
+About three quarters of an hour after the earthquake the tsunami arrived. The waves at the site were more than 14 metres high, whereas the design had allowed for a tsunami of at most 5.7 metres [@iaea2011; @iaea2015]. The water flooded the basements of the turbine buildings, which housed most of the diesel generators, the switchgear and the batteries. Of the thirteen emergency generators one remained operational, and that one supplied Units 5 and 6. Units 1 to 3 lost their electrical power, their instruments and their cooling. In the reactors that had been shut down, however, the decay of fission products went on generating heat, and there was nothing to carry this decay heat away. Within days all three reactor cores had largely melted, and hydrogen explosions had damaged the reactor buildings [@iaea2015].
+
+The safety function, shutting down the reactor, worked flawlessly. Yet the hazard remained, because the shutdown eliminated only the chain reaction, not the decay heat. Multiple redundancy (thirteen generators) did not help either, because a single common cause, the water, reached them all. The tsunami hazard was known; its risk was underestimated.
+:::
+
+The Fukushima accident stands at the beginning of this chapter because it illustrates almost every concept we shall discuss: the **hazard** (the decay heat), the **hazardous event** (the loss of cooling), the **harm**, the **risk** (the frequency and consequence of the tsunami), the **safety function** (shutdown and cooling), the difference between **reliability** and **safety**, and the **common cause failure**. If you use these concepts precisely, you can take a story like this apart into its elements and say where it would have been possible to intervene.
+
+In safety engineering the precise use of words is not a formality. If the designer talks about a “hazard”, the manager about a “risk” and the standard about a “hazardous event”, and all three mean something different, the result of the risk assessment will be impossible to interpret. In this chapter we lay the conceptual foundations of the book in line with the international standards (ISO/IEC Guide 51, IEC 61508-4, IEC 60050-192) [@isoguide51; @iec61508; @iec60050] and the taxonomy regarded as the seminal work of dependability research [@avizienis2004]. First we describe the path that leads from hazard to harm, then the concepts of risk and safety, reliability and availability, and finally the classification of failures on which the quantitative methods of Part III are built.
+
+::: {.cel}
+By the end of this chapter you will be able to
+
+- define precisely and distinguish between the concepts of hazard, hazardous situation, hazardous event, harm and risk;
+- plot risk on a risk map and in a risk matrix, and identify the acceptable, tolerable and intolerable regions;
+- explain what is meant by safety, functional safety and safety function;
+- interpret MTTF, MTTR and MTBF by dividing up time, and distinguish reliability from availability;
+- apply the fault–error–failure chain at several system levels;
+- classify failures (random and systematic, safe and dangerous, detected and undetected, common cause), and say how each class appears in the later models.
+:::
+
+## From hazard to harm {#sec-veszely-kar}
+
+The common foundation of the terminology used in safety standards is ISO/IEC Guide 51:2014 [@isoguide51], which lays down the basic safety concepts for the writers of standards. The definitions form a chain that leads from the source of harm to the harm itself (Figure [-@fig-veszely-kar]).
+
+::: {.fogalom title="Harm, hazard, hazardous situation, hazardous event"}
+- **Harm**: injury or damage to human health, or damage to property or the environment.
+- **Hazard**: a potential source of harm.
+- **Hazardous situation**: a circumstance in which people, property or the environment are exposed to one or more hazards.
+- **Hazardous event**: an event that can cause harm.
+:::
+
+![The path from hazard to harm and the three points of intervention. The green bands show where the chain can be broken: by avoiding the hazard, by preventing the hazardous event and by mitigating the consequences. The brackets at the top indicate that risk links the two ends of the chain: the frequency of occurrence and the severity of the harm.](../abrak/gen/veszely-kar-lanc.svg){#fig-veszely-kar width=100%}
+
+A hazard is a property of the system: the heat of reaction stored in the reactor, the kinetic energy of the vehicle, the mass and speed of the robot arm, the decay heat of a nuclear reactor that has been shut down. A hazard in itself does no harm. For that, someone or something has to be exposed to it (a hazardous situation), and an event has to occur that turns the hazard into harm. In the language of the energy–barrier model introduced in Section [-@sec-energia-gat], the hazard is the energy source, the hazardous situation is that the target is in the path of the energy, and the hazardous event is that the energy gets through the barriers.
+
+At Fukushima the hazard was the decay heat of the reactor core, the hazardous situation was that only electrically driven pumps could remove this heat, the hazardous event was the loss of cooling, and the harm was the melting of the core, the radioactive release and the evacuation of the surrounding population.
+
+It is possible to intervene at three points of the chain. The most effective is **avoiding or reducing the hazard**: less hazardous material, lower pressure, lower speed. If the hazard cannot be eliminated, the next option is **preventing the hazardous event**, for example with a protective function that shuts the process down before the hazard turns into harm. The last is **mitigating the consequences**: a containment bund, a protective enclosure, an airbag, an emergency plan. This order is the basis of the hierarchy of risk reduction, to which we return in Chapter [-@sec-kockazatertekeles], and it also matches the order of Haddon's countermeasure strategies.
+
+You can also group hazards by their origin (Table [-@tbl-veszelykategoriak]). This book deals mainly with the internal hazards of technical systems, but natural hazards and deliberate ones (*security* threats) appear in risk assessment as external influences. Fukushima showed how important they are: it was an external, natural event that turned the internal hazard into harm.
+
+| Origin | Example of hazard | Typical hazardous event | Possible harm |
+|:--|:--|:--|:--|
+| Mechanical | moving machine part, pressurised vessel | collision, trapping, vessel rupture | injury, death, material damage |
+| Thermal, chemical | exothermic reaction, flammable vapour | runaway reaction, explosion, release | burns, poisoning, environmental pollution |
+| Electrical | live part | electric shock, arc, fire | injury, death |
+| Radiation | ionising radiation, laser | overdose, irradiation | damage to health |
+| Natural | flood, earthquake, lightning | loss of infrastructure, tank flotation | indirect technical accident |
+| Deliberate | cyberattack, sabotage | unauthorised intervention in the control system | any of the above |
+
+: Hazards grouped by origin {#tbl-veszelykategoriak}
+
+## Risk {#sec-kockazat-fogalom}
+
+Risk is one of the most frequently used words in this book, so it is worth defining very precisely. The starting point is always an **undesired event**: in the terms introduced above, a hazardous event and the harm it causes. You ask two questions about it: how often does it occur, and how much harm does it do when it occurs?
+
+::: {.fogalom title="Risk"}
+**Risk**: the combination of the probability that harm occurs and the severity of that harm [@isoguide51]. For a given undesired event it has two components:
+
+- the **frequency** $F$ (or the probability over a given period): how many times the event occurs in a year;
+- the **severity** $C$ (consequence): how much harm it does when it occurs (number of injuries or deaths, environmental or material damage).
+:::
+
+The definition deliberately does not say how the two components should be “combined”. The simplest form, and one often used in engineering practice, is the product, the expected harm:
+
+$$
+R = F \cdot C,
+$$ {#eq-kockazat}
+
+where $F$ is the frequency of the hazardous event (for example 1/year) and $C$ is the severity of the consequence (for example the number of deaths, or the damage in monetary terms). If several mutually exclusive hazardous scenarios are possible in the system, the total risk is their sum:
+
+$$
+R = \sum_{i=1}^{n} F_i \, C_i .
+$$ {#eq-kockazat-osszeg}
+
+It is important that a frequency always belongs to a period of time. “$10^{-2}$ per year” and “$10^{-2}$ over the lifetime” mean completely different risks. In a power plant with an operating life of fifty years, an event with a frequency of $10^{-2}$ per year will occur during the lifetime with a probability of roughly 40%.
+
+::: {.pelda title="Expected harm from two scenarios"}
+Two hazardous scenarios have been identified at a storage depot. The estimated frequency of a minor leak is $F_1 = 0.1/\text{year}$ and its damage is $C_1 =$ HUF 2 million; for the catastrophic failure of the tank $F_2 = 10^{-4}/\text{year}$ and the damage is $C_2 =$ HUF 5 billion. The expected annual damage is
+
+$$
+R = 0.1 \cdot 2 \cdot 10^6 + 10^{-4} \cdot 5 \cdot 10^9 = 2 \cdot 10^5 + 5 \cdot 10^5 = 7 \cdot 10^5~\text{HUF/year}.
+$$
+
+The expected damage of the two scenarios is of the same order of magnitude, yet they are not equivalent: the second is a rare but catastrophic event that may threaten the very existence of the company and cost human lives. In such cases the expected value alone is not enough for a decision. This is why we plot risk in the two-dimensional space of frequency and severity, as the next section shows.
+:::
+
+### Representing risk: the risk map and the risk matrix {#sec-kockazat-abrazolas}
+
+If you put severity on the horizontal axis and frequency on the vertical axis (both on a logarithmic scale, because they span many orders of magnitude), every undesired event becomes a point on this plane. This is the **risk map** (Figure [-@fig-iso-matrix], part a). Points of equal risk lie on curves known as **iso-risk curves**. With the product in Equation ([-@eq-kockazat]) these are straight lines on a log-log scale; if society judges high-consequence events more severely than their expected value (this is called risk aversion), the curves are steeper.
+
+Two iso-risk curves divide the plane into three regions:
+
+- the **intolerable** region (red): a risk here must be reduced whatever the cost, or the activity must be abandoned;
+- the **tolerable** region (yellow): a risk here may be taken, but only if reducing it further would require a grossly disproportionate sacrifice; this is the ALARP principle (*as low as reasonably practicable*), discussed in detail in Section [-@sec-alarp];
+- the **acceptable** (broadly accepted) region (green): a risk here is so small that it needs no further reduction, only monitoring.
+
+![Representing risk. (a) The risk map: two iso-risk curves delimit the acceptable, the tolerable (ALARP) and the intolerable region. (b) The risk matrix: the continuous map is divided into categories, and each cell takes the colour of its region. When reading the matrix, always bear in mind that the cells only approximate the curves.](../abrak/gen/iso-kockazat-matrix.svg){#fig-iso-matrix width=100%}
+
+In practice frequency and severity are rarely known precisely. The map is therefore divided into categories: frequency, for example, into five levels (improbable, remote, occasional, probable, frequent), and severity also into five (negligible, minor, significant, severe, catastrophic). This gives the **risk matrix** (Figure [-@fig-iso-matrix], part b). Every undesired event goes into a cell, and the colour of the cell shows which region its risk falls into. The matrix is quick and easy to communicate, which is why it is used in almost every industry. At the same time, the cells only approximate the curves, and two events with quite different risks may end up in the same cell. The rules for constructing the matrix, its calibration and its limitations are discussed in Section [-@sec-kockazati-matrix].
+
+In the case of Fukushima the designers assigned the tsunami to a cell that practically ruled out larger waves: when the 5.7-metre design basis was reviewed, data pointing to larger historical tsunamis in the region were not given proper consideration [@iaea2015]. The real event belonged in a different cell: rare but catastrophic.
+
+### Individual and societal risk {#sec-egyeni-tarsadalmi}
+
+The concept of risk is refined by the question of whom it affects. **Individual risk** is the probability that a particular person will die (or be injured) within a year because of the activity in question. **Societal risk** expresses how frequently accidents claiming a given number of victims occur. The two differ: a plant in a sparsely populated area may present a high individual risk next to the fence and yet a low societal risk, and vice versa. A plant beside a densely populated town may present a low individual risk, because nobody spends much time next to the fence, but a high societal risk, because an accident could affect many people. The measures and acceptance criteria for both are covered in Chapter [-@sec-kockazatertekeles].
+
+::: {.hiba title="Hazard or risk?"}
+In everyday language the two words are blurred together, but in safety engineering they are not interchangeable. A **hazard** is the source of harm; a **risk** is the combination of the probability and the severity of harm. Instead of “this machine is a big hazard” it is more precise to say: “the moving parts of the machine are a hazard; the risk of the operator being trapped is not acceptable”. A great hazard (such as the heat in the core of a nuclear reactor) may go together with a small risk if the protection systems make the occurrence of harm extremely improbable. Fukushima showed precisely what happens when this assumption collapses because of a common cause.
+:::
+
+## Safety and functional safety {#sec-biztonsag-fogalom}
+
+::: {.fogalom title="Safety, tolerable risk"}
+- **Safety**: freedom from risk that is not tolerable [@isoguide51].
+- **Tolerable risk**: the level of risk that is accepted in given circumstances on the basis of society's current values.
+:::
+
+The definition says two important things. First, safety is not the complete absence of risk. There is no such thing as a risk-free system, so safety can only be understood relative to an accepted residual risk. When somebody says that a system is “safe”, it is always worth asking: relative to what level of risk, and who accepted that level? Second, the “tolerable” level is not the engineer's individual decision but the outcome of a social, legal and organisational agreement. What counts as acceptable varies from industry to industry, from country to country and from one era to another.
+
+In design it is worth distinguishing three levels of risk:
+
+- the **initial risk** is the risk the system would present without protective measures;
+- the **tolerable risk** is the target;
+- the **residual risk** is what remains after the risk reduction measures; if risk management is successful, it is no greater than the tolerable risk.
+
+On the risk map this is a path: the point of the initial risk lies in the red region, and the risk reduction measures push it down (lower frequency) or to the left (lower severity) until it reaches the yellow or the green region. Unidentified risk deserves special attention: this is risk that none of the analyses has uncovered, so it does not appear on the map either. It cannot be reduced directly, only narrowed down through thorough hazard identification and a diversity of methods.
+
+### Functional safety {#sec-funkcionalis-biztonsag}
+
+In modern technical systems much of the risk reduction is performed by electrical, electronic and programmable electronic (E/E/PE) systems: the temperature protection of the reactor, the anti-lock braking system of the vehicle, the speed monitoring of the robot, the shutdown system of a nuclear power plant. This is why IEC 61508 [@iec61508] introduced the concept of functional safety.
+
+::: {.fogalom title="Functional safety, safety function, safety-related system"}
+- **Functional safety**: the part of overall safety that relates to the equipment under control and its control system, and that depends on the correct functioning of the E/E/PE safety-related systems and other risk reduction measures.
+- **Equipment under control** (EUC): the machine, equipment or plant whose hazards are handled by the safety functions.
+- **Safety function**: a function implemented by a safety-related system in order to achieve or maintain a safe state of the equipment under control with respect to a specified hazardous event.
+- **Safety-related system**: a system that implements the required safety functions and has sufficient safety integrity to do so.
+:::
+
+Functional safety, then, does not mean safety as a whole. The wall thickness of a vessel, an explosion-proof design or a guard rail is part of safety but not of functional safety, because it does not depend on the correct functioning of a control system. At the same time, the functional safety approach (a specified function, a specified integrity, demonstrated performance) can also be applied well to mechanical and human protection layers.
+
+“Safe state” is the key term in the definition of a safety function. For a chemical reactor the safe state is generally the shut-down, cooled state. Fukushima showed that a reactor that has been shut down is not yet in a safe state if the decay heat has to be removed: a working function was needed to maintain the safe state too. Systems whose safe state itself requires active operation must be designed with particular care.
+
+**Safety integrity** is the probability that the safety-related system satisfactorily performs the required safety functions under specified conditions and within a specified period of time. Its discrete steps are the safety integrity levels (SILs), which are covered in Chapters [-@sec-eletciklus] and [-@sec-sil].
+
+### Basic process control and the protection system {#sec-bpcs-sis}
+
+In the process industry two mutually independent systems supervise the equipment under control (Figure [-@fig-bpcs-sis]). The **basic process control system** (BPCS) takes care of normal operation: it regulates temperature, pressure and level. The **safety instrumented system** (SIS) acts only when the process leaves the safe range, and then brings it to a safe state (for example, by stopping the feed).
+
+![Basic process control and the independent safety system. The loop on the left works continuously, the one on the right acts only on demand; each has its own sensor, logic and final element, and the behaviour and typical failures of the two systems are fundamentally different.](../abrak/gen/bpcs-sis.svg){#fig-bpcs-sis width=88%}
+
+The failures of the two systems differ in nature (Table [-@tbl-bpcs-sis-hibak]). Basic control is continuously active, so its failures soon come to light: the operator sees when the controlled variable departs from the set point, and intervenes. The protection system is passive: it receives no demand for months or years, and if one of its elements fails in the meantime, the failure can remain hidden until the next demand. This is why the protection system must be checked regularly by a **proof test** that imitates real operation, reveals the hidden failures and restores the system as nearly as possible to an “as new” condition.
+
+| Basic process control system (BPCS) | Protection system (SIS) |
+|:--|:--|
+| The final element is driven to its limit or sticks | Does not work on demand (dangerous failure) |
+| The controller output is too high or too low | Works too late (dangerous failure) |
+| The transmitter signal or the movement of the final element is erratic | Works without a demand, spurious trip (safe failure) |
+| The failure comes to light during operation | A dangerous failure can remain hidden until the next demand or test |
+
+: Typical failure modes of the basic control system and the protection system {#tbl-bpcs-sis-hibak}
+
+The standards have required the independence of the two systems from the very beginning. Until the mid-1990s physical separation was the only accepted solution. Today, when both functions are implemented by programmable devices, the standards (IEC 61511) require functional independence: separate sensors, a separate logic solver and separate final elements, or demonstrably independent parts of these. Data communication may use a shared network, provided that it cannot affect the operation of the protective function. Lack of independence, as you saw in the example of Buncefield, is one of the most common weaknesses of layered protection. At Fukushima it was the lack of spatial independence that was decisive: the independent emergency generators stood in the same low-lying part of the building.
+
+## The terminology of dependability {#sec-uzembiztonsag}
+
+Safety is only one of the attributes covered by the term **dependability**: the ability of a system to deliver a service that can justifiably be trusted. A unified taxonomy was provided in 2004 in a paper by Avižienis, Laprie, Randell and Landwehr [@avizienis2004]. Figure [-@fig-uzembiztonsag] summarises it in three branches: the attributes say what we expect of the system, the threats what stands in the way of this, and the means what we can do about it.
+
+![The concepts of dependability, after Avižienis and co-authors. The attributes (left) are the characteristics expected of the system, the threats (centre) are the elements of the fault–error–failure chain, and the means (right) are the four ways of defending against faults.](../abrak/gen/uzembiztonsag-fa.svg){#fig-uzembiztonsag width=100%}
+
+::: {.fogalom title="The attributes of dependability"}
+- **Availability**: the system is ready for correct operation at a given point in time.
+- **Reliability**: the system operates correctly without interruption over a given period.
+- **Safety**: the operation of the system has no catastrophic consequences for its users and the environment.
+- **Integrity**: the system is not altered in an unauthorised way.
+- **Maintainability**: the system can be repaired and modified.
+:::
+
+The word *reliability* is used in more than one sense. In this book we use **reliability** in the narrower, mathematically precise sense: the probability that the system operates without failure over a given period. This is described by the reliability function $R(t)$ (Chapter [-@sec-megbizhatosag]).
+
+### How is time divided up? MTTF, MTTR and MTBF {#sec-ido-felosztas}
+
+The three abbreviations in this section are MTTF, the mean time to failure; MTTR, the mean time to restoration (or repair); and MTBF, the mean time between failures. The easiest way to understand the difference between reliability and availability is to look at how the life of an item divides into uptime and downtime (Figure [-@fig-ido-felosztas]).
+
+![Dividing time into uptime and downtime. (a) A non-repairable item works until its first failure; the expected value of this time is the MTTF. (b) The life of a repairable item alternates between up ($U_i$) and down ($D_i$) periods. The mean of the up periods is the MTTF, that of the down periods the MTTR, and the average time between two consecutive failures is MTBF = MTTF + MTTR.](../abrak/gen/ido-felosztas.svg){#fig-ido-felosztas width=100%}
+
+A **non-repairable** item (a light bulb, a solid-state relay, a component of a space probe) works until its first failure and is then lost. The expected value of this lifetime is the **mean time to failure** (MTTF). Reliability is simple here: $R(t)$ is the probability that the lifetime is longer than $t$.
+
+The life of a **repairable** item (a pump, a control valve, a server) alternates between up and down periods. The lengths of the up periods are $U_1, U_2, \ldots$, and their mean is again the MTTF. The lengths of the down periods $D_1, D_2, \ldots$ include detecting the failure, repairing it and restarting; their mean is the **mean time to restoration** (MTTR). One down period and one up period pass between two consecutive failures, so the **mean time between failures** (MTBF) is the sum of the two:
+
+$$
+\text{MTBF} = \text{MTTF} + \text{MTTR}.
+$$ {#eq-mtbf}
+
+In practice the MTTR is usually much smaller than the MTTF, so the two quantities MTTF and MTBF are often confused. The difference is important all the same, because they answer different questions: the MTTF tells us how long the system works until the next failure, the MTBF how often it fails.
+
+**Reliability** refers to the whole of the interval $[0,t]$: it is about the time to the first failure. **Availability** refers to a given instant: the system may have failed several times in the meantime, but at the instant in question, after repair, it happens to be working. For repairable systems the availability can remain high indefinitely even when the reliability over a long period falls close to zero. Part b of Figure [-@fig-ido-felosztas] shows that in the long run the system works for a fraction $\text{MTTF}/(\text{MTTF}+\text{MTTR})$ of the time, so the steady-state availability is
+
+$$
+A = \frac{\text{MTTF}}{\text{MTTF}+\text{MTTR}} = \frac{\text{MTTF}}{\text{MTBF}}.
+$$ {#eq-rendelkezesre-allas-elozetes}
+
+In Chapter [-@sec-markov] we also derive this relationship from a Markov model and show how the instantaneous availability approaches this steady-state value.
+
+There can also be a peculiar tension between safety and reliability. A protection system that shuts the process down in every doubtful situation is safe, but frequent spurious trips reduce availability and tempt operators to bypass the protection. A well-designed system keeps the two considerations in balance; in Chapter [-@sec-sil] we examine this through the analysis of the spurious trip rate as well.
+
+## Fault, error, failure {#sec-hibalanc}
+
+In everyday language the words “fault”, “error” and “failure” are used almost interchangeably, but they stand for three different concepts, and for a precise analysis these have to be kept apart.
+
+::: {.fogalom title="The fault–error–failure chain"}
+- **Failure**: the event in which the service delivered by the system departs from correct service. In other words, the system loses its ability to perform the required function.
+- **Error**: the part of the system's state that may lead to a failure; an incorrect internal state.
+- **Fault**: the established or hypothesised cause of an error.
+:::
+
+Figure [-@fig-hibaok-lanc] shows how the chain works. A fault (such as a cracked solder joint or a mistyped limit value in software) may lie **dormant** for a long time, until an input or an environmental condition **activates** it and creates an erroneous internal state. The cracked solder joint is activated by vibration: the signal starts to break up, and the measured value becomes lower than the real one. If the erroneous state reaches the output of the system and the service departs from the correct one, a failure occurs: the transmitter does not indicate the excess temperature.
+
+![The fault–error–failure chain in the example of a temperature transmitter. When activated, the fault creates an erroneous internal state, which propagates and leads to a failure. The green branch shows fault tolerance: if the diagnostics detect the erroneous state, the failure can be avoided. The blue arrow indicates that at the next system level the failure appears as a fault.](../abrak/gen/hibaok-hiba-meghibasodas.svg){#fig-hibaok-lanc width=100%}
+
+The middle element, the error, matters because this is where it is possible to intervene before the service deteriorates. An erroneous internal state can often be detected: a transmitter signal leaves the physically possible range, two redundant measurements disagree, a checksum does not match. If the diagnostics recognise this, the system can go to a safe state before the failure occurs. This is the essence of **fault tolerance**, to which we return in Chapter [-@sec-architekturak].
+
+The chain is **recursive** (Figure [-@fig-hibalanc]): a failure at a lower system level is a fault from the point of view of the higher level. The failure of the sensor is a fault of the safety function, and the failure of the safety function is, at the level of the reactor, a fault that leads to an accident when a demand arises (loss of cooling). In the terminology of ISO 26262, a failure that appears at the level of the vehicle (the *item*) is the hazard, while the failure of a component appears at the vehicle level as a fault.
+
+![Recursive propagation of the fault–error–failure chain between system levels in the ReactorGuard example. Each row is a system level; the blue arrows show how a failure at the lower level becomes a fault at the level above, until at the top level a demand (loss of cooling) turns it into an accident.](../abrak/gen/hibalanc-szintek.svg){#fig-hibalanc width=100%}
+
+This recursion is the essence of fault tree analysis: moving down from the top event, at every level we look for the faults that lead to the failure at that level (Chapter [-@sec-hibafa]). FMEA follows the chain in the other direction: starting from the failure of a component, it looks upwards for the effects (Chapter [-@sec-fmea]). The two methods thus travel along the same chain, only in opposite directions.
+
+## Classifying failures {#sec-meghibasodas-osztalyok}
+
+Failures are classified from several points of view, and each of these will be the input to one of the later methods. The distinction between random and systematic failure decides whether we handle it with a probabilistic model or with a process requirement. The division into safe and dangerous, detected and undetected underpins the calculation of the integrity of safety functions. Common cause failure marks the limits of redundancy, and behaviour over time is needed for planning diagnostics and testing. Rausand's book gives a detailed overview from the perspective of protection systems [@rausand2014].
+
+### Random and systematic failures {#sec-veletlen-szisztematikus}
+
+IEC 61508 distinguishes two fundamentally different kinds of failure, and this distinction determines the entire methodology of functional safety.
+
+::: {.fogalom title="Random hardware failure and systematic failure"}
+- **Random hardware failure**: a failure that occurs at a random time and results from one or more of the possible degradation mechanisms in the hardware (ageing, wear, corrosion, semiconductor failure).
+- **Systematic failure**: a failure that can be traced deterministically to a specific cause, and that can be eliminated only by modifying the design, the manufacturing process, the operating procedure, the documentation or some other factor.
+:::
+
+Random failures can be described well by statistics in a population of components: the failure rate can be measured, collected in databases and used in probabilistic models. You cannot predict the moment at which a particular valve will fail, but you can predict roughly how many out of a thousand identical valves will fail in a year.
+
+Systematic failures, by contrast, are not “rare” or “frequent”; they are either present in the system or not. A specification fault is there in every copy and is always activated under the same conditions. Both inertial units of Ariane 5 failed at the same time because they contained the same systematic fault. The design basis of Fukushima was also a systematic fault: the assumption of too low a tsunami affected every generator in the same way.
+
+**Software faults are, without exception, systematic**: software does not wear out, does not age and does not break down at random. The safety integrity of software therefore cannot be demonstrated with a failure rate. Instead, the rigour of the development process (methods, verification, independent assessment) has to be matched to the integrity required (Chapter [-@sec-szoftver]). The same is true of design faults in hardware.
+
+### Safe and dangerous, detected and undetected failures {#sec-biztonsagos-veszelyes}
+
+In the analysis of protection systems failures are classified from two points of view (Figure [-@fig-meghibasodas-osztalyok]). The first is the effect: what does the failure do to the safety function?
+
+- **Safe failure**: it does not impede the safety function, and often even triggers it. A typical example is the spurious trip: a wire of the transmitter breaks, the signal jumps above the trip threshold and the system shuts the process down although there is no danger.
+- **Dangerous failure**: it prevents the safety function from working on demand. For example, the shut-off valve sticks in the open position and does not close when a demand arises.
+
+The second point of view is detectability: does the failure come to light before there is trouble?
+
+- **Detected failure**: the built-in diagnostics (self-test, range monitoring, comparison of two measurements, watchdog circuit) reveal it and give an indication.
+- **Undetected failure**: it comes to light only on demand or during the proof test.
+
+![Splitting the failure rate into safe/dangerous and detected/undetected parts. The four cells give four partial rates, whose sum is the total failure rate. The bottom right cell, the dangerous undetected failure ($\lambda_{DU}$), is the main determinant of the integrity of the safety function.](../abrak/gen/meghibasodas-osztalyok.svg){#fig-meghibasodas-osztalyok width=88%}
+
+Together the two points of view give four classes, each with different consequences (Table [-@tbl-negy-osztaly]). The total failure rate is the sum of these four partial rates: $\lambda = \lambda_{SD} + \lambda_{SU} + \lambda_{DD} + \lambda_{DU}$.
+
+| Class | Example from the ReactorGuard temperature transmitter | What happens? |
+|:--|:--|:--|
+| safe, detected ($\lambda_{SD}$) | the signal jumps above the measuring range and the diagnostics report it | alarm or spurious trip, the failure comes to light and is repaired |
+| safe, undetected ($\lambda_{SU}$) | the signal gradually creeps upwards and crosses the threshold | spurious trip, after which the cause comes to light |
+| dangerous, detected ($\lambda_{DD}$) | the signal drops below the measuring range and the diagnostics report it | alarm; the operator or the logic keeps the process in a safe state until the repair is done |
+| dangerous, undetected ($\lambda_{DU}$) | the signal “freezes” within the range at a low value | nothing; the function does not work on demand, and only the test or the accident reveals this |
+
+: The four failure classes and their consequences {#tbl-negy-osztaly}
+
+Of the four partial rates the **dangerous undetected** one ($\lambda_{DU}$) is the most critical. This is the failure that silently strips the system of its protection: the operator believes that the protection works, but it does not. The **diagnostic coverage** (DC) expresses what fraction of the dangerous failures the diagnostics reveal:
+
+$$
+DC = \frac{\lambda_{DD}}{\lambda_{DD} + \lambda_{DU}} .
+$$ {#eq-dc}
+
+You will really see why this particular division is the important one if you think of the classes as **states** of the system (Figure [-@fig-allapotok-elozetes]). Most of the time the system is in working order. After a dangerous detected failure it enters a state from which repair brings it back within a few hours, and in the meantime we know that the protection is out of action, so the process can be brought to a safe state. After a dangerous undetected failure, however, it enters a state from which only the proof test or a real demand will bring it out. If the test is carried out once a year, the system may on average spend half a year in this state without protection. After a safe failure the system shuts down and, once restarted, returns to the working state.
+
+![The failure classes as states. The system moves from the working state to the other states at the partial rates, and repair, testing or restarting brings it back. In the red state the system is unprotected, and nobody knows it. In Chapter [-@sec-markov] this figure will become a Markov model.](../abrak/gen/allapotok-elozetes.svg){#fig-allapotok-elozetes width=100%}
+
+This figure is already a state graph, with failure and repair rates on its edges. In Chapter [-@sec-markov] we build a Markov model from exactly this and use it to calculate the probability that the system is in the red state. This probability is the probability of failure on demand (PFD), the central quantity of Chapter [-@sec-sil]. The partial rates themselves are supplied by FMEDA (failure modes, effects and diagnostic analysis), presented in Chapter [-@sec-fmea].
+
+### Independent, common cause and cascading failures {#sec-kozos-ok}
+
+Most reliability models assume that items fail independently of one another. In reality this assumption is often violated:
+
+- **Common cause failure** (CCF): the failure of two or more items that can be traced to a single common cause (shared power supply, identical design fault, common environmental effect such as heat, moisture, water or vibration, common maintenance error).
+- **Common mode failure**: several items fail in the same way. This is often the consequence of a common cause, but not necessarily.
+- **Cascading failure**: the failure of one item brings about the failure of others (for example, a short circuit blows a shared fuse).
+- **Dual-point failure** (ISO 26262): two independent faults together violate a safety goal, typically the simultaneous failure of a safety-related element and of the safety mechanism that protects it.
+
+Common cause failure is the most important limitation of redundant systems. In theory, connecting two identical items in parallel reduces the risk to the square of the failure probability: if one item fails to work on demand with probability $10^{-2}$, two together do so with probability $10^{-4}$. In practice, however, the common cause part is often orders of magnitude greater than the independent part. If 10% of the failures have a common cause, the probability that both items fail together will be not $10^{-4}$ but around $10^{-3}$. In the numerical example in Chapter [-@sec-sil], the common cause term makes up roughly 89% of the PFD of ReactorGuard's two redundant valves.
+
+Fukushima is the textbook example of common cause failure: thirteen emergency generators, put out of action at the same time by a common environmental effect, the water. Redundancy protected against independent failures, but not against the common cause. What does protect against it is spatial separation (generators at different heights, in different buildings), diversity (backup working on a different principle, such as an air-cooled generator or a steam-driven pump) and eliminating the common cause (reviewing the design basis).
+
+### By behaviour over time and by extent {#sec-ido-mertek}
+
+By their behaviour over time failures can be placed in three groups (Figure [-@fig-hibak-idobeli]), and this division becomes important when diagnostics and testing are planned.
+
+![Behaviour of faults over time. A permanent fault remains once it has appeared, a transient one acts once for a short time, and an intermittent one recurs irregularly. Notice that a one-off test can easily “miss” the intermittent fault.](../abrak/gen/hibak-idobeli-lefolyas.svg){#fig-hibak-idobeli width=90%}
+
+A **permanent** fault remains from the time it appears until it is repaired: a burnt-out coil, a broken wire. A well-designed test is certain to reveal it. A **transient** fault acts for a short time, for example a bit flip in memory caused by cosmic radiation (*single event upset*). The fault disappears, but its consequence can be lasting if the flipped bit leads to an incorrect control signal. Error-correcting codes and repeated checking of critical data protect against it. An **intermittent** fault appears and disappears irregularly: a loose connector, a cracked solder joint that opens only under heat or vibration. These are the hardest to diagnose, because at the moment of testing the system often seems faultless and the problem cannot be reproduced in the workshop.
+
+According to the extent to which the ability to function is lost, we distinguish degraded, partial, complete and catastrophic failure. Gradually developing, degraded failures (the falling efficiency of a pump, the increasing closing time of a valve) can be predicted if you monitor the condition of the system continuously. This is the subject of predictive maintenance and condition monitoring, and also the basis of the partial testing of safety functions, which is discussed in Chapter [-@sec-sil].
+
+## The four means of dealing with faults {#sec-hibakezeles}
+
+Avižienis and co-authors distinguish four basic means of defending against faults [@avizienis2004], which form the right-hand branch of Figure [-@fig-uzembiztonsag]:
+
+1. **Fault prevention**: preventing the introduction of faults through careful specification, proven design principles, quality management and training.
+2. **Fault tolerance**: maintaining the service even in the presence of faults, through redundancy, diagnostics, fault isolation and transition to a safe state.
+3. **Fault removal**: finding and eliminating faults through verification (review, analysis, testing) during development, and through maintenance during operation.
+4. **Fault forecasting**: estimating the number of faults present, their future occurrence and their consequences by means of reliability models and analyses.
+
+None of these means is perfect on its own. Fault prevention does not guarantee that no fault remains in the system. Fault tolerance is of limited effectiveness against common cause failures, as Fukushima also showed. Testing can demonstrate only the presence of faults, not their absence. And forecasting is only as good as the model and the data. The development of safety-critical systems is therefore always the coordinated application of all four.
+
+The requirements of the standards reflect this too. Against random hardware failures the main protection comes from fault tolerance and forecasting: the standard prescribes quantitative targets, and compliance with them must be demonstrated using models (Part III). Against systematic failures the protection comes from fault prevention and fault removal: the standard prescribes requirements for the development process, from methods through verification to independent assessment (Chapters [-@sec-eletciklus] and [-@sec-szoftver]).
+
+## A conceptual map of the running cases {#sec-fogalmak-esetek}
+
+::: {.eset eset="A" title="ReactorGuard: hazard, hazardous event, harm"}
+- **Equipment under control:** the 6 m³ semi-batch stirred reactor with its cooling jacket, dosing system and cooling water circuit.
+- **Hazard:** the heat generated by the exothermic reaction and the unreacted reactant accumulating in the reactor.
+- **Hazardous situation:** in the reaction phase the cooling of the reactor depends solely on the cooling water circuit, and operators are working near the reactor.
+- **Hazardous event:** after the loss of cooling the temperature runs away, the pressure rises above the design pressure and the reactor ruptures.
+- **Harm:** fatal injury to people nearby, release of toxic material, destruction of the equipment.
+- **Safety function:** “If any of the temperature transmitters exceeds the 95 °C limit, the safety system shall close both shut-off valves in the feed line within 10 seconds.”
+
+Note the parallel with Fukushima: stopping the feed halts the source of further heat generation, but the unreacted material already inside can go on reacting. The design of ReactorGuard must therefore also examine how much reactant may have accumulated at the moment of shutdown.
+:::
+
+::: {.eset eset="B" title="AutoBrake: one function, two hazards"}
+The emergency braking assistant can cause harm in two ways. If it **brakes without reason** (for example, it perceives the shadow of a bridge as an obstacle), a vehicle coming from behind may run into it. If it **does not brake when it should**, it fails to prevent the frontal collision. The first is typically the consequence of a failure or of false detection, the second is often due to the performance limits of perception (in fog, for example). The two hazards can be handled with the concepts of different standards: the former is mainly the subject of ISO 26262 (functional safety), the latter of ISO 21448 (safety of the intended functionality) (Section [-@sec-sotif]). With this function, then, the “safe failure” (unintended braking) can itself be dangerous, so there is no safe state here as simple as shutting down the reactor.
+:::
+
+::: {.eset eset="C" title="CobotCell: the hazard arises from collaboration"}
+In the collaborative robot cell the main hazard is the kinetic energy and clamping force of the robot arm. The hazardous situation is the very purpose of the work: the assembly worker and the robot work in a shared workspace. The hazardous event is the collision or the trapping, and the harm is injury to the worker. The cell's safety functions (speed and separation monitoring, power and force limiting) do not eliminate the hazardous situation but keep the severity and probability of harm at an acceptable level. On the risk map this means that they push the point of the event to the left (less force, less injury) and down (rarer collisions) at the same time.
+:::
+
+::: {.eszkoz}
+- **Risk matrix:** in the browser-based [risk matrix app](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/alkalmazasok/kockazati-matrix.html) of [Exercise 2](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/laborok/02-kockazati-matrix.html) you can construct your own matrix and place the undesired events on it.
+- **Failure classes:** the [04_fmeda](https://colab.research.google.com/github/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/blob/main/gyakorlat/notebookok/04_fmeda.ipynb) Colab notebook splits the failure rate of a temperature transmitter into the four partial rates and calculates the diagnostic coverage.
+- **States and availability:** in the [Markov app](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/alkalmazasok/markov.html) you can already try out how availability depends on the MTTF and the MTTR.
+- **Slide deck and quiz:** [Slide deck 2 (PDF)](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/diasorok/02-fogalmak.pdf) and [Self-check quiz 2](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/tesztek/02.html).
+:::
+
+::: {.osszefoglalo}
+- A hazard is the source of harm; risk is the combination of the frequency of an undesired event and the severity of its consequence; safety is freedom from risk that is not tolerable.
+- We plot risk on the frequency–severity plane. Iso-risk curves divide the plane into acceptable, tolerable (ALARP) and intolerable regions; the risk matrix is an approximation of this divided into categories.
+- The three points of risk reduction are avoiding the hazard, preventing the hazardous event and mitigating the consequences.
+- Functional safety is the safety that depends on the correct functioning of E/E/PE safety-related systems; the safety function must be implemented with a specified integrity.
+- The MTTF is the mean of the up periods, the MTTR the mean of the down periods, and the MTBF the sum of the two. Reliability refers to a period of time, availability to an instant.
+- The fault–error–failure chain is recursive: a failure at the lower level is a fault at the level above. Detecting the erroneous internal state is the key to fault tolerance.
+- Random hardware failures can be handled with probabilistic models, systematic failures (including every software fault) with process requirements.
+- Dangerous undetected failure ($\lambda_{DU}$) and common cause failure are the most important weaknesses of protection systems. Regarded as states, the failure classes provide the basis for Markov models.
+:::
+
+::: {.onell}
+1. If the ventilation fails in a motorway tunnel, the concentration of carbon monoxide in the air may rise. Name the hazard, the hazardous situation, the hazardous event and the harm.
+2. Where on the risk matrix does an event go that occurs once a year and causes minor harm, and where does a disaster go that occurs once in ten thousand years? Why can both be in the yellow region?
+3. Why can the safety integrity of software not be demonstrated with a failure rate?
+4. The mean operating time of a repairable system between two failures (MTTF) is 2,000 hours, and its mean time to restoration (MTTR) is 10 hours. What are the MTBF and the long-run availability? What does this say about the reliability of the system over a period of 5,000 hours?
+5. The dangerous failure rate of a pressure transmitter is $\lambda_D = 2\cdot 10^{-6}\,\text{h}^{-1}$, of which the diagnostics reveal $1.2\cdot 10^{-6}\,\text{h}^{-1}$. What are the diagnostic coverage and $\lambda_{DU}$? Which state does the system enter at each of the two partial rates, and how does it get out of it?
+6. Why did the thirteen emergency generators offer no protection at Fukushima? What would have protected the plant?
+
+::: {.megoldas}
+1. Hazard: the toxic carbon monoxide (the exhaust gas of the vehicles). Hazardous situation: there are vehicles and passengers in the tunnel, and the ventilation has failed. Hazardous event: the concentration rises above the level harmful to health while people are unable to leave the tunnel (because of congestion, for example). Harm: poisoning, death.
+2. The first goes into the upper left part of the matrix (frequent, minor), the second into the lower right part (improbable, catastrophic). Both can fall into the middle, yellow band, because the iso-risk curves run diagonally: high frequency can be offset by low severity, and high severity by low frequency.
+3. Because software faults are systematic: they do not manifest themselves at random times and independently of one another but deterministically, for particular inputs and states, identically in every copy. The concept of failure rate is meaningful for random failures in a population; the integrity of software has to be ensured by the rigour of the development process.
+4. $\text{MTBF} = 2000 + 10 = 2010$ hours, $A = 2000/2010 \approx 0.995$. This availability is high, but it says nothing about whether the system will last 5,000 hours before its first failure. With an exponential lifetime $R(5000) = e^{-5000/2000} \approx 0.082$, so the system fails within this time with a probability of 92%; it is just that it is repaired quickly.
+5. $DC = 1.2/2.0 = 60\%$, $\lambda_{DU} = 2\cdot 10^{-6} - 1.2\cdot 10^{-6} = 8\cdot 10^{-7}\,\text{h}^{-1}$. At the rate $\lambda_{DD}$ the system enters the detected dangerous state, from which repair (a few hours) brings it out; at the rate $\lambda_{DU}$ it enters the undetected dangerous state, from which only the proof test or a real demand does.
+6. Because a single common cause, the flooding, reached them all: they stood in the same place, in the basements of the turbine buildings, and the design basis was the same, too low tsunami assumption for each of them. Spatial separation (backup installed higher up, in a different building), diversity (backup cooling based on a different principle) and a review of the design basis would have provided protection.
+:::
+:::

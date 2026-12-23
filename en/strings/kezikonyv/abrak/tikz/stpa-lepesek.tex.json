@@ -1,0 +1,7 @@
+{
+ "Az elemzés céljának\\\\meghatározása}/{veszteségek (L),\\\\rendszerszintű veszélyek (H),\\\\biztonsági korlátok": "Define the purpose\\\\of the analysis}/{losses (L),\\\\system-level hazards (H),\\\\safety constraints",
+ "Az irányítási struktúra\\\\modellezése}/{irányítók, akciók,\\\\visszacsatolások,\\\\felelősségek": "Model the\\\\control structure}/{controllers, actions,\\\\feedback,\\\\responsibilities",
+ "Nem biztonságos irányítási\\\\akciók azonosítása}/{négy típus:\\\\nem ad, ad, rossz időben,\\\\rossz ideig": "Identify unsafe\\\\control actions}/{four types:\\\\not provided, provided,\\\\wrong timing,\\\\wrong duration",
+ "Veszteségforgatókönyvek\\\\azonosítása}/{miért következik be az UCA,\\\\miért nem hajtódik végre\\\\a helyes akció": "Identify loss\\\\scenarios}/{why does the UCA occur,\\\\why is the correct action\\\\not executed",
+ "követelmények, tervmódosítások, és szükség szerint a modell finomítása": "requirements, design changes and, where needed, refinement of the model"
+}

@@ -1,0 +1,14 @@
+{
+ "határok": "boundaries",
+ "a balesethez vezető működés határa": "boundary of acceptable performance (accident)",
+ "gazdasági kudarc határa": "boundary to economic failure",
+ "elviselhetetlen munkaterhelés határa": "boundary to unacceptable workload",
+ "biztonsági tartalék": "safety margin",
+ "a hivatalos\\\\biztonsági\\\\tartalék": "official\\\\safety\\\\margin",
+ "nyomások": "pressures",
+ "gazdasági nyomás\\\\(hatékonyság, költség": "economic pressure\\\\(efficiency, cost",
+ "törekvés a kisebb\\\\erőfeszítésre": "drive towards\\\\least effort",
+ "sodródó pont": "drifting point",
+ "a működés sodródása": "drift of operations",
+ "elfogadható}\\\\\\textbf{működési tartomány": "space of acceptable}\\\\\\textbf{performance"
+}

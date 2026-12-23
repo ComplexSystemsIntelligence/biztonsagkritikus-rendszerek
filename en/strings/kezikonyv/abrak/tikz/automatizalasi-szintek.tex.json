@@ -1,0 +1,10 @@
+{
+ "szint},3.6/{ki kormányoz és gyorsít/fékez?},6.4/{ki figyeli a környezetet?},9.2/{ki a tartalék hiba esetén?},12.0/{működési tartomány": "level},3.6/{who steers and accelerates/brakes?},6.4/{who monitors the environment?},9.2/{who is the fallback on failure?},12.0/{operating domain",
+ "nincs automatizálás}/vezető/vezető/vezető": "no automation}/driver/driver/driver",
+ "vezetéstámogatás}/{vezető és rendszer}/vezető/vezető/korlátozott": "driver assistance}/{driver and system}/driver/driver/limited",
+ "részleges automatizálás}/rendszer/vezető/vezető/korlátozott": "partial automation}/system/driver/driver/limited",
+ "feltételes automatizálás}/rendszer/rendszer/{vezető (átvételi kérésre)}/korlátozott": "conditional automation}/system/system/{driver (on take-over request)}/limited",
+ "magas fokú automatizálás}/rendszer/rendszer/rendszer/korlátozott": "high automation}/system/system/system/limited",
+ "teljes automatizálás}/rendszer/rendszer/rendszer/korlátlan": "full automation}/system/system/system/unlimited",
+ "itt kerül a környezet figyelése a vezetőtől a rendszerhez": "here monitoring the environment passes from the driver to the system"
+}

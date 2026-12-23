@@ -1,0 +1,11 @@
+{
+ "motorvezérlő mikrokontroller": "engine control microcontroller",
+ "1. szint – funkció:} a motorvezérlés teljes funkcionalitása (nyomaték- és befecskendezés-számítás": "Level 1 – function:} the full engine control functionality (torque and injection calculation",
+ "2. szint – funkciófelügyelet:} a megengedett nyomaték független, egyszerűsített számítása, összevetése a tényleges nyomatékkal; külön memóriaterület": "Level 2 – function monitoring:} independent, simplified calculation of permissible torque, compared with actual torque; separate memory area",
+ "3. szint – a vezérlő felügyelete:} kérdés–válasz kommunikáció, programfutás- és memóriatesztek": "Level 3 – controller monitoring:} question-and-answer communication, program flow and memory tests",
+ "0,-2.45) {\\textbf{független felügyelő modul}\\\\(külön hardver)\\\\kérdéseket küld, a válaszokat ellenőrzi": "7,-2.45) {\\textbf{independent monitoring module}\\\\(separate hardware)\\\\sends questions, checks answers",
+ "font=\\tiny]{kérdés / válasz": "pos=0.6, font=\\tiny]{question / answer",
+ "0,0.05) {\\textbf{lekapcsolási út}\\\\befecskendezés tiltása, nyomatékkorlátozás": "7,0.05) {\\textbf{shut-off path}\\\\injection inhibit, torque limitation",
+ "független lekapcsolás": "independent shut-off",
+ "A 2. szint a funkció hibáit (például szoftverhibából eredő túl nagy nyomaték), a 3. szint a számítóegység hardverhibáit fedi fel; mindkettő a funkciótól független úton állítja biztonságos állapotba a motort": "Level 2 reveals faults of the function (for example excessive torque caused by a software fault), Level 3 hardware faults of the processing unit; both put the engine into a safe state by a path independent of the function"
+}

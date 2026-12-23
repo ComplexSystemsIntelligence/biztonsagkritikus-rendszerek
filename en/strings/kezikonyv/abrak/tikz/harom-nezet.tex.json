@@ -1,0 +1,11 @@
+{
+ "\\node[panelcim] at (-1.6,2.3) {a) hibafa};": "\\node[panelcim] at (-1.6,2.3) {a) fault tree};",
+ "\\node[fa csucs=30mm] (t) at (0,1.5) {a funkció elvész};": "\\node[fa csucs=30mm] (t) at (0,1.5) {the function is lost};",
+ "\\node[font=\\scriptsize, text=peSzurke, align=center] at (0,-1.85) {A hibás \\textbf{és} B hibás};": "\\node[font=\\scriptsize, text=peSzurke, align=center] at (0,-1.85) {A failed \\textbf{and} B failed};",
+ "\\node[panelcim] at (-1.6,2.3) {b) sikerfa};": "\\node[panelcim] at (-1.6,2.3) {b) success tree};",
+ "\\node[zolddoboz=30mm, font=\\footnotesize\\bfseries, minimum height=9mm] (t2) at (0,1.5) {a funkció működik};": "\\node[zolddoboz=30mm, font=\\footnotesize\\bfseries, minimum height=9mm] (t2) at (0,1.5) {the function works};",
+ "\\node[font=\\scriptsize, text=peSzurke, align=center] at (0,-1.85) {A működik \\textbf{vagy} B működik};": "\\node[font=\\scriptsize, text=peSzurke, align=center] at (0,-1.85) {A works \\textbf{or} B works};",
+ "\\node[panelcim] at (-1.6,2.3) {c) blokkdiagram};": "\\node[panelcim] at (-1.6,2.3) {c) block diagram};",
+ "\\node[font=\\scriptsize, text=peSzurke, align=center] at (0,-1.85) {párhuzamos kapcsolás};": "\\node[font=\\scriptsize, text=peSzurke, align=center] at (0,-1.85) {parallel connection};",
+ "\\node[font=\\scriptsize, text=peSotet, align=center] at (4.8,-2.6) {ugyanaz a struktúrafüggvény: $\\phi = 1-(1-x_A)(1-x_B)$};": "\\node[font=\\scriptsize, text=peSotet, align=center] at (4.8,-2.6) {the same structure function: $\\phi = 1-(1-x_A)(1-x_B)$};"
+}

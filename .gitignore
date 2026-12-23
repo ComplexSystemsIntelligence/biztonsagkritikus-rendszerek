@@ -28,3 +28,6 @@ Thumbs.db
 # órai anyagok: a diasorok az oktatas-anyagok ágon vannak
 oktatas/diasorok/
 oktatas/.cache/
+
+# az angol kiadás összeállított munkapéldánya (en/build.py)
+/_en/

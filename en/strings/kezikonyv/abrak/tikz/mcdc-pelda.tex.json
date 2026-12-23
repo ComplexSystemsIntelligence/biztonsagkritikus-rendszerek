@@ -1,0 +1,9 @@
+{
+ "teszt & $A$ & $B$ & $C$ & $D = A \\wedge (B \\vee C)$ & szerep": "test & $A$ & $B$ & $C$ & $D = A \\wedge (B \\vee C)$ & role",
+ "$A$ párja": "pair for $A$",
+ "$B$ párja: 1, $C$ párja": "pair for $B$: 1, for $C$",
+ "-feltétel:} minden feltételnek egyszer igaz és egyszer hamis értéket kell felvennie, és minden feltételre kell egy olyan tesztpár, amelyben \\emph{csak az a feltétel} változik, és ez megváltoztatja a döntés kimenetét": " condition:} every condition must be true once and false once, and for every condition there must be a pair of tests in which \\emph{only that condition} changes and this changes the outcome of the decision",
+ "és 4 \\quad $B$: 1 és 2 \\quad $C$: 2 és": "and 4 \\quad $B$: 1 and 2 \\quad $C$: 2 and",
+ "négy teszt ($n + 1$) elég a nyolc lehetséges kombináció helyett": "four tests ($n + 1$) suffice instead of all eight",
+ "Összehasonlítás: az utasításlefedettséghez egyetlen igaz kimenetű teszt, a döntési lefedettséghez egy igaz és egy hamis kimenetű teszt elég; egyik sem bizonyítja, hogy minden feltétel valóban hat a döntésre": "For comparison: statement coverage needs only one test with a true outcome, decision coverage one true and one false; neither shows that every condition really affects the decision"
+}

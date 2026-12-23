@@ -1,0 +1,12 @@
+{
+ "helyzetismeret": "situation awareness",
+ "24mm] (l1) at (1.7,-0.15) {\\textbf{1. észlelés}\\\\a helyzet elemei": "23mm] (l1) at (1.6,-0.15) {\\textbf{1. perception}\\\\of the elements",
+ "24mm] (l2) at (4.5,-0.15) {\\textbf{2. megértés}\\\\mit jelentenek": "23mm] (l2) at (4.5,-0.15) {\\textbf{2. comprehension}\\\\what they mean",
+ "24mm] (l3) at (7.3,-0.15) {\\textbf{3. előrevetítés}\\\\mi fog történni": "23mm] (l3) at (7.4,-0.15) {\\textbf{3. projection}\\\\what will happen",
+ "döntés": "decision",
+ "cselekvés": "action",
+ "a rendszer és a környezet állapota": "state of the system and environment",
+ "- ++(-1.4,0) |- (l1.west": "| (l1.south",
+ "befolyásoló tényezők:} a kijelzők és a riasztások kialakítása, a munkaterhelés, az automatizálás, a képzés és a tapasztalat, a figyelem és a stressz": "influencing factors:} design of displays and alarms, workload, automation, training and experience, attention and stress",
+ "\\draw[nyilv] (4.5,1.6) -- (sa.north);": "\\draw[nyilv] (4.5,1.9) -- (sa.north);"
+}

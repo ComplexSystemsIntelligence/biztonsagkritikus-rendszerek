@@ -1,0 +1,83 @@
+# Summary of probability theory {#sec-valoszinuseg}
+
+This appendix summarises the concepts and relationships of probability theory used in the book. It is not a substitute for a textbook but a quick reminder of the tools used in the chapters; for a detailed treatment see, for example, the books by Rausand, Barros and Høyland [@rausand2020] and by Modarres, Kaminskiy and Krivtsov [@modarres2016].
+
+## Events and probability {#sec-a-esemenyek}
+
+The set of possible outcomes of a random experiment is the **sample space** $\Omega$; its subsets are the **events**. According to Kolmogorov’s axioms, the probability $P$ satisfies $P(A) \ge 0$; $P(\Omega) = 1$; and, for mutually exclusive events, $P(A \cup B) = P(A) + P(B)$. From these follows the complement rule, $P(\bar{A}) = 1 - P(A)$, and for any two events
+
+$$
+P(A \cup B) = P(A) + P(B) - P(A \cap B) .
+$$
+
+The **inclusion–exclusion formula** generalises this to several events; it can be used to calculate the exact probability of the top event of a fault tree from the minimal cut sets (Section [-@sec-csucs-valoszinuseg]). If the probabilities of the events are small, the intersections can be neglected and $P(\bigcup A_i) \approx \sum P(A_i)$: this is the **rare event approximation**, which is always an upper bound for coherent systems.
+
+The **conditional probability** is $P(A \mid B) = P(A \cap B)/P(B)$ if $P(B) > 0$. Two events are **independent** if $P(A \cap B) = P(A)\,P(B)$, that is, $P(A \mid B) = P(A)$. Independence and mutual exclusivity are two different concepts: two mutually exclusive events of positive probability are never independent. In calculations for redundant systems, independence is the most critical assumption; common cause failures describe exactly how it is violated (Section [-@sec-ccf-hibafa]).
+
+If $B_1, \dots, B_n$ is a partition of the sample space, the **law of total probability** states that $P(A) = \sum_i P(A \mid B_i)\,P(B_i)$, and **Bayes’ theorem** states that
+
+$$
+P(B_j \mid A) = \frac{P(A \mid B_j)\,P(B_j)}{\sum_i P(A \mid B_i)\,P(B_i)} .
+$$
+
+::: {.pelda title="What does an alarm mean?"}
+In a piece of equipment, the probability that a dangerous fault is present at a given check is 1%. The diagnostics signal a real fault with 99% probability, but also give a false alarm with 5% probability in the fault-free state. If there is an alarm, what is the probability of a real fault? By Bayes’ theorem it is $0.01\cdot0.99/(0.01\cdot0.99 + 0.99\cdot0.05) = 0.167$. One alarm in six is real: when a fault is rare, even good diagnostics give mostly false alarms. This phenomenon is one of the basic problems of alarm management and operator trust (Section [-@sec-riasztaskezeles]).
+:::
+
+## Random variables and distributions {#sec-a-eloszlasok}
+
+The **distribution function** of a random variable $X$ is $F(x) = P(X \le x)$; in the continuous case the **density function** is $f(x) = F'(x)$. The **expected value** is $E[X] = \int x f(x)\,dx$ and the **variance** is $\text{Var}(X) = E[(X - E[X])^2]$. If $X$ is the lifetime of an item, then $F(t)$ is the probability of failure, $R(t) = 1 - F(t)$ is the reliability, and $\text{MTTF} = E[X] = \int_0^\infty R(t)\,dt$ (Chapter [-@sec-megbizhatosag]). The main distributions used in the book are summarised in Table [-@tbl-eloszlasok].
+
+| Distribution | Density or probability function | Expected value | Use in the book |
+|:--|:--|:--|:--|
+| binomial $(n, p)$ | $\binom{n}{k}p^k(1-p)^{n-k}$ | $np$ | k-out-of-n systems |
+| Poisson $(\mu)$ | $\mu^k e^{-\mu}/k!$ | $\mu$ | number of failures in a given time |
+| exponential $(\lambda)$ | $\lambda e^{-\lambda t}$ | $1/\lambda$ | constant failure rate, Markov models |
+| Weibull $(\beta, \eta)$ | $\frac{\beta}{\eta}\left(\frac{t}{\eta}\right)^{\beta-1} e^{-(t/\eta)^\beta}$ | $\eta\,\Gamma(1 + 1/\beta)$ | early, random and wear-out failures |
+| normal $(\mu, \sigma)$ | $\frac{1}{\sigma\sqrt{2\pi}} e^{-(x-\mu)^2/(2\sigma^2)}$ | $\mu$ | measurement errors, approximations |
+| lognormal $(\mu, \sigma)$ | $\frac{1}{x\sigma\sqrt{2\pi}} e^{-(\ln x-\mu)^2/(2\sigma^2)}$ | $e^{\mu+\sigma^2/2}$ | uncertain parameters, repair times |
+| gamma $(a, b)$ | $\frac{b^a}{\Gamma(a)} x^{a-1} e^{-bx}$ | $a/b$ | Bayesian estimation of the failure rate |
+| $\chi^2$ $(\nu)$ | special case of the gamma $(\nu/2, 1/2)$ | $\nu$ | confidence limits of the rate |
+
+: Main distributions used in the book {#tbl-eloszlasok}
+
+The **lognormal distribution** is the usual model for uncertain parameters in probabilistic safety assessments. If $\ln X$ is normally distributed with expected value $\mu$ and standard deviation $\sigma$, the median of $X$ is $e^{\mu}$, and the **error factor** $\text{EF} = e^{1.645\sigma}$ is the ratio of the 95% quantile to the 50% quantile [@modarres2016]. For example, for $\text{EF} = 3$ we have $\sigma = 0.668$, and the expected value is 1.25 times the median; this is why, in the Monte Carlo simulation of Section [-@sec-fta-bizonytalansag], the expected value of the top event was larger than the point estimate.
+
+## The Poisson process {#sec-a-poisson}
+
+If failures occur independently of one another with a constant intensity $\lambda$ (and a failed item is replaced immediately), the number of failures in the period $(0, t]$ has a Poisson distribution with parameter $\lambda t$:
+
+$$
+P(N(t) = k) = \frac{(\lambda t)^k}{k!}\,e^{-\lambda t}, \qquad k = 0, 1, 2, \dots
+$$
+
+The time to the first failure is exponentially distributed, and the process is **memoryless**: $P(T > t + s \mid T > t) = P(T > s)$. The remaining lifetime of an item that has already worked for a time $t$ therefore has the same distribution as that of a new one. This property is what allows Markov models to be written so simply (Chapter [-@sec-markov]), but it is also their limitation: it does not hold for ageing items.
+
+For small $\lambda t$, $P(N(t) \ge 1) = 1 - e^{-\lambda t} \approx \lambda t$, and the probability of two or more failures is negligible. For example, with $\lambda t = 0.1$, $P(N \ge 1) = 0.095$ and $P(N = 2) = 0.0045$.
+
+## Estimating the failure rate {#sec-a-becsles}
+
+If we have observed $r$ failures over a total operating time $T$ (time-censored data), the maximum likelihood estimate of the rate is $\hat{\lambda} = r/T$, and the one-sided upper confidence limit at level $1-\alpha$ is
+
+$$
+\lambda_{1-\alpha} = \frac{\chi^2_{1-\alpha}(2r + 2)}{2T} ,
+$$
+
+where $\chi^2_{1-\alpha}(\nu)$ is the $1-\alpha$ quantile of the $\chi^2$ distribution with $\nu$ degrees of freedom (Chapter [-@sec-megbizhatosag]). With failure-free experience ($r = 0$) this gives $\lambda_{1-\alpha} = -\ln\alpha/T$, which is the basis of the estimate in Section [-@sec-mennyi-teszt].
+
+**Bayesian estimation** combines prior knowledge (such as values from industry databases) with our own observations. If the prior distribution of the rate is gamma $(a, b)$ and $r$ failures have occurred over a time $T$, the posterior distribution is gamma $(a + r, b + T)$, with expected value $(a + r)/(b + T)$.
+
+::: {.pelda title="Bayesian updating"}
+According to data collected over four years on 250 of the transmitters in Chapter [-@sec-megbizhatosag], $r = 3$ failures occurred in $T = 8.76\cdot10^{6}$ hours ($\hat{\lambda} = 3.42\cdot10^{-7}\,\text{h}^{-1}$). Suppose that, on the basis of an industry database, the prior expectation is $5\cdot10^{-7}\,\text{h}^{-1}$, which we describe with a weakly informative gamma distribution with parameters $a = 2$, $b = 4\cdot10^{6}$ hours. The posterior distribution is gamma $(5,\ 1.276\cdot10^{7}\,\text{h})$, with expected value $3.92\cdot10^{-7}\,\text{h}^{-1}$ and 90% upper limit $6.26\cdot10^{-7}\,\text{h}^{-1}$. Our own data moved the estimate in a more favourable direction than the industry value, but not as far as the maximum likelihood estimate alone, because prior knowledge also counts.
+:::
+
+## Useful approximations {#sec-a-kozelitesek}
+
+Approximations often used in safety calculations, which are accurate for small probabilities ($x \ll 1$):
+
+- $1 - e^{-x} \approx x$, so $F(t) \approx \lambda t$ if $\lambda t \ll 1$;
+- $1 - \prod_i (1 - q_i) \approx \sum_i q_i$ (the rare event approximation for an OR gate and for a series system);
+- the average probability of failure of an item tested periodically at intervals of $T_1$ is $\frac{1}{T_1}\int_0^{T_1} \lambda t\,dt = \lambda T_1/2$;
+- the time average of the probability that two items tested at the same time are both failed is $\frac{1}{T_1}\int_0^{T_1} (\lambda t)^2\,dt = \lambda^2 T_1^2/3$, which is 4/3 of the product of the individual averages (Chapter [-@sec-hibafa]).
+
+With every approximation it is worth checking that the condition ($\lambda t \ll 1$, small $q_i$) is really met; for example, for undetected failures calculated with a ten-year overhaul interval ($\lambda T_M \approx 0.2$), the linear approximation already causes an error of a few per cent (Section [-@sec-nem-tokeletes-teszt]).

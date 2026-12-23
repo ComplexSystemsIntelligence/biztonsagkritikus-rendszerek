@@ -1,0 +1,14 @@
+{
+ "hibaok} (\\emph{fault})\\\\[1pt]\\footnotesize szunnyadhat, amíg\\\\ valami nem aktiválja": "fault}\\\\[1pt]\\footnotesize may lie dormant until\\\\ something activates it",
+ "hiba} (\\emph{error})\\\\[1pt]\\footnotesize hibás belső állapot": "error}\\\\[1pt]\\footnotesize incorrect internal state",
+ "4,0) {\\textbf{meghibásodás} (\\emph{failure})\\\\[1pt]\\footnotesize a szolgáltatás eltér\\\\ a helyestől": "8,0) {\\textbf{failure}\\\\[1pt]\\footnotesize the service deviates\\\\ from correct service",
+ "aktiválás": "activation",
+ "terjedés": "propagation",
+ "példa:} forrasztási repedés\\\\ a hőmérséklet-távadóban": "example:} cracked solder joint\\\\ in the temperature transmitter",
+ "rezgés hatására szakadozik a jel, a mért érték 20 °C-kal kevesebb": "vibration makes the signal break up, the reading is 20 °C too low",
+ "4,0.95) {a távadó nem jelzi a túlhőmérsékletet": "8,0.95) {the transmitter does not signal overtemperature",
+ "diagnosztika észleli\\\\ (például tartományfigyelés),\\\\ a rendszer biztonságos állapotba áll": "diagnostics detect it\\\\ (for example range monitoring),\\\\ the system goes to a safe state",
+ "hibatűrés: a hiba nem jut ki": "fault tolerance: the error does not get out",
+ "hibaok} a következő szinten:\\\\ a biztonsági funkció bemenete": "fault} at the next level:\\\\ input of the safety function",
+ "az alacsonyabb szint meghibásodása a magasabb szint hibaoka": "a failure at the lower level is a fault at the higher level"
+}

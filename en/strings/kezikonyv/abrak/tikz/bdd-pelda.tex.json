@@ -1,0 +1,5 @@
+{
+ "az esemény bekövetkezik ($x_i=1$)\\\\[2pt]\\textcolor{peZold}{- - -} nem következik be": "the event occurs ($x_i=1$)\\\\[2pt]\\textcolor{peZold}{- - -} does not occur",
+ "-kifejtés $x_1$ szerint": " expansion on $x_1$",
+ "a pontos valószínűség az 1-be vezető utak összege": "the exact probability is the sum of the paths to 1"
+}

@@ -1,0 +1,16 @@
+{
+ "csomópont kiválasztása a P\\&ID-n": "select a node on the P\\&ID",
+ "a tervezési szándék rögzítése\\\\{\\tiny(paraméterek névleges értékei": "record the design intent\\\\{\\tiny(nominal values of the parameters",
+ "paraméter $\\times$ vezérszó\\\\$\\Rightarrow$ eltérés": "parameter $\\times$ guide word\\\\$\\Rightarrow$ deviation",
+ "okok keresése": "find the causes",
+ "következmények (védelmek nélkül": "consequences (without safeguards",
+ "meglévő védelmek, kockázat": "existing safeguards, risk",
+ "javaslatok, felelős, határidő": "recommendations, owner, deadline",
+ "következő\\\\vezérszó": "next\\\\guide\\\\word",
+ "következő\\\\paraméter": "next\\\\parameter",
+ "következő\\\\csomópont": "next\\\\node",
+ "Vezérszavak": "Guide words",
+ "NEM, NINCS -- a szándék teljes hiánya\\\\ TÖBB, KEVESEBB -- mennyiségi eltérés\\\\ IS (ÉS) -- többlet a szándék mellett\\\\ RÉSZBEN -- csak részben valósul meg\\\\ FORDÍTOTT -- ellentétes irány\\\\ MÁS MINT -- teljes helyettesítés\\\\ KORÁN, KÉSŐN -- időzítés\\\\ ELŐBB, KÉSŐBB -- sorrend": "NO, NOT -- complete negation of the intent\\\\ MORE, LESS -- quantitative deviation\\\\ AS WELL AS -- something in addition\\\\ PART OF -- only partly achieved\\\\ REVERSE -- the opposite direction\\\\ OTHER THAN -- complete substitution\\\\ EARLY, LATE -- timing\\\\ BEFORE, AFTER -- sequence",
+ "Tipikus paraméterek": "Typical parameters",
+ "áramlás, nyomás, hőmérséklet, szint,\\\\ összetétel, keverés, reakció, idő,\\\\ sorrend, fázis, jel, energiaellátás,\\\\ karbantartás, mintavétel, indítás, leállítás": "flow, pressure, temperature, level,\\\\ composition, mixing, reaction, time,\\\\ sequence, phase, signal, power supply,\\\\ maintenance, sampling, start-up, shutdown"
+}

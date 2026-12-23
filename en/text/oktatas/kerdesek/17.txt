@@ -1,0 +1,155 @@
+# 17. Safety case, safety of the intended functionality and cybersecurity
+
+@ sec-erveles-eredet
+E: What change of regulatory approach did the Cullen inquiry into the Piper Alpha disaster (1988) propose?
++ goal-setting regulation instead of prescriptive regulation: the operator must demonstrate that the major hazards have been identified and the risks reduced as low as reasonably practicable
+- a complete ban on platforms
+- more detailed technical rules
+- transferring responsibility for safety to the authority
+= Goal-setting regulation came into force in the British offshore industry in 1992.
+
+T: What does a safety case connect?
++ claims about the safety of the system
++ evidence (analyses, tests, certificates, operating experience)
++ the argument that shows why the evidence supports the claims
+- marketing material
+= The argument is the element most often missing.
+
+@ sec-gsn
+P: Match each GSN element with its ReactorGuard example!
+~ goal (claim) :: the PFD of the function is no more than 2·10⁻³
+~ strategy :: argument over the three pillars of SIL
+~ solution (evidence) :: the HAZOP report
+~ context :: the operating temperature range of the reactor
+= GSN was developed by Tim Kelly at the University of York; Version 3 of the community standard is current today.
+
+E: What is wrong with the claim “The software has been thoroughly tested” in a safety case?
++ it cannot be verified: it does not say what was tested, against what and by which criterion
+- it is too short
+- it is too specific
+- nothing
+= Better: “every safety requirement is verified by a requirements-based test, the tests achieve 100% MC/DC coverage, and every test passes”.
+
+E: Which hidden assumption came to light while the ReactorGuard safety case was being constructed?
++ that besides the validity of the failure data, the coverage of the proof tests is also an assumption that must be checked during operation
+- that the reactor is not exothermic
+- that the PLC is not certified
+- none
+= One of the main benefits of constructing the argument is bringing hidden assumptions to the surface.
+
+@ sec-fuggetlen-ertekeles
+E: Why is independent assessment important?
++ because the development team is inevitably a prisoner of its own assumptions; an outsider notices missing hazards and weak points more easily
+- because developers do not understand safety
+- because legislation forbids internal checking
+- because it is cheaper
+= IEC 61511 requires or recommends functional safety assessment (FSA) at five points.
+
+@ sec-erveles-gyengesegei
+P: Match each weakness of a safety case with its description!
+~ confirmation bias :: we look only for evidence that supports safety, not for evidence that refutes it
+~ gap between evidence and claim :: the test covered only normal conditions but is used for a broader claim
+~ hidden assumption :: the argument hinges on an unstated assumption
+~ obsolescence :: the system or the environment has changed, the argument has not
+= Version 3 of GSN also allows for assurance claim points.
+
+E: What was the main lesson of the Nimrod XV230 disaster (2006) about safety cases?
++ the safety case had become paperwork and box-ticking compliance, and the quantity of documentation was mistaken for a demonstration of safety
+- the safety case was unnecessarily strict
+- work on the safety case started too late
+- the aircraft had no safety case
+= According to Haddon-Cave, everyone assumed that someone else was taking care of the real risks.
+
+@ sec-elo-erveles
+E: Why is it not enough to produce the safety case before commissioning?
++ because its assumptions (failure rates, tests, demand rate, operator performance) may change during operation and can be checked only against data from the working system
+- because there is no time for it before commissioning
+- because the authority asks for it only during operation
+- it is enough
+= A living safety case turns the assumptions into measurable indicators.
+
+T: Which indicators belong under claim G6 of ReactorGuard (“the assumptions hold during operation”)?
++ carrying out the proof tests and partial stroke tests on schedule
++ the number and nature of the faults found in the tests
++ the frequency of real demands
++ the number and duration of bypasses
+- the daily volume of production
+= If an assumption is violated, the claims affected must be reviewed.
+
+E: What are the two main branches of the AutoBrake safety case?
++ functional safety (ISO 26262) and the safety of the intended functionality (ISO 21448, SOTIF)
+- hardware and documentation
+- cost and schedule
+- cybersecurity and marketing
+= The SOTIF branch provides the argument for hazards that arise without any fault, from the limitations of the function.
+
+@ sec-erveles-gyengesegei
+E: What is the lesson of Nimrod XV230 (2006) about the safety case?
++ a safety case can become paperwork that ticks off compliance but does not reveal the real hazards
+- a safety case is unnecessary
+- an independent consultant always guarantees quality
+- old aircraft do not need a safety case
+= According to the Haddon-Cave review, the safety case was full of errors and missed the key hazards.
+
+@ sec-sotif
+E: How does the cause of phantom braking differ from false braking caused by a faulty radar?
++ in phantom braking nothing fails: the sensing performance is insufficient under a triggering condition (bridge, metal plate); this is SOTIF (ISO 21448), whereas failure is the subject of ISO 26262
+- the two are the same
+- phantom braking is always a software fault
+- a faulty radar is the subject of SOTIF
+= SOTIF deals with hazards arising from functional insufficiencies and triggering conditions.
+
+E: Which scenario areas must be reduced to an acceptably small size according to SOTIF?
++ the unsafe known scenarios and especially the unsafe unknown ones
+- the safe known scenarios
+- the safe unknown scenarios
+- all four areas equally
+= The unknown area must be made known by analysis, simulation, targeted testing and field data.
+
+E: What is the operational design domain (ODD)?
++ the range of conditions (road type, speed, weather, time of day) for which the system was designed; the demonstration of safety is valid only within it
+- the maximum speed of the vehicle
+- the memory range of the software
+- the field of view of the sensors
+= The system must recognise when it leaves the ODD.
+
+@ sec-mennyi-teszt
+S: We wish to demonstrate, from failure-free operating experience, an upper bound of 10⁻⁷ 1/h on the failure rate of an automated system with 90% confidence. How many million operating hours are needed? (to one decimal place)
+> 23 ± 0.1
+= t = −ln(1 − 0.9)/10⁻⁷ = 2.30·10⁷ h: more than 2600 years for a single system.
+
+E: According to the calculation of Kalra and Paddock (2016), of what order of magnitude is the number of miles of accident-free driving needed to show with 95% confidence that the fatality rate of an automated vehicle is no worse than that of a human driver?
++ about 275 million miles
+- about 275 thousand miles
+- about 2.75 million miles
+- about 275 billion miles
+= t = 3.0/1.09·10⁻⁸ mile⁻¹ ≈ 2.75·10⁸ miles; a claim about rare events cannot be demonstrated by operating experience alone.
+
+@ sec-kiberbiztonsag
+E: What is the most important lesson of the Triton (Trisis) attack (2017) for the safety engineer?
++ the safety function, the last technical protection layer, may itself be a target, and a successful attack can disable the protection and bring about the hazardous situation at the same time
+- the controllers did not detect the attack
+- the attack affected the corporate e-mail
+- safety PLCs cannot be reprogrammed
+= The attack came to light because the controllers detected an error and shut the plant down.
+
+E: What is the basic idea of the zone and conduit model of IEC 62443?
++ the system is divided into zones with the same security requirements, communication between them is restricted to controlled conduits, and each zone is assigned a target security level
+- every device is put on the same network
+- the safety function is connected to the corporate network
+- cybersecurity is determined by the SIL
+= The safety function of ReactorGuard is in a separate zone, from which only status data go out; there is no write path into it.
+
+P: Match each situation with the relationship between safety and cybersecurity!
+~ the operator station locks after a few wrong passwords :: a cybersecurity measure may impair safety in an emergency
+~ a mandatory update without revalidation :: may change the behaviour of the safety function
+~ the safety function in a separate, write-protected zone :: the two reinforce each other in a coordinated way
+= Cybersecurity must be managed separately, but in coordination with functional safety.
+
+@ sec-integralt-erveles
+E: Why is it worth bringing failures, functional insufficiencies and attacks together in a single safety case?
++ because the interactions of the three branches (for example the effect of a cybersecurity measure on emergency intervention) then become visible
+- because the documentation is then shorter
+- because the standards forbid separate arguments
+- because the frequency of attacks can be calculated
+= The GSN pattern of argument over sources of hazard splits the top claim into branches.

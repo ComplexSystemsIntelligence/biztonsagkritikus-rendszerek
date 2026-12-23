@@ -17,6 +17,7 @@ Nyílt hozzáférésű tankönyv a biztonságkritikus rendszerek tervezéséről
 | Olvasás és gyakorlás | |
 |:--|:--|
 | A webhely nyitóoldala | <https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/> |
+| Angol kiadás (English edition) | <https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/> – leírás és munkarend: [en/](en/README.md) |
 | Kézikönyv – webkönyv (kereshető) | <https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/> |
 | Kézikönyv – PDF (nyomtatható, A4) | [biztonsagkritikus-rendszerek.pdf](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/biztonsagkritikus-rendszerek.pdf) |
 | Kézikönyv – EPUB (e-könyv-olvasóra) | [biztonsagkritikus-rendszerek.epub](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/biztonsagkritikus-rendszerek.epub) |

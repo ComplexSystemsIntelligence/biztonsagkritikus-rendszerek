@@ -1,0 +1,20 @@
+{
+ "a VészFék radarérzékelője és környezete": "the AutoBrake radar sensor and its surroundings",
+ "4,-0.85) rectangle (8.5": "6,-0.85) rectangle (8.0",
+ "radarérzékelő (a vizsgált elem": "radar sensor (the element analysed",
+ "és burkolat (radóm": "and cover (radome",
+ "22mm] (rf) at (3.3,0.4) {nagyfrekvenciás egység": "20mm] (rf) at (3.55,0.4) {radio-frequency unit",
+ "1,0.4) {jelfeldolgozás: objektumlista": "35,0.4) {signal processing: object list",
+ "-vezérlő: döntés": " controller: decision",
+ "fékrendszer": "braking system",
+ "kamera (másik csatorna": "camera (other channel",
+ "\\draw[nyil] (dsp) -- node[above] {CAN} (ecu);": "\\draw[nyil] (dsp) -- node[above, pos=0.62] {CAN} (ecu);",
+ "szennyeződés, jég a radómon: csökkent hatótáv": "dirt or ice on the radome: reduced range",
+ "3,-1.85) {oszcillátor-elhangolódás: hibás távolság": "55,-1.85) {oscillator drift: wrong distance",
+ "1,-1.85) {szellemobjektum (híd, fémlemez): téves akadály": "35,-1.85) {ghost object (bridge, metal plate): false obstacle",
+ "0,-1.85) {elakadt, ismétlődő üzenet: elavult adat": "15,-1.85) {stuck, repeating message: stale data",
+ "\\draw[pePiros, line width=0.6pt] (3.3,-1.45) -- (3.3,-0.15);": "\\draw[pePiros, line width=0.6pt] (3.55,-1.45) -- (3.55,-0.15);",
+ "\\draw[pePiros, line width=0.6pt] (6.1,-1.45) -- (6.1,-0.15);": "\\draw[pePiros, line width=0.6pt] (6.35,-1.45) -- (6.35,-0.15);",
+ "\\draw[pePiros, line width=0.6pt] (9.0,-1.45) -- (9.0,0.4);": "\\draw[pePiros, line width=0.6pt] (8.6,-1.45) -- (8.6,0.4);",
+ "hatások: elmaradó fékezés vagy\\\\ indokolatlan erős fékezés": "effects: no braking, or\\\\ unintended hard braking"
+}

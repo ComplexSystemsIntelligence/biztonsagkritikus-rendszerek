@@ -1,0 +1,7 @@
+{
+ "\\\\működik": "\\\\working",
+ "\\\\javítás\\\\alatt": "\\\\under\\\\repair",
+ "idő $t$ [h]}, ylabel={valószínűség": "time $t$ [h]}, ylabel={probability",
+ "rendelkezésre állás $A(t)$, megbízhatóság $R(t)=e^{-\\lambda t}$, $A_\\infty = 0{,}": "availability $A(t)$, reliability $R(t)=e^{-\\lambda t}$, $A_\\infty = 0.",
+ "illusztráció: $\\lambda = 0{,}1$/h, $\\mu = 0{,}": "illustration: $\\lambda = 0.1$/h, $\\mu = 0."
+}

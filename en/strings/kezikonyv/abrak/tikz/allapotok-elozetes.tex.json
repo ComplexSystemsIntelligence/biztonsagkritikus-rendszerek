@@ -1,0 +1,10 @@
+{
+ "működőképes}\\\\ a funkció igénykor működik": "operational}\\\\ the function works on demand",
+ "veszélyes, észlelt (DD)}\\\\ a diagnosztika jelez,\\\\ javítás": "dangerous detected (DD)}\\\\ diagnostics raise a flag,\\\\ repair",
+ "veszélyes, rejtett (DU)}\\\\ a rendszer védtelen,\\\\ de senki sem tudja": "dangerous undetected (DU)}\\\\ the system is unprotected,\\\\ and nobody knows",
+ "biztonságos meghibásodás}\\\\ téves leállítás, újraindítás": "safe failure}\\\\ spurious trip, restart",
+ "javítás": "repair",
+ "ismétlődő vizsgálat": "proof test",
+ "újraindítás": "restart",
+ "ebből az állapotból\\\\ csak a vizsgálat vagy\\\\ egy valódi igény hoz ki": "only a proof test\\\\ or a real demand\\\\ ends this state"
+}

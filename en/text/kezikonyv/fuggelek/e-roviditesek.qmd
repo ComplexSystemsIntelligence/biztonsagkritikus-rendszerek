@@ -1,0 +1,133 @@
+# Abbreviations {#sec-roviditesek}
+
+The book spells out every abbreviation where it first occurs; this list collects them in alphabetical order. The identifiers of standards (such as IEC 61508 and ISO 26262) are listed in Appendix [-@sec-szabvanyok], and the English terms are given with their Hungarian equivalents in Appendix [-@sec-szoszedet].
+
+| Abbreviation | Full form (English or original) |
+|:--|:--|
+| ABS | anti-lock braking system |
+| ADIRU | air data inertial reference unit |
+| AEB | autonomous emergency braking |
+| AI | artificial intelligence |
+| AIAG | *Automotive Industry Action Group* (the US automotive industry association) |
+| AIMS | artificial intelligence management system |
+| ALARP | as low as reasonably practicable |
+| AMLAS | *Assurance of Machine Learning for use in Autonomous Systems* (a method for assuring machine learning in autonomous systems) |
+| AP | action priority (FMEA) |
+| ASIL | automotive safety integrity level |
+| ATG | automatic tank gauge (Chapter 13); *Advanced Technologies Group*, Uber’s self-driving division (Chapter 1) |
+| BDD | binary decision diagram |
+| BEA | *Bureau d’Enquêtes et d’Analyses* (the French air accident investigation authority) |
+| BOP | blowout preventer |
+| BPCS | basic process control system |
+| CAST | *Causal Analysis based on STAMP* (cause analysis based on STAMP) |
+| CCF | common cause failure |
+| CCPS | *Center for Chemical Process Safety* (the chemical process safety centre of the AIChE) |
+| CE | *Conformité Européenne* (European conformity marking) |
+| CHAZOP | computer HAZOP (HAZOP of computer-based systems) |
+| CRA | *Cyber Resilience Act* (the EU regulation on cyber resilience) |
+| CSB | *U.S. Chemical Safety and Hazard Investigation Board* |
+| DAL | development assurance level (aviation) |
+| DC | diagnostic coverage |
+| DD | dangerous detected (failure) |
+| DFMEA | design FMEA |
+| DU | dangerous undetected (failure) |
+| EBS | electronic braking system |
+| EEMUA | *Engineering Equipment and Materials Users’ Association* |
+| E/E/PE | electrical/electronic/programmable electronic |
+| ETA | event tree analysis |
+| ETTO | efficiency–thoroughness trade-off |
+| EUC | equipment under control |
+| FDEP | functional dependency (gate in a dynamic fault tree) |
+| FDTI | fault detection time interval |
+| FHA | functional hazard assessment |
+| FIT | failures in time (failures per billion operating hours) |
+| FMEA | failure mode and effects analysis |
+| FMECA | failure mode, effects and criticality analysis |
+| FMEDA | failure modes, effects and diagnostic analysis |
+| FRTI | fault reaction time interval |
+| FSA | functional safety assessment |
+| FSM | functional safety management |
+| FTA | fault tree analysis |
+| FTTI | fault tolerant time interval |
+| GAMAB | *globalement au moins aussi bon* (at least as good overall) |
+| GSN | goal structuring notation |
+| HARA | hazard analysis and risk assessment |
+| HAZOP | hazard and operability study |
+| HEART | *Human Error Assessment and Reduction Technique* |
+| HEP | human error probability |
+| HFT | hardware fault tolerance |
+| HRA | human reliability analysis |
+| HRO | high reliability organisation |
+| HSE | *Health and Safety Executive* (the British occupational health and safety authority) |
+| IEC | *International Electrotechnical Commission* |
+| IHLS | independent high-level switch |
+| IPL | independent protection layer |
+| IRPA | individual risk per annum |
+| ISO | *International Organization for Standardization* |
+| LFM | latent fault metric |
+| LOPA | layer of protection analysis |
+| MCAS | *Maneuvering Characteristics Augmentation System* (Boeing 737 MAX) |
+| MC/DC | modified condition/decision coverage |
+| MCS | minimal cut set |
+| MEM | *minimale endogene Mortalität* (minimum endogenous mortality) |
+| MIC | methyl isocyanate |
+| MISRA | *Motor Industry Software Reliability Association* |
+| ML | machine learning |
+| MOCUS | *Method for Obtaining Cut Sets* (a method for generating the minimal cut sets) |
+| MRT | mean repair time (after the hidden fault has been detected) |
+| MTBF | mean time between failures |
+| MTTF | mean time to failure |
+| MTTFF | mean time to first failure |
+| MTTR | mean time to restoration |
+| NASA | *National Aeronautics and Space Administration* (United States) |
+| NHTSA | *National Highway Traffic Safety Administration* (United States) |
+| NTSB | *National Transportation Safety Board* (United States) |
+| ODD | operational design domain |
+| P&ID | piping and instrumentation diagram |
+| PAND | priority AND (gate in a dynamic fault tree) |
+| PFD | probability of failure on demand |
+| PFH | average frequency of dangerous failure per hour |
+| PFMEA | process FMEA |
+| PHA | preliminary hazard analysis |
+| PHL | preliminary hazard list |
+| PL | performance level (ISO 13849) |
+| PLC | programmable logic controller |
+| PMHF | probabilistic metric for random hardware failures |
+| PSSA | preliminary system safety assessment |
+| PST | partial stroke testing |
+| PTC | proof test coverage |
+| QM | quality management (classification without an ASIL) |
+| QRA | quantitative risk assessment |
+| RAMS | reliability, availability, maintainability, safety |
+| RAW | risk achievement worth |
+| RBD | reliability block diagram |
+| RPN | risk priority number |
+| RRF | risk reduction factor |
+| RRW | risk reduction worth |
+| SFAIRP | so far as is reasonably practicable |
+| SFF | safe failure fraction |
+| SIF | safety instrumented function |
+| SIL | safety integrity level |
+| SIS | safety instrumented system |
+| SOTIF | safety of the intended functionality |
+| SOUP | software of unknown provenance |
+| SPAR-H | *Standardized Plant Analysis Risk – Human Reliability Analysis* (a standardised human reliability method for plant risk analysis) |
+| SPFM | single-point fault metric |
+| SPI | safety performance indicator |
+| SRS | safety requirements specification |
+| SSA | system safety assessment |
+| STAMP | *Systems-Theoretic Accident Model and Processes* |
+| STO | safe torque off |
+| STPA | *System-Theoretic Process Analysis* |
+| STR | spurious trip rate |
+| SWIFT | structured what-if technique |
+| TARA | threat analysis and risk assessment |
+| THERP | *Technique for Human Error Rate Prediction* |
+| THR | tolerable hazard rate |
+| TMR | triple modular redundancy |
+| UCA | unsafe control action |
+| V&V | verification and validation |
+| VDA | *Verband der Automobilindustrie* (the German automotive industry association) |
+| VPF | value of preventing a fatality |
+
+: Abbreviations used in the book {#tbl-roviditesek tbl-colwidths="[16,84]"}

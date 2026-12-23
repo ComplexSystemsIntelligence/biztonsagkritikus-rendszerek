@@ -1,0 +1,114 @@
+# 2. Concepts: hazard, risk, safety, reliability
+
+@ sec-veszely-kar
+P: In the tunnel ventilation example, match each concept with its meaning!
+~ hazard :: the toxic carbon monoxide (in vehicle exhaust gas)
+~ hazardous situation :: there are people in the tunnel and the ventilation has failed
+~ hazardous event :: the concentration rises above the harmful level while they cannot leave the tunnel
+~ harm :: poisoning, death
+= The chain of concepts in ISO/IEC Guide 51:2014.
+
+T: At which points along the path from hazard to harm can you intervene to reduce risk?
++ avoiding the hazard
++ preventing the hazardous event
++ mitigating the consequences
+- keeping quiet about the harm afterwards
+= A hazard is a property of the system; on its own it causes no harm, for which exposure is needed.
+
+@ sec-kockazat-fogalom
+S: A tank farm has two scenarios: F₁ = 0.1/year, C₁ = HUF 2 million; F₂ = 10⁻⁴/year, C₂ = HUF 5 billion. What is the expected annual loss in million HUF?
+> 0.7 ± 0.005 million HUF/year
+= R = 0.1 · 2 · 10⁶ + 10⁻⁴ · 5 · 10⁹ = 2 · 10⁵ + 5 · 10⁵ = HUF 7 · 10⁵ per year.
+
+E: What is remarkable about the expected losses of the two scenarios above?
++ the rare, catastrophic scenario accounts for the larger part of the expected loss, although it is a thousand times rarer
+- the frequent small loss is always the larger one
+- the two scenarios have the same expected loss
+- the catastrophic scenario is negligible
+= Besides the expected loss, severity can be a criterion in its own right (risk aversion).
+
+@ sec-biztonsag-fogalom
+E: What is safety according to ISO/IEC Guide 51?
++ freedom from risk which is not tolerable
+- the complete absence of risk
+- the maximum of reliability
+- the absence of accidents in the past year
+= There is no risk-free system; safety can only be understood relative to an accepted residual risk.
+
+P: Match each level of risk with its meaning!
+~ initial risk :: the risk the system would pose without protective measures
+~ tolerable risk :: the target that society accepts in a given context
+~ residual risk :: the risk remaining after risk reduction measures
+= When risk has been managed successfully, the residual risk is no higher than the tolerable level.
+
+E: How do the failures of the basic process control system (BPCS) and of the safety instrumented system (SIS) differ in nature?
++ the BPCS is continuously active, so its failures soon show up; the SIS is passive, so one of its elements may fail undetected until the next demand
+- the BPCS never fails
+- SIS failures are always revealed immediately
+- the two are the same system
+= This is why the SIS has to be checked regularly by a proof test that imitates real operation.
+
+@ sec-uzembiztonsag
+T: According to Avižienis and co-authors, what are the attributes of dependability?
++ availability and reliability
++ safety
++ integrity and maintainability
+- low cost
+= Dependability is the ability of a system to deliver a service that can justifiably be trusted.
+
+S: The mean time between failures of a system is 2000 hours and the mean time to repair is 10 hours. What is its long-run availability? (to three decimal places)
+> 0.995 ± 0.001
+= A = 2000/(2000 + 10) ≈ 0.995.
+
+S: For the same system with an exponential lifetime, what is the probability that it runs for 5000 hours without failure? (to three decimal places)
+> 0.082 ± 0.002
+= R(5000) = e^(−5000/2000) ≈ 0.082: despite its high availability, the system fails with a 92% chance; it is simply repaired quickly.
+
+@ sec-hibalanc
+P: Match each concept with its definition!
+~ fault :: the adjudged or hypothesised cause of an error
+~ error :: an incorrect internal state that may lead to a failure
+~ failure :: the delivered service deviates from correct service
+= The chain is recursive: a failure at a lower level is a fault at the level above.
+
+@ sec-meghibasodas-osztalyok
+E: Why can the safety integrity of software not be demonstrated by a failure rate?
++ because software faults are systematic: they show up deterministically, for particular inputs, identically in every copy
+- because software never fails
+- because the failure rate of software is infinite
+- because the standard does not recognise software
+= The integrity of software is ensured by the rigour of the development process.
+
+S: The dangerous failure rate of a pressure transmitter is λ_D = 2 · 10⁻⁶ 1/h, of which the diagnostics detect 1.2 · 10⁻⁶ 1/h. What is the diagnostic coverage in per cent?
+> 60 ± 0 per cent
+= DC = 1.2/2.0 = 60%; λ_DU = 0.8 · 10⁻⁶ 1/h.
+
+E: Which type of failure is the most critical in a protection system?
++ dangerous undetected (λ_DU): it silently deprives the system of its protection and is revealed only on demand or in a proof test
+- safe detected
+- safe undetected
+- dangerous detected
+= Common cause failure is the other main weakness.
+
+E: What is a common cause failure (CCF)?
++ the failure of two or more elements that can be traced back to a single shared cause (common power supply, identical design fault, shared environment or maintenance error)
+- independent failures of two elements
+- repeated failures of one element
+- the propagation of a failure to the neighbouring element
+= In a cascading failure, one failure triggers the next.
+
+@ sec-hibakezeles
+P: Match each means of dealing with faults with its method!
+~ fault prevention :: careful specification, proven design principles, quality assurance
+~ fault tolerance :: redundancy, diagnostics, fault containment
+~ fault removal :: review, analysis, testing
+~ fault forecasting :: estimating the number of faults and their consequences
+= None of them is perfect: testing can only show the presence of faults, not their absence.
+
+@ sec-fogalmak-esetek
+E: Which two hazards does the AutoBrake emergency braking assistant present?
++ unintended braking (rear-end collision from behind) and missing braking (frontal collision)
+- only missing braking
+- only excessive braking
+- none, because it is a safety function
+= The former typically results from a failure or a false detection, the latter often from a limit of the sensing performance (in fog, for example).

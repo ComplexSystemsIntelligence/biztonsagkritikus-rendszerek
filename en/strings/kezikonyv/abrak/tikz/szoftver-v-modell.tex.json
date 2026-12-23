@@ -1,0 +1,13 @@
+{
+ "szoftver-biztonsági követelmények": "software safety requirements",
+ "szoftverarchitektúra": "software architecture",
+ "részletes terv, modulok": "detailed design, modules",
+ "kódolás (kódolási szabvány, statikus elemzés": "coding (coding standard, static analysis",
+ "modulteszt, strukturális lefedettség": "module testing, structural coverage",
+ "integrációs teszt": "integration testing",
+ "szoftververifikáció a követelmények ellen": "software verification against requirements",
+ "követhetőség, tesztelés a követelmények alapján": "traceability, requirements-based testing",
+ "rendszerszintű biztonsági követelmények (például SIL, ASIL, DAL) és veszélyelemzés": "system-level safety requirements (e.g. SIL, ASIL, DAL) and hazard analysis",
+ "minden lépés kimenete:}\\\\ellenőrzött munkatermék, felülvizsgálat (a SIL/ASIL-tól függő függetlenséggel), konfigurációkezelés": "output of every step:}\\\\a checked work product, review (with independence depending on SIL/ASIL), configuration management",
+ "eszközök:}\\\\a fordítók, a kódgenerátorok és a tesztelő eszközök minősítése vagy a kimenetük ellenőrzése": "tools:}\\\\qualification of compilers, code generators and test tools, or verification of their output"
+}

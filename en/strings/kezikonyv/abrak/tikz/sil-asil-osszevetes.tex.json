@@ -1,0 +1,13 @@
+{
+ "veszélyes esemény a folyamatban": "hazardous event in the process",
+ "kvantitatív}: védelem nélküli gyakoriság és a tolerálható gyakoriság": "quantitative}: unprotected frequency and tolerable frequency",
+ "szükséges kockázatcsökkentés": "necessary risk reduction",
+ "egy PFD- vagy PFH-tartomány": "a PFD or PFH band",
+ "célérték + architekturális korlátok + szisztematikus képesség": "target + architectural constraints + systematic capability",
+ "veszélyes esemény: meghibásodás egy közlekedési helyzetben": "hazardous event: malfunction in a traffic situation",
+ "kvalitatív}: súlyosság (S), kitettség (E), irányíthatóság": "qualitative}: severity (S), exposure (E), controllability",
+ "besorolási táblázat": "classification table",
+ "a fejlesztési szigor szintje": "level of development rigour",
+ "folyamatkövetelmények + hardvermetrikák (SPFM, LFM, PMHF csak B--D": "process requirements + hardware metrics (SPFM, LFM, PMHF for B--D only",
+ "nincs hivatalos} node[below, font=\\scriptsize, text=pePiros] {megfeleltetés": "no official} node[below, font=\\scriptsize, text=pePiros] {mapping"
+}

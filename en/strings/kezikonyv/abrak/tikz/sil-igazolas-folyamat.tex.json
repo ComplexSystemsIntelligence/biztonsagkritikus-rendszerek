@@ -1,0 +1,14 @@
+{
+ "biztonsági követelmény-\\\\specifikáció (SIL, igénymód": "safety requirements specification (SIL, demand mode",
+ "architektúra: alrendszerek, szavazás (MooN), tesztelési stratégia": "architecture: subsystems, voting (MooN), test strategy",
+ "adatok": "data",
+ "vagy PFH alrendszerenként és összesen": "or PFH per subsystem and in total",
+ "architekturális korlátok (HFT, SFF, típus": "architectural constraints (HFT, SFF, type",
+ "szisztematikus képesség (SC), korábbi használat": "systematic capability (SC), prior use",
+ "mind a három\\\\teljesül": "all three\\\\met",
+ "dokumentálás; a feltevések (próbák, MTTR, PTC) átadása az üzemeltetésnek": "documentation; assumptions (tests, MTTR, PTC) handed over to operations",
+ "javítás: redundancia, diagnosztika, rövidebb $T_1$, részleges löketpróba, diverzitás, jobb elemek": "remedy: redundancy, diagnostics, shorter $T_1$, partial stroke testing, diversity, better components",
+ "téves leállások gyakorisága (STR, MTTF$_S$) külön ellenőrizendő": "spurious trip rate (STR, MTTF$_S$) to be checked separately",
+ "igen": "yes",
+ "\\draw[nyil] (g.east) -| node[pos=0.25, above, font=\\scriptsize]{nem} (j.south);": "\\draw[nyil] (g.east) -| node[pos=0.25, above, font=\\scriptsize]{no} (j.south);"
+}

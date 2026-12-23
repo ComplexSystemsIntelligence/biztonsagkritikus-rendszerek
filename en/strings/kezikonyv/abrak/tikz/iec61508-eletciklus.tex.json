@@ -1,0 +1,23 @@
+{
+ "Koncepció": "Concept",
+ "A teljes hatókör meghatározása": "Overall scope definition",
+ "Veszély- és kockázatelemzés": "Hazard and risk analysis",
+ "A teljes biztonsági követelmények": "Overall safety requirements",
+ "A biztonsági követelmények kiosztása": "Safety requirements allocation",
+ "biztonsági rendszer": "safety system\\\\",
+ "más technológiájú biztonsági rendszer": "other technology safety-related system",
+ "külső kockázat\\-csökkentő intézkedések": "external risk reduction measures",
+ "Telepítés és üzembe helyezés": "Installation and commissioning",
+ "A teljes biztonsági validálás": "Overall safety validation",
+ "Üzemeltetés, karbantartás, javítás": "Operation, maintenance, repair",
+ "Módosítás, átalakítás": "Modification, retrofit",
+ "Leszerelés, ártalmatlanítás": "Decommissioning, disposal",
+ "Telepítés, üzembe helyezés tervezése}{34mm": "Installation and\\\\ commissioning planning}{42mm",
+ "Biztonsági validálás tervezése}{34mm": "Safety validation planning}{42mm",
+ "Üzemeltetés, karbantartás tervezése}{34mm": "Operation and\\\\ maintenance planning}{42mm",
+ "módosításnál\\\\ vissza a megfelelő\\\\ életciklus-fázisba": "on modification,\\\\ back to the relevant\\\\ life cycle phase",
+ "a teljes\\\\ életciklus\\\\ tervezése": "planning across\\\\ the whole\\\\ life cycle",
+ "elemzés": "analysis",
+ "megvalósítás": "realisation",
+ "üzemeltetés": "operation"
+}

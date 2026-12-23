@@ -1,0 +1,129 @@
+# 12. Markov models and availability
+
+@ sec-markov-miert
+T: Which phenomena can static logic models not handle, whereas the Markov model can?
++ repair, which returns the system to a working state
++ the order of failures (cold standby, switch-over device)
++ state-dependent loading
++ periodic testing and undetected faults
+- the logical relationship between two-state components
+= Markov models are standardised in IEC 61165.
+
+@ sec-markov-lanc
+E: What does the Markov property state?
++ future behaviour depends only on the present state, not on how the system got there
+- the system always returns to the initial state
+- every transition is equally likely
+- the number of states is always two
+= In a homogeneous chain, the time spent in each state is exponentially distributed.
+
+P: Match each type of question with the computational tool!
+~ transient behaviour :: p(t) = p(0)·e^(Qt), the solution of the Kolmogorov equations
+~ long-run behaviour :: the system of linear equations πQ = 0, Σπᵢ = 1
+~ first passage time (MTTF) :: the fundamental matrix of the model with an absorbing state, N = −Q_T⁻¹
+= There are three types of question: transient, long-run and first passage time.
+
+@ sec-rendelkezesre-allas
+I+: Availability is always at least as high as reliability: A(t) ≥ R(t).
+= Reliability expresses operation without a single failure during [0, t], availability operation at time t, with repair in between.
+
+E: What is the difference between inherent and operational availability?
++ inherent availability counts only the actual repair time, operational availability also the time for recognising the fault, getting to the site, procuring parts and administration
+- inherent availability is always smaller
+- operational availability counts only planned maintenance
+- there is no difference
+= Operational availability is the better measure of real operation.
+
+@ sec-ket-allapot
+S: The failure rate of a piece of equipment is 2·10⁻⁴ 1/h and the mean time to repair is 12 h. What is its long-run availability? (to five decimal places)
+> 0.99761 ± 0.00002
+= λ·MTTR = 2.4·10⁻³; U = 2.4·10⁻³/1.0024 ≈ 2.39·10⁻³; A ≈ 0.99761.
+
+S: For the same equipment, what is the expected downtime per year in hours?
+> 21 ± 0.5 h
+= 2.39·10⁻³ · 8760 ≈ 21 h.
+
+E: With what time constant does the availability of a repairable component settle to its long-run value?
++ 1/(λ + μ), which for μ ≫ λ is close to the MTTR, so it is quick
+- 1/λ, that is, of the order of the MTTF
+- it never settles
+- λ·MTTR
+= A(t) = μ/(λ+μ) + λ/(λ+μ)·e^(−(λ+μ)t).
+
+@ sec-markov-redundancia
+S: Two identical, repairable units operate in parallel (1oo2), λ = 10⁻³ 1/h, μ = 0.1 1/h, one repair crew. What is the MTTF of the system in hours?
+> 51500 ± 50 h
+= MTTF = (3λ + μ)/(2λ²) = 0.103/(2·10⁻⁶) = 51,500 h; without repair 1.5/λ = 1500 h.
+
+E: Why does common cause failure reduce the MTTF of a repairable 1oo2 system so dramatically?
++ because an independent double fault can occur only within the short repair window, whereas the common cause event takes the system straight to system failure in a single step
+- because repair becomes slower
+- because β increases the rate of the individual units
+- it does not reduce it
+= In the pump example, with β = 5% the MTTF falls to one thirty-second.
+
+E: Why does a second repair crew not change the MTTF of a 1oo2 system?
++ because the MTTF is the time to the first system failure; the second crew only speeds up the repair of a system that has already failed
+- because the second crew is slower
+- because the MTTF does not depend on repair
+- it does change it, by doubling it
+= It does, however, halve the long-run unavailability.
+
+@ sec-markov-tartalek
+T: What reduces the MTTF of cold standby in reality below the ideal 2/λ?
++ failure to start when switched on
++ an undetected failure of the standby unit while it is waiting
+- continuous operation of the standby unit
+- the number of repair crews
+= With a 5% probability of failure to start and a dormant rate of one fifth, the MTTF is already 1.79/λ.
+
+@ sec-markov-teszteles
+E: How does the multiphase Markov model describe a periodically tested safety system?
++ between tests it evolves as an ordinary Markov chain; at the instant of the test a redistribution matrix maps the undetected faulty states to the under-repair or the fault-free state
+- by a single stationary distribution
+- it ignores the tests
+- it models only diagnosed faults
+= PFD(t) therefore has a sawtooth shape: highest just before a test, then falling back.
+
+E: How far does the average PFD of the ReactorGuard valves calculated from the Markov model (1.22·10⁻³) differ from the simplified formula of IEC 61508-6 (1.23·10⁻³)?
++ by less than half a per cent, and the formula is on the safe side
+- by an order of magnitude
+- the formula is more optimistic
+- by a factor of two
+= The Markov model is indispensable when the assumptions (perfect testing, simultaneous testing) do not hold.
+
+@ sec-nem-tokeletes-teszt
+S: The proof test of a valve has a coverage of 80%, λ_DU = 2.5·10⁻⁶ 1/h, the test is annual (T₁ = 8760 h), the overhaul takes place every ten years (T_M = 87,600 h), and the MTTR is 8 h. What is the average PFD in units of 10⁻²? (to two decimal places)
+> 3.07 ± 0.03
+= 0.8·2.5·10⁻⁶·4388 + 0.2·2.5·10⁻⁶·43,800 = 8.78·10⁻³ + 2.19·10⁻² ≈ 3.07·10⁻².
+
+E: Which term is larger in the previous question, and why?
++ the term for untested faults, because with a ten-year overhaul interval they stay hidden ten times longer
+- the term for tested faults, because they make up 80% of the faults
+- the two are equal
+- the MTTR term
+= Even a seemingly good coverage of 80–90% can double or triple the PFD.
+
+@ sec-markov-korlatai
+S: How many states does the full Markov model of a system of six different two-state components have?
+> 64 ± 0
+= 2⁶ = 64. With identical components only the number of failed ones matters: n + 1 = 7 states.
+
+T: How can the state explosion of Markov models be handled?
++ by exploiting symmetries, lumping identical components together
++ by breaking the model into modules (static parts with fault trees)
++ with Petri nets and Monte Carlo simulation
+- by dropping states at random
+= The other limitation is the assumption of exponential holding times; non-exponential times call for a semi-Markov model or simulation.
+
+@ sec-markov-lepesek
+E: How do you obtain a diagonal element of the transition rate matrix of a Markov model?
++ as minus the sum of the transition rates leading out of that row, so that every row sums to zero
+- as the product of the rates in the row
+- it is always 1
+- as the reciprocal of the repair rate
+= The change in a state probability is the difference between inflow and outflow; the outflow appears on the diagonal.
+
+S: Two identical pumps operate in parallel (λ = 10⁻⁴ 1/h, μ = 0.125 1/h, one repair crew, no common cause). What is the long-run unavailability? (in units of 10⁻⁶, to two decimal places)
+> 1.28 ± 0.02
+= π₂ = (2λ²/μ²)·π₀ = 1.28·10⁻⁶·0.9984 ≈ 1.28·10⁻⁶.

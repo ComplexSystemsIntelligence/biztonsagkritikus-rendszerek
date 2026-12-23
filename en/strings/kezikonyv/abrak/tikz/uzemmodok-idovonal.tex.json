@@ -1,0 +1,17 @@
+{
+ "alacsony igénybevétel": "low demand",
+ "Alacsony igénybevétel: az igény ritka (legfeljebb évi egy": "Low demand: demands are rare (no more than one a year",
+ "\\draw[nyilv] (0,0) -- (13.2,0) node[anchor=north east, font=\\scriptsize, text=peSzurke] {idő};": "\\draw[nyilv] (0,0) -- (13.2,0) node[anchor=north east, font=\\scriptsize, text=peSzurke] {time};",
+ "működőképes": "working",
+ "rejtett veszélyes hiba": "undetected dangerous fault",
+ "javítás után ismét működőképes": "working again after repair",
+ "ismétlődő vizsgálat": "proof test",
+ "Csak az számít, hogy \\emph{éppen egy igény pillanatában} hibás-e a funkció: ennek valószínűsége a": "All that matters is whether the function is faulty \\emph{at the very moment of a demand}: that probability is the",
+ "Ha az igény a piros szakaszba esne, a funkció nem működne; a maradó kockázat gyakorisága $F_{\\text{igény": "A demand in the red interval would find the function dead; the residual risk has the frequency $F_{\\text{demand",
+ "nagy igénybevétel": "high demand",
+ "Nagy igénybevétel vagy folyamatos üzem: az igény gyakori vagy állandó": "High demand or continuous mode: demands are frequent or constant",
+ "a meghibásodás szinte azonnal\\\\ veszélyes eseménnyé válik": "the failure turns into a hazardous\\\\ event almost at once",
+ "Nincs idő arra, hogy a hiba „kivárja” az igényt: a veszélyes események gyakoriságát közvetlenül": "There is no time for the fault to “wait” for a demand: the frequency of hazardous events is given directly",
+ "a veszélyes meghibásodások gyakorisága adja, ennek mérőszáma a \\textbf{PFH} (1/óra": "by the frequency of dangerous failures, measured as the \\textbf{PFH} (1/h",
+ "igény a funkcióra": "demand on the function"
+}

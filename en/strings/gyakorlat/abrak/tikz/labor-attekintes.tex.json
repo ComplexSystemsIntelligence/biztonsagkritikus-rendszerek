@@ -1,0 +1,21 @@
+{
+ "veszélyazonosítás és kockázat": "hazard identification and risk",
+ "kvantitatív módszerek": "quantitative methods",
+ "összegzés": "synthesis",
+ "balesetelemzés}/{1., 7. fejezet": "accident analysis}/{Chapters 1, 7",
+ "kockázati mátrix, IRPA, F–N}/{3. fejezet": "risk matrix, IRPA, F–N}/{Chapter 3",
+ "5. fejezet": "Chapter 5",
+ "6. fejezet": "Chapter 6",
+ "7. fejezet": "Chapter 7",
+ "élettartam-eloszlások, Weibull}/{8. fejezet": "lifetime distributions, Weibull}/{Chapter 8",
+ "blokkdiagramok}/{9. fejezet": "block diagrams}/{Chapter 9",
+ "hibafa}/{10. fejezet": "fault tree}/{Chapter 10",
+ "eseményfa}/{11. fejezet": "event tree}/{Chapter 11",
+ "-modellek}/{12. fejezet": " models}/{Chapter 12",
+ "és SIL}/{13. fejezet": "and SIL}/{Chapter 13",
+ "projektfeladat: egy rendszer teljes biztonsági elemzése és biztonsági érvelése\\\\[1pt]{\\tiny\\color{peSzurke}14–18. fejezet": "project: a complete safety analysis and safety case for a system\\\\[1pt]{\\tiny\\color{peSzurke}Chapters 14–18",
+ ", font=\\tiny, text=peSzurke]{súlyos forgatókönyvek": "=2mm, font=\\tiny, text=peSzurke]{severe scenarios",
+ "|- (l12.east": "-- (l9.south |- l12.north",
+ "\\draw[nyil, draw=peSzurke] (l11.south) |- ([yshift=2mm]l12.east);": "\\draw[nyil, draw=peSzurke] (l11.south) |- (l12.east);",
+ "Alkalmazás: 2, 4, 5, 6, 7, 8, 9, 10, 11. gyakorlat · Colab-notebook: 2, 4, 6, 7, 8, 10, 11. gyakorlat · mintapromptok: minden gyakorlatban": "App: exercises 2, 4, 5, 6, 7, 8, 9, 10, 11 · Colab notebook: exercises 2, 4, 6, 7, 8, 10, 11 · sample prompts: in every exercise"
+}

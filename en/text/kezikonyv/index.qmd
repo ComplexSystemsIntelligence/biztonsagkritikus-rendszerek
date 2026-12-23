@@ -1,0 +1,125 @@
+# Preface {.unnumbered}
+
+The cooling of a chemical reactor stops. The radar of a car takes a tin can lying on the road for a pedestrian and slams on the brakes. The arm of a collaborative robot approaches the worker beside it faster than permitted. The three situations come from different industries, but they ask the same question: does the system still do its job when something goes wrong, or when its environment behaves differently from what the designers expected? This book is about how you can give a well-founded answer to that question, supported by numbers and arguments.
+
+## Why does this matter to everyone today?
+
+Safety is not the concern of a narrow specialism. Behind every engineering decision lies the question of what happens if things do not turn out as we planned. A badly sized valve, an ignored edge case in software or an overoptimistic assumption about an operator’s reaction time can cost lives just as easily as skipped maintenance. The investigation reports of major accidents (Texas City, Buncefield, the two crashes of the Boeing 737 MAX) show the same thing again and again: a catastrophe is rarely the consequence of a single error, and there were almost always warning signs that somebody could have seen.
+
+Two things follow. One is that safety cannot be “bolted on” to a finished system afterwards: it has to be designed, calculated and verified, from the concept through operation to decommissioning. The other is that this requires a common language and a common way of thinking. The safety engineer, the process engineer, the software developer, the quality specialist and the manager can make a good decision together only if they all understand what risk means, what a protection layer is worth, and when we can say that a risk is acceptable.
+
+A **safety-critical system** is a system whose malfunction can endanger human life, health, the natural environment or significant material assets. Examples are the protection systems of the process industry, the braking and steering systems of vehicles, railway signalling and interlocking equipment, the flight controls of aircraft, medical devices and industrial robot cells. The list keeps growing, because software, network connections and machine learning are taking over more and more of the decisions that people used to make. Knowing how to design and develop safety-critical systems is therefore no longer only for those who build nuclear power stations or aircraft.
+
+## Who is this book for?
+
+**Undergraduate engineering students** who are just getting to know the concepts of risk, reliability and functional safety. The book assumes no prior knowledge of safety engineering: the chapters start with real cases, introduce every concept with a figure and an example, and the necessary foundations of probability theory are summarised in Appendix [-@sec-valoszinuseg].
+
+**Students on master’s and postgraduate programmes** who need to apply the methods in greater depth and with numbers: fault trees, Markov models, calculating the probability of failure on demand (PFD) and the frequency of dangerous failure (PFH) of safety functions, and building a safety case.
+
+**Practising engineers** who design, develop, operate, assess or license safety-critical systems. Mechanical, chemical, electrical, mechatronics and software engineers and quality specialists all rely on the same methods, only in the different words of different standards. The book therefore teaches the common theoretical core and always shows how the same idea appears in the process industry (IEC 61511), road vehicles (ISO 26262, ISO 21448), machinery (ISO 13849, IEC 62061), railways (EN 50126 series), aviation (ARP4754B, ARP4761A, DO-178C) and medical devices (ISO 14971, IEC 62304). The toolset of the practical guide is also meant for them: the browser apps, the Python notebooks and the sample prompts for risk analysis.
+
+**Everyone who does not work in this field** but whose decisions have safety consequences: project managers, buyers, software developers, developers of artificial intelligence (AI) systems, and executives. For them the best way in is the first part of the book and, among the selected reading paths, the quick introduction. If all you take away is the habit of asking “what can go wrong, and what happens then?” at every decision, the book has already achieved its aim.
+
+## What does the book offer?
+
+The book develops three abilities that build on one another (Figure [-@fig-koncepcio]).
+
+1. **Seeing the hazard.** Once you know the patterns of accidents and the methods of hazard identification (the hazard and operability study, HAZOP; failure mode and effects analysis, FMEA; system-theoretic process analysis, STPA), you can explore methodically what can go wrong and with what consequences.
+2. **Calculating the risk.** Reliability theory, block diagrams, fault trees, event trees, Markov models and the calculation of the integrity of safety functions show how large the residual risk is and where it is worth reducing.
+3. **Arguing for safety.** Safety architectures, requirements for software and for people, and the tools of the safety case help you to demonstrate the safety of the system in a way that is transparent to the customer, the authority and the independent assessor as well.
+
+![The concept of the book. Three abilities follow from the central question; the five parts of the book build them up, the running cases link them, and the tools of the practical guide let you try them out. Notice that the arrows point in one direction: calculation builds on seeing, and argument builds on calculation.](abrak/gen/konyv-koncepcio.svg){#fig-koncepcio width=100%}
+
+## How the book is organised, and why these topics
+
+The book follows the safety life cycle (Figure [-@fig-szerkezet]): from the lessons of accidents and the basic concepts, through uncovering hazards and quantifying risk, to design and the demonstration of safety. We chose each topic because it supports a decision that is indispensable at some step of the life cycle in practice.
+
+![The structure of the book along the safety life cycle. The coloured bands show which phases of the life cycle each part covers; it is easy to see that the quantitative methods (Part III) work in the middle of the life cycle, between the requirements and the architecture.](abrak/gen/konyv-szerkezet.svg){#fig-szerkezet width=100%}
+
+**Part I – Foundations (Chapters 1–4).** We begin with accidents because every rule of safety engineering was born of a catastrophe that actually happened, and because accident models determine how we think about causes. We then clarify the concepts (hazard, risk, fault, failure), because without them the numbers that come later cannot be interpreted. The question of the acceptability of risk belongs here because it sets the goal of every further method: how far the risk has to be reduced. Finally, the standards and the safety life cycle show the framework in which all this takes place in practice.
+
+**Part II – Hazard identification (Chapters 5–7).** What we have not identified, we cannot manage. HAZOP approaches the problem from the side of processes, FMEA from components and functions, and STPA from control interactions; together the three methods cover the most important sources of hazards.
+
+**Part III – Quantitative reliability and safety (Chapters 8–13).** This is the methodological backbone of the book. We proceed from lifetime data and block diagrams, through the fault tree, the event tree and layer of protection analysis, to Markov models and the verification of the integrity of safety functions. It is so detailed because most safety decisions come down to a number in the end: whether the probability of dangerous failure is small enough.
+
+**Part IV – Design for safety (Chapters 14–16).** The numbers are changed by design. This part is about fault-tolerant architectures, the safety of software, and people, because a significant share of today’s accidents originate at the level of software and the human–machine relationship.
+
+**Part V – Assurance and artificial intelligence (Chapters 17–18).** Safety also has to be demonstrated. Chapter 17 presents the safety case, which ties together the earlier results and extends them to two sources of hazard for which failure-based methods have no answer: insufficiency of the intended functionality (SOTIF) and deliberate attack (cybersecurity). Chapter 18 is what is new in this book: how a system containing learning components can be safe, and how functional safety fits in with the artificial intelligence management system (ISO/IEC 42001) and the EU AI Act.
+
+Every chapter starts with a real case that carries the lesson of the chapter within it. This is followed by a small life cycle map and the learning outcomes, and at the end you will find a summary, self-check questions with solutions, and the related exercise.
+
+## Three running cases
+
+The methods are linked by three case studies that run through the book. All three are fictitious but model real engineering problems, and the numerical values are of the orders of magnitude usual in the literature. They are described in detail in Appendix [-@sec-esettanulmanyok].
+
+::: {.eset eset="A" title="A – ReactorGuard: protection system of an exothermic reactor"}
+A semi-batch stirred reactor in which an exothermic reaction takes place. If the cooling fails, the temperature can run away and the pressure can rise above what the vessel can withstand. In this case we follow the HAZOP, the layer of protection analysis (LOPA), the allocation of the safety integrity level (SIL), the fault tree, and the PFD calculation of the safety function (PFD: probability of failure on demand).
+:::
+
+::: {.eset eset="B" title="B – AutoBrake: automatic emergency braking assistant"}
+The radar- and camera-based emergency braking assistant (AEB, autonomous emergency braking) of a passenger car, with an electrohydraulic brake actuator. We use this case to present hazard analysis and risk assessment (HARA), ASIL classification (automotive safety integrity level), FMEA and its diagnostic variant, FMEDA (failure modes, effects and diagnostic analysis), fault-tolerant architectures, the safety of the intended functionality and the safety questions of machine learning.
+:::
+
+::: {.eset eset="C" title="C – CobotCell: collaborative robot cell"}
+An assembly cell in which a person and a collaborative robot work in a shared workspace. We use this case to present machinery risk assessment (ISO 12100), the determination of the required performance level (PL), system-theoretic hazard analysis (STPA) and the role of human factors. CobotCell also appears in another volume of the series, *Systems Engineering: Concepts and Methods*; here we explore its safety aspects.
+:::
+
+## Selected reading paths
+
+The chapters can also be read on their own. If you are not reading from beginning to end, choose a path that suits your goals (Figure [-@fig-utvonalak]). Each path starts with the concepts and leads to the key method of its own field.
+
+![Selected reading paths, drawn as metro lines. Each line represents a reader’s goal and the stops are the recommended chapters; where several lines run through one stop (for example Chapters 2 and 3), that is the common foundation nobody should miss.](abrak/gen/olvasasi-utvonalak.svg){#fig-utvonalak width=100%}
+
+| Path | Recommended for | Recommended chapters |
+|:--|:--|:--|
+| Quick introduction | those working outside the field or just starting out | 1, 2, 3, 4, 5, 17 |
+| Process safety (IEC 61511) | process engineers, plant operators | 2, 3, 5, 10, 11, 13, 14 |
+| Road vehicles (ISO 26262, ISO 21448) | automotive developers | 2, 4, 5, 6, 14, 15, 17, 18 |
+| Machinery safety and robotics | mechanical and automation engineers | 3, 4, 7, 9, 13, 16 |
+| Reliability modelling | reliability engineers, data analysts | 8, 9, 10, 11, 12, Appendix A |
+| Software and AI-based systems | software and AI developers | 7, 15, 17, 18 |
+
+: Suggested reading paths {#tbl-utvonalak}
+
+## The practical guide and the teaching materials
+
+The handbook has a companion volume, the [*Practical guide*](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/). Every exercise is built up in the same way: a specific problem presented with a figure, the task, and then the model solution, which shows what a good result looks like and how to interpret it. The exercises come with interactive apps that run in the browser and Python notebooks that can be run in Google Colab. For the analysis of lifetime data you can also use [*survml*](https://complexsystemsintelligence.github.io/survml), a Python package from our research group.
+
+For teaching, every chapter also has a slide deck and a self-check quiz; these are available on the [teaching materials](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/) page. In the text of the handbook, the **Where can you try it?** boxes show which exercise, app, notebook or slide deck belongs to the method in question.
+
+## Notation and terminology
+
+The book uses the English technical terms of the standards and the literature. Every abbreviation is spelt out where it first occurs; if an abbreviation stands in a heading, the first sentence after the heading explains it. All abbreviations are listed in Appendix [-@sec-roviditesek], and the English–Hungarian glossary is in Appendix [-@sec-szoszedet]. The meaning of the highlighted boxes:
+
+- **A real case to start with:** an event that actually happened and that raises the question of the chapter.
+- **Learning outcomes:** what you will know by the end of the chapter.
+- **Key concept:** a precise definition, in the wording of a standard where possible.
+- **Running case (A, B, C):** the current step of the three case studies.
+- **Worked example:** a problem calculated step by step.
+- **Common pitfall:** a typical mistake often seen in practice.
+- **Case study of an accident:** the lesson of a real accident, based on the investigation reports.
+- **Looking further:** an advanced or neighbouring topic.
+- **Where can you try it?:** the related exercise, app, notebook and slide deck.
+- **Check yourself:** questions with solutions that can be opened.
+
+We write probabilities and frequencies in scientific notation ($10^{-4}$) and give failure rates per hour ($\text{h}^{-1}$) or in FIT (failures in time, 1 FIT $=10^{-9}\,\text{h}^{-1}$).
+
+## Background and acknowledgements
+
+The story of this book begins with the story of a university course. I developed the course *Safety-Critical Systems* for the master’s programme of the University of Pannonia, and the lecture notes that accompanied it, published in 2014 [@abonyi2014], were the predecessor of this book. The idea of the course was born on the Continental specialisation: that was where it became clear that the automotive engineers of the future must acquire the knowledge of functional safety, risk analysis and reliability not as an optional extra but as basic professional preparation. The driver assistance, braking and steering systems of a modern vehicle are now just as much safety-critical software systems as the protection of a chemical reactor.
+
+I therefore owe special thanks to Continental, now Aumovio, and to the engineers there. Our joint work, the conversations with the students of the specialisation and the questions of practising engineers did much to shape what is worth teaching from this field, and how.
+
+The methodological core of the chapters on risk analysis and reliability in the lecture notes has been kept, but every chapter has been rewritten. The background in standards follows today’s editions, and incorrect or outdated definitions have been corrected. New chapters have been written on accident models, HAZOP, STPA, layers of protection, Markov models, the verification of safety functions, human reliability and the safety case, as well as on SOTIF, artificial intelligence and cybersecurity. Every figure is new, our own vector artwork.
+
+I am grateful to Tímea Fülep, former co-author of the lecture notes, whose chapters on automotive safety strategies and brake system architectures were the starting point for some of the examples in Chapter 14. I thank the students of the University of Pannonia for the feedback they gave during the years in which the notes were in use.
+
+I hope that everyone will find in this book what is important and useful for their own work.
+
+## Corrections and feedback
+
+The book is an open publication under continuous improvement. You can report an error or inaccuracy, or make a suggestion, with the “Report an error or suggestion” link on the pages of the web edition. Every release has its own DOI and can therefore be cited exactly; the common identifier of the releases is [10.5281/zenodo.24413011](https://doi.org/10.5281/zenodo.24413011), which always points to the latest version.
+
+::: {.kitekintes title="About the standards"}
+The book refers to many standards but replaces none of them. The exact requirements of a standard must always be taken from the original text of the valid edition. The book follows the editions valid at the end of 2026; where a new edition is in preparation (for example the third editions of IEC 61508 and ISO 26262), we say so.
+:::

@@ -1,0 +1,66 @@
+# Reliability block diagrams {#sec-gy-rbd}
+
+::: {.cel}
+By the end of this exercise you will be able to
+
+- calculate the reliability and MTTF of series, parallel and k-out-of-n structures;
+- handle systems that are not series–parallel with minimal path sets;
+- assess the uncertainty of component data and the effect of common cause failure.
+:::
+
+**Background:** [Chapter 9 of the handbook](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/09-rbd.html).
+
+## The problem
+
+We examine two systems with block diagrams. The first is a five-element bridge structure (Figure [-@fig-gy-hid]), which cannot be broken down into series and parallel parts, so the usual formulas do not work for it. The second is the safety function of ReactorGuard (Figure [-@fig-gy-reaktorved-rbd]): two transmitters, a safety PLC and two quick-closing shut-off valves in series. In both cases the question is how reliable the system is and which element is most worth improving.
+
+![Five-element bridge structure. Element E appears in two paths, so the system cannot be written as a series–parallel expression.](../abrak/gen/hid-halozat.svg){#fig-gy-hid width=70%}
+
+![Block diagram of the ReactorGuard safety function: 1oo2 sensing, 1oo1 logic and 1oo2 final elements.](../abrak/gen/reaktorved-rbd.svg){#fig-gy-reaktorved-rbd width=100%}
+
+## App: block diagram
+
+```{=html}
+<iframe class="alkalmazas" src="../alkalmazasok/rbd.html" title="Reliability block diagram" loading="lazy" style="width:100%;height:1150px;border:1px solid #d8dee6;border-radius:4px"></iframe>
+```
+
+[Open the app in a new tab](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/alkalmazasok/rbd.html)
+
+## Tasks with the app
+
+1. Compare the reliability of the 1oo2, 2oo3 and 1oo1 structures as a function of time with identical elements. Check that the MTTF of the 2oo3 is $5/(6\lambda)$, that is, smaller than that of a single element.
+2. Load the bridge structure and check that at $t_0 = 1053.6$ hours (where the reliability of one element is 0.9) that of the system is 0.97848. Which element has the highest Birnbaum importance, and why?
+3. Try to describe the bridge structure with an expression in which element E appears twice. Why is the result wrong? (The app gives a warning.)
+4. In the ReactorGuard example, which subsystem’s improvement increases the reliability of the system most?
+
+## Notebook: bridge structure, Monte Carlo, common cause
+
+[Open in Google Colab](https://colab.research.google.com/github/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/blob/main/gyakorlat/notebookok/07_rbd_hid_mc.ipynb) · [download the notebook](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/notebookok/07_rbd_hid_mc.ipynb)
+
+::: {.prompt title="Sample prompt"}
+*“I have calculated the reliability of a sensor system with 2oo3 voting using the binomial formula: […]. Check the derivation, and explain why 2oo3 can be worse in the long run than a single sensor. Do not give the final result; point out the errors in the reasoning.”*
+:::
+
+## Model solution
+
+**1. k-out-of-n structures.** With identical elements of rate $\lambda$, $\text{MTTF}_{1\text{oo}1} = 1/\lambda$, $\text{MTTF}_{1\text{oo}2} = 1.5/\lambda$ and $\text{MTTF}_{2\text{oo}3} = 5/(6\lambda) \approx 0.83/\lambda$. The MTTF of the 2oo3 is therefore *smaller* than that of a single element, because in the long run two out of three elements fail sooner than a single one does. The advantage of 2oo3 shows over short periods (for example between two proof tests): as long as the reliability of one element is above 0.5, 2oo3 is better than a single channel, and it also tolerates spurious operation.
+
+**2. Bridge structure.** At $t_0 = 1053.6$ hours the reliability of every element is 0.9. Conditioning on the state of element E:
+
+$$
+R = p_E\,\bigl[1-(1-p_A)(1-p_B)\bigr]\bigl[1-(1-p_C)(1-p_D)\bigr] + (1-p_E)\bigl[1-(1-p_A p_C)(1-p_B p_D)\bigr] = 0.9\cdot0.9801 + 0.1\cdot0.9639 = 0.97848 .
+$$
+
+The Birnbaum importance is $I^B_i = R(p_i = 1) - R(p_i = 0)$: 0.106 for each of the four outer elements and only 0.016 for element E. The outer elements matter most because each of them is part of two paths; E counts only when one element in each of the two branches is failed at the same time.
+
+**3. An element that appears twice.** If element E appears in two parts of the expression, the formula treats it as if there were two independent elements and counts its reliability twice. The result is therefore too optimistic. The correct treatment is conditioning (as in the formula above) or the use of minimal path sets and cut sets.
+
+**4. ReactorGuard.** According to the naive calculation without common cause ($T_1 = 1$ year), the 1oo2 contribution of the transmitters is $(4\cdot10^{-7}\cdot4380)^2 \approx 3.1\cdot10^{-6}$, that of the logic $5\cdot10^{-5}$ and that of the valves $(2.5\cdot10^{-6}\cdot4380)^2 \approx 1.2\cdot10^{-4}$, giving $1.7\cdot10^{-4}$ in total. Improving the valves pays off most. But beware: the block diagram does not handle common cause failure, so the true PFD is almost an order of magnitude higher ([Chapter 13 of the handbook](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/13-sil.html)).
+
+**Notebook.** The Monte Carlo simulation reproduces the analytical result for the bridge structure within sampling error; once common cause failures are included, the advantage of the redundant branches shrinks visibly.
+
+**Question for discussion.** Why does the block diagram give an optimistic result for a safety function? (Because it assumes that the elements are independent and does not handle time averaging between tests.)
+
+## What to check
+
+A good solution treats the assumption of independence consciously, handles elements that occur more than once with minimal path sets or decomposition, and judges the value of redundancy with common cause failure taken into account.

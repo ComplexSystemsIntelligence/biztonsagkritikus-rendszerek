@@ -1,0 +1,9 @@
+{
+ "élettartam $t$ [h] (logaritmikus skála": "lifetime $t$ [h] (logarithmic scale",
+ "ytick={-2.970,-2.250,-1.500,-0.672,0.0,0.834,1.527}, yticklabels={5,10,20,40,{63,2},90,99},": "ytick={-2.970,-2.250,-1.500,-0.672,0.0,0.834,1.527}, yticklabels={5,10,20,40,{63.2},90,99},",
+ "xtick={3000,5000,10000,20000}, xticklabels={3000,5000,10\\,000,20\\,000},": "xtick={3000,5000,10000,20000}, xticklabels={3000,5000,10{,}000,20{,}000},",
+ "meghibásodások (medián rang": "failures (median rank",
+ "-becslés: $\\hat\\beta=2{,}73$, $\\hat\\eta=10\\,": " estimate: $\\hat\\beta=2.73$, $\\hat\\eta=10{,}",
+ "rangregresszió: $\\beta=3{,}": "rank regression: $\\beta=3.",
+ "\\node[font=\\tiny, anchor=north west, text=peSotet] at (axis cs:10172,-2.4) {$\\eta$: $F=63{,}2\\%$};": "\\node[font=\\tiny, anchor=north west, text=peSotet] at (axis cs:10172,-2.4) {$\\eta$: $F=63.2\\%$};"
+}

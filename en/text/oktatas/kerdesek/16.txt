@@ -1,0 +1,107 @@
+# 16. The human in the safety-critical system
+
+@ sec-emberi-hiba
+E: What does the newer view ask when an operator closes the wrong valve?
++ why it was possible to confuse the two valves (appearance, labelling, location, working conditions)
+- who is responsible and what disciplinary action is due
+- how the operator can be replaced by automation
+- nothing, the error was a matter of chance
+= In the newer view, human error is mostly a symptom of deeper problems in the system.
+
+@ sec-emberi-hiba
+P: Match each of Rasmussen's levels of behaviour with its characteristic!
+~ skill-based :: a practised, automatic sequence of actions with little conscious attention
+~ rule-based :: applying a learned rule in a familiar situation
+~ knowledge-based :: conscious reasoning from a mental model in a new situation
+= Reason's error types build on these three levels.
+
+P: Match each of Reason's error types with its example!
+~ slip :: the intention is right but the execution wrong: pressing the wrong button
+~ lapse :: a step is omitted: forgetting to reinstate a bypass
+~ mistake :: a good rule in the wrong situation, or a wrong diagnosis
+~ violation :: a deliberate deviation from the rules
+= A different measure works against each type of error.
+
+E: After replacing a pump, a maintenance technician forgets to open the valve on the delivery side. Which measure is the most effective?
++ a checklist, independent verification and an interlock that prevents the pump from starting while the valve is closed
+- repeated classroom training of the technician
+- disciplinary proceedings
+- replacing the pump more often
+= This is a lapse (skill-based level): training helps little here, since the technician knows what should be done.
+
+E: Why is it not enough to retrain the operator after a knowledge-based mistake?
++ because the cause is often the system's behaviour being hard to understand, or incomplete or misleading information; so the displays, decision support and transparency must be improved too
+- because training is expensive
+- because a knowledge-based mistake is deliberate
+- it is enough
+= Deep understanding, simulator training and good displays protect against knowledge-based mistakes.
+
+@ sec-helyzetismeret
+E: What are the levels of Endsley's model of situation awareness?
++ perception, comprehension, projection
+- sensing, decision, execution
+- attention, memory, action
+- planning, execution, checking
+= A good display is fitted to the task and shows the deviation from the normal state.
+
+@ sec-automatizalas
+T: What are Bainbridge's “ironies of automation”?
++ the human is left with the hardest situations, which are difficult to automate
++ rarely practised manual skills wither
++ the operator has to take over control at the worst moment, often with little information
+- automation always reduces the operator's workload
+= The Air France 447 disaster is a tragic example of this.
+
+E: What started the chain of events on Air France 447 (2009)?
++ ice crystals blocked the Pitot tubes, the airspeeds became inconsistent and the autopilot disconnected
+- an engine failure
+- a lightning strike on the fuselage
+- a software fault in the on-board computer
+= The pilots had rarely practised manual flying at high altitude and recognising a stall.
+
+@ sec-jarmuautomatizalas
+E: Why can a Level 2 driver assistance system be more dangerous than a Level 1 system?
++ because it steers and accelerates at the same time, the driver's active role disappears, yet the responsibility and the duty to intervene remain; a system that works well causes loss of attention
+- because it reacts more slowly
+- because the driver does not have to pay attention
+- it is not more dangerous
+= From Level 3 upwards the system monitors the environment; monitoring the driver's attention and a minimal risk manoeuvre are basic requirements.
+
+@ sec-riasztaskezeles
+S: According to ANSI/ISA-18.2, what is the threshold of an alarm flood: more than how many alarms in ten minutes count as a flood?
+> 10 ± 0
+= The recommended average per operator is roughly one alarm every ten minutes.
+
+T: What are the main principles of alarm management (EEMUA 191, ANSI/ISA-18.2)?
++ every alarm should require a clear action, and there should be time for it
++ unnecessary, repeating and standing alarms must be rationalised
++ priority is based on the severity of the consequence and the time available
++ alarms must be measured and improved continuously during operation
+- every alarm should be high priority
+= Most alarms should be low priority and only a few high priority.
+
+@ sec-hra
+P: Match each human reliability method with its characteristic!
+~ THERP :: breaks the task down into elementary steps with tabulated basic probabilities (nuclear industry)
+~ HEART :: nine generic task types with nominal HEPs, and multipliers for error-producing conditions
+~ SPAR-H :: diagnosis (0.01) and action (0.001) with nominal HEPs and eight performance shaping factors
+= For the same task, analysts may arrive at values differing by as much as an order of magnitude.
+
+S: HEART: the nominal HEP of a task is 0.02; the weighted multipliers of two error-producing conditions are 5 and 2. What is the estimated HEP?
+> 0.2 ± 0.001
+= HEP = 0.02 · 5 · 2 = 0.2; the weighted multiplier is (EPC − 1)·proportion + 1.
+
+S: SPAR-H: the nominal HEP of diagnosis is 0.01; the time available is barely adequate (multiplier 10) and stress is high (2). What is the HEP of the diagnosis?
+> 0.2 ± 0.001
+= 0.01 · 10 · 2 = 0.2.
+
+S: An operator carries out a critical step (N = 0.01) and then checks it personally. According to THERP, the dependence is high. What is the conditional probability that the check fails? (to three decimal places)
+> 0.505 ± 0.001
+= With high dependence (1 + N)/2 ≈ 0.505; the joint probability is ≈ 5·10⁻³, whereas with independence it would be 10⁻⁴.
+
+E: Does SPAR-H support crediting operator intervention with 0.1 in the ReactorGuard LOPA?
++ yes: the combined HEP is ≈ 0.042, but only with a distinguishable alarm, a written and rehearsed procedure and an operator permanently at the control desk
+- no, the HEP is above 0.5
+- yes, unconditionally
+- SPAR-H cannot be applied
+= Diagnosis: 0.01 · 2 · 2 = 0.04; action under high stress 0.002.

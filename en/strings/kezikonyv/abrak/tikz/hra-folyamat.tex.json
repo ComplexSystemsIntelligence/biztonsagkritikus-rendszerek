@@ -1,0 +1,10 @@
+{
+ "feladatelemzés": "task analysis",
+ "a lehetséges hibák azonosítása": "identification of potential errors",
+ "ábrázolás: emberi eseményfa, hibafa": "representation: human event tree, fault tree",
+ "számszerűsítés": "quantification",
+ "függőségek a lépések között": "dependencies between steps",
+ "beépítés a kockázati modellbe": "integration into the risk model",
+ "a hibavalószínűség csökkentése: kijelzők, eljárások, képzés, idő, automatizálás": "reducing error probability: displays, procedures, training, time, automation",
+ "iteráció": "iteration"
+}

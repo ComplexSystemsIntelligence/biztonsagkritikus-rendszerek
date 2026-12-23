@@ -1,0 +1,335 @@
+# The safety life cycle and the system of standards {#sec-eletciklus}
+
+![](../abrak/gen/terkep-04.svg){width=100%}
+
+::: {.nyito title="Flixborough: a temporary pipe (1974)"}
+At the end of March 1974, at the Nypro chemical plant in Flixborough, England, a crack was noticed in the fifth of the six reactors in the cyclohexane oxidation train. The reactors stood in a cascade, each lower than the one before, and the reaction mixture flowed from one to the next through 28-inch connecting pipes fitted with expansion bellows. So that production would not have to stop, the fifth reactor was taken out and a temporary bypass was built in its place, connecting the fourth reactor directly to the sixth (Figure [-@fig-flixborough]). There was no 28-inch pipe on site, so the bypass was welded together from 20-inch pipe, in a dog-leg shape because of the difference in level, and laid on scaffolding [@flixborough1975].
+
+No engineering drawing was made of the modification. The strength of the bypass was calculated only to a limited extent, and no calculation at all was done for the dog-leg shape or the bellows [@flixborough1975]. It worked for two months. On 1 June 1974, a Saturday afternoon, the pipe failed and a large quantity of hot cyclohexane escaped. The vapour cloud exploded and the plant was destroyed. Twenty-eight people died, eighteen of them in the control room, and thirty-six were injured. The court of inquiry found that if the accident had happened on a weekday, the number of victims would have been much greater [@flixborough1975].
+:::
+
+![Sketch of the Flixborough modification. The 20-inch dog-leg bypass built in place of the fifth reactor relied on two expansion bellows and rested on scaffolding. The original system had been carefully designed; the modification had not.](../abrak/gen/flixborough-bypass.svg){#fig-flixborough width=86%}
+
+The original plant at Flixborough was designed by engineers, with calculations, drawings and checks. The accident originated not in the design but in a modification made during operation, carried out in haste and without expertise or review. The lesson has since become one of the basic tenets of safety engineering: safety is not the result of a single moment of design but has to be maintained throughout the life cycle, and every change calls for a new hazard analysis. Management of change (MoC) is today a mandatory element of every functional safety standard.
+
+This chapter shows how the functional safety standards describe this life cycle. First you will see what the data tell us about where in the life cycle the causes of accidents arise. We then discuss in detail the basic standard IEC 61508 and the concept of the safety integrity level (SIL), followed by the sector standards (process industry, road vehicles, machinery, railways, aviation, medical devices) and their integrity levels. The chapter ends with the management of functional safety and the legal background.
+
+::: {.cel}
+By the end of this chapter you will be able to
+
+- explain why the life cycle approach is needed, using the distribution of accident causes over life cycle phases and the role of management of change;
+- describe the structure of IEC 61508 and the stages of its safety life cycle;
+- interpret the SIL in low demand and high demand mode, determine it from the necessary risk reduction, and describe the three pillars of achieving a SIL;
+- determine the ASIL according to ISO 26262 on the basis of severity, exposure and controllability, and explain how the ASIL differs from the SIL;
+- determine the required performance level (PL~r~) using the risk graph of ISO 13849-1;
+- compare the integrity levels of different sectors (SIL, ASIL, PL, DAL) and interpret them correctly.
+:::
+
+## Why a life cycle? {#sec-miert-eletciklus}
+
+Flixborough is not an isolated case. In its study *Out of Control*, the UK Health and Safety Executive (HSE) analysed 34 accidents and serious incidents in which the failure of control systems played a part [@hse2003]. The result came as a surprise to the profession (Figure [-@fig-hiba-okok]): nearly half of the causes (44%) arose in the specification and a further 15% in design and implementation, and only the smaller part can be linked to operation. The 20% share of “changes after commissioning” is also striking: every fifth case is a relative of Flixborough.
+
+![Distribution of the causes of the control system accidents and incidents studied, by life cycle phase (based on data from HSE, *Out of Control*). The longest bar is that of the specification: a significant share of the faults enters the system before a single component has been built.](../abrak/gen/hiba-okok-eletciklus.svg){#fig-hiba-okok width=86%}
+
+The lesson is twofold. First, a significant share of the causes of accidents is built into the system during design, so you have to start dealing with safety at the very beginning of development. A badly formulated requirement is much more expensive to correct later, and testing will not find it either, since the system does what the specification asks for. Second, the safety of the system can deteriorate during operation, through maintenance and modification, so the safety activity has to continue until decommissioning. The life cycle model puts both insights into a system: it prescribes which activities have to be carried out, in what order, and with what documentation they have to be demonstrated.
+
+## The basic standard IEC 61508 {#sec-iec61508}
+
+The IEC 61508 series, *Functional safety of electrical/electronic/programmable electronic safety-related systems* [@iec61508], is the basic safety publication for functional safety. The first edition appeared in 1998–2000, the second in 2010. In 2026 the third edition is at the final voting stage, and official publication of the main parts is expected in 2027. The standard serves two purposes: it can be applied directly to systems for which there is no sector standard, and it provides a framework for the sector standards (IEC 61511, IEC 62061, EN 50129, ISO 26262 and so on).
+
+The standard consists of seven parts:
+
+| Part | Content | Status |
+|:--|:--|:--|
+| IEC 61508-1 | General requirements (life cycle, management, documentation) | normative |
+| IEC 61508-2 | Hardware requirements for E/E/PE safety-related systems | normative |
+| IEC 61508-3 | Software requirements | normative |
+| IEC 61508-4 | Definitions and abbreviations | normative |
+| IEC 61508-5 | Examples of determining the SIL | informative |
+| IEC 61508-6 | Guidelines on the application of Parts 2 and 3 (including PFD and PFH formulae) | informative |
+| IEC 61508-7 | Overview of techniques and measures | informative |
+
+: The parts of IEC 61508 {#tbl-iec61508-reszek}
+
+### The safety life cycle {#sec-biztonsagi-eletciklus}
+
+The central element of the standard is the overall safety life cycle, with its 16 phases (Figure [-@fig-iec61508-eletciklus]). Every phase has a specified objective, input, output and verification requirement. Read the figure from top to bottom: the middle column shows the main path from concept to decommissioning, the purple boxes on the left are the plans that have to be prepared in advance for the later phases, and the feedback arrow on the right shows that after a modification you have to return to the hazard and risk analysis.
+
+![The overall safety life cycle of IEC 61508 in simplified form. After the requirements have been allocated, realisation splits into three branches (E/E/PE system, other technology, external measures), which come together again at installation. The purple phases mean planning the later stages of the life cycle and run in parallel with realisation; the arrow on the right leads modifications back to the hazard analysis.](../abrak/gen/iec61508-eletciklus.svg){#fig-iec61508-eletciklus width=100%}
+
+The phases fall into three groups.
+
+**Analysis (phases 1–5).** The first two phases consist of understanding the equipment under control and its environment, and fixing the scope of the analysis. The third phase, hazard and risk analysis, is the key to the methodology: this is where the possible failures that could lead to an accident have to be uncovered, in normal operation, start-up, shutdown and maintenance, and in reasonably foreseeable abnormal use as well. The fourth phase formulates the overall safety requirements (which safety functions are needed); the fifth allocates these to the individual protection layers and determines the integrity level required of the safety functions. In the case of ReactorGuard this is the point at which the safety function “closing the shut-off valves” and the SIL 2 requirement are assigned to the hazard of losing the cooling (Section [-@sec-szukseges-csokkentes]).
+
+**Realisation (phases 6–13).** Phases 6–8 mean planning the later stages of the life cycle: how the system will be operated and maintained (how often the proof test has to be carried out), how the safety functions will be validated, and how the system will be installed and commissioned. These plans are prepared in parallel with realisation, because they influence the design decisions. Phase 9 is the realisation of the E/E/PE safety-related system; Parts 2 (hardware) and 3 (software) of the standard apply to this, with a detailed life cycle of their own. Phase 10 covers safety-related systems based on other technologies (mechanical or hydraulic, for example), and phase 11 external risk reduction measures (such as a speed limit, a protective embankment or a rescue plan). Phases 12 and 13 are installation, commissioning and overall safety validation.
+
+**Operation (phases 14–16).** Phase 14 is operation, maintenance and repair; it includes proof testing and keeping records of failures. Phase 15 deals with modifications: the effect of every change has to be analysed, and it is necessary to return to the life cycle phase that the modification affects. It was precisely this phase that was missing at Flixborough: the bypass was a new piece of equipment for which not one step of the original design process had been carried out. Phase 16 is decommissioning and disposal, which has hazards of its own (residual materials, batteries, pressurised parts).
+
+The most important role of the life cycle scheme is to serve as **a guide and a checklist**. It does not prescribe how you should design but what you must not leave out. It draws attention to the tasks connected with risk management, and ensures that a step of analysis or design can be omitted only in justified and documented cases.
+
+## The safety integrity level (SIL) {#sec-sil-fogalom}
+
+Safety integrity is the probability that a safety-related system satisfactorily performs the required safety function under specified conditions and within a specified period of time (Section [-@sec-funkcionalis-biztonsag]). The safety integrity level (SIL) in the title divides this into four discrete steps, from SIL 1 (lowest) to SIL 4 (highest). Each step means one order of magnitude: a SIL 3 function is ten times less likely to fail on demand than a SIL 2 function.
+
+The SIL is thus a *requirement* that we derive from the risk assessment. In Section [-@sec-szukseges-csokkentes] you calculated that ReactorGuard's safety function must reduce the risk by a factor of at least 500, that is, it may fail on demand with a probability of at most $2\cdot10^{-3}$. Figure [-@fig-sil-letra] shows how this becomes SIL 2.
+
+![The SIL ladder. The left-hand column shows the PFD ranges of low demand functions and the corresponding risk reduction, the right-hand column the PFH ranges of high demand functions. The requirement becomes stricter as you move down. The red line is the ReactorGuard requirement: a PFD of $2\cdot10^{-3}$ falls into the SIL 2 band, in its stricter half.](../abrak/gen/sil-letra.svg){#fig-sil-letra width=80%}
+
+### Modes of operation: low and high demand {#sec-uzemmodok}
+
+The numerical target of the SIL depends on how often the safety function has to act. Figure [-@fig-uzemmodok] shows the difference. If demands are rare, the failure of the function does not in itself cause trouble: the failure “waits” for the next demand, and matters only if the demand happens to fall in the failed period. If demands are frequent or permanent, the failure becomes a hazardous event almost immediately.
+
+![Low demand and high demand mode. a) With rare demands a hidden failure persists until the next proof test or demand; what matters is the probability that a demand falls in the failed period (PFD). b) With frequent or continuous demand the failure immediately causes a hazardous event; the frequency of failures (PFH) is the measure.](../abrak/gen/uzemmodok-idovonal.svg){#fig-uzemmodok width=100%}
+
+::: {.fogalom title="Low demand mode and high demand or continuous mode"}
+- **Low demand mode**: the safety function is performed only on demand, and the frequency of demands is no greater than one per year. The measure is the **average probability of dangerous failure on demand** (PFD~avg~).
+- **High demand mode**: the frequency of demands is greater than one per year. **Continuous mode**: the safety function is part of normal operation. In both cases the measure is the **average frequency of dangerous failure per hour** (PFH).
+:::
+
+::: {.hiba title="The old definition of the mode of operation"}
+The first edition of IEC 61508 defined low demand mode as one in which the frequency of demands is no greater than one per year *and* no greater than twice the proof test frequency. The 2014 lecture notes also adopted this wording. The second edition of 2010 dropped the condition relating to the proof test; today one demand per year is the only limit.
+:::
+
+| SIL | PFD~avg~ (low demand) | RRF | PFH [h^-1^] (high demand, continuous) |
+|:--:|:--:|:--:|:--:|
+| 4 | $10^{-5} \le PFD < 10^{-4}$ | $10{,}000 < RRF \le 100{,}000$ | $10^{-9} \le PFH < 10^{-8}$ |
+| 3 | $10^{-4} \le PFD < 10^{-3}$ | $1{,}000 < RRF \le 10{,}000$ | $10^{-8} \le PFH < 10^{-7}$ |
+| 2 | $10^{-3} \le PFD < 10^{-2}$ | $100 < RRF \le 1{,}000$ | $10^{-7} \le PFH < 10^{-6}$ |
+| 1 | $10^{-2} \le PFD < 10^{-1}$ | $10 < RRF \le 100$ | $10^{-6} \le PFH < 10^{-5}$ |
+
+: SIL targets according to IEC 61508 {#tbl-sil}
+
+The two measures have different dimensions: PFD~avg~ is a probability (dimensionless), PFH is a frequency (1/hour). The frequency of the residual risk left by a low demand function is the product of the demand frequency and the PFD ($F = F_{\mathrm{demand}} \cdot PFD_{\mathrm{avg}}$); for a high demand function it is the PFH itself. In transport and power generation, hazards with severe consequences typically attract a SIL 3 or SIL 4 requirement. Chapter [-@sec-sil] presents how the PFH is calculated, with a worked example.
+
+### The three pillars of achieving a SIL {#sec-sil-pillerek}
+
+A safety function achieves the prescribed SIL if three mutually independent conditions are met at the same time:
+
+1. **A quantitative target for random hardware failures.** The PFD~avg~ or PFH of the function falls into the appropriate range. The calculation is discussed in Chapter [-@sec-sil].
+2. **Architectural constraints.** The hardware fault tolerance (HFT: how many faults the function can survive without being lost) and the safe failure fraction (SFF: the proportion of safe and dangerous detected failures among all failures) together limit the highest SIL that can be claimed. The purpose of the constraints is to prevent the SIL from following solely from a calculation based on favourable (and often optimistic) data.
+3. **Systematic capability** (SC 1–4). The rigour of the development methods, techniques and checks used to avoid and control systematic faults. The standard's requirements for development, verification and documentation become stricter with each SIL.
+
+The three pillars follow the classification in Section [-@sec-meghibasodas-osztalyok]: the first two protect against random hardware failures, the third against systematic failures. The third pillar is especially important, because it is the only one that can be applied to software. Systematic faults cannot be quantified with a failure rate, so the defence against them has to be the quality of the development process (Chapter [-@sec-szoftver]).
+
+### Methods for determining the SIL {#sec-sil-meghatarozas}
+
+The required SIL has to be derived from the risk assessment. IEC 61508-5 and IEC 61511-3 present several methods:
+
+- **quantitative method:** the required PFD is calculated from the tolerable frequency and the effect of the other protection layers (Equation ([-@eq-rrf]));
+- **layer of protection analysis** (LOPA): a semi-quantitative method based on order-of-magnitude estimates, the most widespread in the process industry (Chapter [-@sec-esemenyfa]);
+- **risk graph:** a qualitative decision tree based on the severity of the consequence, the exposure, the possibility of avoidance and the probability of the demand. It is quick, but it has to be calibrated and is prone to over- or underestimation;
+- **calibrated risk matrix:** the matrix discussed in Section [-@sec-kockazati-matrix], with SILs assigned to the cells.
+
+::: {.hiba title="The SIL is a property of the function, not of the system"}
+“SIL 2 sensor” and “SIL 3 PLC” (programmable logic controller) are common but inaccurate expressions. The SIL is a requirement assigned to a *safety function*. All that can be said of a device is that it is *SIL capable*: suitable for use in a function up to a given SIL, under specified conditions (architecture, proof testing, instructions for use). A logic solver certified up to SIL 3, combined with single-channel, poorly maintained sensors, can only make a function of lower integrity.
+:::
+
+## Sector standards {#sec-agazati-szabvanyok}
+
+Individual industries have adapted the general framework of IEC 61508 to their own characteristics (Figure [-@fig-szabvanycsalad]). Some important fields have a tradition of their own, independent of IEC 61508, but the concepts can be translated into one another.
+
+![The family of functional safety standards. The top row shows the sector standards derived from IEC 61508, the bottom row related standards that developed independently; the small print indicates the integrity levels used in each field.](../abrak/gen/szabvanycsalad.svg){#fig-szabvanycsalad width=100%}
+
+### Process industry: IEC 61511 {#sec-iec61511}
+
+IEC 61511 [@iec61511] applies to safety instrumented systems (SIS) in the process industry. The standard is addressed to the end user and the system integrator, not to the device manufacturer: devices must either be certified to IEC 61508 or be justified on the basis of prior use. The standard prescribes its own life cycle and gives a simplified requirement for hardware fault tolerance: HFT = 0 for SIL 1 and for low demand SIL 2, HFT = 1 for high demand SIL 2 and for SIL 3, and HFT = 2 for SIL 4. SIL 4 is extremely rare in the process industry; the standard suggests that, where such a need arises, it is the process that should be redesigned. This is the principle of the hierarchy: if the protection system would have to be astonishingly reliable, then the hazard itself is too great.
+
+The strength of IEC 61511 is that it builds on the experience of the process industry: the second edition (2016) explicitly addresses the cybersecurity risk assessment of safety systems and the operation phase of instrumented functions, because after the Buncefield and Texas City accidents it became clear that even the best-designed protection erodes if operations do not sustain it.
+
+::: {.eset eset="A" title="ReactorGuard: the IEC 61511 life cycle"}
+ReactorGuard's safety function falls within the scope of IEC 61511. The project documents are the HAZOP report (Chapter [-@sec-veszelyazonositas]), the LOPA report with the SIL allocation (Chapter [-@sec-esemenyfa]), the safety requirements specification (SRS), the SIL verification calculation (Chapter [-@sec-sil]), the validation plan, and the operation and maintenance plan with the frequency and method of proof testing. The specification records every essential characteristic of the function: the trip limit (95 °C), the response time (10 s), the safe state (both shut-off valves closed), the SIL (2), the proof test frequency (annual) and the permitted spurious trip rate.
+:::
+
+### Road vehicles: ISO 26262 {#sec-iso26262}
+
+ISO 26262 [@iso26262] is the functional safety standard for the E/E systems of series production road vehicles. Its first edition appeared in 2011, and the second, extended to trucks, buses and motorcycles, in 2018. The third edition (in 2026 at the stage of draft international standard, DIS) will add machine learning, agile development and fail-operational architectures. The most important differences from IEC 61508 are as follows:
+
+- **Mass production:** safety has to be demonstrated during development; validating each individual vehicle is not possible. IEC 61508 has in mind one-off or small series systems (such as the protection system of a chemical plant), where the installed system is validated.
+- **A product designed to be safe:** in a vehicle the control functions and the safety functions often cannot be separated (the braking system performs both normal braking and the safety function), in contrast to the “equipment under control + independent protection system” model of IEC 61508.
+- **The traffic situation as a whole:** the risk assessment also takes into account the driver, other road users and the controllability of the situation.
+- **Safety culture:** the standard pays particular attention to safety management and safety culture, because in highly complex systems accidents tend to stem from the way the organisation works.
+
+**Determining the ASIL.** In the hazard analysis and risk assessment (HARA), every hazardous event (the combination of a malfunction and an operational situation) is characterised by three parameters (Table [-@tbl-sec]): the **severity** of the injury (S0–S3), the probability of **exposure** to the operational situation (E0–E4), and the **controllability** of the situation by the driver or others involved (C0–C3).
+
+| Parameter | 0 | 1 | 2 | 3 | 4 |
+|:--|:--|:--|:--|:--|:--|
+| S – severity | no injuries | light to moderate injuries | severe, life-threatening (survival probable) | life-threatening (survival uncertain), fatal | – |
+| E – exposure | incredible | very low probability | low probability | medium probability | high probability |
+| C – controllability | controllable in general | simply controllable | normally controllable | difficult to control or uncontrollable | – |
+
+: HARA parameters of ISO 26262 (abridged wording) {#tbl-sec}
+
+The automotive safety integrity level (ASIL) follows from the three parameters by means of a table (Table [-@tbl-asil]). If any of the parameters is 0, no ASIL is assigned; the result can also be QM (quality management), which means that the usual quality management process is sufficient.
+
+| | | C1 | C2 | C3 |
+|:--|:--|:--:|:--:|:--:|
+| **S1** | E1 | QM | QM | QM |
+| | E2 | QM | QM | QM |
+| | E3 | QM | QM | A |
+| | E4 | QM | A | B |
+| **S2** | E1 | QM | QM | QM |
+| | E2 | QM | QM | A |
+| | E3 | QM | A | B |
+| | E4 | A | B | C |
+| **S3** | E1 | QM | QM | A |
+| | E2 | QM | A | B |
+| | E3 | A | B | C |
+| | E4 | B | C | D |
+
+: Determining the ASIL according to ISO 26262-3 {#tbl-asil}
+
+The table has a simple structure: if you add up the indices of the parameters ($s+e+c$), a sum of 10 gives ASIL D, 9 gives C, 8 gives B, 7 gives A, and anything smaller gives QM. This relationship is easy to remember, but the standard regards the table as authoritative.
+
+The result of the HARA is a list of **safety goals**. Each safety goal is a top-level requirement for preventing a hazardous event or mitigating its effect, together with its ASIL. The functional safety concept, and then the technical safety concept, are derived from the safety goals.
+
+ISO 26262 allows **ASIL decomposition**: a requirement with a high ASIL can be split between two sufficiently independent elements with lower ASILs (for example ASIL D = ASIL C(D) + ASIL A(D), or ASIL B(D) + ASIL B(D)). The letter in brackets indicates the original ASIL, to which the demonstration of independence is tied. Decomposition relaxes only the requirements concerning systematic capability; the hardware metrics still have to be met according to the original ASIL.
+
+**Hardware metrics.** For random hardware failures ISO 26262-5 prescribes three measures (Table [-@tbl-asil-metrikak]): the single-point fault metric (SPFM), the latent fault metric (LFM) and the probabilistic metric for random hardware failures (PMHF), which concerns the violation of a safety goal due to such failures. The first two measure what proportion of the failures the safety mechanisms cover; the third is the automotive counterpart of the PFH.
+
+| | ASIL B | ASIL C | ASIL D |
+|:--|:--:|:--:|:--:|
+| SPFM | $\ge 90\%$ | $\ge 97\%$ | $\ge 99\%$ |
+| LFM | $\ge 60\%$ | $\ge 80\%$ | $\ge 90\%$ |
+| PMHF [h^-1^] | $< 10^{-7}$ | $< 10^{-7}$ | $< 10^{-8}$ |
+
+: Targets for the hardware metrics of ISO 26262-5 {#tbl-asil-metrikak}
+
+**SIL and ASIL: two different ways of thinking.** At first sight the ASIL looks like the automotive counterpart of the SIL, since both are integrity levels with four steps. Their logic, however, is fundamentally different (Figure [-@fig-sil-asil]). The SIL results from a *quantitative* chain: from the risk without protection and the tolerable risk you calculate the necessary risk reduction, and this marks out a PFD or PFH range. The ASIL results from a *qualitative* classification: you classify the hazardous event by severity, exposure and controllability, and the table assigns a level to it, which primarily determines the rigour of the development process.
+
+![The logic of determining the SIL and the ASIL. The chain on the left is quantitative: the necessary risk reduction yields a probability range. The chain on the right is qualitative: classifying the three parameters yields a level of development rigour, which has a probabilistic target only at levels B–D. There is no official correspondence between the two kinds of level.](../abrak/gen/sil-asil-osszevetes.svg){#fig-sil-asil width=96%}
+
+There is a reason for the difference. The protection system of a chemical plant is designed and validated individually, so the risk reduction can be specified and demonstrated numerically. A vehicle function operates in millions of copies, with drivers and in traffic situations not known in advance; here the initiating frequency is hard to estimate numerically, whereas exposure and controllability can be classified well. This is why ISO 26262 says that the ASIL is a measure of development rigour, not a probability.
+
+::: {.hiba title="The ASIL is not a probability category"}
+A figure in the 2014 lecture notes assigned an hourly failure probability to every ASIL (including ASIL A) and suggested an unambiguous correspondence between SIL and ASIL. Both are misleading. The ASIL results from the qualitative parameters of the HARA and primarily determines the rigour of the development process. Only ASIL B, C and D have a probabilistic target (PMHF), and even that applies only to random hardware failures. Neither standard defines a correspondence between SIL and ASIL; the comparisons published in the literature are for information only.
+:::
+
+::: {.eset eset="B" title="AutoBrake: one row of the HARA"}
+One of the hazardous events of AutoBrake is *unintended full braking on a motorway at high speed with a following vehicle present*. The team's classification and reasoning:
+
+- **S3:** at a large speed difference, the vehicle running into the back can cause life-threatening injuries;
+- **E4:** motorway driving with a following vehicle makes up a significant part of the vehicle's operating time;
+- **C3:** sudden, unexpected full braking is difficult for the driver of the following vehicle to handle, and the driver of the AutoBrake vehicle cannot “take back” the braking.
+
+The result is ASIL D. The safety goal is: “AutoBrake shall not initiate unintended braking with a deceleration greater than $X$ m/s² at speeds of $v > 60$ km/h.” The actual limits come from controllability studies based on vehicle tests. Another hazardous event, *slight, brief unintended braking in urban traffic*, receives a much lower classification (for example S1, E4, C1 → QM), which shows clearly that the ASIL belongs to the hazardous event, not to the function.
+:::
+
+### Machinery safety: ISO 13849-1 and IEC 62061 {#sec-iso13849}
+
+Two standards can be applied to the safety-related control systems of machinery, and the machine manufacturer may choose between them. **IEC 62061** [@iec62061] is the machinery version of IEC 61508, with levels SIL 1–3. **ISO 13849-1** [@iso13849] has a tradition of its own and uses the concept of the performance level (PL), with five steps (a–e). The PL is defined by PFH ranges for high demand mode (Table [-@tbl-pl]) and results from five factors taken together: the **category** (B, 1, 2, 3, 4, which describes the architecture and the behaviour in the presence of faults), the mean time to dangerous failure of each channel (MTTF~D~, the MTTF introduced in Section [-@sec-ido-felosztas] restricted to dangerous failures), the average diagnostic coverage (DC~avg~), the measures against common cause failures, and the systematic capability.
+
+| PL | PFH [h^-1^] | approximately corresponding SIL (IEC 62061) |
+|:--:|:--:|:--:|
+| a | $10^{-5} \le PFH < 10^{-4}$ | – |
+| b | $3\cdot10^{-6} \le PFH < 10^{-5}$ | 1 |
+| c | $10^{-6} \le PFH < 3\cdot10^{-6}$ | 1 |
+| d | $10^{-7} \le PFH < 10^{-6}$ | 2 |
+| e | $10^{-8} \le PFH < 10^{-7}$ | 3 |
+
+: Performance levels of ISO 13849-1 {#tbl-pl}
+
+The required performance level (PL~r~) is given by the risk graph of ISO 13849-1 (Figure [-@fig-iso13849-graf]). The three parameters of the graph are the **severity** of the injury (S1: slight, S2: serious), the **frequency and duration of exposure** to the hazard (F1: rare, F2: frequent), and the **possibility of avoidance**, or the probability of occurrence of the hazardous event (P1: possible, P2: scarcely possible).
+
+![The risk graph of ISO 13849-1 for determining the required performance level. Setting out from the starting point you answer three questions (severity, exposure, avoidability), and the leaf of the graph gives the required PL; the colours indicate the strictness of the requirement.](../abrak/gen/iso13849-kockazati-graf.svg){#fig-iso13849-graf width=100%}
+
+::: {.eset eset="C" title="CobotCell: the PL~r~ of speed and separation monitoring"}
+One of the safety functions of CobotCell reads: “If the laser scanner detects a person within 1.2 m of the robot, the speed of the robot shall not exceed 250 mm/s; within 0.5 m the robot shall come to a safe stop.” If the function fails, the robot may collide with the assembly worker at full speed.
+
+- **S2:** a full-speed collision at head height can cause serious injury;
+- **F2:** the worker is in the robot's workspace for most of the shift;
+- **P2:** the robot moves so fast that the worker cannot get out of the way.
+
+The result is **PL~r~ = e**. This is a very strict requirement (an architecture of category 3 or 4, high diagnostic coverage). The designers therefore examine whether, by reducing the maximum speed and mass of the robot (inherently safe design), they can ensure that even a full-speed collision causes no serious injury (S1). In that case the requirement would fall to PL~r~ = c. In Chapter [-@sec-stpa] we also examine the same function from a systems-theoretic perspective.
+:::
+
+### Railways, aviation, medical devices {#sec-egyeb-agazatok}
+
+**Railways.** Railway applications are covered by the standards of the European Committee for Electrotechnical Standardization (CENELEC): EN 50126 [@en50126] governs the general process of reliability, availability, maintainability and safety (RAMS), EN 50129 [@en50129] safety-related electronic systems for signalling, and, since 2023, EN 50716 [@en50716] railway software development; the last of these replaced EN 50128 and EN 50657. The railways use four SILs, which are associated with ranges of the tolerable hazard rate (THR). The strength of the RAMS approach is that it treats availability and maintainability alongside safety in a unified framework.
+
+**Civil aviation.** In aviation the governing documents are ARP4754B (development of aircraft and their systems) and ARP4761A (the safety assessment process), both published in December 2023 [@arp4754b; @arp4761a]. Safety assessment begins with the functional hazard assessment (FHA), which classifies failure conditions by their consequences (catastrophic, hazardous, major, minor, no effect). These are associated with permitted probabilities per flight hour: $10^{-9}$ for a catastrophic, $10^{-7}$ for a hazardous and $10^{-5}$ for a major condition. The preliminary system safety assessment (PSSA) and the final system safety assessment (SSA) follow. The development assurance level (DAL A–E) determines the development rigour for software (DO-178C [@do178c]) and electronic hardware (DO-254), much like the systematic pillar of the SIL.
+
+**Medical devices.** The standard for the risk management of medical devices is ISO 14971 [@iso14971], and that for software life cycle processes is IEC 62304 [@iec62304], which places software in safety class A, B or C according to the severity of the possible harm.
+
+### Comparing the integrity levels {#sec-integritas-osszevetes}
+
+The integrity levels of the different sectors follow a similar logic but are not equivalent (Table [-@tbl-integritas]). They differ in the way they are determined (quantitative target, qualitative risk parameters, consequence class), in the range of activities they govern and in the assumptions behind them.
+
+| Sector | Standard | Integrity level | Basis of determination | Probabilistic target |
+|:--|:--|:--|:--|:--|
+| general, process industry | IEC 61508, 61511 | SIL 1–4 | necessary risk reduction | PFD~avg~ or PFH range |
+| road vehicles | ISO 26262 | ASIL A–D | S, E, C (HARA) | PMHF for B–D only |
+| machinery | ISO 13849-1 | PL a–e | S, F, P risk graph | PFH range |
+| railways | EN 50126, 50129 | SIL 1–4 | THR | THR range |
+| aviation | ARP4754B, DO-178C | DAL A–E | FHA consequence class | for the failure condition, per flight hour |
+| medical devices | IEC 62304 | class A, B, C | severity of the possible harm | none |
+
+: Comparison of sector integrity levels. The levels are not interchangeable. {#tbl-integritas}
+
+Certification of a component to a level of one sector does not automatically mean compliance in another. The comparison is useful for moving between ways of thinking and for communication in the supply chain, but compliance must always be demonstrated according to the standard of the sector concerned.
+
+## Managing functional safety {#sec-fsm}
+
+The standards set requirements not only for the technical solution but also for the organisation and its processes. **Functional safety management** (FSM) comprises:
+
+- defining **responsibilities** and **competences**: who is responsible for each life cycle phase, and what qualifications and experience they have;
+- the **safety plan**, which describes the activities to be carried out, the methods, the documentation and the schedule;
+- the **confirmation measures**: verification, the functional safety audit and the functional safety assessment, which must be carried out by a person, department or organisation whose independence increases with the integrity level;
+- **configuration management** and **management of change** (MoC), which ensures that the effect of every modification is analysed; this is the most important legacy of Flixborough;
+- **learning from experience**: recording and analysing failures, spurious trips and near misses.
+
+Safety culture cannot be measured directly, but the management requirements reveal a good deal about it. In the Challenger story (Chapter [-@sec-balesetek]) you saw what happens when cost and schedule are put before engineering concerns. Table [-@tbl-kultura], based on ISO 26262, summarises the characteristics of a good and of an unacceptable safety culture.
+
+| Unacceptable safety culture | Adequate safety culture |
+|:--|:--|
+| Accountability is not traceable. | The process ensures that safety decisions are traceable. |
+| Cost and schedule take precedence over safety and quality. | Functional safety is the consideration with the highest priority. |
+| Reactive attitude: extensive testing at the end of development, management intervenes only when there is a problem. | Proactive attitude: safety and quality issues are recognised and resolved as early as possible. |
+| There are no regular improvement cycles. | Continuous improvement is part of every process. |
+| An employee who raises a safety concern is regarded as a troublemaker. | Raising safety concerns is encouraged and rewarded. |
+
+: Characteristics of safety culture, after ISO 26262 {#tbl-kultura}
+
+## The legal background {#sec-jogszabalyok}
+
+Standards are voluntary, but legislation often refers to them: in EU product regulation, applying the harmonised standards gives a presumption of conformity. At the end of 2026 the most important pieces of EU legislation for safety-critical systems are the following:
+
+- **Machinery Regulation**, (EU) 2023/1230 [@eu2023machinery]: replaces the Machinery Directive and applies from 20 January 2027. It pays particular attention to safety functions with self-evolving behaviour (using machine learning) and to cybersecurity.
+- **EU AI Act**, (EU) 2024/1689 [@eu2024ai]: the amendment adopted in 2026 (*digital omnibus*) postponed the obligations for high-risk AI systems. They apply from 2 December 2027 to stand-alone high-risk systems under Annex III, and from 2 August 2028 to AI systems embedded in regulated products (such as machinery, vehicles and medical devices).
+- **Cyber Resilience Act**, (EU) 2024/2847 [@eu2024cra]: cybersecurity requirements for products with digital elements; its main obligations apply from the end of 2027.
+- **Seveso III Directive**, 2012/18/EU [@eu2012seveso]: the prevention of major accidents involving dangerous substances, and the framework for the safety reports and risk assessments of process industry establishments.
+- For road vehicles, the regulations of the United Nations Economic Commission for Europe (UNECE) are conditions for type approval (for example, No. 13 on braking systems, No. 155 on cybersecurity [@unr155] and No. 157 on automated lane keeping systems [@unr157]).
+
+::: {.eszkoz}
+- **SIL allocation:** [Exercise 9: LOPA](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/laborok/09-lopa.html) and the accompanying [LOPA app](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/alkalmazasok/lopa.html) guide you through turning a risk assessment into a SIL requirement.
+- **SIL verification:** [Exercise 11](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/laborok/11-sil.html), the [SIL app](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/alkalmazasok/sil.html) and the [11_sil](https://colab.research.google.com/github/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/blob/main/gyakorlat/notebookok/11_sil.ipynb) Colab notebook show how the PFD and the PFH are calculated.
+- **Slide deck and quiz:** [Slide deck 4 (PDF)](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/diasorok/04-eletciklus.pdf) and [Self-check quiz 4](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/tesztek/04.html).
+- **Further reading:** the handbook by Smith and Simpson [@smith2020] gives detailed help with the practical interpretation of IEC 61508 and the sector standards, and Rausand's book [@rausand2014] with the reliability of protection systems.
+:::
+
+::: {.osszefoglalo}
+- A significant share of accident causes arises in specification and design, and another share during operation and modification (Flixborough); safety activity must therefore cover the whole life cycle, and every modification calls for a new hazard analysis.
+- The 16-phase safety life cycle of IEC 61508 is divided into analysis, realisation and operation, and also serves as a checklist.
+- The SIL is a requirement on a safety function: a PFD~avg~ range in low demand mode, a PFH range in high demand mode. Achieving it requires the quantitative target, the architectural constraints and the systematic capability together.
+- In ISO 26262 the ASIL results from a qualitative classification of severity, exposure and controllability, and primarily determines the development rigour; it is not a probability category, although levels B–D have a PMHF target. The SIL, by contrast, is a quantitative risk reduction requirement.
+- The PLs of ISO 13849-1 are defined by PFH ranges, and a risk graph gives the required level.
+- The sector integrity levels have a similar logic but are not equivalent.
+- Functional safety management (responsibility, competence, independent assessment, management of change) is a requirement of equal rank with the technical solution.
+:::
+
+::: {.onell}
+1. The demand frequency of a safety function is 3 per year. Which mode of operation does it belong to, and what measure should be used to characterise its integrity?
+2. What are the three pillars of achieving a SIL? Which of them can be applied to software, and why only that one?
+3. Determine the ASIL for S2, E3, C3. And for S3, E2, C2?
+4. For another function of CobotCell the result is S1, F2, P1. What is the PL~r~?
+5. Why can a component with ASIL D according to ISO 26262 not automatically be built into a SIL 3 function in a process industry protection system?
+6. Which life cycle phase was missing at Flixborough, and what should have been done in that phase?
+
+::: {.megoldas}
+1. High demand mode (more than one demand per year); its measure is the PFH (average frequency of dangerous failure per hour).
+2. The quantitative target for random hardware failures, the architectural constraints (HFT, SFF) and the systematic capability. Only systematic capability can be applied to software, because software faults are systematic: they have no random failure rate, so they cannot be characterised by a PFD or by hardware metrics.
+3. S2, E3, C3: ASIL B according to the table (the sum of the indices is $2+3+3=8$). S3, E2, C2: ASIL A ($3+2+2=7$).
+4. On the S1 → F2 → P1 branch of the graph, PL~r~ = b.
+5. Because the two standards are built on different assumptions (mass production, the environment and mode of operation typical of vehicles, different hardware metrics and architectural requirements), and there is no official correspondence between them. The suitability of the component has to be demonstrated according to IEC 61511/61508 (for example, with the necessary failure data, the proof test method and evidence of systematic capability).
+6. Phase 15, management of modifications. The bypass was new equipment: a hazard analysis, a strength calculation (also for the dog-leg shape and the bellows), an engineering drawing, an independent review and validation after the modification should all have been completed before it was put into service.
+:::
+:::

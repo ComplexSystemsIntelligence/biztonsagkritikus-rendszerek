@@ -1,0 +1,16 @@
+{
+ "szelet: x, cím, lyukak (y/sugár), lyukszín": "slice: x, title, holes (y/radius), hole colour",
+ "szervezeti döntések,\\\\biztonsági kultúra": "organisational decisions,\\\\safety culture",
+ "tervezési\\\\megoldások": "design\\\\solutions",
+ "alapfolyamat-\\\\irányítás": "basic process\\\\control",
+ "riasztás, kezelői\\\\beavatkozás": "alarm, operator\\\\intervention",
+ "biztonsági\\\\műszeres rendszer": "safety instrumented\\\\system",
+ "veszély és baleset": "hazard and accident",
+ "veszély\\\\(energia,\\\\anyag": "hazard\\\\(energy,\\\\material",
+ "baleset,\\\\kár": "accident,\\\\harm",
+ "a megállított pálya": "the trajectory that was stopped",
+ "csoportfeliratok": "group labels",
+ "latens feltételek:} évekig rejtve maradó\\\\ szervezeti és tervezési gyengeségek": "latent conditions:} organisational and design\\\\ weaknesses hidden for years",
+ "aktív hiba:}\\\\ a frontvonalban": "active failure:}\\\\ at the front line",
+ "rejtett\\\\ meghibásodás": "hidden\\\\ failure"
+}

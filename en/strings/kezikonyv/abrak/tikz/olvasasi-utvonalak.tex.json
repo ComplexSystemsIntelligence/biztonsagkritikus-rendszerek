@@ -1,0 +1,19 @@
+{
+ "részek fejléce: első oszlop, utolsó oszlop, szín, felirat": "part headers: first column, last column, colour, label",
+ "Alapok": "Foundations",
+ "Veszélyek": "Hazards",
+ "Kvantitatív modellek": "Quantitative models",
+ "Tervezés": "Design",
+ "V. Érvelés, MI": "\\tiny V. Assurance",
+ "\\resz{19}{19}{peSzurke}{F.}": "\\resz{19}{19}{peSzurke}{\\tiny App.}",
+ "fejezetszámok és segédvonalak": "chapter numbers and guide lines",
+ "útvonalak: sor, szín, név, megállók": "routes: row, colour, name, stops",
+ "Gyors bevezetés": "Quick introduction",
+ "Folyamatbiztonság": "Process safety",
+ "Közúti járművek": "Road vehicles",
+ "Gépbiztonság és robotika": "Machinery safety and robotics",
+ "Megbízhatósági modellezés": "Reliability modelling",
+ "Szoftver és MI": "Software and AI",
+ "A körök a javasolt fejezetek; a vonal a köztük lévő fejezeteken csak áthalad": "Circles mark the recommended chapters; the line merely passes through those in between",
+ "A függőleges oszlopokban azonos fejezet áll": "Each vertical column is one chapter"
+}

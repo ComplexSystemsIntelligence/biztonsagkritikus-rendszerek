@@ -1,0 +1,61 @@
+# Introduction {.unnumbered}
+
+This practical guide is the [companion](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/) to the *Safety-Critical Systems* handbook. The handbook explains the theory behind the methods and why they work; the guide has you apply them yourself to examples of realistic scale. Its twelve exercises follow the chapters of the handbook and use the same three running cases: ReactorGuard, the protection system of an exothermic reactor; AutoBrake, an emergency braking assistant; and CobotCell, a collaborative robot cell.
+
+![How the exercises relate to one another and to the chapters of the handbook. The severe scenarios from the HAZOP go into the LOPA exercise, and the results of the quantitative exercises go into the project.](abrak/gen/labor-attekintes.svg){#fig-attekintes width=100%}
+
+## What does the guide offer? {.unnumbered}
+
+**Browser apps.** Nine exercises come with a self-contained app that needs no installation (risk matrix, FMEA worksheet, STPA worksheet, lifetime distributions, block diagram, fault tree analyser, LOPA and event tree, Markov editor, PFD and SIL calculator). You can use the apps embedded in the pages of the guide or open them in a separate tab. They also work offline and keep your work in the browser’s local storage, if the browser allows it. Results can be downloaded as CSV or Markdown files.
+
+**Colab notebooks.** Seven exercises have a Python notebook that opens in Google Colab with one click and reproduces the numerical examples of the handbook, from reliability estimation through fault tree analysis and Markov models to the Monte Carlo uncertainty of SIL verification. You are free to modify the code; the task cells help you take the ideas further.
+
+**Sample prompts.** Every exercise provides sample prompts for using large language models responsibly: as a critical reader, as a brainstorming partner or as a checker of your own calculations. The prompts always ask the model to flag its uncertainties and not to invent data or references.
+
+## Learning outcomes {.unnumbered}
+
+Once you have worked through the whole guide, you will be able to
+
+- analyse an accident investigation report from the viewpoint of linear, layer-based and systems-theoretic accident models, and turn the lessons into design requirements;
+- identify hazards with HAZOP, FMEA and STPA, and compare the results of the methods;
+- design a calibrated risk matrix, recognise its limitations, and calculate individual and societal risk;
+- estimate reliability characteristics from lifetime data and quantify the uncertainty of the estimate;
+- build and evaluate block diagrams, fault trees, event trees and Markov models, and know which model suits which question;
+- use LOPA to determine the integrity requirement of a safety function, and verify with PFD calculation, architectural constraints and sensitivity analysis that the planned function meets it;
+- carry out the complete safety analysis of a system of your choice and organise the results into a safety case;
+- use large language models responsibly to support safety analysis, checking what they produce.
+
+| Exercise | Handbook | App | Notebook | Main competence |
+|:--|:--|:--:|:--:|:--|
+| 1. accident analysis | Chapters 1, 7 | – | – | system-level analysis of accident causes |
+| 2. risk matrix, IRPA, F–N | Chapter 3 | yes | yes | risk assessment and acceptability |
+| 3. HAZOP | Chapter 5 | – | – | systematic hazard identification |
+| 4. FMEA, FMEDA | Chapter 6 | yes | yes | failure modes and diagnostics |
+| 5. STPA | Chapter 7 | yes | – | uncovering flaws in control |
+| 6. lifetime distributions | Chapter 8 | yes | yes | reliability estimation from data |
+| 7. block diagrams | Chapter 9 | yes | yes | system reliability |
+| 8. fault tree | Chapter 10 | yes | yes | deductive analysis, importance |
+| 9. LOPA, event tree | Chapter 11 | yes | – | determining integrity requirements |
+| 10. Markov models | Chapter 12 | yes | yes | repairable and tested systems |
+| 11. PFD and SIL | Chapter 13 | yes | yes | verification of safety integrity |
+| 12. project | Chapters 14–18 | – | – | complete analysis and safety case |
+
+: Overview of the exercises {#tbl-gyakorlatok tbl-colwidths="[26,16,13,12,33]"}
+
+## How should you work with large language models? {.unnumbered}
+
+Large language models can be useful helpers in safety analysis: they suggest ideas for hazard identification, summarise long reports, explain things, and write and check code. However, [Chapter 18](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/18-uj-kihivasok.html) of the handbook also warns that some of their suggestions are wrong or irrelevant, and that confident wording easily leads to automation bias. A few principles are worth following in every exercise:
+
+1. **Think first.** Draft your own analysis, and only then ask the model for its opinion. That way the model adds to your thinking instead of replacing it.
+2. **Give context and ask for uncertainty to be flagged.** Describe the system, the assumptions and the goal; ask the model to mark its uncertain statements and not to make up numbers or references.
+3. **Check everything.** Above all, check numbers, clauses of standards, legal statements and references. Model output may enter the analysis only after an expert has checked it.
+4. **Document the model’s role.** Record in the minutes or in the safety case what you used the model for and who checked its output.
+5. **Take care with confidential data.** Share real design data only with a tool that complies with your employer’s data protection rules.
+
+::: {.prompt title="General framing prompt"}
+*“You are helping with the analysis of safety-critical systems. The task: [short description of the task]. The system: [description of the system, its boundaries and operating states]. My analysis so far: [your own result]. Please (1) point out gaps and wrong assumptions, (2) suggest additions, (3) state for each claim how certain you are, (4) do not invent figures, clauses of standards or references; if you don’t know something, say so.”*
+:::
+
+## Technical information {.unnumbered}
+
+The apps run in modern browsers (Chrome, Firefox, Edge, Safari). You need a Google account to open the notebooks; the free version of Colab is sufficient for every calculation. The notebooks also run in a local Jupyter environment (NumPy, SciPy, Matplotlib and pandas are required). The source of the guide, the apps and the notebooks is available in the book’s [GitHub repository](https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek). The text is licensed under CC BY-NC-SA 4.0 and the code under the MIT licence.

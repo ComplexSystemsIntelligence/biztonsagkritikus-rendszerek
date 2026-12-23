@@ -1,0 +1,19 @@
+{
+ "lv/.style={font=\\scriptsize, align=left, anchor=north west, text width=44mm, inner sep=1pt}]": "lv/.style={font=\\scriptsize, align=left, anchor=north west, text width=58mm, inner sep=1pt}]",
+ "Üzembiztonság\\\\{\\scriptsize\\mdseries (dependability)}": "Dependability",
+ "Tulajdonságok": "Attributes",
+ "Fenyegetések": "Threats",
+ "Eszközök": "Means",
+ "rendelkezésre állás} -- kész a működésre": "availability} -- readiness for service",
+ "megbízhatóság} -- folyamatos helyes működés": "reliability} -- continuity of correct service",
+ "biztonság} -- nincs katasztrofális következmény": "safety} -- no catastrophic consequences",
+ "integritás} -- nincs nem megengedett változás": "integrity} -- no improper alterations",
+ "karbantarthatóság} -- javítható, módosítható": "maintainability} -- can be repaired, modified",
+ "hibaok} (fault)\\\\ \\hspace*{3mm}$\\downarrow$ aktiválódik": "fault}\\\\ \\hspace*{3mm}$\\downarrow$ is activated",
+ "hiba} (error) -- hibás belső állapot\\\\ \\hspace*{3mm}$\\downarrow$ eléri a kimenetet": "error} -- incorrect internal state\\\\ \\hspace*{3mm}$\\downarrow$ reaches the output",
+ "meghibásodás} (failure) -- a szolgáltatás eltér a helyestől": "failure} -- the service deviates from correct service",
+ "hibamegelőzés} -- gondos fejlesztés": "fault prevention} -- careful development",
+ "hibatűrés} -- redundancia, diagnosztika": "fault tolerance} -- redundancy, diagnostics",
+ "hibaeltávolítás} -- verifikáció, tesztelés": "fault removal} -- verification, testing",
+ "hibaelőrejelzés} -- megbízhatósági modellek, elemzés": "fault forecasting} -- reliability models, analysis"
+}

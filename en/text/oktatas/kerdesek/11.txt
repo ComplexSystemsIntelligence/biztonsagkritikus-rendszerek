@@ -1,0 +1,118 @@
+# 11. Event trees, layers of protection and the bow-tie model
+
+@ sec-esemenyfa-alapok
+E: What kind of method is event tree analysis?
++ inductive and forward-looking: from an initiating event it follows the success and failure of the safeguards in time order to the outcomes
+- deductive, working from a top event towards the causes
+- it describes the paths of successful operation
+- it lists the failure modes of one component
+= The headings must be entered in time order; by convention the upper branch is the favourable one.
+
+S: The frequency of a leak of flammable liquid is 10⁻² per year. The probability of immediate ignition is 0.1, that of delayed ignition (if there is no immediate ignition) 0.3. What is the frequency of delayed ignition (vapour cloud explosion) in units of 10⁻³/year?
+> 2.7 ± 0.05
+= 10⁻² · 0.9 · 0.3 = 2.7·10⁻³/year; jet fire 10⁻³/year, release without ignition 6.3·10⁻³/year, adding up to 10⁻².
+
+S: ReactorGuard: loss of cooling 0.1/year, exothermic phase 0.5, failure of the alarm and operator 0.1, PFD of the safety function 1.37·10⁻³. What is the frequency of reactor rupture in units of 10⁻⁶/year?
+> 6.8 ± 0.1
+= 0.1 · 0.5 · 0.1 · 1.37·10⁻³ ≈ 6.8·10⁻⁶/year.
+
+@ sec-esemenyfa-fuggoseg
+S: Two headings rely on a shared power supply. The probability of losing the power supply is 10⁻³, and that of failure of the headings from other causes is 10⁻² and 10⁻². What is the probability of joint failure in units of 10⁻³?
+> 1.1 ± 0.02
+= P ≈ 10⁻³ + 10⁻² · 10⁻² = 1.1·10⁻³; the independence assumption would give (1.1·10⁻²)² ≈ 1.2·10⁻⁴, almost an order of magnitude less.
+
+E: What is the correct way to handle dependencies between the branches of an event tree?
++ we build a fault tree for each heading, and calculate the probability of the sequence from the minimal cut sets of the linked fault trees
+- we simply multiply the conditional probabilities
+- we leave out the dependent headings
+- we regard every branch as independent
+= In nuclear practice this is the “small event tree, large fault tree” approach.
+
+E: Why is the numerical character of the CobotCell event tree different from that of ReactorGuard?
++ the initiating event occurs hundreds or thousands of times a year, so the protection operates in high demand or continuous mode and must be characterised by a failure frequency per hour
+- because there is no initiating event in the robot cell
+- because the safeguards of CobotCell are all passive
+- it is not different
+= With a thousand demands a year, a safeguard with a PFD of 10⁻³ would fail once a year.
+
+@ sec-lopa
+E: What is the essence of LOPA?
++ an event tree narrowed to a single branch and working with order-of-magnitude estimates, which compares the risk reduction of the independent protection layers with the tolerable frequency
+- a qualitative risk matrix
+- a variant of the fault tree
+- a Markov model
+= Annex F of IEC 61511-3 presents it as one of the accepted methods of SIL determination.
+
+@ sec-ipl
+T: Which four conditions must an independent protection layer (IPL) meet?
++ effective
++ independent
++ reliable
++ auditable
+- inexpensive
+= Operator intervention counts as an IPL only if it is backed by an independent alarm, at least ten minutes and a written, rehearsed procedure.
+
+E: Why can the BPCS control loop not be credited as an IPL when its own failure is the initiating event?
++ because it is not independent of the initiating event: the failed loop cannot protect against the consequences of its own failure
+- because the BPCS is too reliable
+- because the PFD of the BPCS is too small
+- it can be credited
+= Only another loop with its own independent sensor, logic and final element can be an IPL.
+
+S: ReactorGuard LOPA: tolerable frequency 10⁻⁵/year; initiating event 0.1/year; exothermic phase 0.5; alarm and operator 0.1. What is the minimum risk reduction factor (RRF) required of the safety function?
+> 500 ± 1
+= The reduced frequency without the SIF is 5·10⁻³/year; PFD ≤ 10⁻⁵/5·10⁻³ = 2·10⁻³, RRF ≥ 500: SIL 2.
+
+S: If the rupture disc of ReactorGuard could be credited as a justified IPL (PFD = 10⁻²), what PFD would the safety function have to achieve?
+> 0.2 ± 0.001
+= 5·10⁻³ · 10⁻² = 5·10⁻⁵/year; PFD ≤ 10⁻⁵/5·10⁻⁵ = 0.2, RRF ≥ 5: a SIL-rated function is not necessarily needed.
+
+P: Match each LOPA element with its content in ReactorGuard!
+~ initiating event :: loss of cooling water, 0.1/year
+~ enabling condition :: the reactor is in the exothermic phase, 0.5
+~ IPL :: TAH-103 alarm and operator intervention, 0.1
+~ not an IPL :: the RD-101 rupture disc, because its sizing for two-phase flow is not substantiated
+= The TIC-103 control loop is not an IPL either, because it is one of the causes of the initiating event.
+
+E: What is the danger of crediting conditional modifiers (presence of the operator, fatal outcome)?
++ the requirement placed on the safety function is relaxed considerably, and the same effect can easily be counted twice
+- the requirement becomes stricter
+- LOPA becomes qualitative
+- there is none
+= For ReactorGuard the PFD requirement would be relaxed from 2·10⁻³ to 8.9·10⁻³.
+
+E: What is the LOPA lesson of the Buncefield accident?
++ the two layers (a sticking level gauge, an inoperable level switch) had undetected faults and violated the requirement of auditability
+- the layers tested too much
+- LOPA was too strict
+- the accident could not have been prevented
+= A layer can be credited only if its ability to function is regularly demonstrated with proper understanding.
+
+@ sec-csokornyakkendo
+P: Match each part of the bow-tie diagram with its logical equivalent!
+~ left side (causes and preventive barriers) :: a fault tree with an OR gate below the top
+~ right side (consequences and mitigating barriers) :: an event tree with the mitigating barriers as headings
+~ escalation factor :: a condition that weakens or defeats a barrier
+= The bow tie is not a new model but a vivid way of joining the two trees.
+
+E: Where does “operator training” go on a bow-tie diagram?
++ among the escalation factor controls, as an activity, because it serves to maintain the barriers
+- as a preventive barrier in its own right
+- as a mitigating barrier
+- as a cause
+= A barrier is a complete protection that is effective on its own: it detects, decides and acts.
+
+@ sec-modellek-kapcsolata
+P: Match each model with its main question!
+~ reliability block diagram :: when does the function work?
+~ fault tree :: what causes the top event?
+~ event tree :: what happens after the initiating event?
+~ Markov model :: how does the system change over time?
+= The models can be converted into one another; they are different views of the same system.
+
+E: A series connection in a block diagram corresponds to which gate in the fault tree (at the level of failures)?
++ an OR gate
+- an AND gate
+- an INHIBIT gate
+- a k-out-of-n gate
+= The failure of any component of a series system is enough; a parallel connection is an AND gate.

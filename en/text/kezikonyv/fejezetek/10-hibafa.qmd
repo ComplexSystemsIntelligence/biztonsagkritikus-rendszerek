@@ -1,0 +1,344 @@
+# Fault tree analysis {#sec-hibafa}
+
+![](../abrak/gen/terkep-10.svg){width=100%}
+
+::: {.nyito title="Minuteman: how do you prove that a missile will not launch itself? (1961–1962)"}
+In the early 1960s the United States Air Force was preparing to deploy the Minuteman intercontinental ballistic missiles. The missiles stood in underground silos and had to be kept ready for launch from a control centre within a few minutes. The Air Force's Ballistic Systems Division put a question to the engineers of Bell Telephone Laboratories: how can it be proved that the launch control system will not launch a single missile unintentionally, whether through component failures, human mistakes or some combination of the two [@ericson1999]?
+
+The question could not be settled by experiment. You cannot try out an unintended launch, and the event in question is so rare that no series of tests would ever reveal it. H. A. Watson and his colleague A. Mearns therefore worked out a new line of reasoning. They started from the undesired event (the unintended launch) and used logic gates to break down, step by step, which combinations of failures and mistakes could lead to it, until they arrived at events whose probability could be estimated. The method was first described in the 1962 Bell Labs report *Launch Control Safety Study* [@bell1962]. Engineers at Boeing recognised its value and extended it to the entire Minuteman II system; it became more widely known at the 1965 system safety symposium in Seattle [@ericson1999].
+:::
+
+The Minuteman question is the question of every safety-critical system: how do you show that a very rare but catastrophic event is sufficiently improbable when you cannot try it out? The answer is the **fault tree**: a logical model that traces the undesired event back to causes about which you already know something.
+
+A block diagram describes the paths to correct operation. In safety analysis the reverse question is often the more natural one: *which combinations of failures lead to a given undesired event?* Fault tree analysis (FTA) gives this question a systematic, graphical and mathematically exact answer. A fault tree starts from a selected top event and works down through logic gates, step by step, to the causes that can bring it about, together or individually. In this chapter you will meet the symbols and construction rules of fault trees, the determination of minimal cut sets, the calculation of the top event probability, importance measures, the modelling of common cause failures and the treatment of uncertainty. The ReactorGuard example will also show you how a fault tree leads directly to a better design decision.
+
+::: {.cel}
+By the end of this chapter you will be able to
+
+- construct a fault tree for an undesired top event according to the rules;
+- determine the minimal cut sets with the MOCUS algorithm and interpret single points of failure;
+- assign probabilities to basic events using the model that suits the nature of the failure;
+- calculate the top event probability with the rare event approximation, with an upper bound and with a binary decision diagram;
+- calculate the Birnbaum, Fussell–Vesely, risk achievement and risk reduction measures and use them in design;
+- build common cause failures into the fault tree with the β-factor model;
+- estimate the uncertainty of the result by Monte Carlo simulation, and recognise the limitations of the fault tree.
+:::
+
+## What a fault tree is and where it fits in safety analysis {#sec-fta-lenyeg}
+
+After the Minuteman study, Boeing developed the method further and carried it over into aircraft design, and the nuclear industry made it standard practice in the probabilistic safety assessments of the 1970s [@ericson1999]. The 1981 *Fault Tree Handbook* (NUREG-0492) of the United States Nuclear Regulatory Commission (NRC) remains the fundamental work of the field [@vesely1981]; in 2002 NASA expanded it with aerospace applications [@stamatelatos2002]. The international standard for the method is IEC 61025 [@iec61025].
+
+A fault tree is a **deductive, top-down** method: it starts from a specific system-level event and moves towards its causes. In this it differs from FMEA, which is **inductive**: it starts from the failure modes of the individual components and follows their effects up to system level (Chapter [-@sec-fmea]). The two methods complement each other. FMEA is good at making sure that no failure mode is left out; the fault tree is good at uncovering *combinations*, multiple failures and common causes. This is why standards often call for both. ISO 26262, for example, highly recommends both inductive and deductive analysis for the safety analysis of the hardware design at ASIL C and D [@iso26262]; in aviation, ARP4761A treats the fault tree as one of the basic tools of system safety assessment [@arp4761a]; and in the process industries it is also used to verify the PFD of safety functions (Chapter [-@sec-sil]).
+
+A fault tree gives you three things at once:
+
+1. **Understanding:** while building the tree, the team thinks through how the system works and how it can fail. Many weak points come to light during construction, without any calculation.
+2. **A qualitative result:** the minimal cut sets show which combinations of failures cause the top event, and which are the single points of failure.
+3. **A quantitative result:** if the probabilities of the basic events are known, the top event probability and the contribution of each event can be calculated.
+
+::: {.fogalom title="Fault tree"}
+A **fault tree** is a graphical model of the logical relationships between a selected undesired system state (the **top event**) and the events that bring it about. The events are connected by logic gates; the leaves of the tree are the **basic events**, which are not broken down any further and for which probability data are available.
+:::
+
+## Symbols and construction rules {#sec-fta-szerkesztes}
+
+The notation of fault trees is standardised (Figure [-@fig-hibafa-szimbolumok]). The most common gates are **AND** (the output event occurs if all the inputs occur) and **OR** (a single input is enough). The **k-out-of-n** gate is a compact description of voting architectures. The **INHIBIT** gate makes propagation subject to a condition (for example, a leak leads to a fire only if there is also an ignition source). The **PRIORITY AND** gate denotes order-dependent behaviour and already belongs to dynamic fault trees (Section [-@sec-dinamikus-hibafa]). A **house event** is a condition that is certain to occur or certain not to occur; with its help a single tree can describe several operating states or design variants, by setting the appropriate house event to 0 or 1.
+
+![Standard fault tree symbols (after IEC 61025). The AND and OR gates are the basis of the static fault tree; the priority AND is a tool of dynamic fault trees.](../abrak/gen/hibafa-szimbolumok.svg){#fig-hibafa-szimbolumok width=100%}
+
+### Steps of the analysis {#sec-fta-lepesek}
+
+Fault tree analysis consists of six steps:
+
+1. **Defining the system and its boundaries:** what belongs to the system under study, which operating state and which external conditions (power supply, environment, operator intervention and so on) the analysis covers, and to what level of detail we break things down.
+2. **Stating the top event precisely:** *what* happens, *where* and *when*. “The protection fails” is too broad; “on demand, the protection does not shut off the feed within 30 seconds” can be analysed. The top event is usually identified by the hazard analysis (Chapter [-@sec-veszelyazonositas]).
+3. **Constructing the tree:** downwards from the top event, looking at every level for the *immediate, necessary and sufficient causes*.
+4. **Qualitative analysis:** determining and interpreting the minimal cut sets.
+5. **Quantitative analysis:** the top event probability, the importance measures and the uncertainty.
+6. **Interpretation and documentation:** recording the conclusions, the assumptions and the recommended actions.
+
+### Construction rules {#sec-fta-szabalyok}
+
+NUREG-0492 set out a few simple rules, and following them is the secret of good fault trees [@vesely1981]:
+
+- **State the event as a fault:** in every event box, write *what* the fault is and *when* it occurs (“the valve does not close on demand”, not “valve”).
+- **Component fault or system fault?** If the event can be caused by the failure of a single component, it is a **state-of-component fault**: as a rule an OR gate goes below it, with the three possible causes (*primary fault*: the component fails within its design limits; *secondary fault*: a stress beyond those limits, such as overvoltage or overheating, destroys it; *command fault*: the component is sound but receives a signal at the wrong time, or the wrong signal). If not, it is a **state-of-system fault**, which has to be broken down further into its immediate causes.
+- **No miracles:** if the normal functioning of a component propagates the fault, assume that it functions normally. We do not count on another fault “happening” to stop the process.
+- **Complete the gate:** define all the inputs of a gate before breaking any of them down further. The tree then grows level by level, and no branch gets lost.
+- **No gate-to-gate connections:** the inputs of gates are always named events, never other gates directly. The event box below the gate forces you to say what happens at that point.
+
+Practice adds some further advice: think in *small steps* (at every level look only for the immediate cause, and do not jump to the basic events); denote the same event by the same name and identifier everywhere, because only then can repeated events be recognised; and record the assumptions (for example, whether the power supply lies outside the boundary of the tree).
+
+::: {.eset eset="A" title="ReactorGuard: the fault tree of the safety function"}
+The top event of the ReactorGuard safety function is: *“on demand, the protection does not shut down the process”*. In the first version the two quick-closing shut-off valves are **energise-to-trip**: at rest they are open, and to close them the solenoid valve must receive current (Figure [-@fig-kioldas-elvek], left). The valves and the logic are supplied by power supply E1, the two temperature transmitters by power supply E2.
+
+![Behaviour of the energise-to-trip and the de-energise-to-trip final element on loss of power. The second version is fail-safe: loss of power takes the process to the safe state.](../abrak/gen/kioldas-elvek.svg){#fig-kioldas-elvek width=88%}
+
+Below the top of the fault tree (Figure [-@fig-reaktorved-hibafa]) there is an AND gate: the function is lost only if *both* valves fail to close (G1). A valve does not close if it has an internal fault, if it has no power, or if it receives no actuation signal from the logic (G2, G3; the G4 branch below G3 is marked by a transfer symbol, because it is the same as the one below G2). The actuation signal is missing if the logic is faulty, if there is no power, or if neither sensor signals (G5). A sensor does not signal if it has an internal fault or if power supply E2 is lost (G6, G7).
+
+![Fault tree of the energise-to-trip safety function of ReactorGuard. The turquoise circles mark repeated basic events: the same power supply appears in several branches.](../abrak/gen/reaktorved-hibafa.svg){#fig-reaktorved-hibafa width=100%}
+
+At first sight the tree is reassuring: there is an AND gate below the top, and the sensors have been wired redundantly too. The repeated events, however, break this redundancy. BE3 (loss of power supply E1) disables both valves at once, and BE6 (loss of E2) disables both sensors at once. The next section will show this precisely.
+:::
+
+## Qualitative analysis: minimal cut sets {#sec-minimalis-vagatok}
+
+::: {.fogalom title="Cut set and minimal cut set"}
+A **cut set** is a set of basic events whose joint occurrence brings about the top event. A **minimal cut set** is a cut set from which no event can be removed without it ceasing to be a cut set. The **order** of a minimal cut set is the number of its elements. The dual concept is the **path set**: a set of basic events such that, if none of them occurs, the top event is guaranteed not to occur either.
+:::
+
+The minimal cut sets give the **disjunctive normal form** of the Boolean expression of the fault tree: the top event is the OR of the minimal cut sets, and each cut set is the AND of its elements,
+
+$$
+\mathrm{TOP} = K_1 \cup K_2 \cup \dots \cup K_m, \qquad K_j = \bigcap_{i \in K_j} B_i .
+$$ {#eq-mcs}
+
+The list of minimal cut sets is the most important qualitative result of a fault tree. **First-order** cut sets are the **single points of failure**: one event is enough to cause the top event. In a safety system these are the most serious weak points. With higher-order cut sets, the question worth asking is whether their elements are **exposed to a common cause**: if the two elements of a second-order cut set are in the same room, use the same power supply, are maintained by the same team or come from the same production batch, then in reality the set may behave more like a first-order one (Section [-@sec-ccf-hibafa]).
+
+### The MOCUS algorithm {#sec-mocus}
+
+For small trees the minimal cut sets can be obtained by Boolean manipulation, but larger trees need a systematic procedure. The classic one is **MOCUS** (*method for obtaining cut sets*), proposed by Fussell and Vesely in 1972 [@fussell1972; @rausand2020]. The algorithm builds a matrix and replaces the gates by their inputs from the top down (Figure [-@fig-mocus-lepesek]):
+
+1. Write the symbol of the gate below the top event in the first row of the matrix.
+2. Replace an **AND gate** by its inputs *in the same row*, side by side (the row gets longer).
+3. Replace an **OR gate** by copying the row as many times as the gate has inputs, with one input going into each copy (the matrix gains new rows).
+4. Continue until only basic events are left in the matrix. Each row is a cut set.
+5. Delete the repeated events from each row ($A \cap A = A$), then delete the rows that contain another row ($A \cup (A \cap B) = A$). The remaining rows are the minimal cut sets.
+
+![Steps of the MOCUS algorithm on a small fault tree. An AND gate expands the matrix horizontally, an OR gate vertically; at the end the repetitions and the larger rows are deleted.](../abrak/gen/mocus-lepesek.svg){#fig-mocus-lepesek width=100%}
+
+The expression of the example tree is $\mathrm{TOP} = (x_1 + x_2 x_3)(x_2 + x_4)$; the MOCUS algorithm gives four logical cut sets: $\{1,2\}$, $\{1,4\}$, $\{2,3\}$ and $\{2,3,4\}$. The last one contains the cut set $\{2,3\}$, so it is not minimal. The minimal cut sets are therefore $\{1,2\}$, $\{1,4\}$ and $\{2,3\}$. Notice that event 2 appears in two branches. If we failed to spot this and treated the two branches as independent, we would get a wrong result: because of the repeated events, a fault tree cannot be calculated correctly gate by gate from the bottom up.
+
+::: {.eset eset="A" title="ReactorGuard: the minimal cut sets"}
+For the fault tree of Figure [-@fig-reaktorved-hibafa] the MOCUS algorithm gives five minimal cut sets:
+
+- **first-order (single-point) cut sets:** $\{\mathrm{BE3}\}$ (loss of power supply E1), $\{\mathrm{BE4}\}$ (logic failure), $\{\mathrm{BE6}\}$ (loss of power supply E2);
+- **second-order cut sets:** $\{\mathrm{BE1}, \mathrm{BE2}\}$ (internal fault of both valves), $\{\mathrm{BE5}, \mathrm{BE7}\}$ (internal fault of both transmitters).
+
+So despite two-channel actuation and sensing there are three single points of failure. The logic is single-channel, and we accepted this deliberately (the internal diagnostics of the safety PLC are very good). The two power supplies, on the other hand, are *hidden* single points of failure: they did not even show up on the block diagram (Figure [-@fig-reaktorved-rbd]), because it represented only the elements of the function and not the shared support systems. This is one of the greatest merits of the fault tree: constructing it all but forces you to consider common dependencies (power supply, compressed air, cooling, communication, software).
+:::
+
+### Binary decision diagrams {#sec-bdd}
+
+In large trees the number of minimal cut sets can explode: the probabilistic safety assessment of a nuclear power plant may produce millions of them, so in practice only those above a probability threshold are kept. The modern tool for the exact solution is the **binary decision diagram** (BDD), introduced by Bryant for the verification of logic circuits [@bryant1986] and first applied to fault tree analysis by Rauzy [@rauzy1993].
+
+A BDD is based on the **Shannon expansion** of the Boolean function: with respect to a chosen variable $x$,
+
+$$
+f = x \cdot f|_{x=1} + \bar{x} \cdot f|_{x=0} .
+$$ {#eq-shannon}
+
+If we expand the variables one after another in a fixed order and merge identical subfunctions, we obtain a directed acyclic graph in which every node is a variable and its two outgoing edges belong to the values 1 and 0 of that variable (Figure [-@fig-bdd-pelda]). The paths leading to leaf 1 of the graph describe *disjoint* events, so their probabilities can simply be added, and they give the **exact** probability of the top event, without approximation.
+
+![Binary decision diagram of the function $(x_1 + x_2x_3)(x_2 + x_4)$ with the variable order $x_1 < x_2 < x_3 < x_4$. The paths leading to leaf 1 describe mutually exclusive events.](../abrak/gen/bdd-pelda.svg){#fig-bdd-pelda width=88%}
+
+The size of a BDD depends strongly on the order of the variables; with a good order most practical fault trees give a diagram of manageable size, while with a bad one the diagram can become exponentially large [@bryant1986; @ruijters2015]. Modern fault tree tools therefore use heuristics to choose the order. The minimal cut sets can also be derived from the BDD, so the two approaches complement each other well.
+
+## Quantitative analysis {#sec-fta-kvantitativ}
+
+### Probabilities of the basic events {#sec-alapesemeny-modellek}
+
+To calculate the top event probability, a probability has to be assigned to every basic event. Which model is right depends on the nature of the failure and on the maintenance strategy (Table [-@tbl-alapesemeny-modellek]; the basic concepts of reliability were discussed in Chapter [-@sec-megbizhatosag]).
+
+| Nature of the basic event | Model | Approximation for small values |
+|:--|:--|:--|
+| failure on demand (e.g. a relay does not pull in) | fixed $q$ | – |
+| non-repairable component, after operating time $t$ | $q(t) = 1 - e^{-\lambda t}$ | $\lambda t$ |
+| immediately revealed, repairable failure | $Q = \dfrac{\lambda\,\text{MTTR}}{1 + \lambda\,\text{MTTR}}$ | $\lambda\,\text{MTTR}$ |
+| hidden failure, tested at intervals of $T_1$ | $\bar{q} = 1 - \dfrac{1 - e^{-\lambda T_1}}{\lambda T_1}$ | $\lambda T_1/2$ |
+
+: Usual probability models of basic events {#tbl-alapesemeny-modellek}
+
+In safety systems the last row is the most important one: a failure of a dormant protection stays hidden until a test or a real demand reveals it. The average probability of failure is then proportional to half the test interval. If the fault also has to be repaired after the test, the MTTR is added: $\bar{q} \approx \lambda(T_1/2 + \text{MTTR})$.
+
+::: {.eset eset="A" title="ReactorGuard: data for the basic events"}
+The proof test interval is $T_1 = 8760$ hours (one test a year) and the repair time is $\text{MTTR} = 8$ hours. The valves have no diagnostics; their dangerous undetected failure rate is $\lambda_{DU} = 2.5\cdot10^{-6}\,\text{h}^{-1}$, so $q_{\mathrm{BE1}} = q_{\mathrm{BE2}} = 2.5\cdot10^{-6}\cdot(4380 + 8) = 1.097\cdot10^{-2}$. The logic trips on the diagnosed dangerous faults of the transmitters, so only the undetected part counts: $q_{\mathrm{BE5}} = q_{\mathrm{BE7}} = 4\cdot10^{-7}\cdot 4380 = 1.752\cdot10^{-3}$. The average probability of failure of the logic is $q_{\mathrm{BE4}} = 5\cdot10^{-5}$, and that of the power supplies on demand is $q_{\mathrm{BE3}} = q_{\mathrm{BE6}} = 10^{-3}$.
+:::
+
+### Probabilities of the gates and of the top event {#sec-csucs-valoszinuseg}
+
+For independent inputs, the output probability of an AND gate is the product of the input probabilities, and that of an OR gate is the complement of the product of the complements:
+
+$$
+Q_{\text{AND}} = \prod_{i=1}^{n} q_i , \qquad
+Q_{\text{OR}} = 1 - \prod_{i=1}^{n} (1 - q_i) \approx \sum_{i=1}^{n} q_i .
+$$ {#eq-kapuk}
+
+These formulas can be applied gate by gate, from the bottom up, only if there are no repeated events in the tree. In the general case we calculate from the minimal cut sets. With independent basic events the probability of cut set $K_j$ is $Q(K_j) = \prod_{i \in K_j} q_i$, and three approaches to the top event probability are in common use:
+
+$$
+Q_{\text{rare}} = \sum_{j=1}^{m} Q(K_j) \;\geq\; Q_{\text{MCUB}} = 1 - \prod_{j=1}^{m}\bigl(1 - Q(K_j)\bigr) \;\geq\; Q_{\text{exact}} .
+$$ {#eq-ritkaesemeny}
+
+The **rare event approximation** simply adds up the probabilities of the cut sets; for a coherent tree it is always an upper bound, and it is very accurate for small probabilities. The **minimal cut set upper bound** (MCUB) calculates as if the cut sets were independent; this too is an upper bound, and a tighter one. The **exact** value is obtained from the inclusion–exclusion formula (the signed sum over all intersections of the cut sets) or from a binary decision diagram [@rausand2020]. In the MOCUS example ($q_1 = 0.01$, $q_2 = 0.02$, $q_3 = 0.05$, $q_4 = 0.1$) the three values are 0.00220, 0.00220 and 0.00217: the difference is less than 1.5%.
+
+::: {.hiba title="Do not mix frequencies and probabilities"}
+The basic events of a fault tree are *probabilities* (dimensionless numbers). If the top event is a frequency (for example “fires per year”), then at most one input can be a frequency, and the others must be conditional probabilities: $f_{\mathrm{TOP}} = f_{\text{IE}} \cdot q_1 \cdot q_2 \cdots$. The product of two frequencies (1/year²) is meaningless. This mistake is surprisingly common in practice; separating the frequency of the initiating event from the conditional probabilities is the natural logic of the event tree (Chapter [-@sec-esemenyfa]).
+:::
+
+::: {.eset eset="A" title="ReactorGuard: the top event probability"}
+The probabilities and contributions of the cut sets are shown in Table [-@tbl-reaktorved-mcs].
+
+| Minimal cut set | Probability | Contribution |
+|:--|--:|--:|
+| $\{\mathrm{BE3}\}$ – loss of power supply E1 | $1.000\cdot10^{-3}$ | 46.0% |
+| $\{\mathrm{BE6}\}$ – loss of power supply E2 | $1.000\cdot10^{-3}$ | 46.0% |
+| $\{\mathrm{BE1}, \mathrm{BE2}\}$ – both valves | $1.203\cdot10^{-4}$ | 5.5% |
+| $\{\mathrm{BE4}\}$ – the logic | $5.000\cdot10^{-5}$ | 2.3% |
+| $\{\mathrm{BE5}, \mathrm{BE7}\}$ – both transmitters | $3.070\cdot10^{-6}$ | 0.1% |
+| **top event (rare event approximation)** | $\mathbf{2.173\cdot10^{-3}}$ | 100% |
+
+: Minimal cut sets of the energise-to-trip version of ReactorGuard {#tbl-reaktorved-mcs}
+
+The rare event approximation gives $2.1734\cdot10^{-3}$; the upper bound and the exact value are both $2.1721\cdot10^{-3}$. The result is unambiguous: 92% of the risk comes from the two power supplies, and the carefully designed redundancy of valves and transmitters hardly counts at all. The safety function therefore remains in the SIL 2 range ($10^{-3} \le \text{PFD} < 10^{-2}$) and does not meet the target of $\text{PFD} \le 2\cdot10^{-3}$ required by the LOPA (Section [-@sec-szukseges-csokkentes]).
+:::
+
+::: {.kitekintes title="The product of averages is not the average of the product"}
+For redundant components with hidden failures that are tested together, the gate formulas give deceptive results. The joint failure probability of two valves tested at the same time starts from zero after the test and grows as $(\lambda t)^2$. Its time average is $\lambda^2 T_1^2/3$, not the product of the individual averages, $(\lambda T_1/2)^2 = \lambda^2 T_1^2/4$. The difference is a factor of 4/3: for the ReactorGuard valves the correct value is $1.60\cdot10^{-4}$ instead of $1.20\cdot10^{-4}$. Most fault tree tools assign average probabilities to the basic events, so this effect has to be handled separately. The formulas of IEC 61508-6 (Chapter [-@sec-sil]) and Markov models (Chapter [-@sec-markov]) take it into account correctly [@iec61508; @rausand2014].
+:::
+
+## Importance measures {#sec-fontossagi-mertekek}
+
+The top event probability is a single number. What the designer needs to know, however, is *where* it is worth intervening. This is the purpose of **importance measures**, which quantify the role of the individual basic events [@borst2001; @rausand2020]. Let $Q$ denote the top event probability, $Q(q_i = 1)$ its value when event $i$ is certain to occur, and $Q(q_i = 0)$ its value when that event is certain not to occur.
+
+- **Birnbaum importance** [@birnbaum1969]: $I^{B}_i = \partial Q / \partial q_i = Q(q_i = 1) - Q(q_i = 0)$. The probability that the system is in a state in which event $i$ is *critical*, that is, in which its occurrence decides the top event. It does not depend on the probability of the event itself.
+- **Fussell–Vesely importance** [@fussell1975]: $I^{FV}_i = Q(\text{cut sets containing } i) / Q$. The fraction of the top event probability to which event $i$ contributes. It answers the question “where does the risk flow?”.
+- **Risk achievement worth** (RAW): $\text{RAW}_i = Q(q_i = 1)/Q$. The factor by which the risk increases if the component has definitely failed (for example, because it has been taken out of service for maintenance). A measure of the performance *to be maintained*.
+- **Risk reduction worth** (RRW): $\text{RRW}_i = Q/Q(q_i = 0)$. The factor by which the risk would decrease if the component were perfect. An upper bound on the potential for *improvement*.
+
+::: {.eset eset="A" title="ReactorGuard: the importance measures"}
+Table [-@tbl-fontossag] and Figure [-@fig-fontossagi-mertekek] show the importance measures of the energise-to-trip version of ReactorGuard.
+
+| Event | Birnbaum | Fussell–Vesely | RAW | RRW |
+|:--|--:|--:|--:|--:|
+| BE1, BE2 – internal valve fault | $1.10\cdot10^{-2}$ | 0.055 | 6.0 | 1.06 |
+| BE3, BE6 – loss of power supply | 0.999 | 0.460 | 460 | 1.85 |
+| BE4 – logic | 0.998 | 0.023 | 460 | 1.02 |
+| BE5, BE7 – internal transmitter fault | $1.75\cdot10^{-3}$ | 0.001 | 1.8 | 1.00 |
+
+: Importance measures of the energise-to-trip version of ReactorGuard {#tbl-fontossag}
+
+![Fussell–Vesely importance (the fraction of the risk to which the event contributes) and risk achievement worth (on a logarithmic scale) in the energise-to-trip version of ReactorGuard.](../abrak/gen/fontossagi-mertekek.svg){#fig-fontossagi-mertekek width=100%}
+
+The numbers carry three lessons. First, the Fussell–Vesely importance of the power supplies is 0.46 and their RRW is 1.85, so making a single power supply perfect would cut the risk almost in half. Second, the RAW of the logic and of the power supplies is 460: if any of them is lost, the function is certain not to work, so they must not be taken out of service without substitute protection, not even during maintenance. Third, the Birnbaum importance of a valve is exactly the failure probability of the *other* valve, because a valve is critical only if the other one already fails to close. Improving the valves would therefore achieve hardly anything in this version.
+:::
+
+## Common cause failures in the fault tree {#sec-ccf-hibafa}
+
+Redundancy is effective only if the channels fail independently of each other. In reality, redundant components are often exposed to the same environmental stress, come from the same production batch, are maintained by the same team, and may contain the same design fault. A **common cause failure** (CCF) is the simultaneous or nearly simultaneous failure of several components due to a single shared cause [@mosleh1988]. The ReactorGuard power supplies were an *explicit* case of CCF: we represented the common dependency in the tree as a separate event. Hidden common causes that are not modelled individually are treated with parametric models.
+
+The simplest is the **β-factor model**: we split the failure rate of the component into an independent part and a common cause part,
+
+$$
+\lambda = \lambda_{\text{ind}} + \lambda_{\text{CCF}}, \qquad \lambda_{\text{CCF}} = \beta\lambda, \qquad \lambda_{\text{ind}} = (1-\beta)\lambda ,
+$$ {#eq-beta}
+
+where the common cause part strikes *every* component of the group at once. To build this into the fault tree, we replace the event of each component by an OR gate, one input of which is the independent failure of the component and the other the common cause event of the group (Figure [-@fig-ccf-hibafa]). The common cause event thus appears in every affected branch as a repeated event, and turns up among the minimal cut sets as a first-order one.
+
+![Building a common cause failure into the fault tree with the β-factor model. The common cause event appears as a repeated basic event and forms a first-order cut set.](../abrak/gen/ccf-hibafa.svg){#fig-ccf-hibafa width=100%}
+
+Annex D of IEC 61508-6 determines the value of β by a scoring procedure that assesses separation, diversity, design maturity, analyses, maintenance procedures, training and environmental conditions; the result is 0.5–5% for logic units and 1–10% for sensors and final elements [@iec61508]. Finer models (the α-factor model or the $C_{MooN}$ factors of the PDS method) also distinguish common cause events of different orders, which matters for 2oo3 and higher redundancy [@mosleh1988; @hauge2013].
+
+::: {.eset eset="A" title="ReactorGuard: the fail-safe version"}
+On the basis of the importance measures the design team makes two changes. It replaces the valves with a **de-energise-to-trip** (fail-safe) design, held open by current during operation and closed by a spring on loss of power (Figure [-@fig-kioldas-elvek], right). And it wires the transmitters as current loops with a “live zero”, so that a power or wiring fault causes a trip. The power supplies thereby drop out of the dangerous fault tree: their loss causes a spurious trip, and they appear in the fault tree of spurious trips.
+
+If we ignore common cause failures, the top event of the new fault tree is $1.73\cdot10^{-4}$, the same as the result of the block diagram (Chapter [-@sec-rbd]). But this is too good to be true. Assuming $\beta = 10\%$ for the valves and $\beta = 5\%$ for the transmitters, the β-factor fault tree gives five minimal cut sets: the common cause failure of the valves ($1.097\cdot10^{-3}$), the pair of independent valve failures ($9.75\cdot10^{-5}$), the common cause failure of the transmitters ($8.76\cdot10^{-5}$), the logic ($5.0\cdot10^{-5}$) and the pair of independent transmitter failures ($2.77\cdot10^{-6}$). The top event is $1.335\cdot10^{-3}$.
+
+![Comparison of the four fault tree versions of ReactorGuard. The fail-safe design eliminates the power supplies as single points of failure, but common cause valve failures then account for 82% of the risk.](../abrak/gen/hibafa-valtozatok.svg){#fig-hibafa-valtozatok width=100%}
+
+Figure [-@fig-hibafa-valtozatok] compares four versions. If common causes are taken into account in the original, energise-to-trip version as well, the top event is $3.33\cdot10^{-3}$, so the fail-safe redesign actually brought a two-and-a-half-fold improvement, not a twelvefold one. The next step is no longer about the power supply: the risk is now dominated by the common cause failure of the valves. Chapter [-@sec-sil] reduces this by partial stroke testing. The result of the fault tree ($1.335\cdot10^{-3}$) agrees well with the $1.37\cdot10^{-3}$ obtained from the formulas of IEC 61508-6; the small difference comes from the time averaging of the independent double failures (the factor of 4/3).
+:::
+
+## Uncertainty and sensitivity {#sec-fta-bizonytalansag}
+
+The top event probability is exactly as trustworthy as the data of the basic events. The sources of these data (manufacturers' data, databases, operating experience, expert judgement) often carry an uncertainty of an order of magnitude or even more (Chapter [-@sec-megbizhatosag]). Fault tree analysis is therefore supplemented by three further examinations.
+
+**Sensitivity analysis:** we vary a parameter (for example the proof test interval) and watch how the top event changes. In the energise-to-trip version of ReactorGuard, halving the test interval ($T_1 = 4380$ hours) reduces the top event only from $2.173\cdot10^{-3}$ to $2.081\cdot10^{-3}$, barely 4%, because the test does nothing about the failures of the power supplies. In the fail-safe version with common causes included, the same step halves the top event, from $1.335\cdot10^{-3}$ to $6.68\cdot10^{-4}$. The same measure is thus ineffective in one design and effective in the other; only the complete model shows this.
+
+**Uncertainty propagation:** we describe the probabilities of the basic events by distributions and calculate the distribution of the top event by Monte Carlo simulation. Probabilistic safety assessments commonly use the **lognormal distribution**, specified by its median and its **error factor** (EF): $\text{EF} = q_{95}/q_{50} = q_{50}/q_{05}$, so the 90% interval is $[q_{50}/\text{EF},\; q_{50}\cdot\text{EF}]$ [@modarres2016]. If the expert gives only a range (for example “between 0.01 and 0.1”), then under a lognormal assumption the natural central value is the geometric mean ($\sqrt{0.01\cdot0.1} = 0.0316$), not the arithmetic mean (0.055).
+
+**Model uncertainty:** the hardest question is whether the tree is complete and its assumptions (independence, two-state components, the boundaries) are correct. There is no formula for this; independent review, experienced analysts and comparison with operating experience help.
+
+::: {.pelda title="Monte Carlo uncertainty analysis on the ReactorGuard fault tree"}
+Suppose that the probability of every basic event in the energise-to-trip version is lognormally distributed, with the point estimate as its median and an error factor of $\text{EF} = 3$ (that is, $\sigma = \ln 3/1.645 = 0.668$). From two hundred thousand samples, the distribution of the top event is:
+
+- median: $2.47\cdot10^{-3}$, mean: $2.75\cdot10^{-3}$;
+- 90% interval: between $1.20\cdot10^{-3}$ and $5.28\cdot10^{-3}$.
+
+Two things are worth noting. The mean is larger than the point estimate ($2.17\cdot10^{-3}$), because the lognormal distribution is skewed to the right: if the point estimates are interpreted as medians, the expected value of the top event is higher than the value calculated from the point estimates. Moreover, even the median exceeds the $2\cdot10^{-3}$ target required by the LOPA, and the 95th percentile is two and a half times that target. Taking uncertainty into account thus supports even more strongly the conclusion that this version is not acceptable.
+:::
+
+## Relatives and extensions of the fault tree {#sec-hibafa-rokonai}
+
+The fault tree does not stand alone: the success tree and the block diagram describe the same logic from a different viewpoint, and where static logic is not enough, the dynamic fault tree takes over. In this section we look at how these models are related and when you need which.
+
+### Success trees and minimal path sets {#sec-sikerfa}
+
+Every fault tree has a **dual**, the success tree, which describes the *non-occurrence* of the top event. You obtain the success tree by replacing every event by its complement, and AND gates by OR gates and vice versa (De Morgan's laws). Figure [-@fig-harom-nezet] shows this for a two-channel redundant function: in the fault tree the function is lost if A *and* B are faulty; in the success tree the function works if A *or* B works; on the block diagram the same thing is two parallel branches.
+
+![Three views of the same redundant function. a) The fault tree shows the logic of failure, b) the success tree the logic of operation, c) the block diagram the paths of operation. All three describe the same structure function; De Morgan's laws translate them into one another.](../abrak/gen/harom-nezet.svg){#fig-harom-nezet width=100%}
+
+The minimal cut sets of the success tree are the **minimal path sets** of the fault tree: the sets of components whose fault-free operation guarantees the function. In the fail-safe version of ReactorGuard (without common causes) one minimal path set is, for example: {TT1 works, logic works, V1 closes}. The minimal path sets are exactly the paths of the reliability block diagram, so the fault tree, the success tree and the block diagram are three views of the same structure function (Section [-@sec-strukturafuggveny]).
+
+Which one should you choose? If you want an overview of the elements of the function and its redundancy, the block diagram is the most vivid. If you want to uncover the causes of a specific undesired event, the fault tree is better, because it also represents the *causes* of failures (power supply, command faults, human mistakes, common causes, external events), not just the elements of the function. A fault tree can also include events that have no place in a block diagram, such as “the operator does not intervene after the alarm”.
+
+### Dynamic fault trees {#sec-dinamikus-hibafa}
+
+The classic (static) fault tree cannot distinguish the order in which two events occur. In many systems, however, it is precisely the order that matters: a cold standby is switched on only once the main unit has failed; a changeover switch causes trouble only if it fails *before* the main unit; the loss of a shared network switch functionally takes down the components that depend on it. To handle such cases, Dugan and co-workers introduced the **dynamic fault tree** in 1992, with new gates [@dugan1992] (Figure [-@fig-dinamikus-kapuk]):
+
+- **priority AND** (PAND): the output occurs if the inputs occur in a specified order;
+- **spare** (SPARE): the spare component goes into operation only after the main component is lost, and it may be a cold, warm or hot spare depending on whether it also ages while waiting;
+- **functional dependency** (FDEP): a trigger event (for example the loss of the shared power supply) also disables the components that depend on it;
+- **sequence enforcing** (SEQ): the events can occur only in a specified order.
+
+![The three most common gates of the dynamic fault tree. PAND expresses the order of failures, SPARE the switching-on of the spare, and FDEP functional dependency. None of them can be described by AND and OR gates alone.](../abrak/gen/dinamikus-kapuk.svg){#fig-dinamikus-kapuk width=100%}
+
+A dynamic fault tree can no longer be solved by Boolean algebra: the dynamic subtrees have to be reduced to a Markov chain (Chapter [-@sec-markov]), a stochastic Petri net or a simulation, while the static parts can still be calculated with binary decision diagrams [@ruijters2015]. In practice it is best to divide the tree into modules and to use dynamic gates only where the order really matters. In Chapter [-@sec-markov] you will see that the Markov model of a cold standby system consists of just three states, so there is often a simple calculation behind the dynamic gates.
+
+::: {.eset eset="B" title="AutoBrake: two top events, conflicting requirements"}
+The emergency braking assistant needs at least two fault trees (Chapter [-@sec-veszelyazonositas]). One top event is **unintended hard braking** (which may cause a rear-end collision), the other is **failure to brake** in a hazardous situation. The two trees pull in opposite directions. If sensing is built on two independent channels (radar and camera) and we brake when either channel signals (1oo2), the tree for failure to brake requires simultaneous faults in two independent channels, whereas the tree for unintended braking is triggered by a false signal from either one. If both channels have to agree (2oo2), the situation is reversed. Only the joint analysis of the two trees shows how the decision logic and the channel diagnostics can be reconciled. Under ISO 26262 these fault trees serve to analyse random hardware failures and system-level faults; if braking fails to occur because fog limits sensing and nothing has failed, that is a matter for the safety of the intended functionality (ISO 21448, Section [-@sec-sotif]).
+:::
+
+## Strengths and limitations {#sec-fta-korlatai}
+
+The fault tree is one of the safety engineer's most powerful tools, but it is no panacea.
+
+**Strengths:** a fault tree focuses on one specific, serious undesired event; it uncovers multiple failures, common dependencies and single points of failure; it combines hardware, software, human error and external events; it is easy to visualise, so it also helps communication between designers and decision makers; its quantitative result can be used to demonstrate that safety requirements are met; and the importance measures show directly where intervention is most effective.
+
+**Limitations:** a fault tree contains only the causes the analysts thought of, so its completeness is never guaranteed; every top event needs its own tree; the static tree does not represent order or behaviour over time; the assumption of two-state components does not describe gradual degradation; violations of the independence assumption (common causes) have to be modelled separately; the quantitative result is sensitive to basic data that are often uncertain; and in large systems the size of the tree and the number of cut sets can become unmanageable. In complex, software-intensive systems, where accidents often arise from unintended interactions between fault-free components, it is worth supplementing the fault tree with systems-theoretic methods (STPA, Chapter [-@sec-stpa]).
+
+::: {.eszkoz}
+- **Exercise and app:** in the browser-based [fault tree editor](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/alkalmazasok/hibafa.html) of [Exercise 8: Fault tree](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/laborok/08-hibafa.html) you can build the ReactorGuard fault tree; the app calculates the minimal cut sets, the top event probability and the importance measures, and the house events let you switch between the energise-to-trip and the de-energise-to-trip version.
+- **Notebook:** the [08_hibafa](https://colab.research.google.com/github/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/blob/main/gyakorlat/notebookok/08_hibafa.ipynb) Colab notebook implements both the MOCUS algorithm and the binary decision diagram step by step, and carries out the uncertainty analysis by Monte Carlo simulation.
+- **Slide deck and quiz:** [Slide deck 10 (PDF)](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/diasorok/10-hibafa.pdf) and [Self-check quiz 10](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/tesztek/10.html).
+- **Going further:** the fundamental work on the construction rules and the classical theory is NUREG-0492 [@vesely1981], and a modern practical handbook is NASA's *Fault Tree Handbook* [@stamatelatos2002]; the theory of minimal cut sets and importance measures is covered by Rausand, Barros and Høyland [@rausand2020], and the treatment of common cause failures by NUREG/CR-4780 [@mosleh1988].
+:::
+
+::: {.osszefoglalo}
+- The fault tree is a deductive method: it starts from a precisely stated top event and breaks down its causes through logic gates to the basic events.
+- The rules of a good fault tree: events stated as faults, component and system faults kept apart, “no miracles”, complete gates, no gate-to-gate connections; and consistent labelling of repeated events.
+- The minimal cut sets give the disjunctive normal form of the top event; first-order cut sets are the single points of failure. The MOCUS algorithm and the binary decision diagram are the two main solution methods.
+- The model of a basic event depends on the nature of the failure; for hidden, periodically tested failures the average probability is $\lambda T_1/2$.
+- The top event probability can be calculated with the rare event approximation, with an upper bound or exactly (BDD); for a coherent tree both approximations are upper bounds.
+- Among the importance measures, Fussell–Vesely shows how the risk is distributed, RAW the performance to be maintained and RRW the performance that can be improved.
+- Common cause failures enter as first-order cut sets through the β-factor model; in redundant systems they often dominate the result.
+- In the ReactorGuard example the fail-safe design eliminated the power supplies as single points of failure, after which the risk is dominated by the common cause failure of the valves.
+:::
+
+::: {.onell}
+1. Why is “the cooling system fails” not a good top event? State it more precisely.
+2. Below the top of a fault tree there is an AND gate whose two inputs are $A + B$ and $A + C$. What are the minimal cut sets? What is the top event probability if $q_A = 10^{-3}$ and $q_B = q_C = 10^{-2}$, and what would it be if we ignored the repetition of $A$?
+3. A basic event is a hidden failure with $\lambda = 2\cdot10^{-6}\,\text{h}^{-1}$ and a proof test interval of half a year. What is its average probability of failure? How does it change if the repair takes 24 hours on average?
+4. How can the Birnbaum importance of a basic event be large while its Fussell–Vesely importance is small? Give an example from the ReactorGuard fault tree.
+5. The probability of failure on demand of each of two redundant pumps is $q = 0.02$, and $\beta = 5\%$. Calculate the probability of joint failure with and without common causes.
+6. Why does safety hardly improve in the energise-to-trip version of ReactorGuard when the proof test interval is halved?
+
+::: {.megoldas}
+1. It does not say what the failure means, or where and when it occurs. More precisely: “during normal operation, heat removal from the reactor drops below 50% of the design value within 10 minutes”, or “on demand, the standby cooling does not start within 60 seconds”.
+2. $\mathrm{TOP} = (A + B)(A + C) = A + AC + AB + BC = A + BC$. The minimal cut sets are $\{A\}$ and $\{B, C\}$. $Q \approx 10^{-3} + 10^{-4} = 1.1\cdot10^{-3}$. If we ignored the repetition of $A$ and treated the two OR gates as independent, we would get $(1.1\cdot10^{-2})^2 \approx 1.21\cdot10^{-4}$, which would underestimate the risk by almost an order of magnitude.
+3. $\bar{q} \approx \lambda T_1/2 = 2\cdot10^{-6}\cdot 4380/2 = 4.38\cdot10^{-3}$. With repair, $\bar{q} \approx \lambda(T_1/2 + \text{MTTR}) = 2\cdot10^{-6}\cdot(2190 + 24) = 4.43\cdot10^{-3}$; the effect is slight.
+4. The Birnbaum importance measures how critical the component is *if* it fails; it does not depend on the component's own probability. The Fussell–Vesely importance measures the actual contribution, which includes the probability of the component. The Birnbaum importance of the logic (BE4) is 0.998 (its occurrence almost certainly causes the top event), but because the logic is very reliable ($q = 5\cdot10^{-5}$), its Fussell–Vesely importance is only 0.023.
+5. Without common causes, $q^2 = 4\cdot10^{-4}$. With the β-factor model, $[(1-\beta)q]^2 + \beta q = (0.019)^2 + 0.001 = 3.61\cdot10^{-4} + 10^{-3} = 1.36\cdot10^{-3}$, more than three times as much.
+6. Because 92% of the risk comes from the loss of the power supplies on demand, on which the test interval has no effect. The test reveals only the hidden faults of the valves and transmitters, and even together these account for only a small part of the risk. The dominant cut sets have to be eliminated first.
+:::
+:::

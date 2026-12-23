@@ -1,0 +1,75 @@
+# FMEA and FMEDA {#sec-gy-fmea}
+
+::: {.cel}
+By the end of this exercise you will be able to
+
+- prepare a design FMEA for a sensor following the steps of the harmonised (AIAG–VDA) method;
+- compare the logic of the risk priority number and the action priority, and explain the differences;
+- calculate $\lambda_S$, $\lambda_{DD}$, $\lambda_{DU}$, DC and SFF from an FMEDA table, and evaluate improvements in diagnostics.
+:::
+
+**Background:** [Chapter 6 of the handbook](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/06-fmea.html).
+
+## The problem
+
+The radar sensor of the AutoBrake emergency braking assistant (Figure [-@fig-gy-veszfek-radar]) measures the distance and speed of obstacles ahead and sends an object list to the controller that decides on emergency braking. The design FMEA examines how each part of the sensor can fail, with what effect, and how great the risk is. A radar failure can cause two kinds of hazard: missing braking and unintended hard braking. The exercise also shows why the traditional risk priority number (RPN) can be misleading.
+
+![The AutoBrake radar sensor and its environment. The red boxes mark typical failure modes; their effect reaches the braking through the controller.](../abrak/gen/veszfek-radar.svg){#fig-gy-veszfek-radar width=100%}
+
+## App: FMEA worksheet
+
+```{=html}
+<iframe class="alkalmazas" src="../alkalmazasok/fmea.html" title="FMEA worksheet" loading="lazy" style="width:100%;height:1250px;border:1px solid #d8dee6;border-radius:4px"></iframe>
+```
+
+[Open the app in a new tab](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/alkalmazasok/fmea.html)
+
+## Tasks with the app
+
+1. Load the AutoBrake radar sensor example. Find the pairs of rows where the order by RPN contradicts the order by action priority, and explain why.
+2. Prepare your own FMEA for the **camera** of AutoBrake or the **laser scanner** of CobotCell with at least eight failure modes. Give the prevention and the detection control for each mode.
+3. Select two high-priority rows and propose actions to reduce first the severity, then the occurrence and finally the detection rating. How do the RPN and the priority change?
+4. Look at the distribution of the RPN values at the bottom of the app: why is a threshold such as “RPN > 100” misleading?
+
+## Notebook: FMEDA
+
+[Open in Google Colab](https://colab.research.google.com/github/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/blob/main/gyakorlat/notebookok/04_fmeda.ipynb) · [download the notebook](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/notebookok/04_fmeda.ipynb)
+
+The notebook works through the FMEDA of transmitter TT-101 (DC = 60%, SFF = 73.3%) and then shows the effect of monitoring the deviation between the two transmitters and of a better A/D check.
+
+::: {.prompt title="Sample prompts"}
+*“I am preparing a design FMEA for an automotive radar sensor. I have identified the following failure modes: […]. What important failure modes might be missing from my list (environmental effects, ageing, software, interfaces)? For each one, say what makes you think so, and flag it if you are unsure.”*
+
+*“Explain why a failure mode with a low RPN but a severity of 10 can matter more than one with an RPN of 300 and a severity of 4. Refer to the principles of the AIAG–VDA method, but do not quote specific table values from memory.”*
+:::
+
+## Model solution
+
+**1. RPN and action priority.** The values in the app’s radar example are:
+
+| Failure mode | S | O | D | RPN | AP |
+|:--|:--:|:--:|:--:|--:|:--:|
+| false (ghost) target | 10 | 4 | 6 | 240 | H |
+| housing heater fails | 3 | 7 | 8 | 168 | L |
+| obstacle not detected | 8 | 4 | 4 | 128 | M |
+| measured distance drifts | 7 | 3 | 3 | 63 | M |
+| bracket breaks | 9 | 2 | 3 | 54 | M |
+| data arrive late | 7 | 2 | 2 | 28 | M |
+
+: RPN and AP values of the radar example {#tbl-gy-fmea-rpn tbl-colwidths="[40,10,10,10,14,16]"}
+
+There are two contradictions worth finding. By RPN, the failure of the housing heater is the second most important (168); by AP it is the least important (L), because its effect is only an inconvenience (S = 3), and the large product comes from a frequent cause and poor detection. The broken bracket, by contrast, is near the bottom of the list with an RPN of 54, although its effect is severe (S = 9); the AP assigns it medium priority. The AP table puts severity first, whereas the RPN gives equal weight to the three factors.
+
+**2. Your own FMEA (outline for the camera).** A good solution contains at least eight modes, for example: the lens becomes dirty or fogged; the camera is blinded by low sun; pixel defects in the image sensor; misclassification by the object recognition; loss of calibration (the camera is turned out of position); an image frame is delayed or missing; the camera loses its power supply; the behaviour of the recognition changes after a software update. Each needs a prevention control (such as a heated window or a calibration check in production) and a detection control (such as blindness diagnostics or a comparison of the radar and camera results).
+
+**3. Order of the actions.** For the false target, severity can be reduced only by a design change: if hard braking also requires confirmation by the camera, the effect (S) becomes milder, because an error of a single sensor causes a warning at most. Occurrence can be reduced with signal processing that counters multipath reflection, and the detection rating by extending the simulation tests. The order is S first, then O, and finally D, because better detection only tells you that the fault is there; it does not remove it.
+
+**4. The RPN threshold.** Out of a thousand possible combinations the RPN can take only 120 different values, and its distribution is strongly skewed; a threshold of “RPN > 100” therefore lets severe but rare failures through (the broken bracket) while flagging harmless ones (the heater failure).
+
+**Notebook.** According to the FMEDA of transmitter TT-101, DC = 60% and SFF = 73.3% ([Chapter 6 of the handbook](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/06-fmea.html)). Monitoring the deviation between the two transmitters turns some of the undetected dangerous failures into detected ones, so DC and SFF increase; this will matter in the PFD calculation of [Exercise 11](11-sil.qmd).
+
+**Question for discussion.** When might using the RPN still be justified? (For example, for internal ranking among failures of the same severity, if the team knows that the product gives only an order, not a risk.)
+
+## What to check
+
+In a good FMEA the effect and the cause are clearly separated; severity belongs to the effect, occurrence to the cause and detection to the control; severity comes first in setting priorities; and in the FMEDA every dangerous mode has a specific diagnostic and a coverage assigned to it.

@@ -1,0 +1,8 @@
+{
+ "irányítási akció\\\\ {\\mdseries\\scriptsize biztonsági vezérlő: sebességkorlátozás": "control action\\\\ {\\mdseries\\scriptsize safety controller: speed limitation",
+ "nem adja ki}\\\\ nem korlátoz, amikor személy van\\\\ a figyelt zónában": "not provided}\\\\ does not limit speed when a person is\\\\ in the monitored zone",
+ "kiadja, amikor nem kellene}\\\\ korlátoz, pedig nincs személy a zónában\\\\ (téves leállás, a kezelők megkerülik": "provided when it should not be}\\\\ limits speed although no one is in the zone\\\\ (spurious stop; operators bypass it",
+ "rossz időben vagy sorrendben}\\\\ a korlátozás csak akkor lép életbe,\\\\ amikor a szerelő már a pályán van": "wrong timing or order}\\\\ the limit takes effect only once\\\\ the assembler is already in the path",
+ "túl rövid vagy túl hosszú ideig}\\\\ a korlátozás megszűnik, mielőtt\\\\ a személy elhagyta a zónát": "too short or too long}\\\\ the limit is lifted before\\\\ the person has left the zone",
+ "mindegyik csak egy meghatározott \\textbf{kontextusban} veszélyes, és mindegyik egy rendszerszintű veszélyre hivatkozik": "each is hazardous only in a particular \\textbf{context}, and each refers to a system-level hazard"
+}

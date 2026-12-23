@@ -1,0 +1,16 @@
+{
+ "A ReaktorVéd biztonsági funkciója a meghatározott üzemi környezetben a megfutó reakció kockázatát a tolerálható szintre csökkenti": "The ReactorGuard safety function reduces the risk of a runaway reaction to a tolerable level in the defined operating environment",
+ "biztonsági követelményspecifikáció: SIL 2, PFD $\\le 2\\cdot10^{-3}$, válaszidő 10 s, kioldás 95 °C-on": "safety requirements specification: SIL 2, PFD $\\le 2\\cdot10^{-3}$, response time 10 s, trip at 95 °C",
+ "érvelés a veszélyek teljességével, a SIL három pillérével és az üzemeltetési feltevések fenntartásával": "argument over completeness of hazards, the three pillars of SIL and upholding of the operating assumptions",
+ "minden lényeges veszélyes forgatókönyvet azonosítottak és értékeltek": "all significant hazardous scenarios have been identified and assessed",
+ "a funkció PFD$_{\\text{avg}}$-je": "the PFD$_{\\text{avg}}$ of the function is",
+ "az architekturális korlátok teljesülnek": "the architectural constraints are met",
+ "a szisztematikus képesség megfelelő": "the systematic capability is adequate",
+ "a számítás feltevései üzem közben teljesülnek": "the assumptions of the calculation hold in operation",
+ "-jelentés, LOPA-táblázat": " report, LOPA table",
+ "-számítás, hibafa, Markov-ellenőrzés": " calculation, fault tree, Markov check",
+ "-táblázat, tanúsítványok": " table, certificates",
+ "-tanúsítvány, alkalmazási": " certificate, application",
+ "teszt eljárás, kiiktatási napló, mutatók": "test procedure, bypass log, indicators",
+ "a meghibásodási adatok az alkalmazásra érvényesek, a próbák lefedettsége a számítással összhangban van": "the failure data are valid for the application, and test coverage matches the calculation"
+}

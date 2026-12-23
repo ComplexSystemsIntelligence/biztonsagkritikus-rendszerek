@@ -1,0 +1,109 @@
+# 4. The safety lifecycle and the system of standards
+
+@ sec-miert-eletciklus
+E: What did the HSE study “Out of Control” show about the causes of accidents involving control systems?
++ almost half of the causes (44%) arose in the specification, and changes after commissioning also accounted for a significant share (20%)
+- most of the causes arose in operation
+- all the causes were hardware faults
+- the accidents were random
+= Design and implementation added a further 15%; safety has to start at the very beginning of development and continue until decommissioning.
+
+@ sec-iec61508
+E: How many phases does the overall safety lifecycle of IEC 61508 consist of?
++ 16 phases
+- 4 phases
+- 7 phases
+- 39 phases
+= Each phase has defined objectives, inputs, outputs and verification requirements.
+
+E: What is the role of IEC 61508 among the functional safety standards?
++ a basic safety publication, with which the sector standards are aligned
+- it applies only to railways
+- it applies only to software
+- a literature review without recommendations
+= It has seven parts; Parts 1–4 are normative, Parts 5–7 informative.
+
+@ sec-sil-fogalom
+E: A safety function is demanded 3 times a year. Which mode of operation does it belong to, and how is its integrity characterised?
++ high demand mode; its measure is the PFH (average frequency of dangerous failure per hour)
+- low demand mode; its measure is the PFDavg
+- continuous mode; its measure is the MTTR
+- none of these
+= In low demand mode there is at most one demand a year, and the measure is the PFDavg.
+
+S: A low demand safety function has a PFDavg of 5 · 10⁻⁴. Which SIL band does it fall into?
+> 3 ± 0
+= 10⁻⁴ ≤ PFD < 10⁻³: SIL 3.
+
+T: What are the three pillars of achieving a SIL?
++ a quantitative target for random hardware failures
++ architectural constraints (HFT, SFF)
++ systematic capability
+- the size of the supplier
+= Only systematic capability applies to software, because software faults have no random failure rate.
+
+E: Why does SIL include architectural constraints?
++ so that the SIL does not follow solely from a calculation based on favourable, often optimistic data
+- to make the system more expensive
+- so that the software need not be tested
+- so that no PFD has to be calculated
+= Hardware fault tolerance and safe failure fraction together limit the highest SIL that can be claimed.
+
+@ sec-agazati-szabvanyok
+E: What is the ASIL of a hazardous event with the parameters S2, E3, C3 (ISO 26262)?
++ ASIL B
+- ASIL A
+- ASIL C
+- ASIL D
+= According to the table, an index sum of 2 + 3 + 3 = 8 corresponds to ASIL B; S3, E2, C2 gives ASIL A.
+
+P: Match each ISO 26262 parameter with its meaning!
+~ S (severity) :: the severity of the injury, S0–S3
+~ E (exposure) :: the probability of exposure to the operational situation, E0–E4
+~ C (controllability) :: how well the driver or other persons involved can control the situation, C0–C3
+= The HARA characterises every hazardous event by these three parameters.
+
+T: How does the approach of ISO 26262 differ from that of IEC 61508?
++ mass production: safety has to be demonstrated during development, and there is no validation of individual units
++ the control system and the safety functions often cannot be separated
++ the risk assessment also considers the traffic situation as a whole and controllability
+- ISO 26262 does not deal with safety culture
+= ISO 26262 pays particular attention to safety management and safety culture.
+
+E: For one function of CobotCell, the ISO 13849-1 risk graph gives S1, F2, P1. What is the required performance level (PLr)?
++ b
+- a
+- d
+- e
+= PL is defined by PFH bands for high demand mode, with five levels (a–e).
+
+P: Match each sector with its integrity levels!
+~ road vehicles (ISO 26262) :: ASIL A–D
+~ machinery (ISO 13849-1) :: PL a–e
+~ aviation (DO-178C, ARP4754B) :: DAL A–E
+~ medical devices (IEC 62304) :: software safety classes A, B, C
+= The sector levels follow a similar logic but are not equivalent.
+
+E: Why can an ASIL D component not automatically be built into a SIL 3 protective function in the process industry?
++ because the two standards rest on different assumptions (mass production, vehicle environment, different hardware metrics) and there is no official mapping between them; suitability has to be demonstrated according to IEC 61511/61508
+- because ASIL D is weaker than SIL 1
+- because the component is too small
+- because there are no electronics in the process industry
+= The demonstration needs failure data, the proof test method and the systematic capability.
+
+@ sec-fsm
+T: What does functional safety management (FSM) include?
++ defining responsibilities and competences
++ a safety plan
++ confirmation measures (verification, audit, independent assessment)
++ configuration and change management, gathering experience
+- keeping safety data secret from the authority
+= The management requirements rank equally with the technical solution.
+
+@ sec-jogszabalyok
+E: In EU product legislation, what does applying harmonised standards give you?
++ a presumption of conformity
+- automatic authorisation to place the product on the market, exempt from all requirements
+- a tax relief
+- nothing, because standards are voluntary
+= For example, Regulation (EU) 2023/1230 on machinery applies from 20 January 2027.

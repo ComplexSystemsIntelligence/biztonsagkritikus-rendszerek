@@ -1,0 +1,69 @@
+# STPA worksheet {#sec-gy-stpa}
+
+::: {.cel}
+By the end of this exercise you will be able to
+
+- formulate losses, system-level hazards and safety constraints;
+- draw a control structure with control actions and feedback;
+- identify unsafe control actions of the four types, and assign causal scenarios and requirements to each of them.
+:::
+
+**Background:** [Chapter 7 of the handbook](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/07-stpa.html).
+
+## The problem
+
+In CobotCell, a collaborative robot cell (Figure [-@fig-gy-kobocella]), the assembler and the robot work in a shared workspace. The safety controller limits the speed of the robot on the basis of the laser scanner’s signals and, if necessary, brings it to a safe stop; the worker confirms the next step on the operator panel and restarts the cell. Most of the hazards arise not from component failures but from flawed process models of the controllers (the safety controller and the worker). This is why we analyse the system with STPA.
+
+![The control structure of CobotCell. Control actions point downwards and feedback upwards; the green elements belong to the safety function, the purple ones to the assembler.](../abrak/gen/kobocella-iranyitasi-struktura.svg){#fig-gy-kobocella width=100%}
+
+## App: STPA worksheet
+
+```{=html}
+<iframe class="alkalmazas" src="../alkalmazasok/stpa.html" title="STPA worksheet" loading="lazy" style="width:100%;height:1500px;border:1px solid #d8dee6;border-radius:4px"></iframe>
+```
+
+[Open the app in a new tab](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/alkalmazasok/stpa.html)
+
+## Tasks
+
+Choose the AutoBrake or the CobotCell case (the examples can be loaded) and extend the analysis:
+
+1. At least two losses and three system-level hazards, with the related losses given for each hazard.
+2. The control structure with at least two levels (for example, include the driver or the assembler as a controller).
+3. Examination of all four UCA types for every control action; where a type is not applicable, explain why.
+4. For every UCA at least two causal scenarios (S1, S2…) from the four typical groups (flawed process model, missing or late feedback, control action not executed, external disturbance) and at least one requirement (R1…).
+5. The “Check” section of the app points out what is missing; at the end, download the worksheet as a Markdown file.
+
+::: {.prompt title="Sample prompts"}
+*“I am carrying out an STPA of a collaborative robot cell. The control structure: […]. The control actions: speed reduction, safe stop, restart. Suggest cases for all four UCA types, with their context. Then ask me about the feedback that is missing from my structure but would be needed to prevent the UCAs you suggest.”*
+
+*“I have written two causal scenarios for the following UCA: […]. Which of the four typical groups of scenarios is missing? Suggest one from that group, and formulate a verifiable requirement for it.”*
+:::
+
+## Model solution
+
+[Chapter 7 of the handbook](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/07-stpa.html) discusses in detail the UCA analysis of the speed limitation and the confirmation, together with four scenarios; in this exercise it is worth adding a third action, the **restart**, because most students leave it out.
+
+**Losses and hazards.** L1: injury to the assembler; L2: damage to the equipment or the workpiece; L3: loss of production. H1: the robot arm moves near the worker at a speed above the safe limit [L1]; H2: the robot exerts a force on the worker’s body above the biomechanical limit [L1]; H3: the gripper releases the workpiece in an uncontrolled way [L1, L2]; H4: the cell stops without good reason or cannot be restarted [L3].
+
+**UCAs of the restart.**
+
+| Action | Not provided | Provided | Wrong timing or order | Wrong duration |
+|:--|:--|:--|:--|:--|
+| assembler or operator: restart | (not hazardous; the cell is at a standstill) [H4] | UCA-7: restarts while someone is still in the monitored zone [H1] | UCA-8: restarts from a bypassed state before the safety controller sees the zone as clear [H1] | not applicable (instantaneous action) |
+
+: UCA analysis of the restart (model solution) {#tbl-gy-uca-ujrainditas tbl-colwidths="[22,20,22,24,12]"}
+
+**Causal scenarios and requirements.**
+
+- *S-5 (missing feedback):* the operator panel is outside the cell, in a place from which the whole workspace cannot be seen; the operator does not see the maintenance technician working on the far side of the cell. → *R-5:* the entire hazardous area shall be visible from the position of the restart button, or the restart shall require a separate acknowledgement in every zone.
+- *S-6 (flawed process model):* after maintenance one zone of the scanner was left temporarily bypassed, and the operator believes that the cell is starting with full protection. → *R-6:* with a bypassed zone, restart shall be possible only in maintenance mode at reduced speed, and the panel shall indicate the bypass continuously.
+- *S-7 (the control action has no effect):* because of a software fault, the robot controller starts after the restart with the previous, unrestricted speed profile. → *R-7:* the safety controller shall monitor the first movement after a restart with an independent speed measurement.
+
+**What a good solution shows.** The hazards are system states (H1: “the robot is moving fast while the worker is close”), not failures; every UCA has its context next to it; the scenarios include some that originate in maintenance and in software; and the requirements follow directly from the scenarios.
+
+**Question for discussion.** Which scenario would an FMEA find? (Part of S-7, if the software fault is included as a failure mode; S-5 and S-6 are not component failures, so it would not find them.)
+
+## What to check
+
+In a good analysis the hazards are system states (not failures), the UCAs are given with their context, the scenarios also examine flaws in the controller’s process model, and the requirements can be derived from the scenarios rather than being general.

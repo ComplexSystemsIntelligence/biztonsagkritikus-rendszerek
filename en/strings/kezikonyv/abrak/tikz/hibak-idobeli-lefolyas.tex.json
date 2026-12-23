@@ -1,0 +1,7 @@
+{
+ "tartós}/{egy kiégett tekercs, egy elszakadt vezeték: amíg nem javítják, megmarad": "permanent}/{a burnt-out coil, a broken wire: it stays until it is repaired",
+ "átmeneti}/{egy bitátbillenés kozmikus sugárzástól: egyszer jelenik meg, a következménye mégis tartós lehet": "transient}/{a bit flip caused by cosmic radiation: it appears once, yet its effect may persist",
+ "időszakos}/{egy laza csatlakozó: hol megvan, hol nincs, ezért nehéz reprodukálni": "intermittent}/{a loose connector: now there, now not, and therefore hard to reproduce",
+ "\\node[font=\\scriptsize, text=peSzurke, anchor=north east] at (8.2,-3.05) {idő};": "\\node[font=\\scriptsize, text=peSzurke, anchor=north east] at (8.2,-3.05) {time};",
+ "a hibaok jelen van": "the fault is present"
+}

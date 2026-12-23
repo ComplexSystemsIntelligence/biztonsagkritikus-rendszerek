@@ -1,0 +1,7 @@
+{
+ "kezdőpont": "starting point",
+ "a sérülés súlyossága\\\\ \\quad S1: könnyű, visszafordítható\\\\ \\quad S2: súlyos, maradandó vagy halálos": "severity of injury\\\\ \\quad S1: slight, reversible\\\\ \\quad S2: serious, irreversible or fatal",
+ "a veszélynek való kitettség gyakorisága, időtartama\\\\ \\quad F1: ritka vagy rövid ideig tartó\\\\ \\quad F2: gyakori vagy hosszú ideig tartó": "frequency and duration of exposure to the hazard\\\\ \\quad F1: seldom or short\\\\ \\quad F2: frequent or long",
+ "az elkerülés lehetősége, a bekövetkezés valószínűsége\\\\ \\quad P1: bizonyos feltételek mellett lehetséges\\\\ \\quad P2: alig lehetséges": "possibility of avoidance, probability of occurrence\\\\ \\quad P1: possible under certain conditions\\\\ \\quad P2: scarcely possible",
+ "A PL\\textsubscript{r} a biztonsági funkcióhoz megkövetelt teljesítményszint;\\\\ a növekvő betű nagyobb kockázatcsökkentést jelent": "PL\\textsubscript{r} is the performance level required of the safety function;\\\\ a later letter means greater risk reduction"
+}

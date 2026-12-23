@@ -1,0 +1,281 @@
+# FMEA, FMECA and FMEDA {#sec-fmea}
+
+*FMEA: failure mode and effects analysis; FMECA: failure mode, effects and criticality analysis; FMEDA: failure modes, effects and diagnostic analysis.*
+
+![](../abrak/gen/terkep-06.svg){width=100%}
+
+::: {.nyito title="Apollo 13: a switch that could not take the voltage (1970)"}
+On 13 April 1970, oxygen tank 2 exploded in the service module of Apollo 13 on its way to the Moon. Using the lunar module as a lifeboat, the crew returned to Earth in four days and survived. The review board traced the accident to one small component [@cortright1970].
+
+The oxygen tanks had originally been designed for the 28-volt direct current supply of the command and service module. They were later modified to work from the 65-volt ground supply of the Kennedy Space Center as well. Every component was redesigned for 65 volts except the thermostatic switches of the tank heater, which escaped attention. Their job was to open the heater circuit at 80 °F (27 °C) [@cortright1970]. During a pre-launch test the tank could not be emptied in the usual way, so the heater was used to boil off the oxygen, for eight hours, on 65 volts. The switch contacts welded together, the heater did not cut out, and the temperature inside the tank may have reached as much as 1000 °F (540 °C), severely damaging the Teflon insulation of the wiring. The technician could see none of this, because the scale of the temperature gauge ended not far above 80 °F [@cortright1970]. The damaged tank was installed in the spacecraft. When the tank's stirring fan was switched on during the flight, a short circuit formed between the bare wires, a fire broke out, and the tank exploded.
+:::
+
+Every element of an FMEA is in this story. A component (the switch) had a function (to open at 80 °F). It had a failure mode (the contacts weld together when breaking a 65-volt load), which was caused by a change at an interface, and whose effect at system level was a near-disaster. And there was a means of detection (the temperature gauge), which was blind in precisely the dangerous range. Had anyone gone through the components one by one at the time of the 65-volt modification, asking “what happens if this item does not perform its function under the new conditions?”, the switch would have been caught.
+
+Failure mode and effects analysis (FMEA) asks exactly this question, methodically, for every item. It is perhaps the best-known method of reliability and safety engineering. It was born in the US defence industry in the late 1940s, spread in the Apollo programme, became a standard method of the automotive industry from the 1970s, and is used today in almost every industry. FMEA works from the bottom up: for every component or process step it asks how it can fail and what the effect will be. In this chapter you will learn the method in its current, harmonised form, the rating of severity, occurrence and detection, the limitations of the risk priority number (RPN) and the action priority (AP) that replaces it, criticality analysis (FMECA), and finally the variant that is key to safety functions, FMEDA, which splits failure rates into safe and dangerous, detected and undetected parts.
+
+::: {.cel}
+By the end of this chapter you will be able to
+
+- explain the basic idea of FMEA, its types and its place in the life cycle;
+- take an FMEA through the seven steps of AIAG–VDA, with a correctly formulated failure chain (effect–mode–cause);
+- rate severity, occurrence and detection, and interpret the RPN critically;
+- explain why action priority has replaced the RPN;
+- calculate FMECA criticality;
+- prepare an FMEDA for a simple device, and calculate its diagnostic coverage and safe failure fraction.
+:::
+
+## The basic idea of FMEA {#sec-fmea-alapgondolat}
+
+FMEA is a design, development and documentation method that systematically identifies the consequences of the failure modes of individual components or process steps, and that supports the continuous improvement of the quality and reliability of products and processes. The method is **inductive**: it starts from the question “What happens if this item fails in this way?” Its characteristics:
+
+- **it works from the bottom up:** starting from the failure mode of the component or process step, it follows the effects up to the higher system levels (unlike the fault tree, which works downwards from the top event, Chapter [-@sec-hibafa]);
+- **it examines single faults:** it treats every failure mode as independent of the others and does not analyse combinations of faults;
+- **it examines what is possible in principle:** it does not matter whether the failure has already occurred or is only theoretically possible;
+- **it is preventive:** the emphasis is on preventing failures and improving the design or process, not on analysing faults after they have happened.
+
+One of the most important conditions for a successful FMEA is that it should be a **never-ending process**: a living document that has to be updated continuously as the design progresses, changes are made and new experience is gained.
+
+Several standards and handbooks apply to FMEA: the general IEC 60812:2018 [@iec60812]; the automotive AIAG–VDA *FMEA Handbook* (2019) [@aiagvda2019], which unified the previously different methodologies of the US Automotive Industry Action Group (AIAG) and the German Association of the Automotive Industry (VDA, *Verband der Automobilindustrie*); and the American SAE J1739 (2021).
+
+### Types of FMEA and how they are related {#sec-fmea-tipusai}
+
+FMEA is not a single method but a family, whose members build on each other (Figure [-@fig-fmea-tipusok]). It helps to think of them as versions of the same question (“what happens if this does not work as it should?”) applied to different objects.
+
+![The FMEA family and the relationships between its members. The effects in the system FMEA are the failure modes of the design FMEA; the special characteristics of the design FMEA are inputs to the process FMEA; the FMEA for monitoring and system response (FMEA-MSR) examines the diagnostics. FMECA and FMEDA are quantitative extensions: the former gives the criticality, the latter the failure rates and the diagnostic coverage, and these are inputs to the fault tree and the PFD calculation.](../abrak/gen/fmea-tipusok.svg){#fig-fmea-tipusok width=100%}
+
+- **System FMEA:** analysis of the functions and interfaces of the system, before the detailed design. This is where it emerges, for example, what conditions a connection between two subsystems (the supply voltage of Apollo 13) imposes on the components.
+- **Design FMEA** (DFMEA): analysis of the design of the product, uncovering potential faults that originate in the design, before production begins. The analyses at subsystem and component level are linked: the failure effect of the subsystem is a failure mode at system level, and the failure mode of the component is a cause at subsystem level.
+- **Process FMEA** (PFMEA): analysis of the manufacturing and assembly process, uncovering potential faults that arise during production. It builds on the design FMEA: the **special characteristics** (critical dimensions, torques, material properties) that the design FMEA marked as important for safety must be ensured with particular care in production. Its result is the control plan.
+- **FMEA for monitoring and system response** (FMEA-MSR): a supplementary method in the AIAG–VDA handbook, which examines whether the diagnostics detect the failure during operation and whether the system reaches a safe state. It creates a direct link to functional safety.
+- **FMECA** and **FMEDA:** quantitative extensions, discussed in Sections [-@sec-fmeca] and [-@sec-fmeda].
+
+Where to draw the boundaries is for the team to decide. What matters is that the analyses at the different levels can be linked, and that the consequence of a failure found at a lower level also appears at the higher level.
+
+### When should an FMEA be prepared or updated? {#sec-fmea-mikor}
+
+- **New product, technology or manufacturing process:** the FMEA covers the whole product or process.
+- **Modification of an existing product or process:** the earlier FMEA must be extended to the effect of the change.
+- **New application or environment for an existing product or process:** the focus must be on the changed use, location or environment.
+- **Field problems and complaints:** the new failure modes and causes must be incorporated.
+
+## The seven steps of FMEA {#sec-fmea-lepesei}
+
+The AIAG–VDA handbook divides FMEA into seven steps (Figure [-@fig-fmea-lepesek]), which apply to every type of FMEA. The steps combine the best elements of earlier practice, and by bringing structure and function analysis to the fore they make the analysis much more consistent.
+
+![The seven steps of FMEA according to the AIAG–VDA handbook. The first three steps are about understanding the system (what we are examining, what it consists of, what it has to do), the fourth and fifth are the analysis proper, and the sixth and seventh are improvement and communication.](../abrak/gen/fmea-het-lepes.svg){#fig-fmea-lepesek width=100%}
+
+1. **Planning and preparation.** Defining the purpose, scope and boundaries of the analysis, assembling the team, choosing the schedule and the tools. The team is multidisciplinary: designer, manufacturing engineer, quality and reliability specialists and, as needed, a safety specialist. The value of the FMEA depends on this knowledge: the method gives script-like support, but it does not replace professional expertise.
+2. **Structure analysis.** Breaking the system down into a hierarchical structure (system, subsystem, component; or process, process step, work element) and identifying the interfaces.
+3. **Function analysis.** Assigning to every structural element its functions and the requirements on them, in measurable form where possible (temperature range, pressure, service life). If an element has several functions, all of them must be listed.
+4. **Failure analysis.** Formulating the **failure chain** for every function: the failure mode (FM), its failure effect (FE) at the higher level and its failure cause (FC) at the lower level (Figure [-@fig-fmea-lanc]).
+5. **Risk analysis.** Recording the existing prevention and detection controls, rating severity (S), occurrence (O) and detection (D), then determining the action priority (AP).
+6. **Optimisation.** Defining actions to reduce the risk, with a person responsible and a deadline; repeating the rating after implementation.
+7. **Results documentation.** Summarising the results and communicating them to those concerned.
+
+![The failure chain: effect, mode and cause are tied to three adjacent structural levels. This is the same recursion that Section [-@sec-hibalanc] described with the fault–error–failure chain, only in the language of FMEA.](../abrak/gen/fmea-lanc.svg){#fig-fmea-lanc width=96%}
+
+A correctly formulated failure chain is the key to the quality of an FMEA. Some rules:
+
+- The **failure mode** describes in physical, technical terms *how* the item does not perform its function (“the seal does not hold above 3 bar”, “the switch contacts weld together when breaking 65 volts”), not the symptom perceived by the user.
+- The **effect** must be formulated as the customer (whether an internal customer or the end user) perceives it. If the failure affects safety or regulatory compliance, this must be clearly indicated.
+- The **cause** is what triggers the failure mode: a design weakness (wrong choice of material, undersizing), a manufacturing deviation or an environmental influence. All reasonably possible causes must be listed for every mode, because effective actions are aimed at the causes.
+- Modes that occur under special circumstances (low or high temperature, dust, moisture, more frequent use, rough terrain) must also be considered.
+
+## Rating: severity, occurrence, detection {#sec-sod}
+
+Risk assessment in FMEA is built on three questions, each scored on a scale from 1 to 10. Figure [-@fig-fmea-ertekeles] shows how the failure chain leads through the three scores to a priority, and the priority to an action.
+
+![The course of FMEA rating. You score every row of the failure chain on three criteria; from the three scores, the action priority table gives a high, medium or low priority. A high priority calls for action, and after the action the chain must be rated again.](../abrak/gen/fmea-ertekeles.svg){#fig-fmea-ertekeles width=100%}
+
+- **Severity** (S): how serious is the most serious effect? Severity belongs to the effect, not to the cause, so it can be reduced only by changing the design. For the Apollo 13 switch the effect could have been the loss of the mission and the crew: $S = 10$.
+- **Occurrence** (O): what is the chance that the cause arises and leads to a failure, given the existing prevention controls? If the switch is rated for 28 volts and receives 65, the cause is almost certain to arise once the heater runs for a long time: a high $O$.
+- **Detection** (D): what is the chance that the existing detection controls (tests, inspections, checks) do *not* catch the cause or the failure mode before the product reaches the customer? A high value means poor detection. A gauge that shows nothing in the dangerous range earns $D = 10$.
+
+Table [-@tbl-sod-skala] shows a general scale, developed further from the tables of the 2014 lecture notes. Industry handbooks give more detailed, industry-specific scales; what matters is that the team applies one scale consistently throughout the analysis.
+
+| Rating | Severity (S) | Occurrence (O) | Detection (D) |
+|:--:|:--|:--|:--|
+| 9–10 | dangerous to the user, violates regulations; 10: without warning | failure is almost certain; no prevention | no control, or the control cannot detect it |
+| 7–8 | the product does not work, or a primary function is impaired | frequent; prevention is weak | control with a poor chance of detection (visual inspection, small sample) |
+| 4–6 | noticeable, annoying, but the product basically works | occasional; prevention is partly effective | moderate chance, for example statistical inspection |
+| 2–3 | the user probably notices it but is hardly disturbed | rare; effective prevention | good chance, proven test method |
+| 1 | the user does not notice it | excluded by prevention (for example fail-safe design) | the cause or mode is certain to be detected, or is physically impossible |
+
+: General S–O–D rating scale {#tbl-sod-skala tbl-colwidths="[8,32,30,30]"}
+
+It is worth recording the controls in two columns: **prevention** controls (such as design guidelines and sizing calculations) influence occurrence, while **detection** controls (tests, measurements) influence detection. Prevention is always the better solution.
+
+### The risk priority number and its limitations {#sec-rpn}
+
+Traditional FMEA ranked the failure modes by the product of the three scores, the risk priority number (RPN):
+
+$$
+RPN = S \cdot O \cdot D, \qquad 1 \le RPN \le 1000 .
+$$ {#eq-rpn}
+
+The RPN is simple and popular, but it has serious methodological flaws:
+
+1. **Multiplying ordinal scales.** S, O and D are ordinal scales: a severity of 8 is not “twice as severe” as 4. The product of such numbers has no quantitative meaning.
+2. **Equal weighting.** The RPN treats severity, occurrence and detection as equals. A rare failure with fatal consequences ($S=10$, $O=2$, $D=2$; $RPN=40$) is thus given a lower priority than an annoying but harmless, more frequent fault ($S=4$, $O=5$, $D=5$; $RPN=100$).
+3. **Uneven and ambiguous distribution.** The 1000 possible combinations yield only 120 different RPN values (Figure [-@fig-rpn]). The same value can cover very different risks: the value 120, for example, arises from 24 different $(S,O,D)$ combinations.
+4. **Arbitrary thresholds.** The thresholds widespread in practice (for example “$RPN < 40$ acceptable, $RPN > 100$ action required”, as the 2014 lecture notes also stated) appear in no standard, and for the reasons above they cannot be justified either. What is more, they encourage the team to “round down” the scores.
+
+![Distribution of the possible RPN values. The 1000 combinations yield only 120 different values, and the upper part of the scale is very sparsely populated.](../abrak/gen/rpn-eloszlas.svg){#fig-rpn width=96%}
+
+### Action priority {#sec-ap}
+
+For these reasons the AIAG–VDA handbook introduced **action priority** (AP) in place of the RPN. The AP is a table that assigns one of three priority levels to every $(S,O,D)$ combination: **high** (H, action is required, or it must be justified and documented why the existing controls are adequate), **medium** (M, action should be considered) or **low** (L, action is possible). The principle behind the AP is that severity matters most, occurrence comes next, and detection only last. For a failure of high severity, then, the priority can be high even when detection is good, because prevention is more important than filtering out.
+
+The official AP table can be found in the handbook. Table [-@tbl-ap-egyszerusitett] shows a simplified rule of our own, which only illustrates the *logic* of the table.
+
+| Priority | Simplified rule (illustration) |
+|:--|:--|
+| high (H) | $S \ge 9$ and ($O \ge 4$ or $D \ge 7$); or $7 \le S \le 8$ and $O \ge 6$ |
+| medium (M) | $S \ge 7$ if not high; or $4 \le S \le 6$ and $O \ge 6$ |
+| low (L) | all other cases |
+
+: The logic of action priority in a simplified rule. This is not the table of the AIAG–VDA handbook. {#tbl-ap-egyszerusitett tbl-colwidths="[20,80]"}
+
+Independently of this, professional practice is unambiguous: if the severity of a failure is 9 or 10 (dangerous to the user or in breach of regulations), then whatever the RPN and the AP, a targeted action must be defined to avoid the consequence, by eliminating, reducing or controlling the cause. The order of corrective actions is to improve severity first (only by changing the design), then occurrence, and finally detection.
+
+::: {.eset eset="B" title="AutoBrake: design FMEA for the radar sensor (extract)"}
+| Function | Failure mode | Effect (vehicle) | S | Cause | Prevention / detection | O | D | RPN | AP* |
+|:--|:--|:--|:--:|:--|:--|:--:|:--:|:--:|:--:|
+| detect obstacles at 0.5–150 m | does not detect the obstacle at the required distance | no emergency braking | 8 | ice or mud on the cover | heated cover / blindness diagnostics based on signal level | 4 | 4 | 128 | M |
+| detect obstacles | reports a false (ghost) target | unintended hard braking | 10 | multipath reflection from metal structures | target tracking algorithm / simulation test with few cases | 4 | 6 | 240 | H |
+| measure distance to obstacle | the measured distance is offset | braking starts late | 7 | temperature drift of the oscillator | temperature compensation / climatic chamber test | 3 | 3 | 63 | M |
+| send data to the brake controller | the data arrive late | braking starts late | 7 | overload of the CAN (controller area network) bus | scheduling analysis / timing monitoring | 2 | 2 | 28 | M |
+
+: Extract from the design FMEA of the AutoBrake radar sensor. *AP according to the simplified rule of Table [-@tbl-ap-egyszerusitett]. {#tbl-dfmea-veszfek tbl-colwidths="[13,15,13,4,15,20,4,4,6,6]"}
+
+The second row has high priority: the false target can cause unintended braking, whose severity is the highest according to the HARA (Section [-@sec-iso26262]). The team's actions: comparing the signals of the radar and the camera before braking (sensor fusion with a plausibility check), and extending the simulation test set based on recordings of real traffic. After the actions, $O=2$ and $D=3$ (RPN = 60). The severity does not change, because it can be reduced only by modifying the concept of the function.
+
+Note that the RPN of the first row (128) is greater than that of the fourth (28) but smaller than that of the second (240). Here this order agrees with the AP; the “fatal but rare” example above shows, however, that this is not always so.
+:::
+
+## Criticality analysis (FMECA) {#sec-fmeca}
+
+Failure mode, effects and criticality analysis (FMECA) is an extension of FMEA that ranks the failure modes by their **criticality**: by how likely they are to cause harm and how severe that harm may be. In the classic quantitative version, which originates in the US military standard MIL-STD-1629A, the criticality of a failure mode is
+
+$$
+C_m = \lambda_p \cdot \alpha \cdot \beta \cdot t ,
+$$ {#eq-fmeca}
+
+where $\lambda_p$ is the failure rate of the component, $\alpha$ is the failure mode ratio (the fraction of failures that occur in this mode), $\beta$ is the conditional probability that the mode causes the effect under study, and $t$ is the operating time. The criticality of a component is the sum of the criticalities of its modes with severe effects. The result can be shown in a **criticality matrix** (severity category against criticality), a relative of the risk matrix.
+
+::: {.pelda title="Criticality of a quick-closing shut-off valve"}
+The dangerous failure rate of valve XV-101 of ReactorGuard is $\lambda_p = 2.5\cdot 10^{-6}\,\text{h}^{-1}$. Of the dangerous failures, 70% occur in the mode “does not close” (stuck) and 30% in the mode “closes slowly”. If the valve does not close, the safety function is certainly lost ($\beta = 1$); if it closes slowly, the response time requirement is violated in half of the cases ($\beta = 0.5$). For one year of operation ($t = 8760$ h):
+
+$$
+C_{\text{does not close}} = 2.5\cdot 10^{-6} \cdot 0.7 \cdot 1 \cdot 8760 = 1.53\cdot 10^{-2}, \qquad
+C_{\text{closes slowly}} = 2.5\cdot 10^{-6} \cdot 0.3 \cdot 0.5 \cdot 8760 = 3.3\cdot 10^{-3}.
+$$
+
+The criticality of sticking is almost five times that of slow closing, so preventive measures (such as partial stroke testing, Chapter [-@sec-sil]) must be aimed primarily at sticking.
+:::
+
+Criticality analysis finds the system elements that need special attention during design and operation. The FMEA and FMECA procedures are described in detail in IEC 60812.
+
+## FMEDA: the FMEA of safety functions {#sec-fmeda}
+
+Failure modes, effects and diagnostic analysis (FMEDA) is the quantitative version of FMEA, developed for devices used in safety functions. Its aim is to split the failure rate of the device into the four parts introduced in Section [-@sec-biztonsagos-veszelyes] ($\lambda_{SD}$, $\lambda_{SU}$, $\lambda_{DD}$, $\lambda_{DU}$). These values are direct inputs to the PFD calculation (Chapter [-@sec-sil]) and the architectural constraints. The data in device manufacturers' certificates typically come from an FMEDA.
+
+The steps of FMEDA:
+
+1. breaking the device down into components or functional blocks;
+2. determining the failure rate and the failure modes of every component (from component databases, for example according to IEC 61709 or SN 29500, or from field data);
+3. deciding for every mode whether it is **safe** or **dangerous** with respect to the safety function;
+4. deciding whether the built-in **diagnostics** (self-test, out-of-range monitoring, read-back, watchdog) detect it, and with what coverage;
+5. summing the partial rates and calculating the metrics.
+
+The two most important metrics are the **diagnostic coverage** and the **safe failure fraction** (SFF):
+
+$$
+DC = \frac{\sum \lambda_{DD}}{\sum \lambda_{DD} + \sum \lambda_{DU}}, \qquad
+SFF = \frac{\sum \lambda_{S} + \sum \lambda_{DD}}{\sum \lambda_{S} + \sum \lambda_{D}} .
+$$ {#eq-dc-sff}
+
+The SFF expresses what fraction of the failures is *not* both dangerous and undetected: they are either safe or detected by the diagnostics. The architectural constraints of IEC 61508 (Chapter [-@sec-sil]) limit the SIL that can be claimed, depending on the SFF and the hardware fault tolerance.
+
+::: {.eset eset="A" title="ReactorGuard: FMEDA of temperature transmitter TT-101"}
+TT-101 is a transmitter with a resistance temperature detector (RTD) and a 4–20 mA output. What matters for the safety function is the indication of *high* temperature: a failure is dangerous if it makes the transmitter show a *lower* value than the true one, so that the trip does not occur. A failure that gives a higher value or an out-of-range signal causes a trip, and is therefore safe. The logic treats an out-of-range signal (below 3.6 mA or above 21 mA), as defined in recommendation NE 43 of NAMUR, the German process automation user association, as a fault, and trips.
+
+| Block | Failure mode | λ [FIT] | Consequence | Diagnostics | λ~S~ | λ~DD~ | λ~DU~ |
+|:--|:--|--:|:--|:--|--:|--:|--:|
+| RTD sensing element | open circuit | 150 | signal above range | open-circuit monitoring | 150 | 0 | 0 |
+| | short circuit | 100 | low value | resistance limit monitoring | 0 | 100 | 0 |
+| | slow downward drift | 250 | low value | none | 0 | 0 | 250 |
+| A/D converter | frozen or wrong value | 200 | wrong value | reference comparison (70%) | 0 | 140 | 60 |
+| microcontroller | program execution error | 300 | frozen output | watchdog, RAM/ROM test (90%) | 0 | 270 | 30 |
+| output stage | current at the upper limit | 200 | trip | – | 200 | 0 | 0 |
+| | current stuck at an intermediate value | 150 | frozen value | current read-back (60%) | 0 | 90 | 60 |
+| power supply | loss of power | 150 | 0 mA, out-of-range signal | the logic trips | 150 | 0 | 0 |
+| **total** | | **1500** | | | **500** | **600** | **400** |
+
+: Simplified FMEDA of transmitter TT-101 (1 FIT $=10^{-9}\,\text{h}^{-1}$) {#tbl-fmeda-tt101 tbl-colwidths="[14,18,7,16,21,8,8,8]"}
+
+The results (Figure [-@fig-fmeda]):
+
+$$
+\lambda_D = 600 + 400 = 1000~\text{FIT} = 1.0\cdot10^{-6}\,\text{h}^{-1}, \qquad DC = \frac{600}{1000} = 60\%, \qquad SFF = \frac{500 + 600}{1500} = 73.3\%.
+$$
+
+The values $\lambda_{DU} = 4\cdot 10^{-7}\,\text{h}^{-1}$ and $\lambda_{DD} = 6\cdot 10^{-7}\,\text{h}^{-1}$ are inputs to the PFD calculation of Chapter [-@sec-sil]. The largest dangerous undetected contribution is the slow drift of the sensing element (250 FIT). The diagnostics do not reveal it, but comparing the signals of the two transmitters (deviation monitoring in the safety logic) would. This is a good example of how an architecture-level decision can improve device-level metrics.
+:::
+
+![Breakdown of the failure rate of transmitter TT-101 by block and category. The red segments are the dangerous undetected failures: the largest of them is the slow drift of the sensing element, which the built-in diagnostics cannot see.](../abrak/gen/fmeda-tt101.svg){#fig-fmeda width=90%}
+
+::: {.hiba title="The result of an FMEDA also depends on the application"}
+The same failure mode can be safe in one application and dangerous in another. The above-range signal of TT-101 is safe for a high-temperature trip, but dangerous for protection against *low* temperature (such as frost protection). In the same way, the “0 mA” signal is safe only if the logic really trips on it and does not merely raise an alarm. The FMEDA data in a certificate are therefore always valid only under the conditions laid down with the certificate (in the safety manual).
+:::
+
+## FMEA in practice {#sec-fmea-gyakorlat}
+
+### Follow-up {#sec-fmea-utogondozas}
+
+The importance of implementing and tracking the corrective actions cannot be overstated. However thoroughly it was prepared, an FMEA has little value if no actions follow it. The person responsible for the FMEA must make sure that the actions have been implemented and are effective, for example by reviewing technical drawings, process descriptions and work instructions, and by revising the control plan. The FMEA is a living document: it must be started at the design concept stage, updated continuously during development, and completed before the production tooling is released.
+
+### Software FMEA {#sec-szoftver-fmea}
+
+FMEA can be applied to software too, but differently from hardware. The failure modes of software elements (functions, modules, data) are a wrong value, a missing or late output, unexpected execution, an incorrect state transition, and data corruption. Software FMEA does not quantify the reliability of software (it is unsuitable for that, because software faults are systematic); it examines what effect a software fault has on the system and whether there are safeguards against it. It is especially useful in systems where hardware protection is minimal and the software also has the task of handling hardware faults (Chapter [-@sec-szoftver]).
+
+### Strengths and limitations {#sec-fmea-korlatai}
+
+**Advantages:** a consistent method; risk management instead of “crisis management”; quantified (though ordinal) risk; documented experience; targeted cause–effect analysis; systematic discovery of weak points and corrective actions.
+
+**Disadvantages:** time-consuming; subjective risk estimates; costs and benefits are hard to estimate; considerable follow-up is required; it does not handle multiple failures, common cause failures or dynamic interactions between components. FMEA has worked best where the hazard comes from mechanical equipment or electrical failures, and less well where it comes from process dynamics. HAZOP is better suited to the latter, and STPA to complex control interactions.
+
+FMEA and the fault tree complement each other: FMEA uncovers the individual failure modes from the bottom up, and the fault tree uncovers their combinations from the top down. In practice, the results of an FMEA are often the source of the basic events of a fault tree. The Apollo 13 accident was itself a combination of two faults: an earlier damage (insulation overheated during the test) and a later activation (switching on the fan). An FMEA could have found the first fault on its own; the combination of the two is shown by a fault tree.
+
+::: {.eszkoz}
+- **Exercise and app:** the browser-based [FMEA worksheet](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/alkalmazasok/fmea.html) of [Exercise 4: FMEA](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/laborok/04-fmea.html) calculates the RPN and the action priority side by side for the same table, and marks the rows where the two rankings contradict each other.
+- **Notebook:** the Colab notebook [04_fmeda](https://colab.research.google.com/github/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/blob/main/gyakorlat/notebookok/04_fmeda.ipynb) works through the FMEDA of TT-101 and shows how the DC and the SFF change as the diagnostics are improved.
+- **Slide deck and quiz:** [Slide deck 6 (PDF)](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/diasorok/06-fmea.pdf) and [self-check quiz 6](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/tesztek/06.html).
+- **Further reading:** the full version of the AP tables is in the AIAG–VDA handbook [@aiagvda2019], and a detailed discussion of FMEDA is in Chapters 7–8 of Rausand's book [@rausand2014].
+:::
+
+::: {.osszefoglalo}
+- FMEA is an inductive, bottom-up method that uncovers the effects of individual failure modes; it examines single, mutually independent faults.
+- The seven steps of AIAG–VDA: planning, structure analysis, function analysis, failure analysis (effect–mode–cause chain), risk analysis, optimisation, documentation.
+- The RPN is a product of ordinal scales; because of its equal weighting, ambiguous distribution and arbitrary thresholds it is poorly suited to ranking. Its place has been taken by action priority, which puts severity first.
+- Failures with a severity of 9–10 require a targeted action regardless of the priority number.
+- FMECA ranks the failure modes by their criticality ($C_m = \lambda_p \alpha \beta t$).
+- FMEDA splits the failure rate into safe and dangerous, detected and undetected parts; its results, the DC and the SFF, are inputs to the PFD calculation and the architectural constraints.
+:::
+
+::: {.onell}
+1. What is the difference between a failure mode and a failure effect? Give an example for the winding insulation of an electric motor.
+2. Two failure modes: (a) $S=9$, $O=3$, $D=3$; (b) $S=3$, $O=6$, $D=6$. Calculate the RPN. Which one does the RPN rank first, and which one should come first?
+3. The failure rates of a device: $\lambda_S = 300$ FIT, $\lambda_{DD} = 450$ FIT, $\lambda_{DU} = 250$ FIT. What are the DC and the SFF?
+4. Why does the result of an FMEDA depend on the safety function in which the device is used?
+5. Write down the failure chain of the Apollo 13 thermostatic switch (function, mode, effect, cause), and score it for S, O and D. Which score is the most telling?
+
+::: {.megoldas}
+1. The failure mode is *how* the item fails to perform its function (for example, the winding insulation breaks down and an earth fault develops). The effect is what is perceived at the higher level or by the user (the motor stops, the protection trips, the driven equipment comes to a halt). The cause is what triggers the mode (for example, insulation ageing due to overheating).
+2. (a) $RPN = 81$, (b) $RPN = 108$. The RPN ranks (b) first, although the severity of (a) is 9 (dangerous to the user), so (a) should have the higher priority; by the logic of action priority too, (a) is the more important.
+3. $DC = 450/(450+250) = 64.3\%$; $SFF = (300+450)/(300+450+250) = 75\%$.
+4. Because whether a failure mode is safe or dangerous depends on the direction of the safety function (high or low limit, energise-to-trip or de-energise-to-trip), and the effect of the diagnostics also depends on how the logic responds to the fault signal (trips or only raises an alarm).
+5. Function: to open the heater circuit at 80 °F. Mode: the contacts weld together when breaking 65 volts, and the circuit does not open. Effect: the heater does not cut out, the wire insulation is damaged, later there is a short circuit, a fire and the explosion of the tank; loss of the mission and the crew threatens ($S=10$). Cause: the change in supply voltage was not carried through to the specification of the switch ($O$ is high). Detection: the temperature gauge is blind in the dangerous range ($D=10$). Detection is the most telling: the failure persisted for hours, and nobody could see it.
+:::
+:::

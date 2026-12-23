@@ -1,0 +1,16 @@
+{
+ "Rendszer és\\\\környezet},2/{Veszély-\\\\azonosítás},3/{Kockázat-\\\\értékelés": "System and\\\\context},2/{Identifying\\\\hazards},3/{Assessing\\\\risk",
+ "Biztonsági\\\\követelmények},5/{Tervezés,\\\\architektúra},6/{Kvantitatív\\\\igazolás": "Safety\\\\requirements},5/{Design and\\\\architecture},6/{Quantitative\\\\evidence",
+ "Verifikáció,\\\\érvelés},8/{Üzemeltetés,\\\\tanulás": "Verification,\\\\safety case},8/{Operation,\\\\learning",
+ "részek sávjai: kezdő állomás, záró állomás, magasság, szín, felirat": "bands for the parts: first stage, last stage, height, colour, label",
+ "Alapok} \\quad 1. balesetek és balesetmodellek \\textperiodcentered{} 2. fogalmak \\textperiodcentered{} 3. kockázatértékelés \\textperiodcentered{} 4. életciklus és szabványok": "Foundations} \\quad 1. accidents and accident models \\textperiodcentered{} 2. concepts \\textperiodcentered{} 3. risk assessment \\textperiodcentered{} 4. life cycle and standards",
+ "Veszélyazonosítás}\\quad 5--7.": "Hazard identification}\\quad 5--7",
+ "Kvantitatív megbízhatóság és biztonság}\\quad 8--13.": "Quantitative reliability and safety}\\quad 8--13",
+ "Tervezés biztonságra}\\quad 14. architektúrák \\textperiodcentered{} 15. szoftver \\textperiodcentered{} 16. ember": "Designing for safety}\\quad 14. architectures \\textperiodcentered{} 15. software \\textperiodcentered{} 16. people",
+ "Bizonyítás és MI}\\quad 17--18.": "Assurance and AI}\\quad 17--18",
+ "esetek": "cases",
+ "Futó esetek": "Running cases",
+ "ReaktorVéd (folyamatipar": "ReactorGuard (process industry",
+ "VészFék (közúti jármű": "AutoBrake (road vehicle",
+ "KoboCella (gépipar, robotika": "CobotCell (machinery, robotics"
+}

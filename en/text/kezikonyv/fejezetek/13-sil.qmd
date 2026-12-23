@@ -1,0 +1,272 @@
+# Verifying safety integrity: PFD, PFH and SIL {#sec-sil}
+
+*PFD: probability of failure on demand; PFH: average frequency of dangerous failure per hour; SIL: safety integrity level.*
+
+![](../abrak/gen/terkep-13.svg){width=100%}
+
+::: {.nyito title="Buncefield: the hidden fault left behind by a test (2005)"}
+The Buncefield explosion was already mentioned briefly in Chapter [-@sec-balesetek]; here we take a closer look from the viewpoint of the safety function. On the night of 10–11 December 2005, at the Buncefield oil storage depot in England, Tank 912 was being filled with petrol. The tank had two independent level protections: the alarms of the automatic tank gauging system (ATG), by which the operators supervised the filling, and an independent high-level switch (IHLS), which should have shut off the feed automatically in the event of overfilling. During the night the gauge “stuck” and showed the level in the tank as unchanged while the filling continued; the level switch did not work either [@hsebuncefield2011]. Some 300 tonnes of petrol spilled out at the top of the tank [@aria31312]; the vapour cloud that formed exploded in the morning, and the fire spread to 23 large storage tanks. Nobody was killed, but 43 people were injured, and the damage came to nearly one billion pounds [@hsebuncefield2011].
+
+The two faults did not happen to occur at the same time by chance. The gauge had stuck repeatedly since the tank was serviced in August, but nobody had responded to this effectively. The level switch could be tested by raising a lever, and after the test the lever should have been secured in the operating position with a padlock. The manufacturer had not communicated this critical detail to the installer, to the maintenance contractor or to the operator, so after the tests the switch was left in an inoperable position [@hsebuncefield2011]. The test, then, did not reveal the hidden fault: it created it.
+:::
+
+Two lessons of Buncefield provide the framework of this chapter. The first is that the probabilistic calculation of a safety function is worth only as much as the assumptions behind it: that the test is perfect, that the system really is fault-free after repair, that the two protections are truly independent. The second is that, besides the numerical target for random hardware failures, the architecture and the defence against systematic faults must also be adequate. SIL verification therefore rests on three pillars.
+
+Risk analysis and LOPA tell you how much risk reduction a safety function has to provide (Chapters [-@sec-kockazatertekeles] and [-@sec-esemenyfa]). The design then proposes a specific architecture: sensors, logic, final elements, redundancy and a testing strategy. This chapter is about how to verify that the function as designed really meets the requirement. The verification has three pillars (Section [-@sec-sil-pillerek]): the numerical target for random hardware failures, the architectural constraints and the systematic capability. The chapter brings the results of the reliability, fault tree and Markov models together in a single practical procedure, and uses the ReactorGuard example to take you through a complete SIL verification, spurious trips included.
+
+::: {.cel}
+By the end of this chapter you will be able to
+
+- classify the failures of the elements of a safety function as safe, dangerous detected or dangerous undetected, and calculate the diagnostic coverage and the safe failure fraction;
+- use the simplified formulas of IEC 61508-6 to calculate the PFD~avg~ of 1oo1, 1oo2 and 2oo3 subsystems and the PFH of high demand functions;
+- check the architectural constraints according to IEC 61508 and IEC 61511, and interpret the requirement for systematic capability;
+- identify by sensitivity analysis the factors that influence the PFD most, and assess the effect of partial stroke testing and of an imperfect proof test;
+- estimate the spurious trip rate of a safety function as well, and weigh up the balance between safety and availability.
+:::
+
+## The course of the verification {#sec-sil-menet}
+
+SIL verification is not a single calculation but part of a cyclic design process (Figure [-@fig-sil-igazolas-folyamat]). The starting point is the **safety requirements specification** (SRS), which records the function, the SIL, the demand mode, the response time, the safe state and the permitted spurious trip rate [@iec61511]. The designers propose an architecture, collect the failure data of the elements, and then check the design against the three pillars. If any of them is not satisfied, they modify the design (redundancy, better diagnostics, a shorter proof test interval, partial stroke testing, diversity, other elements) and check again. At the end, the assumptions used in the calculation (the frequency and coverage of the tests, the repair time, the rules for bypasses) become part of the operation and maintenance requirements, since the verification is valid only as long as they hold.
+
+![The SIL verification process. All three pillars are needed together; the assumptions of the calculation become operating requirements.](../abrak/gen/sil-igazolas-folyamat.svg){#fig-sil-igazolas-folyamat width=80%}
+
+### Failure categories {#sec-meghibasodasi-kategoriak}
+
+We classify the failures of the elements of the safety function by their effect on the function (Section [-@sec-biztonsagos-veszelyes], Section [-@sec-fmeda]). The failure rate is
+
+$$
+\lambda = \lambda_S + \lambda_D, \qquad \lambda_D = \lambda_{DD} + \lambda_{DU},
+$$ {#eq-lambda-bontas}
+
+where $\lambda_S$ is the rate of **safe** failures (which do not impede the function and at most cause it to operate spuriously), $\lambda_{DD}$ that of **dangerous detected** failures (noticed by the diagnostics within a short time) and $\lambda_{DU}$ that of **dangerous undetected** failures. Two characteristics are derived from these:
+
+$$
+\text{DC} = \frac{\lambda_{DD}}{\lambda_D}, \qquad
+\text{SFF} = \frac{\lambda_S + \lambda_{DD}}{\lambda_S + \lambda_D} .
+$$ {#eq-dc-sff}
+
+The **diagnostic coverage** (DC) is the detected fraction of dangerous failures, and the **safe failure fraction** (SFF) is the proportion of failures that do not lead to a dangerous undetected state [@iec61508]. For the PFD, $\lambda_{DU}$ is decisive: these faults are revealed only by the proof test or by a real demand.
+
+The sources of failure data are manufacturers' certificates based on FMEDA (failure modes, effects and diagnostic analysis, Section [-@sec-fmeda]), industry databases and handbooks (such as the data of SINTEF's PDS method [@hauge2013]), and the plant's own operating data. Each has its own assumptions: a certificate usually assumes ideal installation and environment, databases give the average of many kinds of application, and in-house data are based on few failures. We saw in Chapter [-@sec-megbizhatosag] that with few observations the upper confidence limit of the rate can be as much as one and a half to two times the point estimate. The verification must always record where each piece of data was taken from and why we consider it valid in the given application.
+
+## Calculating the PFD~avg~ {#sec-pfd-szamitas}
+
+For low demand functions (with at most one demand a year, Section [-@sec-sil-fogalom]) the measure is the average probability of dangerous failure on demand, the PFD~avg~. The PFD~avg~ of the complete function is the sum of those of the subsystems (sensors, logic, final elements), since the failure of any subsystem means the failure of the function:
+
+$$
+\text{PFD}_{\text{SIF}} \approx \text{PFD}_{\text{sensors}} + \text{PFD}_{\text{logic}} + \text{PFD}_{\text{final elements}} .
+$$ {#eq-pfd-osszeg}
+
+Annex B of IEC 61508-6 gives simplified formulas for the PFD~avg~ of the subsystems [@iec61508]. These are approximations of the multiphase Markov models of Chapter [-@sec-markov], and they are accurate if $\lambda T_1 \ll 1$, the channels are tested at the same time and the test is perfect. They define two **equivalent down times**, that of the channel ($t_{CE}$) and that of the group ($t_{GE}$),
+
+$$
+t_{CE} = \frac{\lambda_{DU}}{\lambda_D}\left(\frac{T_1}{2} + \text{MRT}\right) + \frac{\lambda_{DD}}{\lambda_D}\,\text{MTTR}, \qquad
+t_{GE} = \frac{\lambda_{DU}}{\lambda_D}\left(\frac{T_1}{3} + \text{MRT}\right) + \frac{\lambda_{DD}}{\lambda_D}\,\text{MTTR},
+$$ {#eq-tce-tge}
+
+where $T_1$ is the proof test interval, MRT (mean repair time) is the average time to repair a hidden fault after it has been revealed, and MTTR is the mean time to restoration of a detected fault. (In the examples below we denote both by MTTR for simplicity.) The $T_1/3$ is the source of the time-averaging factor of 4/3 that we saw in Chapter [-@sec-hibafa]. The formulas of the three most important architectures are:
+
+$$
+\begin{aligned}
+\text{PFD}_{1\text{oo}1} &= \lambda_D\, t_{CE}, \\
+\text{PFD}_{1\text{oo}2} &= 2\bigl[(1-\beta_D)\lambda_{DD} + (1-\beta)\lambda_{DU}\bigr]^2 t_{CE}\, t_{GE} + \beta_D\lambda_{DD}\,\text{MTTR} + \beta\lambda_{DU}\left(\frac{T_1}{2} + \text{MRT}\right), \\
+\text{PFD}_{2\text{oo}3} &= 6\bigl[(1-\beta_D)\lambda_{DD} + (1-\beta)\lambda_{DU}\bigr]^2 t_{CE}\, t_{GE} + \beta_D\lambda_{DD}\,\text{MTTR} + \beta\lambda_{DU}\left(\frac{T_1}{2} + \text{MRT}\right).
+\end{aligned}
+$$ {#eq-pfd-kepletek}
+
+In the formulas for redundant architectures the first term is the contribution of independent double failures, and the second and third are the common cause contributions of detected and undetected faults respectively; $\beta$ and $\beta_D$ are the common cause factors for undetected and detected faults (Section [-@sec-ccf-hibafa]). The multiplier of 6 in the independent term of 2oo3 arises because a double failure in any of the three pairs of channels is enough for the function to fail. A 2oo2 subsystem is simply two 1oo1 channels in series: $\text{PFD}_{2\text{oo}2} = 2\lambda_D t_{CE}$.
+
+::: {.eset eset="A" title="ReactorGuard: calculating the PFD~avg~"}
+The data of the ReactorGuard safety function are summarised in Table [-@tbl-reaktorved-adatok]. The function has a fail-safe design: the valves close when de-energised, and the transmitters are connected by current loops with a live zero (Section [-@sec-ccf-hibafa]).
+
+| Subsystem | Architecture | $\lambda_{DU}$ [h^-1^] | $\lambda_{DD}$ [h^-1^] | $\lambda_S$ [h^-1^] | $\beta$ / $\beta_D$ | Type |
+|:--|:--:|--:|--:|--:|:--:|:--:|
+| temperature transmitters (TT-101/102) | 1oo2 | $4\cdot10^{-7}$ | $6\cdot10^{-7}$ | $5\cdot10^{-7}$ | 5% / 2.5% | B |
+| safety PLC | 1oo1 (certified) | – | – | – | – | SIL 3 |
+| quick-closing shut-off valves (XV-101/102) | 1oo2 | $2.5\cdot10^{-6}$ | 0 | – | 10% / – | A |
+
+: Data of the ReactorGuard safety function ($T_1 = 8760$ h, MTTR = 8 h) {#tbl-reaktorved-adatok}
+
+**Transmitters.** $\lambda_D = 10^{-6}\,\text{h}^{-1}$, $\text{DC} = 60\%$. The equivalent down times are $t_{CE} = 0.4\cdot 4388 + 0.6\cdot 8 = 1760$ hours and $t_{GE} = 0.4\cdot 2928 + 0.6\cdot 8 = 1176$ hours. The independent term is $2\cdot(5.85\cdot10^{-7} + 3.8\cdot10^{-7})^2 \cdot 1760 \cdot 1176 = 3.86\cdot10^{-6}$, and the common cause terms are $0.025\cdot 6\cdot10^{-7}\cdot 8 + 0.05\cdot 4\cdot10^{-7}\cdot 4388 = 8.79\cdot10^{-5}$. In total, $\text{PFD}_{\text{TT}} = 9.17\cdot10^{-5}$.
+
+**Logic.** The manufacturer's value for the certified safety PLC is $\text{PFD}_{\text{L}} = 5\cdot10^{-5}$ for the given proof test interval.
+
+**Valves.** $\lambda_{DD} = 0$, so $t_{CE} = 4388$ hours and $t_{GE} = 2928$ hours. The independent term is $2\cdot(2.25\cdot10^{-6})^2\cdot 4388\cdot 2928 = 1.30\cdot10^{-4}$, and the common cause term is $0.1\cdot 2.5\cdot10^{-6}\cdot 4388 = 1.097\cdot10^{-3}$. In total, $\text{PFD}_{\text{V}} = 1.227\cdot10^{-3}$.
+
+**The function.** $\text{PFD}_{\text{SIF}} = 9.17\cdot10^{-5} + 5\cdot10^{-5} + 1.227\cdot10^{-3} = 1.369\cdot10^{-3}$, that is, $\text{RRF} = 731$. The LOPA requirement ($\text{PFD} \le 2\cdot10^{-3}$, $\text{RRF} \ge 500$) is met. The valves account for 90% of the PFD, and within that it is common cause failure that counts; the transmitters and the logic together contribute only 10%.
+
+The result agrees well with those of the fault tree ($1.335\cdot10^{-3}$, Section [-@sec-ccf-hibafa]) and of the multiphase Markov model ($1.22\cdot10^{-3}$ for the valves, Section [-@sec-markov-teszteles]), and is much larger than the naive estimate of the block diagram ($1.7\cdot10^{-4}$, Chapter [-@sec-rbd]). The difference is due to common cause failure and correct time averaging, neither of which the block diagram takes into account.
+:::
+
+::: {.hiba title="Common mistakes in PFD calculations"}
+- **$\lambda_{DU}$ instead of $\lambda_D$, or the other way round:** detected faults worsen the PFD only during the repair time; if we calculate with the full $\lambda_D$ and $T_1/2$, the result is very pessimistic, and if we ignore the detected faults altogether, it is slightly optimistic.
+- **Leaving out common cause failure:** in redundant subsystems this is often the dominant term, as with the ReactorGuard valves.
+- **Assuming a perfect proof test:** real tests rarely reveal every fault (Section [-@sec-pst-ptc]).
+- **Adopting the manufacturer's PFD without checking the assumptions:** the certificate is valid for a specific proof test interval, repair time and environment.
+- **Multiplying the PFDs of redundant channels:** the product of averages is not the average of the product, and this also leaves out the common cause term (Chapter [-@sec-hibafa]).
+- **“SIL 2 device”:** SIL is a property of the safety *function*. A device is at most *suitable* for use in a function of a given SIL, on the basis of its systematic capability and hardware characteristics.
+:::
+
+## Architectural constraints {#sec-architekturalis-korlatok}
+
+The calculated PFD is not enough on its own, because the failure data are uncertain and the assumptions of the model may be violated. The standards therefore prescribe a minimum **hardware fault tolerance** (HFT): HFT = N means that N+1 faults could cause the loss of the function (the HFT of a 1oo2 subsystem is 1, that of a 2oo3 is also 1, and that of a 1oo3 is 2).
+
+IEC 61508-2 offers two routes [@iec61508]. **Route 1H** ties the permitted SIL to the safe failure fraction and the type of the element (Table [-@tbl-route1h]). The failure modes of **Type A** elements are well known, and their behaviour under fault conditions can be completely determined (for example valves, relays, simple analogue sensors); **Type B** elements are complex, typically microprocessor-based, and not all their failure modes are known (for example smart transmitters, PLCs).
+
+| SFF | Type A, HFT = 0 | HFT = 1 | HFT = 2 | Type B, HFT = 0 | HFT = 1 | HFT = 2 |
+|:--|:--:|:--:|:--:|:--:|:--:|:--:|
+| < 60% | SIL 1 | SIL 2 | SIL 3 | not allowed | SIL 1 | SIL 2 |
+| 60% – < 90% | SIL 2 | SIL 3 | SIL 4 | SIL 1 | SIL 2 | SIL 3 |
+| 90% – < 99% | SIL 3 | SIL 4 | SIL 4 | SIL 2 | SIL 3 | SIL 4 |
+| ≥ 99% | SIL 3 | SIL 4 | SIL 4 | SIL 3 | SIL 4 | SIL 4 |
+
+: The highest achievable SIL according to Route 1H of IEC 61508-2 {#tbl-route1h}
+
+**Route 2H** builds on failure data from actual operating experience and sets a simpler HFT requirement: HFT = 2 for SIL 4, HFT = 1 for SIL 3, HFT = 1 for SIL 2 in high demand mode and HFT = 0 in low demand mode, and HFT = 0 for SIL 1. In return, the failure rates have to be estimated at a confidence level of at least 70%, and it has to be shown with the uncertainty taken into account that the target is met [@iec61508]. The 2016 edition of the process industry standard IEC 61511 uses a similar simple table (Table [-@tbl-61511-hft]) and has dropped the SFF from the requirements [@iec61511].
+
+| SIL | Demand mode | Minimum HFT |
+|:--|:--|:--:|
+| 1 | any | 0 |
+| 2 | low demand | 0 |
+| 2 | high demand or continuous | 1 |
+| 3 | any | 1 |
+| 4 | any | 2 |
+
+: Minimum hardware fault tolerance according to IEC 61511-1:2016 {#tbl-61511-hft}
+
+The role of the architectural constraints is disputed. According to the analysis by Lundteigen and Rausand, the constraints and the PFD calculation do not always steer the designer in the same direction, and the SFF can also encourage “fattening up” the safe failures, which does not improve real safety but does increase spurious trips [@lundteigen2009]. This too played a part in the new edition of IEC 61511 moving to a simpler, HFT-based requirement.
+
+::: {.eset eset="A" title="ReactorGuard: checking the architectural constraints"}
+The SFF of the transmitters is $(5 + 6)\cdot10^{-7}/(1.5\cdot10^{-6}) = 73\%$; they are Type B with HFT = 1, so by Route 1H they can be used up to SIL 2. The valves are Type A; without diagnostics their SFF is below 60%, but with HFT = 1 they can be used up to SIL 2. According to its certificate, the safety PLC is suitable up to SIL 3. The function therefore meets the architectural requirements of SIL 2 by Route 1H of IEC 61508. According to IEC 61511, HFT = 0 would also be sufficient for SIL 2 in low demand mode; redundancy is needed here because of the PFD target, not because of the architectural constraint. With single-channel valves the PFD of the function would be above $1.1\cdot10^{-2}$, in the SIL 1 range.
+:::
+
+## Systematic capability {#sec-szisztematikus-kepesseg}
+
+The numerical target and the architectural constraints protect against random hardware failures. Systematic faults (in specification, design, software, manufacturing and maintenance), however, cannot be described by a failure rate (Chapter [-@sec-fogalmak]). The Buncefield level switch is a good example: the wrong lever position after the test was not a random failure but the consequence of a missing instruction, which could recur in the same way at every test. The protection against such faults is the rigour of the development process: for every SIL, IEC 61508 prescribes specific methods and techniques from specification to validation. The **systematic capability** (SC 1–4) of an element expresses the SIL of the functions in which it can be used from the viewpoint of systematic integrity [@iec61508].
+
+Systematic capability can be demonstrated in three ways: by development in accordance with IEC 61508 (Route 1S), by proven in use evidence (Route 2S), and for pre-existing software by Route 3S. For the process industries, IEC 61511 introduces the concept of **prior use**: a device may be selected if its suitability is supported by the operator's documented experience in a similar application and environment [@iec61511]. For the application software (the logic running in the safety PLC), IEC 61511 sets its own life cycle requirements; software safety is discussed in Chapter [-@sec-szoftver].
+
+## Partial stroke testing and the imperfect proof test {#sec-pst-ptc}
+
+The annual proof test of the shut-off valves requires the process to be shut down, so the test interval cannot be shortened at will. **Partial stroke testing** (PST) moves the valve only part of the way (for example 10–20%) during operation, and checks that the valve is not stuck and that the actuator, the solenoid valve and the spring work. PST does not replace the full test, because it does not check the tightness of closure or the full stroke, but it reveals some of the hidden faults much more often [@rausand2014].
+
+The effect of PST can be calculated by the reasoning of Section [-@sec-nem-tokeletes-teszt]: a fraction $\text{DC}_{\text{PST}}$ of the hidden faults of the valve is revealed at the PST interval, the rest at the interval of the full test. The reverse of this is the **imperfect proof test**: if the coverage of the full test is $\text{PTC} < 100\%$, the faults it misses are revealed only at the overhaul.
+
+::: {.eset eset="A" title="ReactorGuard: what difference does the quality of the test make?"}
+If the annual test of the valves reveals only 90% of the faults (for example because it does not check the tightness of closure under the operating pressure difference) and the valves are overhauled every ten years, the PFD of the function rises to $2.69\cdot10^{-3}$ (Figure [-@fig-pfd-hozzajarulas]). This does *not meet* the LOPA requirement. A minor procedural detail can thus invalidate the SIL verification.
+
+If, on the other hand, a partial stroke test that reveals 60% of the valve faults is carried out every month, the common cause term of the valves falls from $1.097\cdot10^{-3}$ to $4.95\cdot10^{-4}$, and the independent term from $1.30\cdot10^{-4}$ to $2.6\cdot10^{-5}$. The PFD of the function is $6.63\cdot10^{-4}$ and $\text{RRF} = 1508$: a threefold margin over the requirement (RRF ≥ 500). We also checked the calculations by numerical time averaging; the deviation from the formulas is 1–3%.
+
+![PFD components of the ReactorGuard safety function under three testing strategies. The imperfect test takes the PFD above the requirement; partial stroke testing gives a threefold margin.](../abrak/gen/pfd-hozzajarulas.svg){#fig-pfd-hozzajarulas width=100%}
+
+The coverage of the PST has to be justified, however: it depends on the type of valve and actuator, on the failure modes and on how the test is carried out. The 60% is an assumption to be supported by a careful FMEDA, not a general value.
+:::
+
+## Sensitivity analysis {#sec-sil-erzekenyseg}
+
+The input data of the PFD calculation are uncertain, and the assumptions may change during operation. Sensitivity analysis shows which factors influence the result most, and hence what operations have to pay the most attention to. According to the ReactorGuard tornado diagram (Figure [-@fig-pfd-erzekenyseg]), the strongest effects are those of the proof test interval (between half a year and two years the PFD varies between $6.8\cdot10^{-4}$ and $2.95\cdot10^{-3}$), the dangerous undetected failure rate of the valves, the test coverage and the common cause factor of the valves. The effect of the repair time is negligible: even 72 hours increases the PFD by only 1.6%, because with redundant valves the other valve still protects while a single fault is being repaired.
+
+![Sensitivity of the ReactorGuard safety function to the main parameters (tornado diagram). The dashed line is the LOPA requirement; the proof test interval, the valve data and the test coverage can each take the PFD above the requirement.](../abrak/gen/pfd-erzekenyseg.svg){#fig-pfd-erzekenyseg width=92%}
+
+The lesson is a practical one: the safety of ReactorGuard depends on the valves. A two-year test interval, valve data twice as bad or a test coverage of 90% is each enough for the function to miss the requirement. The verification therefore has to concentrate on the selection of the valves (operating experience, the right type), on reducing common cause failures (separate solenoid valves and power supplies, valves of different make or type, staggered maintenance) and on the quality of the test procedure. The transmitters and the logic are much less critical.
+
+## Spurious trips {#sec-teves-leallas}
+
+A safety function can fail in two ways: dangerously and safely (Section [-@sec-szavazo]). Safe failures cause a **spurious trip** of the process. This is not only a loss of production: shutdowns and restarts are themselves hazardous transient states, and frequent spurious trips can encourage operators to bypass the protection. IEC 61511 therefore requires the safety requirements specification to record the maximum permitted spurious trip rate [@iec61511]. The characteristics used are the **spurious trip rate** (STR) and its reciprocal, the mean time to spurious trip (MTTF~S~).
+
+A 1oo2 subsystem trips on a false signal from either channel, so its spurious trip rate is $\text{STR}_{1\text{oo}2} \approx 2(\lambda_S + \lambda_{DD})$, provided that the response to dangerous detected faults is also a trip. A 2oo3 subsystem trips only on simultaneous false signals from two channels, so $\text{STR}_{2\text{oo}3} \approx 6(\lambda_S + \lambda_{DD})^2\,\text{MTTR}$, which is orders of magnitude smaller.
+
+::: {.eset eset="A" title="ReactorGuard: the price of the fail-safe design"}
+The fail-safe redesign (Section [-@sec-ccf-hibafa]) moved the loss of the power supplies from the dangerous fault tree to the fault tree of spurious trips. Table [-@tbl-teves-leallas] is based on the following assumptions: $\lambda_S + \lambda_{DD} = 1.1\cdot10^{-6}\,\text{h}^{-1}$ for the transmitters, $10^{-6}\,\text{h}^{-1}$ for the spurious closure of a valve, $10^{-6}\,\text{h}^{-1}$ for a false output of the logic, and $5\cdot10^{-6}\,\text{h}^{-1}$ for the loss of a power supply.
+
+| Version | STR [1/year] | MTTF~S~ [years] | Dominant term |
+|:--|--:|--:|:--|
+| 1oo2 transmitters, two single power supplies | 0.133 | 7.5 | power supplies (66%) |
+| 1oo2 transmitters, redundant power supply | 0.046 | 21.9 | valves, transmitters, logic |
+| 2oo3 transmitters, redundant power supply | 0.026 | 38.0 | valves, logic |
+
+: Spurious trip rate of ReactorGuard with different designs {#tbl-teves-leallas}
+
+With single power supplies the reactor would trip spuriously once every seven years on average, and two thirds of these trips would be caused by the power supplies. A redundant (diode-OR) power supply practically eliminates this contribution. With 2oo3 transmitters the spurious trips of the transmitters disappear as well, while the PFD remains almost unchanged ($9.94\cdot10^{-5}$ compared with $9.17\cdot10^{-5}$ for 1oo2), because the common cause term dominates in both cases. The same problem, the shared power supply, threatened safety in Chapter [-@sec-hibafa] and threatens availability here; in both cases the solution is to recognise the dependency and eliminate it.
+:::
+
+## High demand: calculating the PFH {#sec-pfh}
+
+If the safety function is called upon often, several times a year, or operates continuously (for example the safe speed monitoring of a machine or the monitoring of a vehicle's steering system), the measure is the average frequency of dangerous failure per hour, the PFH (Table [-@tbl-sil]). Figure [-@fig-uzemmodok] shows the difference between the two measures. When demands are rare, the question is whether the function *happens to be* faulty when the demand arrives; this is what the PFD measures. When demands are frequent, there is nothing to wait for: a hidden fault leads to a hazardous event practically at once, since a demand will soon occur. What matters then is *how often* the function fails dangerously, so the PFH is expressed as a frequency per hour, not as a probability.
+
+For a single-channel subsystem $\text{PFH}_{1\text{oo}1} \approx \lambda_{DU}$, if the system reaches a safe state in time on detected faults. In a two-channel subsystem a dangerous failure can arise in three ways (Figure [-@fig-pfh-felbontas], part a):
+
+- **independent double failure:** one channel fails, and before this is detected and repaired, the other channel also fails undetected. The frequency of the first event is the sum of the independent rates of the two channels; the probability of the second is the undetected rate of the second channel multiplied by the time ($t_{CE}$) for which the first fault persists;
+- **common cause detected failure:** a common cause disables both channels at once. The diagnostics do notice this, but in high demand mode a demand may arrive before the diagnostic reaction;
+- **common cause undetected failure:** the common cause makes both channels fail undetected.
+
+The sum of the frequencies of the three paths is the PFH of the 1oo2 subsystem according to IEC 61508-6 [@iec61508]:
+
+$$
+\text{PFH}_{1\text{oo}2} = \underbrace{2\bigl[(1-\beta_D)\lambda_{DD} + (1-\beta)\lambda_{DU}\bigr](1-\beta)\lambda_{DU}\,t_{CE}}_{\text{independent double failure}} + \underbrace{\beta_D\lambda_{DD}}_{\text{common cause detected}} + \underbrace{\beta\lambda_{DU}}_{\text{common cause undetected}} .
+$$ {#eq-pfh-1oo2}
+
+Notice the difference from the PFD formula (Equation ([-@eq-pfd-kepletek])): there the independent term contains the product of *two* durations ($t_{CE}\,t_{GE}$, a probability), here only *one* ($t_{CE}$, because the frequency of the first failure is already a frequency). And the common cause terms here are simply the rates, not multiplied by the time for which the fault persists.
+
+![How the PFH of a two-channel (1oo2) function is made up. a) The three paths to dangerous failure. b) PFH components of the CobotCell stop function at 99% and 90% diagnostic coverage, on a logarithmic scale. In both cases the result is dominated by the common cause detected failure and stays well below the limit of SIL 3 and PL e.](../abrak/gen/pfh-1oo2-felbontas.svg){#fig-pfh-felbontas width=100%}
+
+::: {.eset eset="C" title="CobotCell: the PFH of the safe stop, step by step"}
+The safe stop function of CobotCell is implemented on two independent channels (1oo2). The calculation has five steps.
+
+**1. Splitting the failure rate.** For each channel $\lambda_D = 10^{-6}\,\text{h}^{-1}$ (the mean time to dangerous failure, MTTF~D~, is about 114 years). The diagnostic coverage is 99%, so $\lambda_{DD} = 9.9\cdot10^{-7}$ and $\lambda_{DU} = 10^{-8}\,\text{h}^{-1}$. The common cause factors are $\beta = 2\%$ and $\beta_D = 1\%$.
+
+**2. The equivalent down time.** The undetected faults would be revealed only at the end of the twenty-year mission time ($T_1 = 175{,}200$ hours); the repair of detected faults takes 8 hours:
+$t_{CE} = 0.01\cdot(87{,}600 + 8) + 0.99\cdot 8 = 884$ hours.
+
+**3. The independent term.** $2\cdot(0.99\cdot 9.9\cdot10^{-7} + 0.98\cdot10^{-8})\cdot 0.98\cdot10^{-8}\cdot 884 = 1.7\cdot10^{-11}\,\text{h}^{-1}$.
+
+**4. The common cause terms.** $\beta_D\lambda_{DD} = 9.9\cdot10^{-9}$ and $\beta\lambda_{DU} = 2\cdot10^{-10}\,\text{h}^{-1}$.
+
+**5. Sum and evaluation.** $\text{PFH} = 1.01\cdot10^{-8}\,\text{h}^{-1}$, which meets the requirement of PL~r~ = e ($\text{PFH} < 10^{-7}$, Table [-@tbl-pl]) and falls in the SIL 3 range.
+
+The calculation also yields a surprising lesson: the PFH comes almost entirely from the term $\beta_D\lambda_{DD}$, that is, from the common cause fraction of the *detected* faults (Figure [-@fig-pfh-felbontas], part b). If the diagnostic coverage were only 90%, $\lambda_{DU}$ would increase tenfold and the independent term a hundredfold (to $1.7\cdot10^{-9}$), yet the total PFH would rise only to $1.27\cdot10^{-8}$. In high demand mode, diagnostics protect only if detecting the fault and reaching the safe state is faster than the next demand; and a simultaneous common cause failure of two channels can create a hazardous situation even before the diagnostic reaction. A fast diagnostic reaction and measures against common cause failures (separation, diversity) are therefore worth more in high demand functions than a further increase in diagnostic coverage.
+:::
+
+For machinery, ISO 13849-1 also offers a simplified procedure, which gives the PFH and the performance level (PL) from tables on the basis of the category, the MTTF~D~ per channel and the average diagnostic coverage; the measures against common cause failure are assessed by a scoring list, on which at least 65 points have to be reached from Category 2 upwards [@iso13849].
+
+::: {.eset eset="B" title="AutoBrake: hardware metrics according to ISO 26262"}
+For road vehicles, ISO 26262-5 assesses random hardware failures by three metrics (Table [-@tbl-asil-metrikak]) [@iso26262]: the single-point fault metric (SPFM), the latent fault metric (LFM) and the probabilistic metric for random hardware failures (PMHF), which measures the violation of the safety goal due to random hardware failures and is the counterpart of the PFH. Suppose that the total failure rate of the safety-related elements of the emergency braking control unit is 500 FIT ($5\cdot10^{-7}\,\text{h}^{-1}$); of this, the rate of single-point faults and of residual faults not covered by the diagnostics is 3 FIT, and among the multiple-point faults the rate of the latent ones (noticed neither by the diagnostics nor by the driver) is 20 FIT. Then $\text{SPFM} = 1 - 3/500 = 99.4\%$ and $\text{LFM} = 1 - 20/(500 - 3) = 96.0\%$, which meets the ASIL D targets (at least 99% and 90% respectively). The PMHF is dominated by the 3 FIT rate of the single-point and residual faults, because the contribution of latent double faults (a latent fault and a second fault present at the same time) is orders of magnitude smaller; so the ASIL D target of 10 FIT is also met. The reasoning is the same as in IEC 61508: separating detected from undetected faults, and limiting the time it takes to reveal the undetected ones.
+:::
+
+::: {.eszkoz}
+- **Exercise and app:** with the browser-based [PFD/SIL calculator](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/alkalmazasok/sil.html) of [Exercise 11: SIL verification](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/laborok/11-sil.html) you can put together the ReactorGuard safety function: as you change the architecture and failure data of the subsystems, the proof test interval, the common cause factors, the partial stroke test and the proof test coverage, you immediately see the PFD~avg~, the achievable SIL, the architectural constraints and the spurious trip rate.
+- **Colab notebook:** the [SIL verification notebook](https://colab.research.google.com/github/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/blob/main/gyakorlat/notebookok/11_sil.ipynb) also compares the formulas with the multiphase Markov model and with Monte Carlo simulation, draws the tornado diagram, and calculates the PFH of CobotCell as well.
+- **Slide deck and quiz:** [Slide deck 13 (PDF)](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/diasorok/13-sil.pdf) and [Self-check quiz 13](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/tesztek/13.html).
+- **Going further:** the source of the formulas and of the architectural constraints is IEC 61508-2 and -6 [@iec61508], that of the process industry requirements IEC 61511-1 [@iec61511]; the calculation of PFD and PFH, partial stroke testing and the imperfect proof test are covered in Rausand's book [@rausand2014], practical calculations in the handbook by Smith and Simpson [@smith2020], and a widely used source of failure data is SINTEF's PDS handbook [@hauge2013]. The lessons of Buncefield are summarised in the report of the competent authorities [@hsebuncefield2011].
+:::
+
+::: {.osszefoglalo}
+- The three pillars of SIL verification are the numerical target (PFD~avg~ or PFH), the architectural constraints and the systematic capability; the assumptions of the calculation become operating requirements.
+- Failures can be classified as safe, dangerous detected and dangerous undetected; the PFD is determined primarily by the dangerous undetected ones.
+- The formulas of IEC 61508-6 are based on the equivalent down times of the channel and of the group; in redundant subsystems the common cause term is often dominant.
+- The ReactorGuard function, with $\text{PFD} = 1.37\cdot10^{-3}$, meets the requirement of $2\cdot10^{-3}$; 90% of the PFD comes from the valves.
+- By Route 1H of IEC 61508 the architectural constraints depend on the SFF, the type and the HFT; by Route 2H and IEC 61511 they depend only on the HFT.
+- The quality of the test is decisive: a test coverage of 90% can invalidate the verification, and partial stroke testing can strengthen it.
+- The fail-safe design increases the spurious trip rate; a redundant power supply and 2oo3 voting preserve both safety and availability.
+- In high demand mode the PFH is the measure; the common cause fraction of the detected faults and the diagnostic reaction time are then particularly important.
+:::
+
+::: {.onell}
+1. A transmitter has $\lambda_S = 3\cdot10^{-7}$, $\lambda_{DD} = 9\cdot10^{-7}$ and $\lambda_{DU} = 3\cdot10^{-7}\,\text{h}^{-1}$. What are its DC and SFF? As a Type B element with HFT = 0, up to what SIL can it be used by Route 1H?
+2. Calculate the PFD~avg~ of a 1oo1 valve with $\lambda_{DU} = 2.5\cdot10^{-6}\,\text{h}^{-1}$, $T_1 = 2$ years and MTTR = 8 hours. Which SIL range does it fall in?
+3. Why does replacing the ReactorGuard transmitters with a 2oo3 architecture do little to reduce the PFD? Why is it worth considering all the same?
+4. The common cause factor of the ReactorGuard valves is 10%. What technical measures could reduce it?
+5. Why can it invalidate the SIL verification if the operator extends the proof test interval from one year to two?
+6. Calculate the PFH of a 1oo2 function if for each channel $\lambda_{DD} = 9\cdot10^{-7}$ and $\lambda_{DU} = 10^{-7}\,\text{h}^{-1}$, with $\beta = 2\%$, $\beta_D = 1\%$, $T_1 = 20$ years and MTTR = 8 hours. Which term is the largest?
+7. At Buncefield the lever was left in an inoperable position after the level switch had been tested. How would this appear in the PFD calculation, and which pillar (numerical target, architectural constraint, systematic capability) does its prevention belong to?
+
+::: {.megoldas}
+1. $\lambda_D = 1.2\cdot10^{-6}$, $\text{DC} = 9/12 = 75\%$; $\text{SFF} = (3 + 9)/15 = 80\%$. As a Type B element with HFT = 0 and an SFF between 60% and 90%, it can be used up to SIL 1 by Route 1H.
+2. $\text{PFD} = 2.5\cdot10^{-6}\cdot(8760 + 8) = 2.19\cdot10^{-2}$; SIL 1 range ($10^{-2} \le \text{PFD} < 10^{-1}$).
+3. Because the PFD of the transmitters is dominated by the common cause term even with 1oo2 ($8.8\cdot10^{-5}$), which 2oo3 does not change, and the transmitters account for only 7% of the PFD of the function. The advantage of 2oo3 is that it greatly reduces spurious trips, and that fault tolerance is retained even while a transmitter is under maintenance (in 1oo2 mode).
+4. Separate solenoid valves and actuator air supplies, valves of different type or make (diversity), physical separation, maintenance and testing staggered in time and done by different people, materials better suited to the process medium, and partial stroke testing, which also reveals some of the common cause faults early.
+5. Because the PFD is nearly proportional to the test interval: with two years the PFD of the function is $2.95\cdot10^{-3}$, which exceeds the requirement of $2\cdot10^{-3}$. The proof test interval is an assumption of the verification, so the verification has to be repeated before the change is made (management of change, Chapter [-@sec-eletciklus]).
+6. $t_{CE} = 0.1\cdot 87{,}608 + 0.9\cdot 8 = 8768$ hours; the independent term is $2\cdot(0.99\cdot9\cdot10^{-7} + 0.98\cdot10^{-7})\cdot0.98\cdot10^{-7}\cdot8768 = 1.70\cdot10^{-9}$, and the common cause terms are $9\cdot10^{-9}$ and $2\cdot10^{-9}$; in total $1.27\cdot10^{-8}\,\text{h}^{-1}$. The largest is the common cause detected term ($\beta_D\lambda_{DD}$).
+7. After the test the switch was left in a state with a hidden fault, so the assumption of the PFD calculation that “the test restores the fault-free state” did not hold: the real PFD did not drop back to zero after the test but was close to one. This is a systematic fault (a missing instruction, an incomplete maintenance procedure), so it belongs to the pillar of systematic capability: it is prevented by the manufacturer's safety manual, a written test procedure, checking the reinstatement after the test and preparing the maintenance staff. The last step of a well-written proof test procedure is always to verify that the function has been returned to its operating state.
+:::
+:::

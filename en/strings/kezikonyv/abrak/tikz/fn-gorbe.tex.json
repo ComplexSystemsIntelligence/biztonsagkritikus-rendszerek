@@ -1,0 +1,13 @@
+{
+ "áldozatok száma, $N$}, ylabel={gyakoriság, $F$ [1/év": "number of fatalities, $N$}, ylabel={frequency, $F$ [1/yr",
+ "6.2e-7) -- (axis cs:34,1.6e-7) -- (axis cs:30,1.6e-7": "1.2e-6) -- (axis cs:34,3e-5) -- (axis cs:42,3e-5",
+ "\\node[font=\\scriptsize, text=pePiros, anchor=east, align=right, fill=white, inner sep=2pt] at (axis cs:30,1.6e-7) {itt sérül a kritérium:\\\\ a 29--40 áldozatos\\\\ balesetek túl gyakoriak}": "\\coordinate (cb) at (axis cs:42,3e-5)",
+ "% jelmagyarázat a tengely mellett": "\\node[font=\\scriptsize, text=pePiros, anchor=west, align=left, fill=pePirosH, inner sep=2pt] at (cb) {criterion breached here:\\\\ accidents with 29--40\\\\ fatalities are too frequent};",
+ "nem tolerálható": "intolerable",
+ "tolerálható, ha": "tolerable if",
+ "elhanyagolható": "negligible",
+ "kritériumvonal": "criterion line",
+ "elhanyagolhatóság": "negligibility line",
+ "a vizsgált üzem F--N görbéje": "F--N curve of the plant studied",
+ "példa a leolvasásra: évente $6\\cdot10^{-6}$\\\\ gyakorisággal történik 10 vagy\\\\ több áldozatot követelő baleset": "reading example: accidents with\\\\ 10 or more fatalities occur at a\\\\ frequency of $6\\cdot10^{-6}$ per year"
+}

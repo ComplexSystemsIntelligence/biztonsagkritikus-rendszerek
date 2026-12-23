@@ -1,0 +1,17 @@
+{
+ "szimbólum (kód), név, leírás": "symbol (code), name, description",
+ "Események": "Events",
+ "csúcs- vagy közbenső esemény}{egy hibás állapot, amelyet a fa lejjebb kifejt": "top or intermediate event}{a fault state that the tree develops further below",
+ "alapesemény}{tovább nem bontott meghibásodás, amelynek valószínűsége ismert": "basic event}{a failure not broken down further, with a known probability",
+ "ki nem fejtett esemény}{információhiány vagy csekély jelentőség miatt nem bontjuk tovább": "undeveloped event}{not developed, for lack of information or importance",
+ "külső (ház-) esemény}{normál működés során várhatóan bekövetkező, 0 vagy 1 valószínűségű feltétel": "external (house) event}{expected in normal operation, with probability 0 or 1",
+ "feltételes esemény}{a TILTÓ kapu engedélyező feltétele": "conditioning event}{the enabling condition of an INHIBIT gate",
+ "átvitel}{a fa egy másik helyen kifejtett részére utal": "transfer}{refers to a part of the tree developed elsewhere",
+ "Kapuk": "Gates",
+ "ÉS}{a kimenet akkor következik be, ha minden bemenet bekövetkezik": "AND}{the output occurs if all inputs occur",
+ "VAGY}{a kimenet akkor következik be, ha legalább egy bemenet bekövetkezik": "OR}{the output occurs if at least one input occurs",
+ "az $n$-ből}{legalább $k$ bemenet bekövetkezése szükséges": "out of $n$}{at least $k$ of the inputs must occur",
+ "PRIORITÁSOS ÉS}{a bemenetek adott sorrendben következnek be (dinamikus hibafa": "PRIORITY AND}{the inputs occur in a given order (dynamic fault tree",
+ "TILTÓ}{a kimenet a bemenet és egy feltétel együttes teljesülésekor következik be": "INHIBIT}{the output occurs if both input and condition hold",
+ "KIZÁRÓ VAGY}{pontosan egy bemenet következik be": "EXCLUSIVE OR}{exactly one input occurs"
+}

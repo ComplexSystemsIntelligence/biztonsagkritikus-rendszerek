@@ -1,0 +1,11 @@
+{
+ "Tápegység,Kimeneti fokozat,Mikrovezérlő,A/D átalakító,RTD érzékelőelem": "Power supply,Output stage,Microcontroller,A/D converter,RTD sensing element",
+ "meghibásodási ráta": "failure rate",
+ "03)}, anchor=south ": "59)}, anchor=",
+ "Tápegység) (200,{Kimeneti fokozat}) (0,Mikrovezérlő) (0,{A/D átalakító}) (150,{RTD érzékelőelem": "Power supply) (200,{Output stage}) (0,Microcontroller) (0,{A/D converter}) (150,{RTD sensing element",
+ "biztonságos": "safe",
+ "Tápegység) (90,{Kimeneti fokozat}) (270,Mikrovezérlő) (140,{A/D átalakító}) (100,{RTD érzékelőelem": "Power supply) (90,{Output stage}) (270,Microcontroller) (140,{A/D converter}) (100,{RTD sensing element",
+ "veszélyes, észlelt": "dangerous detected",
+ "Tápegység) (60,{Kimeneti fokozat}) (30,Mikrovezérlő) (60,{A/D átalakító}) (250,{RTD érzékelőelem": "Power supply) (60,{Output stage}) (30,Microcontroller) (60,{A/D converter}) (250,{RTD sensing element",
+ "veszélyes, rejtett": "dangerous undetected"
+}

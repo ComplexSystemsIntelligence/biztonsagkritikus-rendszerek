@@ -1,0 +1,17 @@
+{
+ "lakossági vészhelyzeti reagálás": "community emergency response",
+ "üzemi vészhelyzeti reagálás": "plant emergency response",
+ "kibocsátás utáni fizikai védelem (gát, felfogó medence": "post-release physical protection (dike, catch basin",
+ "fizikai védelem (hasadótárcsa, biztonsági szelep": "physical protection (rupture disc, relief valve",
+ "biztonsági műszeres rendszer": "safety instrumented system",
+ "kritikus riasztások és kezelői beavatkozás": "critical alarms and operator intervention",
+ "alapfolyamat-irányítás": "basic process control",
+ "folyamat-\\\\tervezés": "process\\\\design",
+ "alapfolyamat-irányítás (BPCS)}, 3/{riasztások és kezelői beavatkozás}, 4/{biztonsági műszeres rendszer": "basic process control (BPCS)}, 3/{alarms and operator intervention}, 4/{safety instrumented system",
+ "fizikai védelem (hasadótárcsa, szelep)}, 6/{kibocsátás utáni védelem (gát, felfogó)}, 7/{üzemi vészhelyzeti reagálás}, 8/{lakossági vészhelyzeti reagálás": "physical protection (rupture disc, valve)}, 6/{post-release protection (dike, basin)}, 7/{plant emergency response}, 8/{community emergency response",
+ "csoportok jobbra": "groups on the right",
+ "megelőzés": "prevention",
+ "következmény-\\\\csökkentés": "mitigation",
+ "vészhelyzeti\\\\reagálás": "emergency\\\\response",
+ "a LOPA a független védelmi rétegeket (IPL) számítja be a kockázatcsökkentésbe": "LOPA credits the independent protection layers (IPLs) in the risk reduction"
+}

@@ -1,0 +1,124 @@
+# 15. Software safety
+
+@ sec-szoftver-mas
+T: How does a software fault differ from a hardware fault?
++ it is present in every copy from the moment of production (systematic)
++ homogeneous redundancy does not protect against it
++ there is no continuity: a difference of a single bit can cause entirely different behaviour
++ the state space grows exponentially with the number of variables
+- it is caused by wear and ageing
+= Dijkstra: testing can show the presence of faults, not their absence.
+
+E: What did Butler and Finelli show about demonstrating the reliability of software?
++ demonstrating a failure rate of 10⁻⁹ 1/h by testing would need more than a hundred thousand years of representative, failure-free running
+- software reliability is easy to measure
+- ten years of testing is enough for any level
+- the failure rate of software is constant
+= This is why standards prescribe process and product requirements for software rather than a PFD.
+
+@ sec-szoftver-balesetek
+E: What was the immediate software cause of the failure of Ariane 5 Flight 501?
++ the conversion of a 64-bit floating-point value into a 16-bit integer overflowed, and the conversion was not protected because this could not happen on the Ariane 4 trajectory
+- the memory of the on-board computer filled up
+- ground control sent a wrong command
+- a hardware component overheated
+= The backup system, with the same software, stopped in the same way.
+
+T: What are the general lessons of Ariane 5?
++ reuse does not exempt you from demonstrating safety
++ homogeneous redundancy does not protect against a software fault
++ the assumptions of exception handling (every fault is a hardware fault) may themselves be wrong
++ unnecessary functions carry unnecessary risk
+- software must always be rewritten
+= The alignment function was no longer needed after lift-off, yet it ran for forty seconds.
+
+@ sec-szoftver-balesetek
+T: What led to the Therac-25 accidents?
++ the hardware interlocks of the predecessor models were removed and safety was entrusted entirely to software
++ a race condition in the software during quick operator edits
++ incomprehensible error messages that operators had become used to ignoring
+- fatigue of the radiation source material
+= Software cannot replace independent safeguards.
+
+@ sec-szoftver-balesetek
+E: Why was the Boeing 737 MAX MCAS accident not a programming error?
++ because the software did what it was required to do; the fault lay in the requirements, the system-level analysis, change management and the assumptions about human performance
+- because the software had no fault; the pilots made mistakes
+- because the hardware failed
+- it was a programming error
+= On the basis of the faulty signal of a single angle-of-attack sensor, MCAS repeatedly trimmed the aircraft nose down.
+
+@ sec-szoftver-szabvanyok
+P: Match each sector software standard with its sector!
+~ IEC 62304 :: medical device software, with software safety classes A–C
+~ DO-178C :: aviation, with levels DAL A–E
+~ EN 50716 :: railways, replacing EN 50128 since 2023
+~ ISO 26262-6 :: road vehicles, with methods tied to the ASIL
+= IEC 61508-3 is the software part of the generic standard.
+
+E: What requirement do the software standards have in common?
++ bidirectional traceability: every safety requirement has code and tests, and every piece of code derives from some requirement
+- all code must be formally proven
+- all software must be written in two languages
+- software need not be tested if it was made with a certified tool
+= Code that cannot be traced may hide unintended functionality.
+
+@ sec-particionalas
+P: Match each form of partitioning with the way it is implemented!
+~ spatial partitioning :: memory protection unit and RTOS/hypervisor: one partition cannot write into another's memory
+~ temporal partitioning :: a fixed time slot per partition: not even an endless loop can take away the safety function's time
+~ ARINC 653 :: the partitioning standard of integrated modular avionics in aviation
+= In this way software of different integrity can run on one processor (freedom from interference).
+
+@ sec-kodolas
+E: What can static analysis based on abstract interpretation give you?
++ mathematical certainty that certain classes of error (for example division by zero, overflow, array index out of bounds) are absent
+- proof that the requirements are correct
+- proof of full functional correctness in every case
+- run-time performance measurement
+= The MISRA C:2025 coding guidelines exclude undefined constructs.
+
+@ sec-strukturalis-lefedettseg
+P: Match each structural coverage with the DO-178C level for which it is required!
+~ MC/DC :: DAL A
+~ decision coverage :: DAL B
+~ statement coverage :: DAL C
+= ISO 26262-6 highly recommends MC/DC for unit testing at ASIL D.
+
+S: How many tests are needed for MC/DC coverage of the decision A ∧ B ∧ C?
+> 4 ± 0
+= (1,1,1) ⇒ 1, and (0,1,1), (1,0,1), (1,1,0) ⇒ 0; for n conditions, n + 1 tests.
+
+E: In the interlock condition D = A ∧ (B ∨ C), the programmer forgot condition C (D = A ∧ B). Which coverage notices this?
++ MC/DC, because the test A=1, B=0, C=1 gives 0 instead of the expected 1
+- decision coverage, because two tests are enough for it
+- statement coverage
+- none of them
+= Two tests would be enough for decision coverage, and neither would notice the missing condition.
+
+I-: 100% MC/DC coverage proves that the program is correct.
+= Structural coverage reveals the inadequacy of the test set; it does not prove the correctness of the code. With the mistake (A ∧ B) ∨ C, all four MC/DC tests pass.
+
+@ sec-formalis-modszerek
+E: What is the main limitation of formal methods?
++ a proof establishes correctness only relative to the specification; it does not help if the specification is wrong
+- in principle they can be applied only to small programs
+- they have never been applied in industry
+- they give no mathematical certainty
+= The software of Paris Métro Line 14 was developed with the B method.
+
+@ sec-meglevo-szoftver
+T: Which questions must be asked before software that has “run faultlessly for ten years” is used in a SIL 3 application?
++ was it running in the same version?
++ were the application, the input range and the environment similar?
++ how were failures collected and analysed?
++ how many operating hours are there in total, and what failure rate do they demonstrate, with what confidence?
+- what colour is the user interface?
+= Operating experience (proven in use) counts only under documented, comparable conditions.
+
+E: Why do development tools (compilers, code generators) have to be assessed too?
++ because they may themselves introduce faults into the product or hide them
+- because they are expensive
+- because their licence may expire
+- they do not have to be assessed
+= ISO 26262-8 assigns them a tool confidence level.

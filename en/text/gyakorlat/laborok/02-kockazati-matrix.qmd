@@ -1,0 +1,74 @@
+# Risk matrix, individual and societal risk {#sec-gy-matrix}
+
+::: {.cel}
+By the end of this exercise you will be able to
+
+- design a calibrated risk matrix with numerical frequency and severity categories;
+- demonstrate the ranking errors of the matrix and the effect of range compression;
+- calculate individual risk (IRPA) and an F–N curve, and compare them with criteria.
+:::
+
+**Background:** [Chapter 3 of the handbook](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/03-kockazatertekeles.html).
+
+## The problem
+
+The management of the ReactorGuard plant (Figure [-@fig-gy-reaktorved]) would like to rank the plant’s hazardous scenarios with a risk matrix: rupture of the reactor with and without the safety function, a small leak of a toxic gas, a fire at the charging port and an operator slipping on the ramp. The question is whether the colours of the matrix give the same order as the product of frequency and consequence, and where the matrix may be wrong.
+
+![Simplified process flow diagram of the ReactorGuard semi-batch reactor. The scenarios of this exercise take place in this plant.](../abrak/gen/reaktorved-folyamatabra.svg){#fig-gy-reaktorved width=100%}
+
+## App: risk matrix designer
+
+```{=html}
+<iframe class="alkalmazas" src="../alkalmazasok/kockazati-matrix.html" title="Risk matrix designer" loading="lazy" style="width:100%;height:1180px;border:1px solid #d8dee6;border-radius:4px"></iframe>
+```
+
+[Open the app in a new tab](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/alkalmazasok/kockazati-matrix.html)
+
+## Tasks with the app
+
+1. **Calibration.** Load the ReactorGuard example. See which cell the reactor rupture falls into with and without the safety function. How much does the quantitative risk change, and how much does the colour in the matrix?
+2. **Ranking error.** Load the “Cox’s ranking error” example. Explain why scenario A gets a higher colour than B, whose risk is eight times greater. Look for a colouring rule that removes this error; does it cause a new contradiction elsewhere?
+3. **Range compression.** Find two scenarios of your own that fall into the same cell although their risks differ by a factor of at least one hundred. What does this mean for decision making?
+4. **Design.** Propose a 5×5 matrix for the ReactorGuard plant, in line with the company criteria (the tolerable frequency of a fatal scenario is $10^{-5}$/year). Justify the category boundaries.
+
+## Notebook: individual risk and F–N curve
+
+[Open in Google Colab](https://colab.research.google.com/github/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/blob/main/gyakorlat/notebookok/02_kockazat_irpa_fn.ipynb) · [download the notebook](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/notebookok/02_kockazat_irpa_fn.ipynb)
+
+The notebook reproduces the IRPA example of the handbook (the individual risk of an operator is $4.3\cdot10^{-6}$/year) and compares the F–N curve of a small facility with a risk-averse criterion line. Solve the three tasks in the notebook.
+
+::: {.prompt title="Sample prompts"}
+*“I have designed a 5×5 risk matrix with the following category boundaries: […]. Show me where the matrix may cause a ranking error, and suggest a pair of scenarios that illustrates it. Calculate with the product of frequency and consequence, and check your numbers.”*
+
+*“Explain to a manager in plain language why the colours of a risk matrix must not be added up or averaged over several scenarios. Five sentences at most.”*
+:::
+
+## Model solution
+
+With the default settings of the app (frequency and severity categories by powers of ten, a threshold of 8 for the high level and 6 for the medium level), the ReactorGuard example gives the following picture:
+
+| Scenario | Cell (F/S) | Matrix | Risk (f·c) |
+|:--|:--:|:--:|--:|
+| reactor rupture without SIF | 3/4 | M | $4.5\cdot10^{-3}$ |
+| operator slips on the ramp | 5/2 | M | $3.0\cdot10^{-4}$ |
+| fire at the charging port | 2/4 | M | $1.0\cdot10^{-5}$ |
+| reactor rupture with SIF | 1/4 | L | $6.1\cdot10^{-6}$ |
+| small leak of toxic gas | 4/1 | L | $1.0\cdot10^{-6}$ |
+
+: The ReactorGuard scenarios in the risk matrix (with the app’s default settings) {#tbl-gy-matrix-reaktor tbl-colwidths="[42,16,14,28]"}
+
+**1. Calibration.** The safety function cuts the frequency of rupture from $5\cdot10^{-3}$ to $6.8\cdot10^{-6}$/year, and the quantitative risk by a factor of more than seven hundred; in the matrix all this amounts to a single change of colour (from M to L). At the same time, rupture without the SIF gets the same medium level as the fire at the charging port, even though its risk is 450 times greater.
+
+**2. Ranking error.** In the Cox example scenario A gets a high level ($1.2\cdot10^{-3}$) and B only a medium one, although its risk is eight times greater ($9.8\cdot10^{-3}$). The reason is that A is one category more severe but its frequency lies at the lower edge of its category, whereas B lies at the upper edge of its category on both axes. A colouring based on the risk at the *upper* corner of each cell removes this contradiction but overestimates elsewhere: scenarios at the bottom of a category are also treated as the worst case. The resolution of the matrix limits how accurate it can be.
+
+**3. Range compression.** Scenario C of the Cox example falls into the same cell as B, but its risk is 80 times smaller. For decision making this means that an allocation of resources ranked by colour would give the two scenarios the same attention.
+
+**4. Design (outline of a good solution).** Let the boundaries of the frequency categories be powers of ten from $10^{-6}$ to $10^{-1}$/year, and tie the severity categories to consequences (first aid, lost-time injury, permanent injury, one fatality, several fatalities). In the “one fatality” column, the boundary of the intolerable zone should lie at the company criterion of $10^{-5}$/year, and from there it should move one category at a time downwards and to the left (iso-risk diagonal); in the column for several fatalities it is one category stricter because of risk aversion. The boundaries must be justified in writing.
+
+**Notebook.** The operator’s individual risk is $4.3\cdot10^{-6}$/year. Between the British limits for workers, this falls within the ALARP region: it is not intolerable, but it is not negligible either, so it must be shown that reducing it further would be grossly disproportionate ([Chapter 3 of the handbook](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/03-kockazatertekeles.html)). In the notebook you should see the F–N curve below the criterion line everywhere; where it comes close, the scenario is worth examining in more detail in the LOPA.
+
+**Questions for discussion.** What is the matrix good for after all, if it has so many limitations? (Quick screening and communication, provided the categories are calibrated.) When is it essential to switch to quantitative analysis?
+
+## What to check
+
+A good solution uses numerical category boundaries, demonstrates the ranking errors with actual numbers, and distinguishes the role of the matrix (quick screening, communication) from quantitative decision support.

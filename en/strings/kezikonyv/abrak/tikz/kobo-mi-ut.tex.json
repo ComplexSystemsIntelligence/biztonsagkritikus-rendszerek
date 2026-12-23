@@ -1,0 +1,22 @@
+{
+ "kamerás MI-személyfelismerő a KoboCellában": "camera-based AI person detection in CobotCell",
+ "biztonsági funkciót lát el": "performs a safety function",
+ "nem ág": "no branch",
+ "termelékenységi funkció a tanúsított biztonsági burokban (Simplex-minta": "productivity function inside the certified safety envelope (Simplex pattern",
+ "a gép kockázatértékelése igazolja: az MI tévedése nem okoz veszélyt": "machine risk assessment shows: an AI error causes no hazard",
+ "szokásos megfelelőségértékelés": "ordinary conformity assessment",
+ "\\draw[nyil] (d.west) -| node[pos=0.25, above, font=\\scriptsize] {nem} (n1.north);": "\\draw[nyil] (d.west) -| node[pos=0.25, above, font=\\scriptsize] {no} (n1.north);",
+ "igen ág": "yes branch",
+ "fokozott kockázatú gépalkatrész és nagy kockázatú MI-rendszer, bejelentett szervezettel": "higher-risk machinery component and high-risk AI system, with a notified body",
+ "igen": "yes",
+ "termék": "product",
+ "szervezet": "organisation",
+ "jog: az MI-rendelet követelményei": "law: EU AI Act requirements",
+ "integrált biztonsági érvelés = műszaki dokumentáció, előre igazolt változási burok": "integrated safety case = technical documentation, pre-justified change envelope",
+ "közös vég": "common end",
+ "-jelölés, forgalomba hozatal": " marking, placing on the market",
+ "üzem közbeni felügyelet: teljesítménymutatók, események jelentése, terepi adatok": "in-service monitoring: performance indicators, incident reporting, field data",
+ "újratanítás, módosítás: változáskezelés": "retraining, modification: change management",
+ "a burkon kívül:\\\\ lényeges módosítás,\\\\ új értékelés": "outside envelope:\\\\ substantial\\\\ modification,\\\\ new assessment",
+ "a burkon belül": "within envelope"
+}

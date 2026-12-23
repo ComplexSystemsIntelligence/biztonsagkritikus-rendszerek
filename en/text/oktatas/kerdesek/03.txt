@@ -1,0 +1,102 @@
+# 3. Risk assessment and the acceptability of risk
+
+@ sec-kockazatkezeles-folyamat
+E: What is the difference between risk analysis and risk assessment?
++ risk analysis identifies the hazards and estimates the risk (how large is it?); risk assessment adds risk evaluation to this (is it tolerable?)
+- the two are the same
+- risk assessment means reducing risk
+- risk analysis is purely financial
+= ISO 31000, IEC 31010; the process is iterative.
+
+P: Match each concept with its definition!
+~ risk estimation :: determining the level of risk by analysing frequency and consequences
+~ risk evaluation :: comparing the estimated risk with the criteria
+~ risk treatment :: selecting and implementing measures to modify the risk
+= If the risk is not tolerable, the analysis must be repeated after the reduction measures.
+
+@ sec-elfogadhatosag
+P: Match each region of the HSE model (R2P2) with what has to be done!
+~ unacceptable region :: the risk must be reduced regardless of its level
+~ tolerable region :: the risk can be taken if an ALARP demonstration shows that every reasonable measure has been taken
+~ broadly acceptable region :: no detailed ALARP demonstration is needed, but vigilance is
+= ALARP: As Low As Reasonably Practicable.
+
+E: A new technology poses an individual risk of 5 · 10⁻⁵ per year to a member of the public. Which region of the HSE model does it fall into?
++ the tolerable region for the public, between 10⁻⁴ and 10⁻⁶; an ALARP demonstration is needed
+- the unacceptable region
+- the broadly acceptable region
+- none of them
+= The unacceptable limit is 10⁻³ per year for workers and 10⁻⁴ for the public; the broadly acceptable limit is 10⁻⁶.
+
+E: What does the ALARP principle mean?
++ in the tolerable region the risk must be reduced until the cost of further reduction would be grossly disproportionate to the benefit
+- the risk must be reduced to zero
+- the risk must be treated in the cheapest way
+- the risk need not be reduced if it is tolerable
+= The burden of proof lies with the designer and the operator.
+
+P: Match each acceptance criterion with its principle!
+~ ALARP :: reduce it as far as is reasonably practicable
+~ GAMAB :: the new system must be at least as safe overall as the one it replaces
+~ MEM :: the lowest natural mortality rate must not increase noticeably
+= The three principles answer different questions but lead to criteria of a similar order of magnitude.
+
+S: According to the MEM principle, natural mortality in the young age group is roughly 2 · 10⁻⁴ per year, and a single system may account for at most 5% of it. What is this individual risk per year?
+> 0.00001 ± 0.000001
+= 0.05 · 2 · 10⁻⁴ = 10⁻⁵ per year.
+
+E: How do we calculate individual risk per annum (IRPA)?
++ IRPA = Σ Fᵢ · P_h,i · P_j,i: the sum over the scenarios of the products of frequency, probability of a fatal outcome and probability of presence
+- as the ratio of the number of victims to the size of the population
+- as the frequency of the largest scenario
+- as the monetary value of the loss
+= The presence of an operator in the reactor hall is, for example, 25%.
+
+S: A scenario has a frequency of 10⁻³ per year, the probability of a fatal outcome is 0.1, and the probability that the operator is present is 0.25. What is the operator's individual risk from this scenario?
+> 0.000025 ± 0.000001
+= 10⁻³ · 0.1 · 0.25 = 2.5 · 10⁻⁵ per year.
+
+E: What does an F–N curve show?
++ the frequency (F) of accidents causing N or more fatalities in a year, on logarithmic axes
+- individual risk as a function of distance
+- the monetary value of the loss as a function of time
+- the failure rate
+= Risk-averse criteria (α > 1) restrict events with many fatalities more strictly.
+
+@ sec-kockazati-matrix
+E: Why can a risk matrix produce ranking errors?
++ because its cells approximate risk only coarsely: events with almost the same quantitative risk may receive different colours owing to the cell boundaries, and the order may even be reversed
+- because it has too many cells
+- because it is suitable only for financial risk
+- because the colours cannot be printed
+= The matrix is a useful screening and communication tool, but of limited use for quantitative decisions.
+
+T: What are the steps in constructing a risk matrix?
++ defining the frequency categories
++ defining the severity categories
++ assigning the risk levels along iso-risk curves
++ calibration against known hazardous situations
+- choosing the colours as you please
+= See, for example, the levels of MIL-STD-882E.
+
+@ sec-szukseges-csokkentes
+S: Without protection, a hazardous event has a frequency of 0.2 per year; the tolerable frequency is 10⁻⁴ per year. A mechanical safety valve has a PFD of 10⁻². What is the required risk reduction (RRF) allocated to the safety function?
+> 20 ± 0
+= RRF = 0.2 · 10⁻² / 10⁻⁴ = 20, so PFD_SIF ≤ 0.05 (SIL 1 band).
+
+P: Place each measure in the hierarchy of controls!
+~ the manufacturer limiting the robot's speed to 250 mm/s :: inherently safe design
+~ a light curtain that stops the robot when someone enters :: safeguarding
+~ a yellow warning line on the floor :: information for use
+= The order is also the order of effectiveness.
+
+@ sec-bizonytalansag
+E: Which is an example of epistemic (knowledge) uncertainty?
++ what the failure rate of the valves actually is
+- how many times the cooling fails in a given year
+- which face a die lands on
+- what the weather is like on a given day
+= Epistemic uncertainty can be reduced with more data; aleatory uncertainty is the natural variability of the phenomenon.
+
+I+: A good risk assessment does not hide uncertainty but reveals it through sensitivity analysis, interval estimates and Monte Carlo analysis.
+= A single point estimate can give a false sense of security.

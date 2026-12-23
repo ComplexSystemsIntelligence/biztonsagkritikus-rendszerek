@@ -1,0 +1,13 @@
+{
+ "állapotgráf": "state graph",
+ "0) {a) az állapotgráf": "4) {a) the state graph",
+ "mindkettő\\\\ jó": "both\\\\ working",
+ "egy jó": "one up",
+ "rendszer-\\\\ hiba": "system\\\\ failed",
+ "egy lehetséges életút": "one possible trajectory",
+ "2.9) {b) az állapotváltozó egy lehetséges útja": "3.3) {b) one possible path of the state variable",
+ "\\draw[nyilv] (0,0) -- (8.6,0) node[anchor=north east, font=\\scriptsize, text=peSzurke] {idő};": "\\draw[nyilv] (0,0) -- (8.6,0) node[anchor=north east, font=\\scriptsize, text=peSzurke] {time};",
+ "tartózkodási idő": "sojourn time",
+ "javítás": "repair",
+ "kiesés": "outage"
+}

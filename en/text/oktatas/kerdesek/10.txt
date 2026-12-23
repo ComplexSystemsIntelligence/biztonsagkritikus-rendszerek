@@ -1,0 +1,157 @@
+# 10. Fault tree analysis
+
+@ sec-fta-lenyeg
+P: Match each method with its character!
+~ fault tree analysis :: deductive, top-down: works from a top event towards its causes
+~ FMEA :: inductive, bottom-up: traces the effects from the failure modes
+~ reliability block diagram :: describes the paths of successful operation
+= The fault tree was developed by H. A. Watson in 1961–62 for the launch control system of the Minuteman missiles.
+
+@ sec-fta-lepesek
+E: Which wording of a top event is suitable for analysis?
++ on demand, the protection does not stop the feed within 30 seconds
+- the protection fails
+- the system is bad
+- the valve
+= The top event must say what happens, where and when.
+
+@ sec-fta-szabalyok
+P: Match each NUREG-0492 construction rule with its content!
+~ state the event as a fault :: what the fault is and when it occurs (“the valve fails to close on demand”)
+~ no miracles :: another failure does not “happen to” stop the process
+~ complete the gate :: define all inputs of a gate before developing any of them further
+~ no gate-to-gate connections :: the inputs of gates are always named events
+= Repeated events must be given the same name and identifier everywhere.
+
+T: What are the possible causes of a state-of-component fault in a fault tree?
++ primary failure: the component fails within its design envelope
++ secondary failure: stresses outside that envelope destroy it
++ command fault: the component is healthy but receives a wrong signal or wrong power supply
+- a mistake by the person drawing the fault tree
+= Under a state-of-component fault there is usually an OR gate with these three causes.
+
+@ sec-minimalis-vagatok
+E: What does a first-order minimal cut set mean in a fault tree?
++ a single point of failure: one basic event is enough to cause the top event
+- the least probable combination
+- the topmost gate of the tree
+- the joint occurrence of two events
+= In a safety system these are the most serious weak points.
+
+E: Which single points of failure did the fault tree reveal in the energise-to-trip version of ReactorGuard that were not even visible in the block diagram?
++ the loss of the two power supplies, because each on its own disables both valves or both transmitters
+- the internal failure of the two valves
+- the internal failure of the two transmitters
+- none
+= The block diagram showed only the elements of the function, not the shared power supply; the repeated events broke the redundancy.
+
+@ sec-mocus
+E: For the fault tree TOP = (x₁ + x₂x₃)(x₂ + x₄), MOCUS gives four cut sets. Which are the minimal cut sets?
++ {1,2}, {1,4}, {2,3}
+- {1,2}, {1,4}, {2,3}, {2,3,4}
+- {1}, {2}, {3}, {4}
+- {1,2,3,4}
+= {2,3,4} contains the cut set {2,3}, so it is not minimal.
+
+P: Match each MOCUS step with what has to be done!
+~ AND gate :: replace it by its inputs in the same row
+~ OR gate :: copy the row as many times as the gate has inputs
+~ a repeated event in a row :: delete it (A ∩ A = A)
+~ a row containing another row :: delete it (A ∪ (A ∩ B) = A)
+= The remaining rows are the minimal cut sets.
+
+@ sec-bdd
+E: What is the binary decision diagram (BDD) based on?
++ the Shannon expansion of the Boolean function; the paths leading to the 1 leaf give disjoint events, so the exact probability can be calculated by simple summation
+- the rare event approximation
+- listing the minimal cut sets
+- Monte Carlo simulation
+= The size of a BDD depends strongly on the ordering of the variables.
+
+@ sec-alapesemeny-modellek
+S: The rate of a dangerous undetected failure is λ_DU = 10⁻⁶ 1/h and the proof test interval is T₁ = 8760 h. What is the average probability of failure in units of 10⁻³ (without repair time)?
+> 4.38 ± 0.03
+= q̄ ≈ λT₁/2 = 10⁻⁶ · 4380 = 4.38·10⁻³.
+
+S: ReactorGuard valve: λ_DU = 2.5·10⁻⁶ 1/h, T₁ = 8760 h, MTTR = 8 h. What is the probability of the basic event in units of 10⁻²? (to three decimal places)
+> 1.097 ± 0.002
+= q ≈ λ_DU(T₁/2 + MTTR) = 2.5·10⁻⁶ · 4388 ≈ 1.097·10⁻².
+
+P: Match each kind of basic event with its model!
+~ failure on demand :: fixed q
+~ non-repairable component after operating time t :: 1 − e^(−λt)
+~ immediately revealed, repairable failure :: λ·MTTR/(1 + λ·MTTR)
+~ undetected failure with proof testing at interval T₁ :: approximately λT₁/2
+= In safety systems the last one is the most important.
+
+@ sec-csucs-valoszinuseg
+E: What is the order of the three top event calculations for a coherent tree?
++ rare event approximation ≥ minimal cut set upper bound ≥ exact value
+- exact value ≥ rare event approximation ≥ upper bound
+- all three are always equal
+- upper bound ≥ exact value ≥ rare event approximation
+= For small probabilities the difference is negligible; for ReactorGuard, 2.1734·10⁻³ and 2.1721·10⁻³.
+
+I-: The two inputs of an AND gate in a fault tree may be two frequencies (for example 1/year), and their product gives a meaningful result.
+= At most one input may be a frequency; the others must be conditional probabilities. The product of two frequencies has the dimension 1/year² and is meaningless.
+
+E: Why must you not simply multiply the average probabilities of two redundant components with undetected faults that are tested together?
++ because the time average of the joint failure is λ²T₁²/3, larger than λ²T₁²/4, the product of the averages
+- because the product of the averages is too large
+- because the two components always fail together
+- you may, as it gives the exact result
+= The product of the averages is not the average of the product: the naive value is only 75% of the correct one.
+
+@ sec-fontossagi-mertekek
+P: Match each importance measure with the question it answers!
+~ Birnbaum :: how critical the event is: Q(qᵢ=1) − Q(qᵢ=0)
+~ Fussell–Vesely :: what fraction of the risk the event contributes to
+~ RAW :: how many times the risk increases if the component has certainly failed
+~ RRW :: by what factor the risk would fall if the component were perfect
+= RAW measures the performance to be maintained, RRW the performance that can be improved.
+
+E: The power supplies of ReactorGuard have a RAW of 460 and an RRW of 1.85. What does this tell the designer?
++ if they are lost, the function certainly does not work, and making a single power supply perfect would almost halve the risk
+- the power supplies are insignificant
+- the power supplies account for 1.85% of the risk
+- the power supplies should be tested less often
+= Their Fussell–Vesely importance is 0.46: the two power supplies account for 92% of the risk.
+
+@ sec-ccf-hibafa
+E: How do we build β-factor common cause failure into a fault tree?
++ we replace the event of each component by an OR gate: one input is the independent failure, the other the common cause event of the group, which appears as a repeated event in every branch
+- we add β to the top event probability
+- we omit the redundant components
+- we enter the common cause event in one branch only
+= The common cause event then shows up as a first-order minimal cut set.
+
+E: Why did the fail-safe redesign of ReactorGuard bring only a two-and-a-half-fold improvement rather than a twelve-fold one?
++ because once common cause failures are taken into account, the common cause failure of the valves dominates the risk
+- because the power supplies are still single points of failure
+- because the logic has failed
+- because a fail-safe valve is worse
+= Without common causes the top event would be 1.73·10⁻⁴; with β it is 1.335·10⁻³.
+
+@ sec-fta-bizonytalansag
+S: According to an expert, a probability lies between 0.01 and 0.1. What is the natural central value under a lognormal assumption? (to four decimal places)
+> 0.0316 ± 0.0002
+= The geometric mean √(0.01·0.1) ≈ 0.0316, not the arithmetic mean of 0.055.
+
+E: Why is halving the proof test interval ineffective in the energise-to-trip version of ReactorGuard, and why is it effective in the fail-safe version?
++ in the former, the risk is dominated by the power supplies, which testing does not help; in the latter, by the undetected valve faults, which testing reveals
+- because testing is expensive
+- because there is no testing in the fail-safe version
+- it has the same effect in both versions
+= The same measure brings 4% in one design and 50% in the other.
+
+@ sec-sikerfa
+I+: The minimal cut sets of the success tree of a fault tree are the minimal path sets of the fault tree, which are exactly the paths of the reliability block diagram.
+= The success tree is obtained by De Morgan's laws; the three models are three views of the same structure function.
+
+@ sec-dinamikus-hibafa
+T: Which gates belong to the dynamic fault tree?
++ priority AND (PAND)
++ spare (SPARE)
++ functional dependency (FDEP)
+- exclusive OR
+= Dynamic subtrees can be solved by means of a Markov chain, a Petri net or simulation.

@@ -1,0 +1,18 @@
+{
+ "\\node[fej] at (0.6,2.6) {kezdő esemény};": "\\node[fej] at (0.6,2.6) {initiating event};",
+ "\\foreach \\x/\\t in {3.0/{hűtés},5.6/{gázmosó},8.2/{fáklya},10.8/{vízfüggöny}} \\node[fej] at (\\x,2.6) {\\t};": "\\foreach \\x/\\t in {3.0/{refrigeration},5.6/{gas scrubber},8.2/{flare},10.8/{water curtain}} \\node[fej] at (\\x,2.6) {\\t};",
+ "\\node[fej, text width=30mm] at (14.3,2.6) {kimenet};": "\\node[fej, text width=30mm] at (14.3,2.6) {outcome};",
+ "\\node[font=\\scriptsize, text=peSzurke, align=center, text width=24mm] at (0.6,-4.0) {víz kerül a MIC-tartályba};": "\\node[font=\\scriptsize, text=peSzurke, align=center, text width=24mm] at (0.6,-4.0) {water enters the MIC tank};",
+ "\\foreach \\x/\\t in {3.0/{lassítja a reakciót},5.6/{semlegesíti a gőzt},8.2/{elégeti a gőzt},10.8/{lemossa a felhőt}} \\node[font=\\scriptsize, text=peSzurke, align=center, text width=24mm] at (\\x,-4.0) {\\t};": "\\foreach \\x/\\t in {3.0/{slows the reaction},5.6/{neutralises the vapour},8.2/{burns the vapour},10.8/{washes down the cloud}} \\node[font=\\scriptsize, text=peSzurke, align=center, text width=24mm] at (\\x,-4.0) {\\t};",
+ "\\draw[ag] (3.0,0) -- (3.0,1.6) -- (14.0,1.6); \\node[ki] at (14.0,1.6) {a reakció kezelhető};": "\\draw[ag] (3.0,0) -- (3.0,1.6) -- (14.0,1.6); \\node[ki] at (14.0,1.6) {reaction manageable};",
+ "\\draw[ag] (5.6,-0.6) -- (5.6,0.75) -- (14.0,0.75); \\node[ki] at (14.0,0.75) {nincs kibocsátás};": "\\draw[ag] (5.6,-0.6) -- (5.6,0.75) -- (14.0,0.75); \\node[ki] at (14.0,0.75) {no release};",
+ "\\draw[ag] (8.2,-1.2) -- (8.2,-0.1) -- (14.0,-0.1); \\node[ki] at (14.0,-0.1) {nincs kibocsátás};": "\\draw[ag] (8.2,-1.2) -- (8.2,-0.1) -- (14.0,-0.1); \\node[ki] at (14.0,-0.1) {no release};",
+ "\\draw[ag] (10.8,-1.8) -- (10.8,-0.95) -- (14.0,-0.95); \\node[ki] at (14.0,-0.95) {korlátozott kibocsátás};": "\\draw[ag] (10.8,-1.8) -- (10.8,-0.95) -- (14.0,-0.95); \\node[ki] at (14.0,-0.95) {limited release};",
+ "\\draw[agp] (10.8,-1.8) -- (10.8,-2.65) -- (14.0,-2.65); \\node[ki, text=pePiros, font=\\scriptsize\\bfseries] at (14.0,-2.65) {több tonna MIC\\\\ a város fölé};": "\\draw[agp] (10.8,-1.8) -- (10.8,-2.65) -- (14.0,-2.65); \\node[ki, text=pePiros, font=\\scriptsize\\bfseries] at (14.0,-2.65) {tonnes of MIC\\\\ over the city};",
+ "\\node[font=\\scriptsize, text=pePiros, align=center, anchor=north] at (4.3,-0.68) {kikapcsolva};": "\\node[font=\\scriptsize, text=pePiros, align=center, anchor=north] at (4.3,-0.68) {switched off};",
+ "\\node[font=\\scriptsize, text=pePiros, align=center, anchor=north] at (6.9,-1.28) {nem működött};": "\\node[font=\\scriptsize, text=pePiros, align=center, anchor=north] at (6.9,-1.28) {did not work};",
+ "\\node[font=\\scriptsize, text=pePiros, align=center, anchor=north] at (9.5,-1.88) {karbantartás miatt\\\\ üzemen kívül};": "\\node[font=\\scriptsize, text=pePiros, align=center, anchor=north] at (9.5,-1.88) {out of service\\\\ for maintenance};",
+ "\\node[font=\\scriptsize, text=pePiros, align=center, anchor=north] at (12.4,-2.73) {nem ért fel a kibocsátás\\\\ magasságáig};": "\\node[font=\\scriptsize, text=pePiros, align=center, anchor=north] at (12.4,-2.73) {did not reach the\\\\ height of the release};",
+ "\\node[font=\\scriptsize, text=peZold!70!black, anchor=south] at (4.3,1.6) {siker (felső ág)};": "\\node[font=\\scriptsize, text=peZold!70!black, anchor=south] at (4.3,1.6) {success (upper branch)};",
+ "\\node[font=\\scriptsize, text=pePiros, anchor=south] at (1.5,0.02) {a tényleges út};": "\\node[font=\\scriptsize, text=pePiros, anchor=south] at (1.5,0.02) {the actual path};"
+}

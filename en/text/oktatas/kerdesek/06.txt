@@ -1,0 +1,101 @@
+# 6. FMEA, FMECA and FMEDA
+
+@ sec-fmea-alapgondolat
+T: Which characteristics describe the basic idea of FMEA?
++ it works bottom-up: it traces the effects from the failure mode
++ it examines single failures, not combinations
++ it examines what could happen in principle, not only failures that have already occurred
++ it is preventive in approach
+- it analyses combinations of failures exhaustively
+= An FMEA is a living document that must be updated continuously (IEC 60812:2018, AIAG–VDA).
+
+E: For the winding insulation of an electric motor, what is the difference between the failure mode and the failure effect?
++ the mode is the way in which the element fails to fulfil its function (the insulation breaks down, short to frame); the effect is what is perceived at the higher level (the motor stops, the protection trips)
+- the two are the same
+- the effect is the cause and the mode is the consequence
+- the mode is the cost of repair
+= The cause is the phenomenon that triggers the mode, for example ageing of the insulation due to overheating.
+
+@ sec-fmea-lepesei
+E: What is the correct order of the seven AIAG–VDA steps?
++ planning and preparation → structure analysis → function analysis → failure analysis → risk analysis → optimisation → documentation
+- failure analysis → planning → structure analysis → risk analysis → function analysis → documentation → optimisation
+- structure analysis → risk analysis → planning → optimisation → function analysis → failure analysis → documentation
+- documentation → optimisation → risk analysis → failure analysis → function analysis → structure analysis → planning
+= Putting structure and function analysis up front improves consistency.
+
+@ sec-sod
+S: Two failure modes: (a) S = 9, O = 3, D = 3; (b) S = 3, O = 6, D = 6. What is the RPN of (b)?
+> 108 ± 0
+= (a) RPN = 81, (b) RPN = 108: the RPN ranks (b) higher, although (a) has a severity of 9 (dangerous to the user).
+
+E: Which of the two failure modes above should be ranked higher?
++ (a), because its severity is 9; action priority puts severity first
+- (b), because its RPN is higher
+- both equally
+- neither
+= Failures with a severity of 9–10 need targeted action regardless of the priority number.
+
+T: Why is the RPN poorly suited to ranking?
++ it is a product of ordinal scales and weights the three factors equally
++ its values are unevenly distributed, and many numbers cannot occur
++ its threshold values are arbitrary
+- it is too precise
+= In the AIAG–VDA handbook it has been replaced by the action priority (AP).
+
+P: Match each factor with the way it can be reduced!
+~ severity (S) :: only by changing the design
+~ occurrence (O) :: by a prevention action
+~ detection (D) :: by a detection action (test, inspection, check)
+= The team should apply one scale consistently throughout the analysis.
+
+@ sec-fmeca
+S: The dangerous failure rate of valve XV-101 of ReactorGuard is 2.5 · 10⁻⁶ 1/h; 70% of dangerous failures occur in the “fails to close” mode, in which case the function is certainly lost (β = 1). What is the criticality of this mode over one year (t = 8760 h)? (to four decimal places)
+> 0.0153 ± 0.0002
+= Cₘ = λₚ · α · β · t = 2.5 · 10⁻⁶ · 0.7 · 1 · 8760 ≈ 0.0153.
+
+S: For the same valve, the share of the “closes slowly” mode is 30%, and the response time requirement is violated in half of the cases (β = 0.5). What is the criticality of this mode over one year? (to four decimal places)
+> 0.0033 ± 0.0001
+= Cₘ = 2.5 · 10⁻⁶ · 0.3 · 0.5 · 8760 ≈ 0.0033.
+
+@ sec-fmeda
+S: The failure rates of a device are λ_S = 300 FIT, λ_DD = 450 FIT, λ_DU = 250 FIT. What is the diagnostic coverage (DC) in per cent? (to one decimal place)
+> 64.3 ± 0.1 per cent
+= DC = λ_DD/(λ_DD + λ_DU) = 450/700 ≈ 64.3%.
+
+S: What is the safe failure fraction (SFF) of the same device in per cent?
+> 75 ± 0.1 per cent
+= SFF = (λ_S + λ_DD)/(λ_S + λ_DD + λ_DU) = 750/1000 = 75%.
+
+E: Why does the result of an FMEDA depend on the safety function in which the device is used?
++ because whether a failure mode is safe or dangerous depends on the direction of the function (high or low limit, energise-to-trip or de-energise-to-trip) and on the response to a fault signal
+- because the rates of the components depend on the function
+- because an FMEDA can be made for one function only
+- it does not depend on it
+= The result of the FMEDA is the input to the PFD calculation and to the architectural constraints.
+
+E: What is the purpose of FMEDA?
++ to split the failure rate of a device into safe and dangerous, detected and undetected parts
+- to estimate manufacturing cost
+- to analyse combinations of failures
+- to measure user satisfaction
+= It is the quantitative version of FMEA for the devices of safety functions.
+
+@ sec-fmea-gyakorlat
+T: Which failure modes are typical of software elements in a software FMEA?
++ a wrong value
++ a missing or late output
++ unexpected execution, a wrong state transition
++ data corruption
+- material fatigue
+= Software FMEA has to be applied differently from hardware FMEA.
+
+I-: FMEA also handles multiple failures and common cause failures.
+= It does not; fault trees and common cause failure models are for those. FMEA and fault trees complement each other.
+
+E: Beyond filling in the form, what makes an FMEA valuable?
++ introducing corrective actions and tracking them (follow-up)
+- the size of the table
+- colourful formatting
+- the sum of the RPNs
+= However thorough an FMEA is, it is worth little if no action follows.

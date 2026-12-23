@@ -1,0 +1,15 @@
+{
+ "A 8. fejezet számpéldái (terepi adatok, Weibull-illesztés": "Numerical examples of Chapter 8 (field data, Weibull fitting",
+ "terepi adat, exponenciális, időre csonkított vizsgálat": "field data, exponential, time-truncated observation",
+ "n_eszkoz, evek": "n_units, years",
+ "n_eszkoz*evek": "n_units*years",
+ "terep: T={T:.3e} h, r={r}, lam_hat={lam:.3e}, {conf:.0%} felső korlát": "field: T={T:.3e} h, r={r}, lam_hat={lam:.3e}, {conf:.0%} upper bound",
+ "nulla hiba": "zero failures",
+ "KoboCella hajtómű-csapágy élettartamok (üzemóra), + = cenzúrázott": "CobotCell gearbox bearing lifetimes (operating hours), + = censored",
+ "még működik 12000 óránál": "still working at 12000 hours",
+ "élettartam": "life",
+ "medián rang (Benard) a nem cenzúrázott pontokra (Johnson-féle korrekció cenzúra miatt itt nincs, mert a cenzúra a végén van": "median rank (Benard) for the uncensored points (no Johnson correction needed, as all censoring is at the end",
+ "pontok": "points",
+ "rangregresszió": "rank regression",
+ "feltételes megbízhatóság: 6000 óra után még 2000 óra": "conditional reliability: a further 2000 hours after 6000 hours"
+}

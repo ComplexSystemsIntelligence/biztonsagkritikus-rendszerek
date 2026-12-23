@@ -1,0 +1,5 @@
+{
+ "üzemóra": "operating hours",
+ "a megfigyelés vége": "end of observation",
+ "meghibásodás (pontos idő)\\\\[2pt]\\textcolor{peZold}{$\\circ$} jobbról cenzúrázott: az egység\\\\ \\phantom{$\\circ$} még működik, csak annyit tudunk,\\\\ \\phantom{$\\circ$} hogy élettartama $>12\\,": "failure (exact time)\\\\[2pt]\\textcolor{peZold}{$\\circ$} right-censored: the unit\\\\ \\phantom{$\\circ$} is still working; all we know\\\\ \\phantom{$\\circ$} is that its life is $>12{,}"
+}

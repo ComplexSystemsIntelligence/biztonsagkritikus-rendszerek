@@ -1,0 +1,19 @@
+{
+ "szelepek beta=0.10, távadók beta=0.05, energiamentesítéssel működtetett kialakítás (BE3, BE6 kiesik": "valves beta=0.10, transmitters beta=0.05, de-energise-to-trip design (BE3, BE6 drop out",
+ "CCF-es FT": "FT with CCF",
+ "bizonytalanság, energiával működtetett eredeti fa, lognormális": "uncertainty, original energise-to-trip tree, lognormal",
+ "medián = pontérték (egyszerűsítés": "median = point value (simplification",
+ "pontérték', 2.173e-3, 'átlag', top.mean(), 'medián": "point value', 2.173e-3, 'mean', top.mean(), 'median",
+ "-átlag": " average",
+ "érzékenység: proof teszt évente 4x -> 8x (az eredeti jegyzet példája), szelepek": "sensitivity: proof testing 4x -> 8x a year (example from the original lecture notes), valves",
+ "kiegészítés: hibafa-változatok összevetése (10. fejezet, hibafa-valtozatok ábra": "addition: comparison of fault tree variants (Chapter 10, figure comparing the variants",
+ "valtozatok": "variants",
+ "szelep lambda_DU, béta": "valve lambda_DU, beta",
+ "távadó lambda_DU, béta": "transmitter lambda_DU, beta",
+ "tap=2*qE, logika=qL, szelep_fuggetlen=qv**2, szelep_ccf=0, tavado_fuggetlen=qt**2, tavado_ccf": "supply=2*qE, logic=qL, valve_independent=qv**2, valve_ccf=0, transmitter_independent=qt**2, transmitter_ccf",
+ "tap=0, logika=qL, szelep_fuggetlen=qv**2, szelep_ccf=0, tavado_fuggetlen=qt**2, tavado_ccf": "supply=0, logic=qL, valve_independent=qv**2, valve_ccf=0, transmitter_independent=qt**2, transmitter_ccf",
+ "tap=0, logika=qL, szelep_fuggetlen=vi, szelep_ccf=vc, tavado_fuggetlen=ti, tavado_ccf": "supply=0, logic=qL, valve_independent=vi, valve_ccf=vc, transmitter_independent=ti, transmitter_ccf",
+ "tap=2*qE, logika=qL, szelep_fuggetlen=vi, szelep_ccf=vc, tavado_fuggetlen=ti, tavado_ccf": "supply=2*qE, logic=qL, valve_independent=vi, valve_ccf=vc, transmitter_independent=ti, transmitter_ccf",
+ "nev, d in zip(['energiával, CCF nélkül','energiamentes, CCF nélkül','energiamentes, CCF-fel','energiával, CCF-fel'], valtozatok": "name, d in zip(['energise-to-trip, no CCF','de-energise-to-trip, no CCF','de-energise-to-trip, with CCF','energise-to-trip, with CCF'], variants",
+ "nev:28s} összeg": "name:28s} total"
+}

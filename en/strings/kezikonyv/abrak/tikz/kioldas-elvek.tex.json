@@ -1,0 +1,6 @@
+{
+ "felirat, magyarázat, rugó": "label, explanation, spring",
+ "rugó": "spring",
+ "energiával működtetett}{nyugalomban nyitva; a záráshoz áram kell.\\\\[2pt]\\textcolor{pePiros}{\\textbf{tápkiesés} $\\Rightarrow$ igénykor nem zár: \\textbf{veszélyes}}\\\\[1pt]a tápellátás a veszélyes hibafa alapeseménye": "energise-to-trip}{open at rest; needs power to close.\\\\[2pt]\\textcolor{pePiros}{\\textbf{loss of power} $\\Rightarrow$ fails to close on demand: \\textbf{dangerous}}\\\\[1pt]the power supply is a basic event in the dangerous-failure fault tree",
+ "energiamentesítéssel működtetett}{üzemben árammal nyitva tartva; a rugó zár.\\\\[2pt]\\textcolor{peZold}{\\textbf{tápkiesés} $\\Rightarrow$ a szelep zár: \\textbf{biztonságos}}\\\\[1pt]a tápellátás csak a téves leállások hibafájában szerepel": "de-energise-to-trip}{held open by power in operation; the spring closes it.\\\\[2pt]\\textcolor{peZold}{\\textbf{loss of power} $\\Rightarrow$ valve closes: \\textbf{safe}}\\\\[1pt]the power supply appears only in the fault tree for spurious trips"
+}

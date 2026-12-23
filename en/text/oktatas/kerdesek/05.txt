@@ -1,0 +1,100 @@
+# 5. Hazard identification: from hazard lists to HAZOP
+
+@ sec-veszelyazonositas-elvek
+I-: With a carefully chosen method it can be proven that the hazard identification is complete, that is, that every hazard has been found.
+= Completeness cannot be proven, only made plausible: by methods with different viewpoints, a multidisciplinary team, and early and repeated analysis.
+
+T: What are the principles of hazard identification?
++ teamwork (multidisciplinary)
++ structured creativity
++ documentation (hazard log)
++ early timing
+- the opinion of a single expert
+= The result is a hazard log maintained throughout the whole lifecycle.
+
+@ sec-elozetes-modszerek
+E: What are the strength and the weakness of a checklist (hazard list)?
++ it is quick, and earlier experience is not lost; but it finds only what is on the list and is blind to new technology and unusual interactions
+- it is slow but finds everything
+- it can be applied only to software
+- it carries no experience at all
+= Annex B of ISO 12100, for example, lists the typical hazards of machinery.
+
+E: When do we use preliminary hazard analysis (PHA)?
++ in the concept phase, when only the main elements of the design are known
+- after manufacture
+- only after accidents
+- at the end of operation
+= MIL-STD-882E begins by compiling the preliminary hazard list (PHL).
+
+@ sec-hazop
+E: What is the basic idea of HAZOP?
++ hazards arise from deviations from the design intent; we generate these systematically by combining guide words with parameters
+- hazards arise from component failures
+- hazards are estimated statistically
+- hazards are listed by an expert
+= It was developed at ICI in the 1960s; IEC 61882 is its application guide.
+
+P: Match each HAZOP deviation with the ReactorGuard example!
+~ NO + cooling water flow :: the temperature runs away and the reactor may rupture
+~ LESS + cooling water flow :: a slower temperature rise, with the consequence delayed
+~ MORE + cooling water flow :: reactant accumulates, and later the reaction starts suddenly
+~ REVERSE + flow :: the jacket does not cool (wrong connection after a pipe replacement)
+= The combination of a guide word and a process parameter is a deviation.
+
+E: Why must consequences be assessed in a HAZOP with the safeguards disregarded?
++ because only then do the true severity of the scenario and the risk reduction expected of the safeguards come to light; otherwise a faulty safeguard stays hidden
+- because safeguards always work
+- because this makes the minutes shorter
+- because the standard forbids mentioning safeguards
+= HAZOP links directly to LOPA.
+
+E: Which safeguard did the ReactorGuard team propose for the deviation MORE cooling water flow?
++ interlocking the feed while the reactor temperature is below 60 °C, so that reactant does not accumulate
+- switching the cooling off completely
+- removing the pressure gauge
+- nothing, because more cooling is always safe
+= Overcooling can be dangerous: the accumulated reactant may later react all at once, releasing a great deal of heat.
+
+E: “The operator starts the feed after switching on the cooling.” Which procedural HAZOP deviation is dangerous?
++ OUT OF SEQUENCE: the feed starts before the cooling is switched on, so the reaction may begin without cooling
+- LATE: the operator starts the feed late
+- EARLY: the operator switches on the cooling too early
+- none of them
+= The deviation LATE is at most a loss of production; the recommendation is an interlock tied to the cooling water flow.
+
+P: Match each HAZOP variant with its subject of study!
+~ procedural HAZOP :: steps of operating procedures (OMITTED, EARLY, LATE, OUT OF SEQUENCE)
+~ CHAZOP, software HAZOP :: data flows, signals and states (also WRONG VALUE)
+~ human–machine HAZOP :: information exchange and intervention between the operator and the system
+= The guide word idea can be applied beyond the process industry.
+
+T: What are the limitations of HAZOP?
++ it is time-consuming and depends heavily on the experience of the leader and the team
++ it concentrates on individual deviations and is weaker at revealing multiple-fault combinations
++ it cannot yet be applied in the concept phase, because it needs a P&ID
+- it reveals no operability problems at all
+= For complex control and software interactions, STPA is stronger.
+
+@ sec-funkcioalapu
+E: Why can FHA be applied in the concept phase but HAZOP cannot?
++ because FHA starts from the list of functions, which is already known at the concept stage; HAZOP works from the detailed design (P&ID, nodes)
+- because FHA is cheaper
+- because HAZOP can be used only in aviation
+- because FHA does not need a team
+= FHA is a method that developed in aviation; it is the first step of ARP4761A.
+
+E: What is the most important lesson of the functional hazard assessment of AutoBrake?
++ two opposite failure conditions of the same function (missing and unwarranted operation) differ in severity and must be treated by different means
+- emergency braking is always harmless
+- only missing braking is dangerous
+- the function can be characterised by a single failure condition
+= Functional safety helps against unintended braking, improved performance (SOTIF) against missing braking.
+
+@ sec-modszervalasztas
+P: Match each method with the phase in which it is typically applied!
+~ PHA :: concept
+~ HAZOP :: detailed design (P&ID)
+~ FMEA, FMECA :: detailed design, component failure
+~ FHA, HARA :: concept, function-based
+= The methods build on one another; complex control interactions are revealed by STPA.

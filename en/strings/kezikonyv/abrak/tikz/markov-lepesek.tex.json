@@ -1,0 +1,11 @@
+{
+ "állapotok\\\\definiálása": "define\\\\the states",
+ "átmenetek és ráták": "transitions and rates",
+ "a $\\mathbf{Q}$ intenzitás\\-mátrix felírása": "write down the rate matrix $\\mathbf{Q}$",
+ "tranziens": "transient",
+ "állandósult": "steady state",
+ "elnyelő állapot: MTTF az alapmátrixból": "absorbing state: MTTF from the fundamental matrix",
+ "többfázisú: a próbáknál az állapotok újrarendezése": "multiphase: states reassigned at each proof test",
+ "eredmények": "results",
+ "érzékenység és bizonytalanság": "sensitivity and uncertainty"
+}

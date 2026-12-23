@@ -1,0 +1,255 @@
+# Hazard identification: from hazard lists to HAZOP {#sec-veszelyazonositas}
+
+*HAZOP: hazard and operability study.*
+
+![](../abrak/gen/terkep-05.svg){width=100%}
+
+::: {.nyito title="Seveso: a deviation nobody had thought of (1976)"}
+On Saturday, 10 July 1976, at the ICMESA chemical plant in the small Italian town of Meda, next door to Seveso, a batch was interrupted in a reactor producing 2,4,5-trichlorophenol because the plant was shutting down for the weekend. The reactor was heated by exhaust steam from the turbine of the plant's own power station. The lower the load on the turbine, the hotter its exhaust steam, and that day, with other parts of the plant already shut down, the heating steam was much hotter than it needed to be [@ichemeseveso].
+
+The batch was stopped before the distillation step had been completed: the steam was shut off and the agitator was stopped, although the plant's own rules prohibited stopping at this stage [@ichemeseveso]. The reaction mixture was left in the reactor without agitation or cooling [@hseseveso]. The company knew the hazard of the main exothermic reaction, but the hotter heating and the long standing time set off a weaker exothermic reaction to which little attention had been paid, and over several hours it ran away. At 12:37 the reactor's rupture disc burst, and for about twenty minutes a dense white cloud poured out, carrying a small amount of the extremely toxic 2,3,7,8-tetrachlorodibenzo-p-dioxin (TCDD). The rupture disc, set at 3.5 bar, had been sized for the overpressure of transferring the reactant with compressed air, not for a runaway reaction [@hseseveso].
+
+No deaths were attributed to the dioxin, but about two hundred people developed a skin condition (chloracne), and many others showed further symptoms [@ichemeseveso]. Thousands of animals died in the contaminated area, and many thousands more had to be slaughtered [@hseseveso]. The accident led the European Community to adopt, in 1982, its first directive on the prevention of major industrial accidents, known ever since as the Seveso Directive [@ichemeseveso].
+:::
+
+The lesson of Seveso is that the accident began with **deviations**: the heating steam was hotter than usual because another part of the plant had shut down, the batch was interrupted at a prohibited point, and the reactor's last line of defence had been sized for a different scenario. The first deviation came from a remote interaction within the system, the second from a procedural step, the third from incomplete hazard identification. None of them needed a failed component. HAZOP, the central method of this chapter, exists to search for exactly these deviations in a systematic way.
+
+A risk assessment can only be as good as the hazard identification behind it is complete. A hazard that has not been found appears in no risk calculation, and no protection is built against it. Hazard identification is therefore the most critical step of the safety life cycle, and also the one that lends itself least to an algorithm: it takes method, teamwork and professional experience. This chapter starts with the general principles of hazard identification, then presents the preliminary methods (hazard lists, preliminary hazard analysis, what-if analysis), discusses in detail HAZOP, the basic method of the process industries, and ends with the function-based methods (FHA, HARA). FMEA and STPA have chapters of their own.
+
+::: {.cel}
+By the end of this chapter you will be able to
+
+- explain why the completeness of hazard identification cannot be proved, and what improves it;
+- carry out a preliminary hazard analysis based on checklists and on thinking in energy sources;
+- plan and lead a HAZOP session: nodes, design intent, guide words, deviations, causes, consequences, safeguards, recommendations;
+- carry out a functional hazard assessment (FHA) and an ISO 26262 HARA for a simple vehicle function;
+- choose a method that suits the life cycle phase and the nature of the system.
+:::
+
+## Principles of hazard identification {#sec-veszelyazonositas-elvek}
+
+The aim of hazard identification is to find every reasonably foreseeable hazard, hazardous situation and hazardous event of the system: in normal operation, during start-up and shutdown, during maintenance, after failures, and in the case of foreseeable misuse as well. Some basic principles:
+
+- **Completeness cannot be proved, only made more likely.** No method guarantees that you have found every hazard. What raises the likelihood of completeness is the combined use of several methods with different viewpoints: a component-oriented method (FMEA), a process-oriented one (HAZOP) and a function- or control-oriented one (FHA, STPA) will each find different hazards.
+- **Teamwork.** Hazard identification is a multidisciplinary activity. The designer knows the intent, the operator knows how the plant really runs, the maintainer knows the typical failures, and the safety specialist knows the method. An analyst working alone reproduces their own blind spots. At Seveso, a power station engineer might have known that the turbine delivers hotter steam at low load.
+- **Structured creativity.** A good method provides a framework (we examine every node and every parameter) and at the same time encourages “what if” thinking.
+- **Documentation.** The result of hazard identification is the **hazard log**: a living record of the hazards found, their causes and consequences, the safeguards and the recommendations, to be maintained throughout the life cycle.
+- **Timing.** Hazard identification must start as early as possible, while the design is still cheap to change, and must be repeated with increasingly detailed methods as the design progresses.
+
+## Preliminary methods {#sec-elozetes-modszerek}
+
+### Hazard lists and thinking in energy sources {#sec-veszelylistak}
+
+The simplest tool, and still an indispensable one, is the **checklist**: a list of possible types of hazard that sums up past experience. Annex B of ISO 12100, for example, lists the typical hazards of machinery (mechanical, electrical, thermal, noise, vibration, radiation, materials, ergonomics, environment) [@iso12100]. According to Haddon's energy–barrier view (Section [-@sec-energia-gat]), there is some source of energy behind every hazard. A good starting point is therefore to take stock of the energies stored or converted in the system: potential, kinetic, pressure, thermal, chemical, electrical and radiation energy.
+
+The strength of a checklist is that it is quick and that past experience is not lost. Its weakness is that it finds only what is on the list: it is blind to new technology and to unusual interactions.
+
+### Preliminary hazard analysis (PHA) {#sec-pha}
+
+The abbreviation in the heading stands for preliminary hazard analysis (PHA). This is the method for the concept phase, when only the main elements of the design are known. The system safety standard MIL-STD-882E [@milstd882e] begins by compiling a preliminary hazard list (PHL); then, for each hazard, it determines the possible causes, the consequences, a preliminary risk classification (usually with a risk matrix), and the measures or further analyses required. The result of the PHA shows where detailed analysis (HAZOP, FMEA, fault tree) will be needed later. So the PHA does not replace the detailed methods. It gives them direction, by telling you where the team's expensive time is best spent. The preliminary classification uses the risk matrix introduced in Section [-@sec-kockazat-abrazolas], and it may change after the detailed analyses.
+
+::: {.eset eset="C" title="CobotCell: preliminary hazard analysis (extract)"}
+| Hazard | Hazardous situation | Possible consequence | Preliminary risk | Measure, further analysis |
+|:--|:--|:--|:--|:--|
+| kinetic energy of the robot arm | the assembler is in the shared workspace | collision, head injury | intolerable | speed and separation monitoring (determine PL~r~), STPA |
+| clamping force at the gripper | hand close to the gripper | trapped finger | intolerable | power and force limiting, ISO/TS 15066 limit values |
+| falling workpiece | the robot moves loads above the assembler | impact, bruising | tolerable if ALARP | path planning constraints, gripper monitoring |
+| compressed air | hose rupture | eye and skin injury | tolerable if ALARP | hose restraint, pressure reduction |
+| software update | the robot behaves differently after the update | unexpected movement | intolerable | change management, validation after update |
+| repetitive movements | the assembler follows the robot's pace | musculoskeletal complaints | tolerable if ALARP | ergonomic study, pacing |
+
+: Extract from the preliminary hazard analysis of CobotCell {#tbl-pha-kobocella}
+
+The last but one row of the table shows clearly that hazard identification is not only about hardware: software changes, organisational processes and human–machine collaboration are sources of hazard too.
+:::
+
+### What-if analysis {#sec-what-if}
+
+What-if analysis is structured brainstorming: the team asks “What if…?” questions about particular parts or operations of the system (“What if the cooling water pump stops?”, “What if the operator charges the wrong amount?”) and examines the consequences and the existing safeguards. A more structured version is SWIFT (structured what-if technique), which works with predefined categories of question (human error, equipment failure, loss of utilities, external influences, timing and so on). The method is flexible and fast, so it is well suited to a preliminary look at the effect of changes (management of change, MoC), but its thoroughness depends heavily on the experience of the team. At Flixborough (Chapter [-@sec-eletciklus]), a half-hour what-if session could have raised the question: what if the pressure acting on the bypass pipe exerts a lateral force on the bellows?
+
+Table [-@tbl-what-if] gives examples for the SWIFT question categories from the ReactorGuard case.
+
+| Category | Question | Possible consequence | Existing safeguard |
+|:--|:--|:--|:--|
+| utilities | What if cooling water and electric power are lost at the same time? | runaway reaction with no cooling and no shutdown | the quick-closing shut-off valves close when de-energised |
+| human error | What if the operator starts feeding before switching on the cooling? | the reaction starts without cooling | the temperature alarm only |
+| timing | What if a batch has to be interrupted at the end of a shift? | a half-reacted mixture standing in the reactor | no procedure |
+| external influence | What if the shutdown of another part of the plant changes the characteristics of a utility? | a Seveso-type deviation | no measurement |
+
+: What-if questions by SWIFT category for the ReactorGuard example {#tbl-what-if}
+
+The last two rows of the table deliberately bring back the lesson of Seveso. Such questions do not need a complicated method, only somebody to ask them.
+
+## HAZOP: hazard and operability study {#sec-hazop}
+
+The abbreviation HAZOP comes from *hazard and operability study*. The method was developed in the 1960s at the British chemical company Imperial Chemical Industries (ICI), and it has become the most widely used hazard identification method in the process industries. Its application guide is IEC 61882 [@iec61882], and its classic practical introduction is the book by Trevor Kletz [@kletz1999hazop]. The name reflects the method's double purpose: besides safety hazards, it also uncovers operability problems, which are not dangerous but reduce efficiency or quality.
+
+### The basic idea {#sec-hazop-alapgondolat}
+
+The basic idea of HAZOP is that hazards arise from **deviations from the design intent**. The designer has a certain operation in mind for every piece of equipment: this much liquid should flow in this direction, at this temperature, with this composition. As long as reality follows the intent, there is no trouble. The hazard begins where reality departs from it, and the aim of the method is to search for these departures systematically and creatively.
+
+HAZOP therefore goes through every part (**node**) of the design, records the **design intent**, and then applies **guide words** to the **parameters** that describe the intent (flow, pressure, temperature, level, composition, agitation, time, sequence). The combination of a guide word and a parameter is a deviation: “NO + flow” = no flow; “MORE + temperature” = temperature too high; “REVERSE + flow” = backflow. Figure [-@fig-hazop-elteresek] shows how the set of guide words “explodes” the intent of a single parameter, flow, into eight different deviations. For every meaningful deviation the team looks for the possible causes and the consequences, records the existing safeguards and, if necessary, makes a recommendation.
+
+![One node, one parameter: the flow of cooling water and the deviations generated from it with the guide words. Every box is a question the team has to examine; the example causes are only starting points.](../abrak/gen/hazop-elteresek.svg){#fig-hazop-elteresek width=100%}
+
+The set of guide words is laid down in IEC 61882 (Table [-@tbl-vezerszavak]). Their strength is that they do not let the team think only of the “usual” faults. The guide words OTHER THAN and AS WELL AS, for example, force it to consider deviations such as contamination or the wrong material getting in, which are easily overlooked in simple brainstorming.
+
+| Guide word | Meaning | Example for flow | Example for temperature |
+|:--|:--|:--|:--|
+| NO (NOT) | complete absence of the intent | no flow | – (not meaningful for temperature) |
+| MORE | quantitative increase | flow too high | temperature too high (the heating steam at Seveso) |
+| LESS | quantitative decrease | flow too low | temperature too low |
+| AS WELL AS | qualitative increase: something else happens besides the intent | contamination flows along with the cooling water | local overheating at the wall |
+| PART OF | qualitative decrease: the intent is only partly achieved | part of the jacket gets no water | uneven temperature distribution |
+| REVERSE | logical opposite of the intent | backflow | – |
+| OTHER THAN | complete substitution | product instead of water in the jacket | – |
+| EARLY, LATE | deviation in timing | cooling starts too late | – |
+| BEFORE, AFTER | deviation in sequence | feeding starts before cooling | – |
+
+: The guide words of IEC 61882 and their meaning for two parameters {#tbl-vezerszavak}
+
+Not every combination makes sense, and a good HAZOP leader knows this: “REVERSE temperature” is meaningless, so the team moves on. The meaningful combinations, however, are all examined without exception, and that is what makes HAZOP systematic.
+
+### How the study proceeds {#sec-hazop-menet}
+
+The steps of a HAZOP study are shown in Figure [-@fig-hazop]. In essence the method consists of three nested loops, and every row of the worksheet belongs to one node–parameter–guide word triple.
+
+![The course of a HAZOP study and the standard guide words. The flowchart contains three nested loops: the inner one runs through the guide words, the middle one through the parameters, the outer one through the nodes. A node can therefore be considered closed only when every parameter has been examined with every meaningful guide word.](../abrak/gen/hazop-folyamat.svg){#fig-hazop width=92%}
+
+1. **Preparation.** Defining the scope and objectives of the study, assembling the team, collecting the documentation (piping and instrumentation diagram, or P&ID, process description, operating instructions, safety data sheets), selecting the nodes.
+2. **Examination node by node.** For every node (for example a section of pipe, or a vessel with its associated equipment), recording the design intent, then working through the parameters and the guide words.
+3. **Causes and consequences.** Listing the causes of every meaningful deviation (equipment failure, human error, external influence), then examining the consequences *disregarding the safeguards*. This matters: the consequence must first be assessed as if the safeguards did not work, because only then can we see how much the safeguards have to deliver.
+4. **Safeguards and risk.** Recording the existing safeguards (control, alarm, safety function, relief valve) and, in many companies, a preliminary risk classification (with a risk matrix).
+5. **Recommendations.** If the risk is intolerable or uncertain, a recommendation for a further safeguard, a design change or a more detailed analysis (such as LOPA), with a person responsible and a deadline.
+
+The **team** typically has 5–8 members: an independent leader experienced in the method, a scribe, a process engineer, a control engineer, an operations specialist (preferably an experienced operator), a maintenance specialist and, as needed, a chemist, a mechanical engineer or a safety specialist. The leader's task is to make sure that the team applies the method consistently without losing its creativity, and that the discussion does not slide into a design debate. HAZOP is for *identifying* problems; the solutions are worked out afterwards by the people named in the recommendations.
+
+### A worked HAZOP for the ReactorGuard case {#sec-hazop-reaktorved}
+
+Now see how all this works in practice. The simplified process diagram of ReactorGuard is shown in Figure [-@fig-reaktorved]. Pump P-101 feeds reactant B into the reactor through two quick-closing shut-off valves in series (XV-101, XV-102). The heat of reaction is removed by cooling water flowing in the jacket; controller TIC-103 holds the temperature at its set point by adjusting valve TV-103. The independent safety system monitors the reactor with two temperature transmitters (TT-101, TT-102) and closes both quick-closing shut-off valves if either of them exceeds its limit. The reactor also has a rupture disc (RD-101).
+
+![Simplified piping and instrumentation diagram (P&ID) of ReactorGuard. The blue elements belong to the basic process control system (BPCS), the green ones to the independent safety instrumented system (SIS); the rupture disc is the last, mechanical safeguard.](../abrak/gen/reaktorved-folyamatabra.svg){#fig-reaktorved width=100%}
+
+Table [-@tbl-hazop-reaktorved] is an extract from the HAZOP worksheet of the node “reactor cooling circuit”. The design intent: cooling water flows through the jacket at an inlet temperature of 15–25 °C and a flow rate of at least 12 m³/h, and keeps the reactor temperature at 70 ± 3 °C during the exothermic phase.
+
+| Deviation | Possible causes | Consequences (without safeguards) | Existing safeguards | Recommendation |
+|:--|:--|:--|:--|:--|
+| NO cooling water flow | cooling water pump stops; power failure; TV-103 stuck closed; manual valve shut | the temperature runs away, the pressure rises above the design value, the reactor may rupture, toxic release, fatal injury | alarm TAH-103 and operator intervention; SIS: TT-101/102, XV-101/102; RD-101 | LOPA for the scenario (SIL determination); check the sizing of the rupture disc for two-phase flow |
+| LESS cooling water flow | fouled heat transfer surface; partly closed valve; pump wear | slower temperature rise, the above consequence with a delay | TIC-103 control; TAH-103 | review the cleaning frequency of the jacket; flow measurement in the cooling circuit |
+| MORE cooling water flow | TV-103 stuck open | the reaction slows down, the reactant accumulates; later the reaction starts suddenly | low temperature alarm TAL | **interlock: inhibit feeding if the temperature is below 60 °C** (to prevent accumulation) |
+| HIGHER inlet temperature | cooling tower overloaded, summer peak | reduced cooling capacity, temperature rise | TIC-103; TAH-103 | verify the cooling capacity for an inlet temperature of 30 °C |
+| REVERSE flow | incorrect connection after pipe replacement | the jacket does not cool, see NO flow | commissioning check | extend the commissioning checklist |
+| OTHER THAN water in the jacket | product leaks into the jacket (crack) | the reaction mixture gets into the cooling water, environmental pollution | – | conductivity measurement in the cooling water return |
+
+: Extract from the HAZOP worksheet of ReactorGuard: the reactor cooling circuit {#tbl-hazop-reaktorved}
+
+The worksheet holds two important lessons. The first row is the severe scenario for which the safety function is designed; according to the recommendation, the required integrity must be determined with LOPA (Chapter [-@sec-esemenyfa]). The third row is less obvious, but it points to a classic hazard of the chemical industry: if overcooling prevents the reaction from starting, the continuously fed reactant accumulates and may later react all at once, releasing an enormous amount of heat. The guide-word discipline of HAZOP is particularly strong at uncovering “hidden” hazards of this kind.
+
+Had a worksheet like this been prepared for the Seveso reactor, the “MORE + temperature” row of the “heating steam” node would have asked: what can make the steam hotter than usual, and what happens to the reactor then? The answer (a drop in the turbine load) requires knowledge of another part of the plant, which is why a specialist who knows the utilities belongs in the HAZOP team. The recommendations in such a row could have been to measure the steam temperature and alarm on it, and to review the sizing of the rupture disc for the runaway reaction scenario.
+
+::: {.hiba title="Estimating the consequence with the safeguards taken into account"}
+A common mistake is for the HAZOP team to enter in the consequence column what happens when the safeguards *work* (“the SIS stops the feed, no consequence”). The severity of the consequence is then invisible, and nobody can tell how much the safeguards have to deliver. The correct procedure is to assess the consequence without the safeguards, to record the safeguards in a separate column, and to evaluate the risk by considering the two together.
+:::
+
+### Variants of HAZOP {#sec-hazop-valtozatok}
+
+The idea of HAZOP, the systematic generation of deviations from the intent by means of guide words, can be applied beyond the process industries:
+
+- **Procedural HAZOP:** examination of the steps of operating procedures (start-up, shutdown, cleaning, interrupting a batch). Here the parameters are the operations, and the guide words are, for example, OMITTED, EARLY, LATE, OUT OF SEQUENCE. At Seveso, a procedural HAZOP of the step “interrupt the batch before the weekend shutdown” could have raised the question of what happens to a hot mixture abandoned halfway, without agitation or cooling.
+- **CHAZOP** (computer HAZOP) and **software HAZOP:** examination of control systems and software. The parameters are data flows, signals and states, and the guide words are, for example, NO, MORE, LESS, EARLY, LATE, WRONG VALUE.
+- **Human–machine HAZOP:** examination of the exchanges of information and the interventions between the operator and the system.
+
+### Strengths and limitations of HAZOP {#sec-hazop-korlatai}
+
+It pays to be realistic about HAZOP: it is an excellent method, but it does not work miracles.
+
+**Strengths:** it is systematic, and working through all nodes and guide words leaves few hazards hidden; the multidisciplinary team brings many kinds of knowledge into play; it also uncovers operability problems; it is easy to document and links directly to LOPA.
+
+**Limitations:** it is time-consuming (the HAZOP of a medium-sized plant can take several weeks); it depends strongly on the experience of the leader and the team; it concentrates mainly on single deviations and their direct effects, and is less good at uncovering combinations of several simultaneous faults and remote interactions between nodes; for complex control and software interactions it is weaker than STPA. A HAZOP can be carried out meaningfully only once the P&IDs are ready, so it is not yet applicable in the concept phase. The cause of the Seveso deviation lay in *another* node (the power station); HAZOP finds such remote causes only if the team deliberately asks about the behaviour of the utilities and the connected systems.
+
+## Function-based hazard analysis {#sec-funkcioalapu}
+
+### Functional hazard assessment (FHA) {#sec-fha}
+
+Functional hazard assessment (FHA) is a method that originated in aviation, where it is the first step of the safety assessment process of ARP4761A [@arp4761a]. Its starting point is the **list of functions**, not the physical design, so it can be carried out as early as the concept phase. For every function it examines the possible **failure conditions**: loss of the function, erroneous or unintended operation, partial or delayed operation. Each is classified by its effect (catastrophic, hazardous, major, minor, no effect), and the allowable probability and the development assurance level are determined.
+
+::: {.eset eset="B" title="AutoBrake: functional hazard assessment"}
+| Function | Failure condition | Operational situation | Effect | Classification |
+|:--|:--|:--|:--|:--|
+| obstacle detection and emergency braking | no braking although there is a real obstacle | urban traffic, pedestrian on the road | the pedestrian is hit if the driver does not react either | severe (the driver is responsible, the function is supplementary) |
+| obstacle detection and emergency braking | unintended full braking | motorway, vehicle following behind | rear-end collision at a high speed difference | catastrophic |
+| obstacle detection and emergency braking | braking starts late | any | reduced collision mitigation | major |
+| driver warning | false warning | any | the driver is distracted, loses trust and switches the function off | minor to major |
+
+: Extract from the functional hazard assessment of AutoBrake {#tbl-fha-veszfek}
+
+The most important lesson of the analysis is that two opposite failure conditions of the same function (missing and unintended operation) differ in severity. The design therefore has to handle them with different tools: against unintended braking, the tools of functional safety (redundant sensing, plausibility checks) help; against missing braking, better performance and the SOTIF approach (Section [-@sec-sotif]).
+:::
+
+### Hazard analysis and risk assessment (HARA) {#sec-hara}
+
+The abbreviation in the heading stands for hazard analysis and risk assessment (HARA). HARA as defined in ISO 26262 works at the level of the vehicle's functions (the *item*) [@iso26262]. Its steps:
+
+1. **Item definition:** the function, its boundaries, its interfaces and the assumed operating environment.
+2. **Analysis of operational situations:** a catalogue of the relevant traffic situations, operating modes and environmental conditions (motorway, city, parking, slippery road, night and so on).
+3. **Hazard identification:** the combinations of the malfunctioning behaviours of the function (loss, unintended operation, incorrect operation) with the operational situations give the hazardous events. FHA, HAZOP-style guide words and lists drawn from experience can be used to identify them.
+4. **Classification:** S, E and C classes and the ASIL for every hazardous event (Section [-@sec-iso26262]).
+5. **Safety goals:** formulating safety goals for hazardous events that have the same ASIL or are related.
+
+In a HARA, special attention is due to failures that affect several functions at once or can cause many kinds of hazardous situation (common cause and cascading failures, such as a power supply fault). The individual hazardous events must be assessed independently of each other; a single classification of the “worst case” can hide the differences.
+
+## Choosing a method {#sec-modszervalasztas}
+
+Table [-@tbl-modszervalasztas] summarises the characteristics of the hazard identification methods and where they are typically applied in the life cycle.
+
+| Method | Life cycle phase | Viewpoint | Main strength | Main limitation |
+|:--|:--|:--|:--|:--|
+| checklist | every phase | experience | quick, knowledge is not lost | finds only known hazards |
+| PHA | concept | hazard source | early, gives direction | coarse resolution |
+| what-if, SWIFT | concept, changes | brainstorming | flexible, quick | depends strongly on the team |
+| HAZOP | detailed design (P&ID) | process deviation | systematic, comprehensive | time-consuming, single-fault view |
+| FMEA, FMECA | detailed design | component failure | complete from the bottom up | weak on interactions and combinations |
+| FHA, HARA | concept | function | early, independent of the implementation | does not see the details of the implementation |
+| STPA | from concept onwards | control, interaction | specification and human–automation errors | new, less standardised |
+
+: Comparison of hazard identification methods {#tbl-modszervalasztas}
+
+In practice the methods build on each other. The PHA or FHA of the concept phase marks out the critical areas, where HAZOP and FMEA follow during detailed design; complex control interactions are uncovered by STPA; and the severe scenarios are quantified with the methods of Part III.
+
+::: {.prompt title="A large language model as a HAZOP assistant"}
+Large language models can be useful for supplementing guide-word brainstorming, but they do not replace the team of experts, and their statements must always be checked. A possible prompt:
+
+*“We are carrying out a HAZOP study of the cooling circuit of a semi-batch stirred reactor. The design intent: cooling water at 15–25 °C, at least 12 m³/h, holds an exothermic reaction in the reactor at 70 ± 3 °C. From the guide words of IEC 61882, take NO, MORE, LESS, REVERSE and OTHER THAN in turn and apply them to the parameters flow and temperature. For every deviation, list possible causes (equipment, human, utility, external influence) and consequences, disregarding the safeguards. Mark which of your statements are uncertain or need checking, and do not invent specific figures.”*
+
+The team compares the model's answer with its own worksheet: the model often raises causes the team had not thought of, but it also makes wrong or irrelevant suggestions.
+:::
+
+::: {.eszkoz}
+- **Exercise:** [Exercise 3: HAZOP](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/laborok/03-hazop.html) guides you through preparing a HAZOP worksheet for the feed circuit of ReactorGuard, with a sample solution; you take the severe scenarios further in the LOPA application of [Exercise 9](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/laborok/09-lopa.html).
+- **Sample prompts:** the exercise extends the prompt above to the full set of guide words and shows how to compare the model's suggestions with the team's worksheet.
+- **Slide deck and quiz:** [Slide deck 5 (PDF)](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/diasorok/05-veszelyazonositas.pdf) and [self-check quiz 5](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/tesztek/05.html).
+:::
+
+::: {.osszefoglalo}
+- The completeness of hazard identification cannot be proved; methods with different viewpoints, a multidisciplinary team and early, repeated analysis make it more likely.
+- Checklists and thinking in energy sources give a quick starting point; PHA is the method of the concept phase.
+- HAZOP generates deviations from the design intent by combining guide words and parameters, node by node, in three nested loops; the consequences must be assessed without the safeguards. Remote causes (utilities, connected systems) have to be asked about deliberately, as Seveso shows.
+- FHA and HARA are function-based methods, so they can be applied in the concept phase too; missing and unintended operation of the same function may differ in severity.
+- The methods complement each other; their result is the hazard log, maintained throughout the life cycle.
+:::
+
+::: {.onell}
+1. Why must the consequences in a HAZOP be assessed disregarding the safeguards?
+2. Generate deviations with the guide words “LATE” and “OUT OF SEQUENCE” for a procedural step that reads “the operator starts feeding after switching on the cooling”. Which one is dangerous?
+3. Why can FHA be applied in the concept phase, and HAZOP not?
+4. In the HAZOP of ReactorGuard, the deviation MORE cooling water flow can also have a dangerous consequence. What is it, and what safeguard did the team recommend?
+5. Which combination of node, parameter and guide word would have uncovered the initial deviation of the Seveso accident?
+
+::: {.megoldas}
+1. Because only then do we see the true severity of the scenario and how much risk reduction the safeguards have to deliver. If we estimate the consequence with the safeguards working, there is no sound basis for determining their integrity, and a faulty safeguard stays hidden.
+2. LATE: the operator starts feeding late; at most this is a loss of production. OUT OF SEQUENCE: the operator starts feeding *before* switching on the cooling; this is dangerous, because the reaction may start without cooling. Recommendation: an interlock that permits feeding only when cooling water flow is confirmed.
+3. FHA starts from the list of functions, which is already known at the concept stage. HAZOP works from the detailed design (P&ID, nodes, design parameters), which becomes available only during detailed design.
+4. Because of overcooling the reaction does not start, the continuously fed reactant accumulates, and it may later react all at once, releasing a great deal of heat. The recommended safeguard is an interlock that inhibits feeding if the reactor temperature is below a lower limit (60 °C).
+5. The heating steam node, the parameter temperature and the guide word MORE: “the heating steam is hotter than usual”. The cause lies in another part of the plant (the turbine load), so the team must include a specialist who knows the utilities. A procedural HAZOP of the step “interrupt the batch” (guide words LATER, and OMITTED applied to agitation) would also have led to the hazard.
+:::
+:::

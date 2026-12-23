@@ -1,0 +1,13 @@
+{
+ "34mm, minimum height=14mm] (euc) at (0,0) {Irányított berendezés\\\\{\\scriptsize\\mdseries (EUC: reaktor, gép, jármű": "43mm, minimum height=14mm] (euc) at (0,0) {Equipment under control\\\\{\\scriptsize\\mdseries (EUC: reactor, machine, vehicle",
+ "Alapfolyamat-irányítás}\\\\{\\scriptsize (BPCS) folyamatosan aktív,\\\\a hibái hamar kiderülnek": "Basic process control}\\\\{\\scriptsize (BPCS) continuously active,\\\\its faults soon come to light",
+ "Biztonsági rendszer}\\\\{\\scriptsize (SIS) passzív, ritkán működik,\\\\rejtett hibái lehetnek": "Safety system}\\\\{\\scriptsize (SIS) passive, rarely acts,\\\\may have hidden faults",
+ "érzékelők": "sensors",
+ "beavatkozók": "actuators",
+ "külön érzékelők": "separate sensors",
+ "külön beavatkozók": "separate actuators",
+ "\\draw[nyilv] (bpcs.south west) ++(0.3,0) |- (a1.west); \\draw[nyilv] (a1.east) -- (euc.west |- a1);": "\\draw[nyilv] (bpcs.south west) ++(0.1,0) |- (a1.west); \\draw[nyilv] (a1.east) -- (euc.west |- a1);",
+ "\\draw[nyilv, draw=peZold] (sis.south east) ++(-0.3,0) |- (a2.east); \\draw[nyilv, draw=peZold] (a2.west) -- (euc.east |- a2);": "\\draw[nyilv, draw=peZold] (sis.south east) ++(-0.1,0) |- (a2.east); \\draw[nyilv, draw=peZold] (a2.west) -- (euc.east |- a2);",
+ "kezelő, riasztások": "operator, alarms",
+ "függetlenség:\\\\külön érzékelés,\\\\logika, beavatkozás": "independence:\\\\separate sensing,\\\\logic, actuation"
+}

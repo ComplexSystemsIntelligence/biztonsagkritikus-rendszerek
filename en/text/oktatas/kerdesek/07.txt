@@ -1,0 +1,120 @@
+# 7. Systems-theoretic hazard analysis: STAMP and STPA
+
+@ sec-miert-stpa
+T: Which phenomena are handled poorly by methods based on component failure (FMEA, fault tree, HAZOP)?
++ software causing an accident without failing, by doing exactly what a flawed requirement says
++ complex interactions between many controllers
++ the supervisory role of the human who interprets the state of the automation
+- the single failure of a valve
+= These methods were born for the electromechanical systems of the 1950s to 1970s.
+
+I-: Software fails in the same way as a valve, so the failure modes of an FMEA describe it well.
+= Software does exactly what the code prescribes; trouble arises when the requirement did not take the situation into account.
+
+@ sec-stamp
+P: Match each basic concept of STAMP with its description!
+~ safety constraint :: a condition that must be met so that the system does not enter a hazardous state
+~ hierarchical control structure :: controllers arranged from the legislator down to the automatic controllers, with commands going down and feedback going up
+~ process model :: the controller's picture of the state of the controlled process
+= STAMP is built on systems theory and control theory (Leveson, 2011).
+
+E: What causes an accident according to STAMP?
++ a safety constraint was not enforced
+- always a component failure
+- always human error
+- chance
+= Safety is an emergent property: it appears in the rules that constrain the behaviour of components.
+
+E: Seen through STAMP, what do the mechanisms of Therac-25, the 737 MAX MCAS and the Uber accident have in common?
++ the controller's process model differed from reality, so it made an unsafe decision even with a correct algorithm
+- in all three cases an electrical component broke down
+- all three were operator errors
+- none of them is connected with the process model
+= On the basis of the faulty signal of a single angle-of-attack sensor, MCAS “believed” that the angle of attack was too large.
+
+@ sec-stpa-lepesek
+E: Which is the correct order of the STPA steps?
++ losses, hazards and constraints → control structure → unsafe control actions → loss scenarios
+- control structure → loss scenarios → losses → unsafe actions
+- unsafe actions → losses → control structure → scenarios
+- scenarios → unsafe actions → control structure → losses
+= The result is a list of safety requirements and design changes.
+
+E: Which statement is a correctly worded system-level hazard?
++ the robot arm moves near the assembly worker faster than the safe limit
+- the laser scanner fails
+- the robot arm fails
+- the assembly worker is inattentive
+= A hazard is a state of the system that the designer can influence; a component failure is at most one of the causes in the scenarios of the fourth step.
+
+T: What are the types of unsafe control action (UCA) in STPA?
++ not providing the action leads to a hazard
++ providing the action leads to a hazard
++ it arrives too early, too late or in the wrong order
++ it stops too soon or is applied too long
+- the action is too expensive
+= Every UCA must be stated together with its context: an action on its own is rarely hazardous.
+
+P: Which UCA type does each lift door example belong to?
+~ does not open the door when the car is at the floor and people need to escape because of a fire :: not provided
+~ opens the door when the car is not at the floor :: provided
+~ opens the door while the car is still moving :: wrong timing
+~ closes the door too early, while someone is still standing in the doorway :: wrong duration
+= The fourth type is characteristic of continuous actions.
+
+E: What are the five elements of a well-worded UCA?
++ the controller, the type of action, the action itself, the context and the link to the hazard
+- the cost, the owner, the deadline, the risk and the priority
+- the component, the mode, the cause, the effect and the detection
+- the severity, the occurrence, the detection, the category and the level
+= For example: “The safety controller does not activate the speed limit when a person is in the monitored zone [H1].”
+
+E: Which STPA step yields the design requirements?
++ the fourth (loss scenarios), because it reveals why a UCA can occur, or why the correct action is not carried out
+- the first, because that is where we define the losses
+- the second, because that is where we draw the structure
+- the third, because UCAs are already requirements
+= UCAs answer the question “what”, scenarios the question “why”; only the “why” leads to a design change.
+
+@ sec-stpa-kobocella
+P: Match each scenario of CobotCell UCA-1 with the requirement derived from it!
+~ S-1: the workpiece hides the assembly worker from the scanner :: occlusion analysis for the placement of the scanner
+~ S-2: the zone configuration was changed during maintenance without being checked :: password-protected, logged changes and a checksum at start-up
+~ S-3: the robot controller applies the limit late after an update :: independent speed measurement and validation after every update
+~ S-4: the response time of the scanner and the stopping distance together are too large :: protective distance based on the worst-case stopping distance and the total response time
+= Neither S-2 nor S-3 is a component failure, so they would hardly appear in a conventional FMEA.
+
+E: What is the nature of the scenario of CobotCell UCA-5 (the assembly worker confirms the next step while their hand is in a dangerous position)?
++ the worker's process model is wrong: they assume collaborative mode, although the robot is not in collaborative mode
+- the worker's hand was injured
+- the confirmation button failed electrically
+- the scanner does not work
+= The requirement: a clearly visible indication of the operating mode in the work area.
+
+E: The scenario of the AutoBrake UCA “braking stops too soon” corresponds to one of the mechanisms of the Uber accident. Which one?
++ because the classification kept changing, the system lost the motion history of the object at every reclassification
+- the hydraulics of the braking system failed
+- the safety driver braked too early
+- the camera lens fogged up
+= The derived requirement: tracking and the braking decision must also be made independently of classification, on the basis of the path and the motion.
+
+@ sec-stpa-hely
+T: Which statements are true about the relationship between STPA and the traditional methods?
++ STPA can be applied from the concept phase onwards
++ STPA is strong at handling software and requirement errors
++ STPA gives no quantitative result; demonstrating a PFD or PMHF still needs a fault tree or a Markov model
+- STPA replaces the fault tree and the FMEA
+= STPA tells you what has to be ensured; the quantitative methods tell you how well you have succeeded.
+
+P: Match each method or standard with its role!
+~ CAST :: STAMP-based accident analysis
+~ STPA-Sec :: analysis of cybersecurity hazards
+~ SAE J3187 :: recommended practice for applying STPA in the automotive industry
+= ISO 21448 (SOTIF) also mentions STPA among the possible methods.
+
+E: What is a typical mistake in applying STPA?
++ it is reduced to form filling: four UCAs are entered mechanically and the scenarios are left out
+- too many losses are defined
+- it is applied in the concept phase
+- the control structure is drawn functionally
+= In this way the most valuable part of the method, the fourth step, is lost.

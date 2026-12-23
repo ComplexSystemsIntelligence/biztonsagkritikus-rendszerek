@@ -1,0 +1,164 @@
+# Software safety {#sec-szoftver}
+
+![](../abrak/gen/terkep-15.svg){width=100%}
+
+::: {.nyito title="The 2003 North American blackout: the alarm that stopped in silence"}
+On the afternoon of 14 August 2003, some 50 million people in the north-eastern United States and the Canadian province of Ontario were left without electricity; it was the largest blackout in the history of North America [@taskforce2004]. It started from the control centre of an electricity company in Ohio. According to the joint US–Canadian investigation, one of the direct causes was that the alarm function of the control centre's energy management system had stopped *silently*: the operators received no indication that transmission lines were tripping one after another, and they did not know that their alarm system was not working [@taskforce2004].
+
+It took the system's vendor weeks of code analysis to find out why the alarms had stopped. Owing to a race condition, the alarm and event processing program suffered data corruption and went into an infinite loop; the time window that triggered the fault was measured in milliseconds, and even in the laboratory it could be reproduced only by building artificial delays into the code [@poulsen2004]. The fault was present in every copy of the program, did not show itself for years, and became fatal in a single moment of a rare sequence of events.
+:::
+
+The 2003 blackout reveals the nature of software faults. The fault did not arise at random: it was in the design, and only a rare combination of circumstances brought it to the surface. Testing did not find it, because the triggering time window was too short. And the fault was *silent*: it caused no conspicuous symptom, but merely deprived people of their situation awareness (Chapter [-@sec-ember]). This chapter is about how such faults can be prevented, detected and contained.
+
+In today's safety-critical systems, a growing share of the functions is implemented in software: the safety PLC of the chemical reactor, the brake controller of the vehicle, the safety monitoring of the robot, the flight control of the aircraft. Software does not wear out, does not suffer fatigue and does not fail at random; when it does malfunction, the cause is always a **systematic fault** in the specification, the design or the code, which manifests itself deterministically under certain conditions (Chapter [-@sec-fogalmak]). Software safety is therefore achieved not through failure rates, but through the rigour of the development process, the architecture and verification. In this chapter we review how software differs from hardware, what we have learned from the major software-related accidents, what the sector standards require, and which techniques (coding standards, partitioning, static analysis, structural coverage, formal methods) support the development of safe software.
+
+::: {.cel}
+By the end of this chapter you will be able to
+
+- explain why the reliability of software cannot be characterised by a failure rate like that of hardware, and why a very low failure frequency cannot be demonstrated by testing alone;
+- relate the lessons of the major software-related accidents (Ariane 5, Therac-25, Boeing 737 MAX) to the steps of the software life cycle;
+- compare the main requirements of IEC 61508-3, ISO 26262-6, DO-178C and related standards;
+- select the coding, architectural and verification techniques appropriate to a given integrity level;
+- work out the tests needed for the MC/DC coverage of a decision;
+- evaluate the role of formal methods, pre-existing software and development tools in the safety justification.
+:::
+
+## What makes software different? {#sec-szoftver-mas}
+
+Hardware failures are caused by physical processes (wear, ageing, stress), so they can be described statistically, and redundant elements fail largely independently of each other. A software fault, by contrast, is present in every copy from the moment of production, and always manifests itself in the same way for the same input. Some consequences:
+
+- **Homogeneous redundancy does not protect.** Two channels running identical software fail at the same point, as happened with the two inertial reference systems of Ariane 5 (Figure [-@fig-ariane5-hibalanc]).
+- **There is no continuity.** A mechanical structure responds to a small change in load with a small deformation; in a program, a difference of a single bit can cause completely different behaviour. With software, therefore, we cannot test at a few points and “interpolate” the rest.
+- **The complexity is invisible.** The state space of software grows exponentially with the number of variables, and the physical constraints that naturally curb the complexity of hardware are absent here.
+- **Testing has its limits.** As Dijkstra put it, testing can show the presence of faults, but not their absence.
+
+The last point can also be stated quantitatively. Butler and Finelli showed that demonstrating a failure frequency of $10^{-9}$ per hour for flight control software by testing would require more than a hundred thousand years of failure-free execution under representative operating conditions [@butler1993]. According to the Bayesian analysis of Littlewood and Strigini, only moderate reliability can realistically be demonstrated from testing and operating experience; a claim of very high reliability always rests on the development process, the architecture and formal reasoning as well [@littlewood1993]. The same line of thought recurs today with automated vehicles: according to Kalra and Paddock, a statistically sound comparison of accident frequencies would require hundreds of millions of miles of driving (Section [-@sec-mennyi-teszt]) [@kalra2016].
+
+For software, therefore, the standards prescribe not a PFD or a PFH but **process and product requirements**, whose rigour increases with the integrity level. For software, the SIL, the ASIL or the DAL determines which methods must be applied, how detailed the documentation must be, and with what degree of independence the work must be checked.
+
+## Lessons from the major software-related accidents {#sec-szoftver-balesetek}
+
+Of the accidents presented in Chapter [-@sec-balesetek], three are especially instructive as regards the role of software; here we analyse them from the perspective of the software life cycle. Together, the three cases show three levels of software fault: a fault in the code, a fault in the relationship between the code and its environment, and a fault in the requirements.
+
+**Ariane 5, flight 501 (1996).** The first flight of Ariane 5, in 1996, ended some forty seconds after lift-off. The report of the inquiry board reconstructed the fault chain precisely (Figure [-@fig-ariane5-hibalanc]) [@lions1996]. The software of the inertial reference system had been taken over from Ariane 4. An alignment function that was no longer needed after lift-off continued to run for another forty seconds. Because of Ariane 5's higher horizontal velocity, the conversion of a 64-bit floating-point value to a 16-bit integer overflowed. The conversion had not been protected, because on Ariane 4's trajectory this could not happen; and the exception handling, which assumed a hardware failure, shut the computer down. The backup system, running the same software, had shut down in the same way a few tenths of a second earlier. The on-board computer interpreted the diagnostic data of the shut-down system as flight data and deflected the nozzles fully.
+
+![The fault chain of Ariane 5 flight 501, based on the report of the inquiry board. A single software fault led to disaster because several design assumptions proved wrong at the same time.](../abrak/gen/ariane5-hibalanc.svg){#fig-ariane5-hibalanc width=100%}
+
+The lessons are general ones: reuse does not exempt anyone from justification, because the requirements may be different in the new environment; homogeneous redundancy does not protect against a software fault; the assumptions of exception handling (here: every fault is a hardware fault) may themselves be wrong; and unnecessary functions carry unnecessary risk.
+
+**Therac-25 (1985–1987).** Between 1985 and 1987, there were six known accidents with the Therac-25 radiotherapy accelerator (Chapter [-@sec-balesetek]), in which patients received many times the planned dose, causing serious injuries and deaths [@leveson1993]. In the predecessor models, hardware interlocks had prevented hazardous operating states; in the Therac-25 these were omitted, and safety was entrusted entirely to the software. The software contained a race condition: if the operator modified the settings with practised speed, the machine irradiated with a dangerous mixture of the settings before and after the modification. Another fault stemmed from the overflow of a one-byte counter. The error messages were incomprehensible, the operators got used to ignoring them, and for a long time after the first reports the manufacturer did not believe that the software could be at fault.
+
+Therac-25 became the textbook case of software safety: software cannot replace independent protections, old code can reveal new faults in a new environment, the human–machine interface is part of the safety system (Chapter [-@sec-ember]), and the investigation of accidents also depends on the culture of the organisation.
+
+**Boeing 737 MAX (2018–2019).** A total of 346 people died in the crashes of Lion Air flight 610 (2018) and Ethiopian Airlines flight 302 (2019) (Chapter [-@sec-balesetek]). In both cases the Maneuvering Characteristics Augmentation System (MCAS), acting on the signal of a single faulty angle-of-attack sensor, repeatedly trimmed the aircraft nose-down. According to independent reviews, the authority of MCAS had been increased significantly at a late stage of development, but the safety assessment had not been updated accordingly; the system relied on a single sensor, and the safety assessment assumed pilot reactions that were not realistic in the presence of several simultaneous warnings [@jatr2019].
+
+This accident is no longer about a programming error: the software did what its requirements said it should do. The fault lay in the requirements, in the system-level safety analysis, in change management and in the assumptions about human performance. Leveson has long stressed that the overwhelming majority of software-related accidents can be traced back to flawed or incomplete requirements, not to coding errors [@leveson2011]. Lutz reached a similar conclusion when analysing the software errors of NASA spacecraft: the safety-related errors arose mostly from misunderstood requirements and from the interfaces [@lutz1993]. Software safety therefore begins with system-level hazard analysis (Chapters [-@sec-veszelyazonositas] and [-@sec-stpa]).
+
+## The requirements of the standards {#sec-szoftver-szabvanyok}
+
+The sector standards for software share a common structure: they prescribe a life cycle model, assign requirements, methods and verification activities to each of its steps, and tie the rigour of these to the integrity level (Figure [-@fig-szoftver-v-modell]). The most important ones are:
+
+- **IEC 61508-3:** the software part of the general standard. For each SIL, detailed tables list recommended (R) or highly recommended (HR) techniques, from requirements to verification; if a highly recommended technique is not used, this must be justified [@iec61508].
+- **IEC 61511:** governs *application software* in the process industry, and distinguishes between fixed program languages (parameterisation only), limited variability languages (for example function block diagrams in the safety PLC) and full variability languages (general-purpose programming languages); the last of these fall under IEC 61508-3 [@iec61511].
+- **ISO 26262-6:** software development for road vehicles, with tables of methods linked to the ASILs; Part 9 also lays down the requirements for the coexistence of software elements with different ASILs (*freedom from interference*) [@iso26262].
+- **DO-178C:** the software standard of aviation, with five levels of development assurance (DAL A–E). It prescribes not methods but *objectives*: 71 objectives must be satisfied at Level A, 69 at Level B, 62 at Level C and 26 at Level D, more and more of them with independence as the level rises [@do178c]. Its supplements cover formal methods (DO-333) and model-based development, among other topics [@do333].
+- **EN 50716:** the standard for railway software development, which replaced EN 50128 and EN 50657 in 2023 [@en50716].
+- **IEC 62304:** the life cycle of medical device software, with software safety classes A, B and C according to the severity of the possible injury, linked to the risk management process of ISO 14971 [@iec62304].
+
+![The software V-model. Each level of the left branch has a corresponding verification level on the right branch; bidirectional traceability between requirements and tests is the backbone of the justification.](../abrak/gen/szoftver-v-modell.svg){#fig-szoftver-v-modell width=100%}
+
+What the standards have in common is **bidirectional traceability**: every system-level safety requirement has software requirements traceable to it, every software requirement has design and code elements as well as test cases, and conversely, every piece of code must derive from one of the requirements. This ensures both that nothing is left out and that no unintended function gets into the software (which was the case with Ariane 5's alignment function).
+
+## Architecture: partitioning and mixed criticality {#sec-particionalas}
+
+In modern embedded systems, software of different integrity runs on a single processor: on a vehicle control unit, diagnostics and display functions (QM or low ASIL) run alongside brake control (ASIL D). If the less carefully developed software can overwrite the memory of the safety function or take away its processor time, the whole unit sinks to the level of its lowest-integrity element. The solution is **partitioning** (Figure [-@fig-particionalas]):
+
+- **spatial partitioning:** the memory protection unit (MPU or MMU) and the real-time operating system or hypervisor ensure that one partition cannot write into the memory of another;
+- **temporal partitioning:** each partition is given a fixed time slot, so that even a partition stuck in an infinite loop cannot take away the time of the safety function.
+
+![Spatial and temporal partitioning. Software of different integrity can coexist on one processor if none of it can interfere with the memory and execution time of the rest.](../abrak/gen/particionalas.svg){#fig-particionalas width=100%}
+
+This is governed in aviation by integrated modular avionics and the ARINC 653 standard, and in the automotive industry by AUTOSAR and the requirements of ISO 26262-6 and -9 [@iso26262]. Besides partitioning, a good safety architecture follows other principles: modularity and simple interfaces; separation of safety functions from non-safety functions; containment of fault propagation; defensive programming (checking inputs and intermediate results); and the diverse monitoring we saw in Section [-@sec-egas].
+
+## Verifying the code: coding rules, static analysis and testing {#sec-kodolas}
+
+There are three tools for verifying code, each building on the other: coding rules prevent some of the faults; static analysis finds other classes of fault by mathematical means, without execution; and testing demonstrates that the requirements are met and that the code has been exercised. None of them replaces the others. The race condition behind the 2003 blackout, for example, was not found by any testing before the system went into service; the protection against such faults is to restrict concurrency in the coding rules, to analyse timing and race conditions, and to use deterministic scheduling.
+
+**Coding rules.** Safety-critical software is written in a language subset that excludes constructs that are undefined or hard to analyse. For the C language, the most widely used guidelines are the **MISRA C** guidelines of the Motor Industry Software Reliability Association (MISRA), the latest edition of which is MISRA C:2025 [@misra2025]. Among other things, they prohibit or restrict dynamic memory allocation, recursion, operations that cause undefined behaviour, and implicit type conversions; the fault in Ariane 5 was precisely an unprotected type conversion. A similar role is played by MISRA C++ and the CERT C guidelines, and in aviation by Ada and its formally verifiable subset, SPARK.
+
+**Static analysis.** Static analysis examines the program without running the code. Simple tools look for violations of the coding rules; more advanced ones, such as analysers based on **abstract interpretation**, give mathematical certainty that certain classes of fault (division by zero, overflow, array index out of bounds, uninitialised variable) are absent. In this way, the Astrée analyser was used to demonstrate that the code of Airbus flight control software contains no run-time errors [@delmas2007]. Such an analysis provides a certainty that testing could never give: it holds for every possible input.
+
+### Testing and structural coverage {#sec-strukturalis-lefedettseg}
+
+The testing of safety-critical software is **requirements-based**: every test case serves to verify a requirement, and the normal and boundary cases of the requirements must be covered, as must invalid inputs. Measuring **structural coverage** then shows which parts of the code the requirements-based tests have exercised. Uncovered code points to a missing requirement (and test), to an unintended function, or to dead code; all three cases call for investigation.
+
+The coverage measures are increasingly strict [@hayhurst2001]:
+
+- **statement coverage:** every statement is executed at least once;
+- **decision coverage:** both the true and the false outcome of every decision (branch) occurs;
+- **modified condition/decision coverage** (MC/DC): in addition, every condition in every decision must be shown to affect the outcome of the decision independently, with the other conditions held fixed.
+
+In aviation, MC/DC is required for DAL A software, decision coverage for DAL B and statement coverage for DAL C [@do178c]. For unit testing, ISO 26262-6 highly recommends MC/DC at ASIL D, and decision coverage at ASIL B and C [@iso26262]. The advantage of MC/DC is that for $n$ conditions it can be achieved with as few as $n + 1$ tests, as opposed to exhaustive testing of the $2^n$ combinations, and yet it reveals if the code implements the effect of a condition incorrectly (Figure [-@fig-mcdc-pelda]).
+
+![MC/DC coverage of the decision $A \wedge (B \vee C)$. Four tests are enough for each of the three conditions to have a test pair in which only that condition changes, and this changes the decision.](../abrak/gen/mcdc-pelda.svg){#fig-mcdc-pelda width=100%}
+
+::: {.pelda title="Designing MC/DC tests"}
+Consider an interlock condition: the robot may start only if the door is closed ($A$) *and* either the operator is outside the safety zone ($B$) or the robot is in reduced-speed mode ($C$). The decision is $D = A \wedge (B \vee C)$. The MC/DC tests (Figure [-@fig-mcdc-pelda]) are: (1) $A=1, B=1, C=0 \Rightarrow D=1$; (2) $A=1, B=0, C=0 \Rightarrow D=0$; (3) $A=1, B=0, C=1 \Rightarrow D=1$; (4) $A=0, B=1, C=0 \Rightarrow D=0$. The pair 1–4 shows the independent effect of $A$, the pair 1–2 that of $B$, and the pair 2–3 that of $C$. If the programmer forgot condition $C$ ($D = A \wedge B$), test (3) reveals the fault (it gives 0 instead of the expected 1). For decision coverage, on the other hand, tests (1) and (2) would be enough, and neither would notice the missing condition. MC/DC is not infallible either: if the programmer got the order of operations wrong and wrote $(A \wedge B) \vee C$, all four tests pass, because the fault shows itself only for the input $A=0, B=0, C=1$. Structural coverage thus reveals the *inadequacy* of the test set; it does not prove the correctness of the code. Review and static analysis are therefore its indispensable complements.
+:::
+
+Coverage is a necessary but not a sufficient condition: not even 100% MC/DC proves that the requirements are correct, or that the timing and resource use of the program are adequate. Besides testing, the verification of safety-critical software therefore also includes worst-case execution time analysis, stack usage analysis, reviews and static analysis.
+
+## Formal methods {#sec-formalis-modszerek}
+
+Formal methods describe the requirements and the design in mathematical language, and check properties (for example, “the two shut-off valves never receive an open command at the same time if the temperature is above the limit”) by mathematical proof or by exhaustive exploration of the state space. Their two main branches are **model checking**, which automatically explores every possible behaviour of a finite-state model and gives a counterexample if a property is violated; and **theorem proving**, which demonstrates interactively, with machine checking, that the program conforms to its specification.
+
+Over recent decades, the industrial application of formal methods has outgrown its status as a research curiosity. The safety-critical software of the driverless line 14 of the Paris metro was developed with the B method, and no faults were found in the proven parts during later validation and operation either [@behm1999]. The seL4 microkernel is the first general-purpose operating system kernel whose functional correctness is demonstrated by a complete machine-checked proof [@klein2009]. Using the TLA+ specification language, Amazon Web Services found design faults in its distributed systems that testing and review had not uncovered [@newcombe2015]. In aviation, the DO-333 supplement allows formal proof to replace certain testing objectives [@do333].
+
+Formal methods have their limits too: a proof demonstrates correctness only relative to the specification, and if the specification is wrong (like the requirements in the case of the 737 MAX), the proof does not help either. Model checking, for its part, can be applied to large systems only with abstractions, because of state explosion. Formal methods are best used to verify critical cores (protocols, interlock logic, scheduling, monitoring functions).
+
+## Pre-existing software, tools and configurations {#sec-meglevo-szoftver}
+
+Safety-critical products are rarely built entirely from software developed in-house. Operating systems, communication libraries, open-source components and modules taken over from earlier products all occur. According to the standards, their suitability can be justified by an appropriate development process (if the documentation is available), by operating experience (if the conditions of earlier use, the versions and the failures are documented), or by protections around the element (for example independent monitoring of its output) [@iec61508]. In medical devices, the risks of *software of unknown provenance* (SOUP) must be assessed separately [@iec62304]. The lesson of Ariane 5 is that operating experience is valid only if the input domain and the environment of the new application are the same as those of the earlier one.
+
+**Development tools** (compilers, code generators, static analysers, test tools) can themselves introduce faults into the product or mask faults. ISO 26262-8 assigns them a tool confidence level based on the impact of the tool and the detectability of its errors, and the tools must be qualified, or their output verified, accordingly [@iso26262]; in aviation, a supplement to DO-178C governs tool qualification. Finally, the **configuration and the parameters** (limits, timings, units of measurement) are part of the software: an incorrectly set trip limit is just as dangerous as a program fault, so these too are subject to change management and verification.
+
+::: {.eset eset="A" title="ReactorGuard: the application program in the safety PLC"}
+The safety logic of ReactorGuard is built in the limited variability language of the certified PLC from certified function blocks (1oo2 voting for the transmitters, time delay, bypass handling, valve outputs). The main steps according to IEC 61511 are these: the requirements of the application program derive from the safety requirements specification; the program is reviewed and tested by simulation; the factory acceptance test checks every cause-and-effect relationship; and changes are authorised and retested in accordance with the change management procedure [@iec61511]. The typical faults are not in the function blocks but in the application: a wrong unit of measurement (K instead of °C), swapped outputs, a bypass that remains switched on after maintenance, or a time delay longer than the process safety time. The factory and site acceptance tests therefore cover the complete signal list and every bypass.
+:::
+
+::: {.eset eset="B" title="AutoBrake: software with an ASIL and with performance limitations"}
+The software of the emergency braking assistant consists of two parts of different character. The decision and actuation chain (calculating the braking demand, monitoring against erroneous braking, communicating with the braking system) is conventional software developed according to an ASIL: requirements-based testing, MC/DC coverage in the parts with the highest ASIL, partitioning from the other functions. The perception chain (recognising objects in the camera image), on the other hand, is often based on machine learning, whose behaviour cannot be traced back to individually written requirements, and to which conventional coverage measures do not meaningfully apply. Its safety is the subject of the safety of the intended functionality (ISO 21448) and of the safety standards for artificial intelligence (Section [-@sec-sotif] and Chapter [-@sec-uj-kihivasok]). The architecture therefore often places a simple monitor, which can be verified in the conventional way, alongside the machine learning component to filter out physically implausible decisions.
+:::
+
+::: {.osszefoglalo}
+- Software faults are systematic; software cannot be characterised by a failure rate like that of hardware, and a very low failure frequency cannot be demonstrated by testing.
+- The major software-related accidents (Ariane 5, Therac-25, 737 MAX) stemmed mostly from the requirements, from assumptions about reuse, from the lack of independent protections and from shortcomings of the system-level analysis, not from coding.
+- The sector standards prescribe a life cycle, methods and independent verification whose rigour depends on the integrity level; their common principle is bidirectional traceability.
+- Partitioning makes it possible for software of different integrity to run on one processor.
+- Coding standards (MISRA C:2025) and static analysis rule out whole classes of fault; abstract interpretation can even prove the absence of run-time errors.
+- Requirements-based testing is complemented by structural coverage; for $n$ conditions, MC/DC checks the independent effect of every condition with $n+1$ tests.
+- Formal methods can demonstrate the correctness of critical cores with mathematical certainty, but only relative to the specification.
+- Pre-existing software, development tools and configuration data are also subject to justification.
+:::
+
+::: {.onell}
+1. Why does running the same program on two processors not improve protection against software faults? Which faults does this arrangement protect against nevertheless?
+2. How many tests are needed for MC/DC coverage of the decision $A \wedge B \wedge C$? List them.
+3. Why is 100% statement coverage not enough to justify the software of a safety function?
+4. A supplier claims that its software has worked flawlessly in several thousand units over ten years, and that it can therefore be used in a SIL 3 application as well. What questions would you ask?
+5. From the software point of view, what do the Ariane 5 and Boeing 737 MAX accidents have in common, and what is the difference?
+
+::: {.megoldas}
+1. Because the software fault is present in both copies, and both fail in the same way for the same input (common cause failure). The arrangement protects against random hardware failures and transient faults (for example a radiation-induced bit flip) if the results of the two channels are compared.
+2. Four tests: $(1,1,1) \Rightarrow 1$, and $(0,1,1)$, $(1,0,1)$ and $(1,1,0)$, each $\Rightarrow 0$. For each condition, the first test forms a pair with the corresponding test that differs only in that condition.
+3. Because it shows only that every statement has been executed, not that both outcomes of every decision and the effect of every condition have been checked; and it says nothing about the correctness of the requirements, the timing, missing functions or unintended behaviour.
+4. Was the same version of the software running? Were the application, the input domain, the environment and the mode of use similar? How were failures collected and analysed, and who checked this? What is the total number of operating hours, and what failure frequency can be claimed from it, with what confidence? Are the development process and the documentation of the software known? The requirements of IEC 61508 for operating experience call for all of this to be documented.
+5. In both, the software worked according to its specification, and the fault lay in the system-level assumptions. In Ariane 5, the fault was in the assumptions of a reused module (the trajectory of Ariane 4) and in the unprotected conversion, and homogeneous redundancy did not protect against it. In the 737 MAX, the requirements, the change management, the design based on a single sensor and the assumptions about pilot reactions were at fault.
+:::
+:::
+
+::: {.eszkoz}
+- **Exercise:** in the software step of [Exercise 12: project assignment](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/laborok/12-projekt.html), you derive the software safety requirements from the safety requirements, and prepare the plan for mixed-criticality partitioning and the verification strategy; to search for software-related hazards, you can use the method of [Exercise 5: STPA](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/laborok/05-stpa.html).
+- **Slide deck and quiz:** [Slide deck 15 (PDF)](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/diasorok/15-szoftver.pdf) and [Self-check quiz 15](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/tesztek/15.html).
+- **Further reading:** the role of software in accidents and the primacy of requirements are discussed in Leveson's book [@leveson2011], the details of the major cases in the report of the Ariane 5 inquiry board [@lions1996] and in the Therac-25 analysis by Leveson and Turner [@leveson1993], the limits of the reliability that can be demonstrated by testing in Butler and Finelli [@butler1993], and MC/DC coverage in NASA's tutorial [@hayhurst2001]. The sector standards for software are IEC 61508-3, ISO 26262-6, DO-178C, EN 50716 and IEC 62304 [@iec61508; @iso26262; @do178c; @en50716; @iec62304].
+:::

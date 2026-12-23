@@ -1,0 +1,16 @@
+{
+ "skála": "scale",
+ "címke, alacsony, magas, megjegyzés": "label, low, high, note",
+ "teszt időköze: 0,5 év / 2 év": "test interval: 0.5 / 2 years",
+ "szelepek $\\lambda_{DU}$: fele / kétszerese": "valve $\\lambda_{DU}$: halved / doubled",
+ "teszt lefedettsége": "test coverage",
+ "szelepek": "valve",
+ "részleges löketpróba: van / nincs": "partial stroke testing: yes / no",
+ "javítási idő": "repair time",
+ "tengely": "axis",
+ "alapterv $1{,}": "base design $1.",
+ "követelmény": "requirement",
+ "a biztonsági funkció PFD$_{\\text{avg}}$-értéke (logaritmikus skála": "PFD$_{\\text{avg}}$ of the safety function (logarithmic scale",
+ "kedvezőbb érték": "more favourable value",
+ "0,-6.0) rectangle ++(0.35,0.22); \\node[font=\\scriptsize, anchor=west] at (3.4,-5.89) {kedvezőtlenebb érték": "8,-6.0) rectangle ++(0.35,0.22); \\node[font=\\scriptsize, anchor=west] at (4.2,-5.89) {less favourable value"
+}

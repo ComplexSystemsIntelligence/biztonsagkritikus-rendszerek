@@ -1,0 +1,16 @@
+{
+ "A rendszer a működési tervezési tartományán belül, teljes életciklusa során elfogadhatóan biztonságos": "The system is acceptably safe within its operational design domain throughout its whole life cycle",
+ "működési tervezési tartomány (ODD), veszélylista, elfogadhatósági kritériumok": "operational design domain (ODD), hazard list, acceptance criteria",
+ "érvelés a veszélyforrások szerint: meghibásodás, funkcionális elégtelenség, támadás, tanuló komponens": "argument by source of hazard: failure, functional insufficiency, attack, learning component",
+ "a véletlenszerű és szisztematikus meghibásodások kockázata elfogadható": "the risk from random and systematic failures is acceptable",
+ "a funkcionális elégtelenségek kockázata elfogadható": "the risk from functional insufficiencies is acceptable",
+ "a szándékos támadások nem idéznek elő veszélyes helyzetet": "intentional attacks do not cause a hazardous situation",
+ "a tanuló komponensek kockázata elfogadható": "the risk from learning components is acceptable",
+ "az érvelés feltevései üzem közben is teljesülnek": "the assumptions of the argument still hold in operation",
+ "-számítás, architekturális korlátok, szoftver": " calculation, architectural constraints, software",
+ "kiváltó feltételek, forgatókönyv-alapú validálás, terepi adatok": "triggering conditions, scenario-based validation, field data",
+ "fenyegetéselemzés, zónák és csatornák, behatolásvizsgálat": "threat analysis, zones and conduits, penetration testing",
+ "adatok, modellverifikáció, futásidejű felügyelet\\\\[1pt] \\textit{AMLAS, ISO/PAS 8800, 18. fejezet": "data, model verification, runtime monitoring\\\\[1pt] \\textit{AMLAS, ISO/PAS 8800, Chapter 18",
+ "teljesítménymutatók, eseményjelentések, változáskezelés\\\\[1pt] \\textit{élő érvelés": "performance indicators, incident reports, management of change\\\\[1pt] \\textit{living safety case",
+ "kölcsönhatások: egy ág intézkedése egy másik ág feltevését érintheti": "interactions: a measure in one branch may affect an assumption in another"
+}

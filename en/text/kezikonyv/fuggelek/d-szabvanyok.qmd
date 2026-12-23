@@ -1,0 +1,77 @@
+# Standards and legislation {#sec-szabvanyok}
+
+This appendix lists by field the standards, directives and legislation referred to in the book, in the editions valid when the book was closed (December 2026). Standards are reviewed regularly; always check the latest edition before applying them. Where a new edition is in preparation, a note says so.
+
+## General and methodological standards {#sec-d-altalanos}
+
+| Standard | Subject | Chapter |
+|:--|:--|:--|
+| IEC 61508-1…7:2010 [@iec61508] | functional safety of E/E/PE safety-related systems (basic standard; 3rd edition expected in 2027) | [-@sec-eletciklus], [-@sec-sil], [-@sec-szoftver] |
+| IEC 61511-1…3:2016 [@iec61511] | safety instrumented systems for the process industry | [-@sec-eletciklus], [-@sec-esemenyfa], [-@sec-sil] |
+| ISO 31000:2018 [@iso31000] | risk management, guidelines | [-@sec-kockazatertekeles] |
+| IEC 31010:2019 [@iec31010] | risk assessment techniques | [-@sec-kockazatertekeles] |
+| ISO/IEC Guide 51:2014 [@isoguide51] | inclusion of safety aspects in standards | [-@sec-fogalmak] |
+| IEC 60050-192:2015 [@iec60050] | International Electrotechnical Vocabulary: dependability | [-@sec-fogalmak], [-@sec-markov] |
+| IEC 61882:2016 [@iec61882] | HAZOP studies | [-@sec-veszelyazonositas] |
+| IEC 60812:2018 [@iec60812] | FMEA and FMECA | [-@sec-fmea] |
+| AIAG–VDA FMEA Handbook, 2019 [@aiagvda2019] | FMEA method of the automotive industry, action priority | [-@sec-fmea] |
+| IEC 61025:2006 [@iec61025] | fault tree analysis | [-@sec-hibafa] |
+| IEC 62502:2010 [@iec62502] | event tree analysis | [-@sec-esemenyfa] |
+| IEC 61078:2016 [@iec61078] | reliability block diagrams | [-@sec-rbd] |
+| IEC 61165:2006 [@iec61165] | Markov techniques | [-@sec-markov] |
+| MIL-STD-882E:2012 [@milstd882e] | system safety (US defence standard) | [-@sec-eletciklus] |
+| ANSI/ISA-18.2:2016 [@isa182], EEMUA 191:2013 [@eemua191] | alarm management | [-@sec-ember] |
+| GSN Community Standard v3, 2021 [@gsn2021] | goal structuring notation for safety cases | [-@sec-biztonsagi-erveles] |
+
+: General and methodological standards {#tbl-d-altalanos}
+
+## Sector-specific standards {#sec-d-agazati}
+
+| Sector | Standard | Subject |
+|:--|:--|:--|
+| machinery | ISO 12100:2010 [@iso12100] | general principles for design, risk assessment and risk reduction |
+| | ISO 13849-1:2023 [@iso13849] | safety-related parts of control systems, PL |
+| | IEC 62061:2021 [@iec62061] | functional safety of safety-related control systems, SIL |
+| | ISO 10218-1/-2:2025 [@iso10218] | safety of industrial robots |
+| | ISO/TS 15066:2016 [@isots15066] | collaborative robots, biomechanical limits |
+| road vehicles | ISO 26262:2018 [@iso26262] | functional safety (3rd edition in preparation) |
+| | ISO 21448:2022 [@iso21448] | safety of the intended functionality (SOTIF) |
+| | ISO/PAS 8800:2024 [@isopas8800] | safety and artificial intelligence |
+| | ISO/TS 5083:2025 [@isots5083] | safety of automated driving systems |
+| | ISO/SAE 21434:2021 [@iso21434] | cybersecurity engineering |
+| | SAE J3016:2021 [@sae3016] | levels and terms of driving automation |
+| | EGAS monitoring concept, 6.0, 2015 [@egas2015] | three-level monitoring of engine control |
+| railways | EN 50126-1/-2:2017 [@en50126] | RAMS process |
+| | EN 50129:2018 [@en50129] | safety-related electronic systems for signalling |
+| | EN 50716:2023 [@en50716] | railway software development (replaces EN 50128 and EN 50657) |
+| civil aviation | ARP4754B:2023 [@arp4754b] | development of aircraft and their systems |
+| | ARP4761A:2023 [@arp4761a] | the safety assessment process |
+| | DO-178C:2011 [@do178c], DO-333:2011 [@do333] | airborne software, formal methods supplement |
+| medical devices | ISO 14971:2019 [@iso14971] | risk management |
+| | IEC 62304:2006+A1:2015 [@iec62304] | life cycle of medical device software |
+| software | MISRA C:2025 [@misra2025] | use of the C language in critical systems |
+| cybersecurity | IEC 62443 series [@iec62443] | cybersecurity of industrial automation |
+| | IEC TR 63069:2019 [@iec63069] | alignment of functional safety and cybersecurity |
+| artificial intelligence | ISO/IEC TR 5469:2024 [@isotr5469] | functional safety and AI systems |
+| | ISO/IEC TS 22440-1 [@isots22440] | functional safety and AI systems: requirements (committee draft) |
+| | ISO/IEC 42001:2023 [@iso42001] | AI management system |
+| | EN 18286:2026 [@en18286] | quality management system for the purposes of the EU AI Act (harmonised standard, [@eu2026hs]) |
+| | prEN 18228 [@pren18228] | AI risk management (draft) |
+| autonomous products | UL 4600, 3rd edition, 2023 [@ul4600] | evaluation of the safety of autonomous products |
+
+: Sector-specific standards {#tbl-d-agazati}
+
+## Legislation and automotive regulations {#sec-d-jog}
+
+| Legislation | Subject | Application |
+|:--|:--|:--|
+| Directive 2012/18/EU (Seveso III) [@eu2012seveso] | control of major-accident hazards involving dangerous substances | in force |
+| Regulation (EU) 2023/1230 [@eu2023machinery] | machinery (replaces Directive 2006/42/EC) | from 20 January 2027 |
+| Regulation (EU) 2024/1689 [@eu2024ai] | artificial intelligence (EU AI Act) | in stages; high-risk systems: from 2 December 2027 (Annex III) and 2 August 2028 (Annex I) |
+| Digital Omnibus on AI, 2026 [@eu2026omnibus] | amendment of the deadlines and certain provisions of the EU AI Act | in force since July 2026 |
+| Regulation (EU) 2024/2847 [@eu2024cra] | cybersecurity of products with digital elements (CRA) | reporting obligation from 11 September 2026, full application from 11 December 2027 |
+| UN Regulation No. 13 [@unr13] | braking systems (commercial vehicles) | in force |
+| UN Regulation No. 155 [@unr155] | cybersecurity management system | for all new vehicles from July 2024 (EU) |
+| UN Regulation No. 157 [@unr157] | automated lane keeping systems | in force |
+
+: Legislation and automotive regulations {#tbl-d-jog}

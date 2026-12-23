@@ -1,0 +1,10 @@
+{
+ "biztonsági érvelés (állítások, érvek, bizonyítékok, feltevések": "safety case (claims, arguments, evidence, assumptions",
+ "üzemeltetés: a feltevések mutatókká alakítva": "operation: assumptions turned into indicators",
+ "megfigyelés: próbák, igények, események, változások": "monitoring: tests, demands, incidents, changes",
+ "érvényes-e\\\\minden feltevés": "does every\\\\assumption hold",
+ "az érvelés érvényes, folyamatos megfigyelés": "the safety case holds, monitoring continues",
+ "az érintett állítások felülvizsgálata, új bizonyíték vagy intézkedés": "review the claims affected, new evidence or measures",
+ "igen": "yes",
+ "\\draw[nyil] (d) -- node[above, font=\\scriptsize]{nem} (f);": "\\draw[nyil] (d) -- node[above, font=\\scriptsize]{no} (f);"
+}

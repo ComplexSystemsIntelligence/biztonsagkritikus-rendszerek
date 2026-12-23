@@ -1,0 +1,14 @@
+{
+ "kezdő\\\\esemény": "initiating\\\\event",
+ "riasztás és\\\\kezelő": "alarm and\\\\operator",
+ "biztonsági\\\\funkció": "safety\\\\function",
+ "sorozat": "sequence",
+ "kezelői leállítás": "shutdown by operator",
+ "automatikus leállítás": "automatic trip",
+ "nem sikerül": "fails",
+ "6.95) {közös támogató rendszer (tápellátás, műszerlevegő": "7.2) {shared support system (power supply, instrument air",
+ "$q_E = 10^{-3}$, $q_{A'} = 0{,}1$, $q_{B'} = 10^{-3}$\\\\[3pt]": "$q_E = 10^{-3}$, $q_{A'} = 0.1$, $q_{B'} = 10^{-3}$\\\\[3pt]",
+ "hibás:} $P(\\bar A)\\,P(\\bar B) = 0{,}1009 \\cdot 0{,}0020$\\\\ \\hspace*{4.2em}$= 2{,}": "wrong:} $P(\\bar A)\\,P(\\bar B) = 0.1009 \\cdot 0.0020$\\\\ \\hspace*{4.2em}$= 2.",
+ "helyes:} $P(E + A'B') \\approx 10^{-3} + 10^{-4}$\\\\ \\hspace*{4.2em}$= 1{,}": "right:} $P(E + A'B') \\approx 10^{-3} + 10^{-4}$\\\\ \\hspace*{4.2em}$= 1.",
+ "a függetlenségi feltevés ötszörösen alábecsüli a sorozat valószínűségét": "assuming independence underestimates the sequence probability fivefold"
+}

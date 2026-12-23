@@ -1,0 +1,8 @@
+{
+ "idő, $t$ [h]}, ylabel={valószínűség": "time, $t$ [h]}, ylabel={probability",
+ "yticklabel={\\pgfmathprintnumber[assume math mode=true, fixed, precision=1, use comma]{\\tick}}]": "yticklabel={\\pgfmathprintnumber[assume math mode=true, fixed, precision=1]{\\tick}}]",
+ "rendelkezésre állás": "availability",
+ "megbízhatóság": "reliability",
+ "\\node[font=\\scriptsize, text=peKek, anchor=south west, fill=white, inner sep=1pt] at (axis cs:1.3,1.0) {$A_\\infty = \\mathrm{MTTF}/(\\mathrm{MTTF}+\\mathrm{MTTR}) \\approx 0{,}995$};": "\\node[font=\\scriptsize, text=peKek, anchor=south west, fill=white, inner sep=1pt] at (axis cs:1.3,1.0) {$A_\\infty = \\mathrm{MTTF}/(\\mathrm{MTTF}+\\mathrm{MTTR}) \\approx 0.995$};",
+ "\\node[font=\\scriptsize, text=pePiros, anchor=west, align=left] at (axis cs:2100,0.42) {$t=\\mathrm{MTTF}$:\\\\ $R \\approx 0{,}37$};": "\\node[font=\\scriptsize, text=pePiros, anchor=west, align=left] at (axis cs:2100,0.42) {$t=\\mathrm{MTTF}$:\\\\ $R \\approx 0.37$};"
+}

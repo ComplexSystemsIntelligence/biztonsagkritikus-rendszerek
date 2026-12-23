@@ -1,0 +1,12 @@
+{
+ "kármentő gyűjtőtér": "bund (secondary containment)",
+ "912-es tartály": "Tank 912",
+ "benzin, úszótetős": "petrol, floating roof",
+ "betáplálás\\\\ távvezetékről": "feed from\\\\ pipeline",
+ "betápláló szelep": "inlet valve",
+ "irányítóterem\\\\ (riasztások": "control room\\\\ (alarms",
+ "leállítás: a betápláló szelep zárása": "trip: closes the inlet valve",
+ "az ATG megakadt, és a szintet állandónak mutatta": "the ATG stuck and showed a constant level",
+ "az IHLS tesztkarja a próba után nem üzemi helyzetben maradt": "the IHLS test lever was not left in its working position after testing",
+ "a tartály túltelt, a kiömlő benzinből gőzfelhő képződött": "the tank overfilled and the spilt petrol formed a vapour cloud"
+}

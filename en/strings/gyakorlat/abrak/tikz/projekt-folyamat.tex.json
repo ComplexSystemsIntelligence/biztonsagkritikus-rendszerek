@@ -1,0 +1,13 @@
+{
+ "a rendszer, a környezet és a határok leírása": "describe the system, its environment and boundaries",
+ "veszélyazonosítás: PHA, HAZOP vagy": "hazard identification: PHA, HAZOP or",
+ "kockázatértékelés és integritási követelmény": "risk assessment and integrity requirement",
+ "architektúra: hibaviselkedés, redundancia, diagnosztika": "architecture: failure behaviour, redundancy, diagnostics",
+ "kvantitatív igazolás: hibafa, blokkdiagram": "quantitative evidence: fault tree, block diagram",
+ "szoftver, ember, kiberbiztonság, MI": "software, people, cybersecurity, AI",
+ "biztonsági érvelés (GSN) és üzemeltetési feltevések": "safety case (GSN) and operating assumptions",
+ "teljesül minden\\\\követelmény": "requirements\\\\met",
+ "a terv módosítása: vissza a 4. lépéshez": "change the design: back to step 4",
+ "\\draw[nyil] (h) -- node[right, font=\\scriptsize]{nem} (i); \\draw[nyil] (i.west) -- (d.east);": "\\draw[nyil] (h) -- node[right, font=\\scriptsize]{no} (i); \\draw[nyil] (i.west) -- (d.east);",
+ "igen: dokumentálás": "yes: document"
+}

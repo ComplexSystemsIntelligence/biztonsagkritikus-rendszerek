@@ -1,0 +1,246 @@
+# Why do systems fail? Accidents and accident models {#sec-balesetek}
+
+![](../abrak/gen/terkep-01.svg){width=100%}
+
+::: {.nyito title="Challenger and the evening before launch (1986)"}
+On the evening of 27 January 1986, engineers from NASA and from Morton Thiokol, the manufacturer of the solid rocket boosters (SRBs), held a teleconference to discuss whether the space shuttle Challenger could launch the next morning. The Florida forecast was for temperatures around freezing. The Thiokol engineers feared that the rubber O-rings sealing the joints between the booster segments would harden in the cold and fail to seal quickly enough. Erosion of the O-rings and blow-by of hot gases had already occurred on several earlier flights. Thiokol's first, written recommendation was not to launch until the O-ring temperature reached 53 °F (12 °C), the value measured at the coldest previous launch [@rogers1986].
+
+NASA's representatives did not accept the recommendation, because the engineers could not prove that the cold was dangerous. After a short internal discussion Thiokol's managers withdrew the objection and approved the launch over the protests of their engineers. The NASA managers who made the launch decision never learned of the engineers' original recommendation. On 28 January the air temperature was 36 °F (2 °C), 15 °F colder than at any previous launch. Challenger broke apart 73 seconds after lift-off, and all seven crew members died. The presidential commission of inquiry (the Rogers Commission) found that the O-rings in the aft joint of the right-hand booster had failed to seal, and that the decision to launch had been flawed [@rogers1986].
+
+The data were there. The charts shown on the evening before launch, however, included only the flights on which the O-rings had been damaged, and these revealed no clear relationship with temperature. Had the undamaged flights been plotted as well, it would have been obvious that every cold launch had produced damage [@rogers1986; @dalal1989]. The sociologist Diane Vaughan later showed how, over the years, deviance had become “normalised” at NASA: O-ring erosion was at once a known problem and an accepted risk, because until then it had always ended well [@vaughan1996].
+:::
+
+The story of Challenger contains, in condensed form, everything this chapter is about. The immediate cause was the behaviour of a component, the cold rubber. Yet that is not enough of an explanation. There was the poor data analysis, the organisational pressure (NASA was planning for two dozen launches a year [@rogers1986]), the reversal of the burden of proof (it was the danger that had to be proved, not the safety), and a culture in which warning signs gradually became routine. If you fix only the rubber, the next accident will happen somewhere else, but for the same reasons.
+
+![O-ring thermal distress and launch temperature on the 23 flights before Challenger. The left-hand plot shows only the flights with damage: no clear trend can be read from it. The right-hand plot includes every flight, and it is immediately apparent that every launch below 18 °C involved damage and that Challenger's launch lay far outside the range of experience. Data: @rogers1986 and @dalal1989.](../abrak/gen/challenger-oringek.svg){#fig-challenger width=100%}
+
+Safety engineering has learned almost everything it knows today from accidents. Behind the requirements of the standards, the design principles and the methods of analysis there is almost always a specific disaster that many people afterwards called “avoidable”. In this chapter we look closely at six well-documented accidents and search for what they have in common. You will then follow how engineers and psychologists have thought about the origins of accidents over the past hundred years: from the domino theory, through the energy–barrier model and the Swiss cheese model, to the systems-theoretic models. The aim of the chapter is not to frighten you but to shape the way you think. You will use the later methods well if you understand what kinds of phenomena they are up against.
+
+::: {.cel}
+By the end of this chapter you will be able to
+
+- summarise the causes and lessons of six major accidents (Therac-25, Ariane 5, Texas City, Buncefield, Boeing 737 MAX, Uber ATG) on the basis of the investigation reports;
+- distinguish between linear causal chain models, the energy–barrier model, epidemiological models and systemic accident models, and say what each is suited to;
+- analyse an accident using the concepts of the Swiss cheese model, Rasmussen's drift model and STAMP;
+- explain why improving the reliability of individual components is not enough to achieve safety.
+:::
+
+## What can we learn from accidents? {#sec-balesetek-tanulsag}
+
+The saying that “anything that can go wrong will go wrong” is attributed to the American engineer Edward Murphy. According to the story, a series of acceleration measurement tests had to be repeated in 1949 because the transducers had been installed the wrong way round. The saying is witty, but for an engineer it is also dangerous, because it suggests that failure is a matter of fate. The experience of accident investigation is more nuanced, and much more hopeful. Serious accidents rarely stem from a single fault, and they are almost always preceded by warning signs, measures not taken and risks misjudged. In the case of Challenger, O-ring erosion had been documented for years. What can be foreseen can also be prevented.
+
+The purpose of accident investigation today is no longer to find the culprit but to understand how the accident became possible and how a recurrence can be prevented. This is the approach taken by the independent investigation bodies: the US National Transportation Safety Board (NTSB), the US Chemical Safety and Hazard Investigation Board (CSB) and the French civil aviation accident investigation bureau (BEA, *Bureau d'Enquêtes et d'Analyses*). Their reports are public and are among the most important teaching materials in safety engineering. If you are starting work in a new field, one of the best investments you can make is to read the investigation reports on two or three of its major accidents.
+
+It is worth being aware that accident investigation itself follows a model. Those who look for a faulty component will find a component. Those who look for operator error will find operator error. Those who ask why the decision seemed reasonable at the time will also learn something about how the organisation works. This is why accident models receive special attention in this chapter: they determine what we see in an accident.
+
+## Six accidents, six lessons {#sec-hat-baleset}
+
+The following cases come from different industries, and each became part of the profession's collective memory for a different reason. The descriptions are based on the official investigation reports and on the literature that discusses them. As you read, notice how often the same few patterns appear: the false assumption, the protection that is not independent, the habituation to warning signs, and the task that is handed to a human but is in fact impossible to perform.
+
+::: {.baleset title="Therac-25: when software takes over the role of hardware protection (1985–1987)"}
+The Therac-25 radiotherapy accelerator operated in two modes: with a low-intensity electron beam, and with X-rays produced by passing a high-intensity beam through a target. In its predecessors, hardware interlocks prevented the high-intensity beam from reaching the patient without the target in place. In the Therac-25 these interlocks were replaced by software checks. In six known accidents patients received many times the intended dose, and several of the cases were fatal [@leveson1993].
+
+The investigation uncovered several causes that reinforced one another. The software contained a race condition: if the operator edited the entered data quickly, the machine settings and the values shown on the screen could differ. The error messages were cryptic (“MALFUNCTION 54”), and operators had grown used to simply carrying on. After the first reports the manufacturer was unable to reproduce the problem, and for a long time ruled out the software as its cause. The software was not subjected to independent review, and code taken from older models was reused, even though it had previously operated in the “shadow” of the hardware interlocks.
+
+**Lesson:** software fails systematically, not randomly; replacing hardware protection with software creates new hazards; the design of the user interface and of error messages is a safety issue.
+:::
+
+::: {.baleset title="Ariane 5, flight 501: flawless code in the wrong environment (1996)"}
+On 4 June 1996 the European Space Agency's new launch vehicle veered off course on its maiden flight, about forty seconds after lift-off, and was destroyed. According to the inquiry board, the software of the inertial reference system (SRI, *Système de Référence Inertielle*) converted a 64-bit floating-point value (a variable related to horizontal velocity) into a 16-bit signed integer, and the overflow caused an unhandled exception [@lions1996]. The code had been taken over from Ariane 4, where the rocket's trajectory meant that this value could never grow so large. With the greater horizontal acceleration of Ariane 5, it could. What is more, the function concerned no longer served any purpose after lift-off.
+
+Redundancy did not help: the two SRI units ran the same software, so they failed at the same moment for the same reason. The on-board computer interpreted the diagnostic data from the failed unit as flight data and commanded full nozzle deflection.
+
+**Lesson:** a reused component is proven only under its original conditions; replication offers no protection against the common cause failure of identical redundant units; tracing requirements and assumptions (what did the author of the code take for granted?) is a safety issue.
+:::
+
+::: {.baleset title="BP Texas City: the erosion of warning signs (2005)"}
+On 23 March 2005 a distillation column was overfilled during the start-up of the isomerisation unit at a Texas refinery. Through the relief valves, which opened because of the overpressure, flammable liquid flowed into an atmospheric blowdown drum and stack, and from there into the open. The resulting vapour cloud exploded. Fifteen people died and more than a hundred were injured; those killed were in temporary office trailers sited nearby [@csb2007].
+
+Besides the technical causes (faulty level measurement, a high-level alarm that did not sound, an outdated blowdown system), the CSB report placed strong emphasis on organisational causes: cost cutting in maintenance, operator fatigue, disregard for earlier similar events, and the fact that the company took improvements in occupational safety indicators (such as the number of lost-time injuries) for improvements in process safety.
+
+**Lesson:** occupational safety and process safety are two different things and need different indicators; minor events and near misses are precursors of major accidents; siting decisions (where people are placed) are also part of the risk.
+:::
+
+::: {.baleset title="Buncefield: the protection layer that was not independent (2005)"}
+In the early hours of 11 December 2005 a tank was overfilled at the Buncefield fuel storage depot in England. The level gauge had stuck and was showing a constant value, while the independent high-level switch was ineffective because of an installation and maintenance error. The escaping petrol formed a vapour cloud, which exploded and caused a fire that spread to several tanks in the area. There were no fatalities, but forty-three people were injured, and the damage was among the greatest industrial losses in Europe [@buncefield2008].
+
+**Lesson:** protection layers that are independent on paper may share a weakness in practice (common maintenance practice, a common false assumption); the protective function must be tested regularly and realistically (proof test); the planned risk reduction is real only if operations sustain it.
+:::
+
+::: {.baleset title="Boeing 737 MAX: a single sensor and a hidden automatic function (2018–2019)"}
+A total of 346 people died in the crashes of Lion Air flight 610 (29 October 2018) and Ethiopian Airlines flight 302 (10 March 2019). In both cases a new flight control function, the Maneuvering Characteristics Augmentation System (MCAS), repeatedly trimmed the aircraft nose down on the basis of a faulty angle-of-attack signal. MCAS relied on the signal of a single angle-of-attack sensor, could activate repeatedly, and had its authority increased during development. The pilots' training materials did not describe it in detail [@jatr2019].
+
+The Joint Authorities Technical Review (JATR) found, among other things, that the hazard classification of a malfunction of the system and the assumptions made during certification (for example, that pilots would recognise and handle the situation within a few seconds) had not kept pace with the changes to the function.
+
+**Lesson:** a safety-critical function must not rely on a single sensor; when functions change during design, their hazard analysis must be reassessed; assumptions about human intervention must be verified, not merely made.
+:::
+
+::: {.baleset title="Uber ATG, Tempe: automation and the supervising human (2018)"}
+The abbreviation in the title refers to Uber's self-driving vehicle division, the Advanced Technologies Group (ATG). On the night of 18 March 2018, in the city of Tempe, Arizona, a self-driving test vehicle under development struck and killed a pedestrian who was pushing a bicycle. According to the NTSB investigation, the system detected the pedestrian about 5.6 seconds before impact but reclassified them several times (vehicle, other object, bicycle), discarding the history of their motion with each reclassification. The vehicle's factory-fitted emergency braking function had been disabled for the tests, and the system left intervention to the safety driver, who, according to the investigation, had been watching a video on a phone before the accident [@ntsb2019].
+
+The NTSB named the safety driver's inattention in its probable cause, but the contributing factors it listed included the company's inadequate safety risk assessment, the lack of monitoring of operators' attention and the failure to address automation complacency.
+
+**Lesson:** a human forced into passive supervision is an unreliable safety backup; the uncertainty of perception and classification must be handled by the system architecture; development and testing activities themselves carry safety risk.
+:::
+
+## Common patterns {#sec-kozos-mintazatok}
+
+Decades and industries separate the six cases, yet they are strikingly similar. Table [-@tbl-mintazatok] summarises the patterns for which the later chapters of the book offer methods. Read the table as a guide as well: if one of the patterns turns up in a project of your own, the right-hand column shows where to find the tool that goes with it.
+
+| Pattern | Example | The book's answer |
+|:--|:--|:--|
+| The fault lies in the specification or the assumptions, not in the component | Ariane 5, Therac-25, 737 MAX | hazard identification (Chapters 5–7), requirements traceability (Chapter 15) |
+| Redundant units fail from a common cause | Ariane 5, Buncefield | modelling of common cause failures (Chapters 10 and 13) |
+| Protection layers erode over time | Texas City, Buncefield, Challenger | periodic proof testing, operation phase (Chapter 13) |
+| Software brings new, systematic failure modes | Therac-25, Ariane 5 | software safety (Chapter 15) |
+| Humans are not reliable as supervisors and backups | Uber, 737 MAX | humans in the system (Chapter 16) |
+| Organisational pressure and weak safety culture | Texas City, Uber, Challenger | safety case and safety management (Chapter 17) |
+| New technology operates beyond the limits of existing methods | Uber | intended functionality, machine learning (Chapter 18) |
+
+: Common patterns in the accidents and the related chapters {#tbl-mintazatok}
+
+Two general conclusions follow. The first is that **reliability and safety are not the same.** The Ariane 5 software did what it was specified to do; the Therac-25 software worked correctly in the overwhelming majority of the cases covered by its specification. A system can be reliable and still be hazardous, and it can be rather unreliable and still be safe, for example if it goes to a safe state whenever it fails. Chapter [-@sec-fogalmak] defines this difference precisely.
+
+The second is that **behind accidents there are system-level causes.** A component failure, a human mistake or a software fault is an immediate cause, but whether it turned into an accident depended on the structure of the system, the workings of the organisation and the regulatory environment. The development of accident models, presented in the next section, followed this recognition.
+
+## The evolution of accident models {#sec-balesetmodellek}
+
+An accident model is the conceptual framework we use to explain how accidents come about. It is not a mathematical model but a point of view, one that decides what we look for in an investigation, what we regard as a cause and which measures we consider effective. If you see an accident as a row of dominoes, you look for the link that has to be taken out. If you see it as a transfer of energy, you look for the barriers. If you see it as a control problem, you look for who did not know what at the moment of decision. Figure [-@fig-modellek-idovonal] shows the most important models in chronological order, grouped into three broad families: simple causal chains, complex epidemiological models and systemic models.
+
+![The evolution of accident models. Moving from left to right, the models take into account more and more causes and more and more levels (component, human, organisation, regulation). The newer models do not make the older ones redundant; they complement them.](../abrak/gen/balesetmodellek-idovonal.svg){#fig-modellek-idovonal width=100%}
+
+### Linear causal chain models: the domino theory {#sec-oklanc}
+
+In a book published in 1931, Herbert W. Heinrich, who worked in insurance, described the accident as a series of dominoes falling one after another [@heinrich1931]. The five dominoes (Figure [-@fig-domino], part a) are ancestry and social environment, the fault of the person, the unsafe act or condition, the accident itself and finally the injury. If the first domino falls, it brings down those that follow. The logic of prevention comes from this: take one domino out of the row, the chain is broken and the injury does not occur. According to Heinrich the best candidate is the middle one, the unsafe act or condition, because it is the most tangible and can be eliminated by rules, training and supervision.
+
+![The linear causal chain model and reality. a) Heinrich's domino theory: a single chain from which one element can be removed to prevent the accident. b) What accident investigations actually find is a network of causes, many of which arose years earlier. Notice that in part b) the operator's action is only the last link, not the sole cause.](../abrak/gen/domino-modell.svg){#fig-domino width=88%}
+
+Heinrich's name is also associated with the much-quoted but methodologically weak claim that the great majority of accidents are caused by human “unsafe acts”. The claim was based on processing insurance claim reports, which typically described the event from the point of view of the injured person or their supervisor, so that organisational and design causes never entered them in the first place.
+
+The domino theory is simple and easy to communicate, which is why it is still alive today, for example in naive versions of root cause analysis and in “why, why, why” questioning. It has three limitations, which are also shown in part b of Figure [-@fig-domino]. First, it reduces the accident to a single chain, whereas in reality several interacting causes lead to it. Second, the chain ends where the investigator stops asking questions, and this is almost always at the operator's error, the last visible link. Third, the model is static: it does not tell us why the dominoes fell at that particular time. In the case of Challenger, removing a single domino (replacing the cold rubber, for instance) would not have eliminated the organisational causes, which could have produced the next accident in the same way somewhere else.
+
+### The energy–barrier model {#sec-energia-gat}
+
+The next great step was taken in the 1960s and 1970s by the psychologist James Gibson and the physician and public health specialist William Haddon. Instead of looking for causes, they asked what physically produces the harm. Their answer was the unwanted **transfer of energy** [@haddon1973]. Harm occurs when mechanical, thermal, chemical, electrical or radiation energy reaches a person or another asset in an amount that exceeds what it can withstand. In a car crash it is kinetic energy that causes the injury, in a chemical plant explosion chemical energy, in an electric shock electrical energy.
+
+From this point of view three elements describe an accident (Figure [-@fig-energia-gat]): the **energy source** (the hazard), the **target** to be protected (people, the environment, equipment, property) and the **barriers** between the two, which block or limit the path of the energy. An accident happens when the energy gets through every barrier. A barrier may be physical (a wall, a tank, a guard, a relief valve), functional (an interlock, an automatic shutdown), organisational (a permit to work, a procedure) or human (an operator's intervention).
+
+![The energy–barrier model. Harm is caused by the unwanted transfer of energy; barriers block the path of the energy. Haddon's ten countermeasure strategies can be grouped according to whether they act at the source, on the separation or at the target. Note the order: strategies acting at the source are the most effective, because there the hazard does not even appear.](../abrak/gen/energia-gat-modell.svg){#fig-energia-gat width=100%}
+
+Haddon arranged the means of prevention into ten countermeasure strategies. They begin at the source: do not create the hazard, reduce its amount, prevent its release, slow down or disperse the release, and change the nature of the hazard (for example, by rounding off the edges on a machine). Separation comes next: separate the hazard and the target in space or time, or place a physical barrier between them. The last group acts at the target: make it more resistant (protective equipment, a strengthened structure), start countering the damage that has already occurred (firefighting, first aid), then stabilise, repair and restore the original condition. The order is no accident: the closer a measure acts to the source, the less it depends on whether the barriers and the people happen to be working well at that moment.
+
+The energy–barrier idea is the foundation of today's process safety. Layer of protection analysis (LOPA) and the bow-tie diagram, discussed in Chapter [-@sec-esemenyfa], build directly on it, and the principle of inherent safety discussed in Chapter [-@sec-architekturak] (less hazardous material, lower pressure, smaller batches) is also about reducing the energy source. In the Texas City accident the energy source was the flammable content of the overfilled column, and the barriers were the level measurement, the alarm, the blowdown system and the distance of the office trailers. All four barriers let the energy through.
+
+### The Swiss cheese model: active failures and latent conditions {#sec-sajtszelet}
+
+In his books *Human Error* (1990) and *Managing the Risks of Organizational Accidents* (1997), the British psychologist James Reason introduced the representation usually called the “Swiss cheese model” to explain organisational accidents [@reason1990; @reason1997]. The model takes the energy–barrier idea further: it regards the barriers not as perfect but as full of holes. Imagine the system's protection layers (organisational decisions, design, control, alarms, protection system) as slices with holes in them (Figure [-@fig-sajtszelet]). The holes are not permanent: they open, close and move around as the staff, the state of maintenance or the load changes. An accident happens when, for a moment, the holes in all the slices line up and the hazard passes through them.
+
+![The Swiss cheese model. The red trajectory passes through holes that line up for a moment, all the way to the accident; the grey dashed trajectory is stopped at the second layer. The holes in the first three slices are latent conditions, that in the fourth is an active failure on the front line, and that in the fifth is a hidden, undetected failure in the protection system.](../abrak/gen/sajtszelet-modell.svg){#fig-sajtszelet width=100%}
+
+Reason distinguishes two types. **Active failures** are the errors and violations of people working on the front line (operators, pilots, maintenance staff), and their effect is immediate. **Latent conditions** arise from the decisions of designers, managers and regulators: inadequate training, a misleading user interface, maintenance deficiencies, time pressure. They can stay hidden for years until they combine with an active failure and lead to an accident. In the case of Challenger the latent conditions were the design of the booster joint, the culture that accepted erosion and the pressure of the launch schedule; the active failure was the decision to launch. In Reason's own analogy, latent conditions are like “resident pathogens” in the organisation: they cause no symptoms until circumstances become favourable for them. This is why such models are called epidemiological models.
+
+The model's most important message is that the operator's error is often only the last, visible element of the chain, and that lasting improvement comes from eliminating the latent conditions. If an investigation ends with the operator being dismissed, the holes in the other slices remain, and they can line up with the next operator in just the same way.
+
+The Swiss cheese model is extremely popular in practice, and the 2014 lecture notes [@abonyi2014] also used it to illustrate the importance of independent protection layers. It is important, however, to see its limitations. It does not explain why the holes line up. It depicts the layers as independent of one another, although the Buncefield accident was precisely about two “independent” layers sharing a common maintenance weakness. And it easily tempts us simply to add more slices to the system.
+
+::: {.hiba title="Does “one more protection layer” always help?"}
+The message of the Swiss cheese model can be misread as saying that the more slices there are, the safer the system. In reality a new layer can also bring new failure modes, new complexity and a false sense of security. Operators, for example, may rely more on the automatic protection and pay attention to the process less often. Layers multiply the risk reduction only if they are truly independent of one another. In Chapter [-@sec-esemenyfa] we shall express this through the strict criteria for an independent protection layer (IPL).
+:::
+
+### Normal accidents: complexity and coupling {#sec-perrow}
+
+On 28 March 1979, following a maintenance disturbance, a pressure relief valve in the primary circuit stuck open in Unit 2 of the Three Mile Island nuclear power plant in Pennsylvania. The lamp in the control room that indicated the state of the valve showed only that a command had been given to close it, not whether the valve was actually closed. From their instruments the operators judged that there was too much water in the system, and they throttled back the emergency cooling. Part of the reactor core melted [@kemeny1979]. There was no single great failure, only several small ones that reinforced one another in unexpected ways, and the operators faced a situation the designers had not foreseen.
+
+Analysing this accident led the sociologist Charles Perrow to the conclusion that in certain systems accidents are inevitable, or “normal” [@perrow1984]. He singled out two characteristics that together make a system prone to them (Figure [-@fig-perrow]):
+
+- **interactive complexity:** the elements of the system can affect one another in unexpected, unplanned and barely transparent ways, the operators cannot see the state of the process directly, and failures propagate through common elements;
+- **tight coupling:** processes run fast, in a fixed sequence and with little slack, there is no room for delay, and there is no time to intervene if something departs from the plan.
+
+![Perrow's interaction–coupling space. The horizontal axis shows how transparent the interactions between the system's elements are, the vertical axis how much time and slack remain for intervention. The risk of a “normal accident” is greatest for systems in the upper right quadrant.](../abrak/gen/perrow-ter.svg){#fig-perrow width=72%}
+
+The two axes have to be interpreted together. A dam or a railway line is tightly coupled, but its interactions are transparent, so the consequences of failures can be predicted. A university is a complicated organisation but loosely coupled: if something goes wrong, there is time to notice and correct it. The nuclear power plant, the chemical plant and the modern aircraft fall into the critical quadrant on both counts.
+
+According to Perrow, in systems that fall into the upper right quadrant the unexpected interaction of several independent failures will sooner or later lead to an accident, and redundancy can add further complexity. The theory is contested. Researchers of high reliability organisations (HROs) have shown on aircraft carriers, in air traffic control and in nuclear power plants that, with the right organisational culture, even these systems can be operated safely over the long term. Such organisations are constantly preoccupied with possible failure, do not simplify their interpretations, pay attention to small signs in operations, and in a crisis pass the decision to the person with the greatest expertise, regardless of rank [@weick2007]. For the engineer, Perrow nevertheless carries an important message: complexity and coupling are design parameters, and reducing them is itself a safety measure. A simpler, more loosely coupled system is often safer than a complicated one with multiple redundancy.
+
+### Drift towards the boundary {#sec-rasmussen}
+
+In a 1997 paper the Danish engineer and psychologist Jens Rasmussen described safety not as a state but as a dynamic equilibrium [@rasmussen1997]. The operation of the system moves within a space enclosed by three boundaries (Figure [-@fig-rasmussen]): the boundary of economic failure (beyond which operation is not sustainable), the boundary of unacceptable workload (beyond which people cannot do their jobs) and the boundary of operation that leads to an accident. Management strives to increase efficiency, workers to reduce effort. Both aspirations are entirely understandable and reasonable. Together, however, the two pressures slowly and imperceptibly push operations towards the safety boundary.
+
+![Rasmussen's model. Economic pressure and the tendency towards less effort push operations towards the safety boundary. The official safety margin (dashed line) has often already been crossed by the time the accident happens, because the boundary itself is not visible.](../abrak/gen/rasmussen-sodrodas.svg){#fig-rasmussen width=82%}
+
+Drift is insidious because every single step seems reasonable, and since no accident follows, the smaller margin becomes customary. In her analysis of the Challenger decision, Diane Vaughan described the same phenomenon as the normalisation of deviance: O-ring erosion was first an unexpected anomaly, then an acceptable risk, and finally a normal part of operations [@vaughan1996]. The Texas City accident is also a good example of drift. The postponed maintenance, the neglected procedures and the accepted irregularities did not cause an accident one by one, but together they wiped out the safety margin.
+
+Two practical conclusions follow from Rasmussen's model. One is that safety cannot be “built into” the system once and for all; it has to be monitored throughout operation. This calls for indicators that signal the approach to the boundary before an accident occurs: missed proof tests, bypassed protections, a growing number of alarms, the number of near misses. Chapter [-@sec-biztonsagi-erveles] discusses these as leading safety indicators. The other is that the boundaries must be made visible to decision makers. Managers can resist the pressure for efficiency only if they can see how much margin is left.
+
+### STAMP: safety is a control problem {#sec-stamp-bevezetes}
+
+The abbreviation in the title stands for Systems-Theoretic Accident Model and Processes (STAMP). The model was formulated in the early 2000s by Nancy Leveson, a professor at the Massachusetts Institute of Technology (MIT), and set out in her book *Engineering a Safer World* [@leveson2011]. STAMP interprets the accident not as a chain of failures but as a **control problem**. Safety is an emergent property of the system: it arises not in the individual elements but in their interactions. It is present when the safety constraints on the system's behaviour are enforced by every level of the hierarchical control structure: by the operator in the process, by management in the organisation, by the regulator in the industry.
+
+The control loop is the key to understanding this (Figure [-@fig-stamp-hurok]). The controller (human or machine) makes decisions on the basis of its **process model**, that is, what it believes about the state of the process. Feedback updates the process model through the sensors, and the decision acts on the process through the actuators. According to STAMP the cause of an accident is that a safety constraint was not enforced. Typical reasons are that the controller decided on the basis of a faulty or outdated process model, that feedback was missing or late, or that the controller's action had no effect on the process.
+
+![The control loop according to STAMP. The controller decides on the basis of its process model, and this model is updated from feedback. The red labels mark the typical sources of failure in the loop: the accident often begins where the controller's picture departs from reality.](../abrak/gen/iranyitasi-hurok.svg){#fig-stamp-hurok width=80%}
+
+In this view component failure is only one of the possible causes. An accident can also happen when not a single component fails but the interaction between the components is unsafe. The classic example is the loss of the Mars Polar Lander in 1999 [@leveson2011]. The software interpreted the vibration produced when the landing legs deployed as the signal of touchdown, and shut down the descent engine prematurely. Both the sensor and the software worked to specification; the fault was in the software's process model, which did not take this interaction into account. The operators at Three Mile Island also decided on the basis of a faulty process model: they believed the valve was closed, because the feedback indicated the command and not the state. In the case of Challenger the faulty process model was at the organisational level: the managers who decided on the launch did not know about the engineers' original recommendation.
+
+The hazard analysis method built on STAMP, system-theoretic process analysis (STPA), is discussed in detail in Chapter [-@sec-stpa]. There you will also learn how unsafe control actions can be derived methodically from the control loops.
+
+### Safety-I and Safety-II {#sec-safety-ii}
+
+The models so far have all asked why things go wrong. Erik Hollnagel and the proponents of resilience engineering turned the question round [@hollnagel2014]. In their view traditional safety engineering (which they call Safety-I) learns from rare failures and accidents, and defines safety as the absence of unwanted events. If a plant has no accident for ten years, then according to the Safety-I view there is nothing to learn from. In the Safety-II view, safety is the system's ability to work successfully under varying conditions. This can best be understood from the cases that go well, from people's continuous adaptation (Figure [-@fig-safety-ii]).
+
+![The Safety-I and Safety-II perspectives on the distribution of the outcomes of everyday operation. Safety-I looks at the rare failures (red tail), Safety-II at the much larger range in which operation succeeds despite varying conditions (green part).](../abrak/gen/safety-i-ii.svg){#fig-safety-ii width=100%}
+
+Two concepts help to explain why this matters. One is the difference between **work-as-imagined and work-as-done**. Designers, managers and the authors of procedures imagine a way of working, but in reality operators constantly have to adapt to missing parts, inaccurate documentation and unexpected situations [@hollnagel2014]. This adaptation is what makes it possible for the system to work, but it is also the source of drift. The other is the **efficiency–thoroughness trade-off** (ETTO): in the course of their work people continually weigh up how much time and attention to give to a task, because the time available is finite [@hollnagel2009]. The evening before the Challenger launch saw a trade-off of this kind too; it just went the wrong way.
+
+The two views do not exclude but complement each other. Design needs the methods of Safety-I (hazard identification, risk reduction), and operation needs the outlook of Safety-II (understanding and supporting everyday adaptation). The methodological emphasis of this book is on the Safety-I toolkit, because the design and licensing of safety-critical systems are built on it. In Chapter [-@sec-ember], however, we return to how human adaptation can be taken into account in design as well.
+
+## What does all this mean for the engineer? {#sec-balesetek-mernok}
+
+Accident models are not passing fashions, each replacing the last, but layers that build on one another. Each illuminates a different side of the same phenomenon, and in practice a good professional chooses the model that fits the situation. The methodology of this book draws on all of them:
+
+- the **reductionist methods** (FMEA, fault tree, reliability block diagram, Markov model) quantify the effect of component failures and their combinations, and are indispensable for demonstrating the integrity of safety functions (Part III);
+- the **barrier and layer view** (LOPA, bow-tie diagram) makes the structure of risk reduction transparent (Chapter [-@sec-esemenyfa]);
+- the **systems-theoretic view** (STAMP, STPA) reveals hazards arising from interactions, specification faults and the cooperation between humans and automation (Chapter [-@sec-stpa]);
+- the **organisational and human view** (Reason, Rasmussen, Hollnagel) draws attention to questions of operation and safety culture (Chapters [-@sec-ember] and [-@sec-biztonsagi-erveles]).
+
+Perhaps the lesson of the Challenger story can be put in one sentence: safety is not a property of a component but of the system that designs, manufactures and inspects the component and decides on its use. From the next chapter onwards you will be given tools for designing that system.
+
+::: {.eset eset="A" title="ReactorGuard: which accident holds a lesson for the reactor?"}
+What makes the ReactorGuard reactor hazardous is the heat generated by an exothermic reaction. The Texas City and Buncefield accidents are directly relevant: in both, overfilling and the erosion of protection layers led to disaster. The design team therefore asks three questions as early as the concept phase, and each of them follows from one of the accident models. How much energy do we store, and can it be reduced (smaller batches, slower dosing)? This is the question of the energy–barrier model. Which protection layers are truly independent of one another? This is the question of the Swiss cheese model and the Buncefield accident. How do we ensure that the protective functions remain operational throughout the years of operation? This is the question of Rasmussen's drift model.
+:::
+
+::: {.eset eset="B" title="AutoBrake: the lesson of the Uber accident"}
+The AutoBrake development team distils two design principles from the report on the Uber accident. The uncertainty of perception (the fluctuating classification of the object) must be handled by the logic of the function, not by the driver. And the system must not depend on human intervention for which the driver has neither the time nor the attention. Seen through STAMP, both are about the process model: what the function “knows” about its environment, and what the driver “knows” about the function. These considerations return in Section [-@sec-sotif], on the safety of the intended functionality (SOTIF).
+:::
+
+::: {.eszkoz}
+- **Exercise:** [Exercise 1: Accident analysis](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/laborok/01-balesetelemzes.html) guides you through working up a public accident investigation report of your choice from the perspectives of the Swiss cheese model and STAMP, with a model solution.
+- **Sample prompts:** the exercise also shows how you can use a large language model as a critical reading partner in working through the report, with uncertainties marked and without invented references.
+- **Slide deck and quiz:** [Slide deck 1 (PDF)](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/diasorok/01-balesetek.pdf) and [Self-check quiz 1](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/tesztek/01.html).
+:::
+
+::: {.osszefoglalo}
+- Serious accidents rarely stem from a single fault; behind them lie specification faults, common cause failures, eroding protection layers, human factors and organisational pressure.
+- Reliability (operation according to the specification) and safety (the avoidance of unacceptable harm) are two different properties.
+- The domino theory sees a single causal chain and tends to stop at the last link, the operator. The energy–barrier model directs attention to the physical source of harm and to the barriers, with Haddon's ten countermeasure strategies.
+- The Swiss cheese model regards the barriers as full of holes and distinguishes active failures from latent conditions. Perrow draws attention to the role of complexity and coupling, Rasmussen to drift towards the boundary, STAMP to flaws in control loops and process models, and Safety-II to understanding successful operation.
+- Modern safety engineering applies the reductionist, barrier, systems-theoretic and organisational views together.
+:::
+
+::: {.onell}
+1. What would Challenger's O-ring data have shown on the evening before launch if the undamaged flights had been plotted as well? Why does this matter from the point of view of accident investigation too?
+2. Why did the two inertial reference units offer no protection against the Ariane 5 accident?
+3. List Haddon's countermeasure strategies according to where they act. Which group is the most effective, and why?
+4. In Reason's terms, what is the difference between an active failure and a latent condition? Give an example of each from the Texas City accident.
+5. How does Rasmussen's model explain that a plant operates for years without an accident and then one day a serious accident happens?
+6. Can there be an accident when every element of the system works to its specification? Justify your answer with an example.
+
+::: {.megoldas}
+1. That the O-rings had been damaged on every one of the coldest previous launches but not on most of the warmer ones, in other words that there was a strong dependence on temperature. For accident investigation this matters because it shows that the information needed for the decision was available: the fault lay in the analysis and the decision process, not in a lack of data.
+2. Because they ran the same software, so the same input triggered the same unhandled exception in both at the same moment. This is a common cause failure; replicating identical units gives no protection against it, only diversity (a different design) or eliminating the cause of the failure does.
+3. At the source: do not create the hazard, reduce its amount, prevent its release, slow down or disperse the release, change its nature. By separation: in space or time, or by a physical barrier. At the target: make it more resistant, start countering the damage, restore the original condition. Strategies acting at the source are the most effective, because there the hazard does not even appear, so safety depends neither on the functioning of further barriers nor on human intervention.
+4. An active failure is an error or violation committed on the front line with immediate effect (for example, overfilling the column during start-up, ignoring the level indication). A latent condition is a hidden weakness of design or organisational origin (for example, the outdated blowdown system, overworked operators, cuts in maintenance spending, the poor siting of the temporary offices).
+5. Economic pressure and the tendency towards less effort slowly reduce the safety margin. Because no accident happens for a long time, every small step becomes accepted, and operations drift unnoticed to the safety boundary. At that point even a small disturbance is enough to cause an accident.
+6. Yes. According to STAMP, an accident can also arise from the unsafe interaction of the elements. An example is the Mars Polar Lander: the software took the signal produced when the legs deployed for touchdown and shut down the engine, although every component was working to its specification. The fault lay in the specification, in overlooking the interaction.
+:::
+:::

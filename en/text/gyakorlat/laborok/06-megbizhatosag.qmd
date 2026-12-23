@@ -1,0 +1,57 @@
+# Lifetime distributions and reliability estimation {#sec-gy-megbizhatosag}
+
+::: {.cel}
+By the end of this exercise you will be able to
+
+- interpret the functions of the exponential, Weibull and lognormal distributions and the bathtub curve;
+- estimate a constant failure rate with confidence limits from field data;
+- fit a Weibull distribution to censored data, and quantify the uncertainty of the estimate with the bootstrap method.
+:::
+
+**Background:** [Chapter 8 of the handbook](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/08-megbizhatosag.html) and [Appendix A](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fuggelek/a-valoszinuseg.html).
+
+## The problem
+
+We want to answer two questions from field data. The first: what is the failure rate of the ReactorGuard temperature transmitters, if several years of operating experience with a large population is available and only a few failures have occurred? The second: what distribution describes the bearings of the CobotCell robot, some of which have already failed while the rest are still working? In both cases we work with **censored** data: we do not know the lifetime of every item, only that it worked up to a given time (Figure [-@fig-gy-cenzura]).
+
+![Censored lifetime data. Filled circles are failures, empty circles are items still working at the end of the observation; all we know about the latter is that their lifetime is longer than the time observed.](../abrak/gen/cenzurazott-adatok.svg){#fig-gy-cenzura width=100%}
+
+## App: lifetime distributions
+
+```{=html}
+<iframe class="alkalmazas" src="../alkalmazasok/eloszlasok.html" title="Lifetime distributions" loading="lazy" style="width:100%;height:1150px;border:1px solid #d8dee6;border-radius:4px"></iframe>
+```
+
+[Open the app in a new tab](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/alkalmazasok/eloszlasok.html)
+
+## Tasks with the app
+
+1. Set the shape parameter of the Weibull distribution to 0.5, 1 and 3.5. How do the failure rate and the B10 life change? In which case does preventive replacement make sense?
+2. For the exponential distribution, check that $R(\text{MTTF}) = e^{-1} \approx 0.368$ for any $\lambda$. What does this mean in practice?
+3. In the bathtub curve view, change the parameters of the early phase (β₁, η₁). How long does it take for the overall rate to fall to the level of the useful life? From this, estimate how long it is worth burning in the devices, and what speaks against *burn-in* (cost, consumption of lifetime).
+
+## Notebook: estimation from field data and Weibull analysis
+
+[Open in Google Colab](https://colab.research.google.com/github/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/blob/main/gyakorlat/notebookok/06_megbizhatosag_weibull.ipynb) · [download the notebook](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/notebookok/06_megbizhatosag_weibull.ipynb)
+
+The notebook works through two cases from the handbook: from the field data of the transmitters, $\hat\lambda = 3.42\cdot10^{-7}$/h with a 70% upper limit of $5.44\cdot10^{-7}$/h; for the CobotCell bearings, $\hat\beta = 2.73$, $\hat\eta = 10{,}170$ h (with rank regression, $3.19$ and $9460$ h). It then gives a bootstrap interval: the 90% interval of $\beta$ is 1.83–4.87.
+
+::: {.prompt title="Sample prompt"}
+*“I have carried out a Weibull analysis of data on 12 bearings, three of which are censored. The ML estimate is β = 2.73, η = 10,170 h; rank regression gives β = 3.19, η = 9460 h. Explain why the results of the two methods may differ, and which should be preferred when. Cite a reliable source if you can, and flag it if you are unsure.”*
+:::
+
+## Model solution
+
+**1. Weibull shape parameter.** The B10 life (when 10% of the items have failed) is $B_{10} = \eta\,(-\ln 0.9)^{1/\beta} = \eta \cdot 0.105^{1/\beta}$. For $\beta = 0.5$, $B_{10} \approx 0.011\,\eta$ and the rate is decreasing (early failures); for $\beta = 1$, $B_{10} \approx 0.105\,\eta$ and the rate is constant; for $\beta = 3.5$, $B_{10} \approx 0.53\,\eta$ and the rate is strongly increasing (wear-out). Preventive replacement makes sense only for $\beta > 1$, because only then is an old item riskier than a new one.
+
+**2. The exponential distribution.** $R(\text{MTTF}) = e^{-\lambda/\lambda} = e^{-1} \approx 0.368$ for every $\lambda$: about 63% of the items fail before the MTTF. So the MTTF is not a “guaranteed lifetime” but an average that most items do not reach.
+
+**3. Bathtub curve and burn-in.** With the parameters of the handbook’s frequency converter example ($\beta_1 = 0.5$, $\eta_1 = 6.25\cdot10^{7}$ hours, $\lambda_0 = 2\cdot10^{-6}\,\text{h}^{-1}$), the rate of early failures equals that of random failures at 1000 hours; at ten thousand hours it is only a third of it. A 500-hour burn-in screens out in the factory the 0.28% of units that fail through the early mechanism ([Chapter 8 of the handbook](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/08-megbizhatosag.html)). Against burn-in are its cost, the lead time, and the fact that it also uses up a little of the lifetime of the good units.
+
+**Notebook.** The point estimate for the transmitters is $\hat\lambda = 3.42\cdot10^{-7}\,\text{h}^{-1}$ and the 70% upper confidence limit is $5.44\cdot10^{-7}\,\text{h}^{-1}$, almost one and a half times the point estimate. SIL verification (Route 2H of IEC 61508) must use the upper limit, because with few failures the point estimate is very uncertain. For the bearings $\hat\beta = 2.73$ and $\hat\eta = 10{,}170$ hours; $\beta > 1$ indicates wear-out, so preventive replacement is justified. With these parameters the B10 life is $10{,}170 \cdot 0.105^{1/2.73} \approx 4460$ hours. The bootstrap interval ($\beta$: 1.83–4.87) shows that the shape parameter is uncertain but that the whole of the 90% interval lies above 1: the finding of wear-out is firm, the exact replacement interval less so. The difference between rank regression ($\beta = 3.19$, $\eta = 9460$ hours) and the maximum likelihood estimate is another reminder of the small sample.
+
+**Question for discussion.** What does the uncertainty of $\beta$ mean for choosing the replacement interval? (It is worth calculating with several scenarios, choosing the interval on the cautious side of the uncertainty, and continuing to collect field data.)
+
+## What to check
+
+A good solution distinguishes the point estimate from the confidence limit, treats censored data correctly, and bases the maintenance conclusion (replace or not) on the shape parameter and its uncertainty.

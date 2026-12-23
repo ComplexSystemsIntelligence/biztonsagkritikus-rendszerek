@@ -1,0 +1,108 @@
+# 1. Why do systems fail? Accidents and accident models
+
+@ sec-balesetek-tanulsag
+E: What is the purpose of an accident investigation as it is understood today?
++ to understand how the accident became possible and how a recurrence can be prevented
+- to find and punish the culprit
+- to assess the insurance loss
+- to inform the press
+= Independent investigation bodies, such as the NTSB, take this approach.
+
+@ sec-hat-baleset
+P: Match each accident with its main lesson!
+~ Therac-25 :: software checks had replaced the hardware interlocks
+~ Ariane 5, Flight 501 :: reused, previously fault-free code overflowed in a new environment
+~ Buncefield :: a protection layer that was independent on paper proved ineffective in practice
+~ Boeing 737 MAX :: a hidden automatic function relied on the signal of a single sensor
+= Each case warns of a different pattern.
+
+E: Why did the two inertial reference units give no protection against the Ariane 5 accident?
++ because they ran the same software, so the same input raised the same unhandled exception in both (common cause failure)
+- because one of the units was switched off
+- because the two units ran different software
+- because the rocket was too fast
+= Replicating identical units does not protect against this; only diversity or removing the cause of the fault does.
+
+E: What caused the loss of the inertial reference system of Ariane 5?
++ the conversion of a 64-bit floating-point value into a 16-bit signed integer overflowed, and the exception was not handled
+- a mechanical breakage of a sensor
+- a wrong command from the operators
+- running out of propellant
+= The code had worked flawlessly on Ariane 4, but the new flight path produced a higher horizontal velocity.
+
+E: What was one of the key causes of the Boeing 737 MAX accidents?
++ MCAS repeatedly trimmed the aircraft nose down on the basis of a faulty signal from a single angle-of-attack sensor
+- the engines stopped
+- the pilots had been drinking
+- the bad weather
+= A total of 346 people died in the two accidents.
+
+E: What did the Buncefield accident teach us about protection layers?
++ layers that are independent on paper may share a weakness (common maintenance practice, a common false assumption), so they must be checked by realistic, regular proof tests
+- a single protection layer is always enough
+- level gauges never stick
+- vapour clouds do not explode
+= The level gauge stuck, and the independent high-level switch was ineffective because of an installation error.
+
+@ sec-kozos-mintazatok
+I-: Reliability and safety mean the same thing: if every component is reliable, the system is safe.
+= Reliability is working as specified, safety is avoiding unacceptable harm; a dangerous system can be built from reliable components.
+
+T: Which common patterns characterise the six accidents?
++ an error in the specification or the requirements
++ redundant units fail from a common cause
++ protection layers erode over time
++ organisational pressure and a weak safety culture
+- accidents always stem from a single component failure
+= A component failure, a human error or a software fault is the immediate cause, but systemic causes make the accident possible.
+
+@ sec-balesetmodellek
+P: Match each accident model with its essence!
+~ Heinrich's domino theory :: an accident is a single chain of causes toppling one after another
+~ energy–barrier model :: harm results from an unwanted transfer of energy, which barriers stop
+~ Reason's Swiss cheese model :: active failures and latent conditions; the holes in the layers line up
+~ STAMP :: an accident is a control problem, and safety is an emergent property
+= Accident models are layers that build on one another, not fashions that replace each other.
+
+E: In Reason's terms, what is the difference between an active failure and a latent condition?
++ an active failure is a mistake made at the sharp end with immediate effect; a latent condition is a hidden weakness that originates in design or in the organisation
+- the two are the same
+- a latent condition always causes an accident immediately
+- an active failure is always committed by management
+= Texas City: the active failure was overfilling the column; the latent conditions were the outdated blowdown system and the cuts in maintenance.
+
+E: How does Rasmussen's model explain that a plant can run for years without an accident and then suddenly suffer a serious one?
++ economic pressure and the tendency towards least effort slowly reduce the safety margin; each small step becomes accepted, and operation drifts to the boundary, where even a small disturbance is enough
+- accidents are entirely random
+- the plant ages and everything breaks down at once
+- the workers cause them deliberately
+= Rasmussen (1997): safety cannot simply be “built in” once; it has to be watched continuously.
+
+E: Can an accident happen even if every component of the system works according to its specification?
++ yes: according to STAMP, an accident can also arise from unsafe interaction between components (for example, the Mars Polar Lander software took the leg deployment signal for touchdown)
+- no: if every component is good, so is the system
+- only if a human makes a mistake
+- only with a hardware fault
+= In such a case the fault lies in the specification: the interaction was not taken into account.
+
+E: What does the Safety-II view (Hollnagel) mean?
++ safety is the ability of a system to succeed under varying conditions; we should learn from successful operation too
+- safety is the absence of unwanted events
+- safety is counting accidents
+- safety depends on hardware alone
+= Safety-I learns from the rare failures and accidents.
+
+T: According to Perrow, which two characteristics make accidents “normal” in some systems?
++ interactive complexity
++ tight coupling
+- slow processes
+- a small number of components
+= In such systems unexpected interactions spread quickly, and it is difficult to intervene.
+
+@ sec-balesetek-mernok
+E: Which questions does the ReactorGuard design team ask in the light of the lessons of the Texas City and Buncefield accidents?
++ how much energy we store and whether it can be reduced; which protection layers are truly independent; how we maintain them during operation
+- how much the reactor costs
+- how many workers are needed
+- when the project will be finished
+= It is the heat released by an exothermic reaction that makes the ReactorGuard reactor hazardous.

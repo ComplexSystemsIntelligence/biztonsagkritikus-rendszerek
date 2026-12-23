@@ -1,0 +1,9 @@
+{
+ "a mindennapi működés kimenetele}, ylabel={gyakoriság": "outcome of everyday work}, ylabel={frequency",
+ "ami rosszul sül el}\\\\ baleset, incidens,\\\\ majdnem baleset": "what goes wrong}\\\\ accident, incident,\\\\ near miss",
+ "ami jól megy}\\\\ a rendszer és az emberek\\\\ folyamatos alkalmazkodása": "what goes right}\\\\ continual adaptation\\\\ by system and people",
+ "\\node[font=\\scriptsize, text=peSzurke, anchor=north west] at (axis cs:-4,-0.02) {kár};": "\\node[font=\\scriptsize, text=peSzurke, anchor=north west] at (axis cs:-4,-0.02) {harm};",
+ "sikeres működés": "successful operation",
+ "tanulj a ritka kudarcokból, és szüntesd meg az okaikat": "learn from the rare failures and remove their causes",
+ "értsd meg, miért sikerül a működés a legtöbbször, és erősítsd ezt": "understand why work usually succeeds, and strengthen that"
+}

@@ -1,0 +1,15 @@
+{
+ "rendszer-FMEA\\\\ {\\mdseries a funkciók és interfészek szintjén": "system FMEA\\\\ {\\mdseries at the level of functions and interfaces",
+ "tervezési FMEA (DFMEA)}\\\\ a termék konstrukciója,\\\\ alrendszer és alkatrész": "design FMEA (DFMEA)}\\\\ the product design,\\\\ subsystem and component",
+ "folyamat-FMEA (PFMEA)}\\\\ a gyártás és a szerelés\\\\ lépései": "process FMEA (PFMEA)}\\\\ the steps of manufacturing\\\\ and assembly",
+ "üzem közbeni felügyelet\\\\ és rendszerválasz": "monitoring in service\\\\ and system response",
+ "kritikusság": "criticality",
+ "meghibásodási ráták\\\\ és diagnosztika": "failure rates\\\\ and diagnostics",
+ "gyártásellenőrzési terv\\\\ (\\emph{control plan})": "production\\\\ \\emph{control plan}",
+ "hibafa alapeseményei": "basic events of the fault tree",
+ "rendszerszintű hatás\\\\ a lenti szint módja": "system-level effect is\\\\ a mode one level down",
+ "különleges jellemzők": "special\\\\ characteristics",
+ "diagnosztika": "diagnostics",
+ "mennyiségi\\\\ kiterjesztés": "quantitative\\\\ extension",
+ "biztonsági\\\\ eszközre": "for a safety\\\\ device"
+}

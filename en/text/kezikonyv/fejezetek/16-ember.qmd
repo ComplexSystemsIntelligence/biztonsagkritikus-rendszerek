@@ -1,0 +1,146 @@
+# People in safety-critical systems {#sec-ember}
+
+![](../abrak/gen/terkep-16.svg){width=100%}
+
+::: {.nyito title="Asiana 214: the aircraft the pilots thought was holding its speed (2013)"}
+On 6 July 2013, Asiana Airlines flight 214, a Boeing 777, was approaching San Francisco airport in good visibility on a manually flown visual approach. The approach began too high, and to descend faster the pilot flying selected an autopilot mode that initiated a climb instead; the pilot then disconnected the autopilot and pulled the thrust levers back to idle. This put the autothrottle into a mode in which it did not control the speed [@ntsb2014asiana]. The crew believed that the system was holding the approach speed. The speed kept falling; the pilots noticed it only at a height of about 200 feet, and began a go-around below 100 feet, when it was no longer possible. The aircraft struck the seawall short of the runway; three people died and forty-nine were seriously injured [@ntsb2014asiana].
+
+Among the probable causes, the US National Transportation Safety Board (NTSB) named not only the crew's mismanagement of the approach, but also the complexity of the autothrottle and the autopilot flight director system, the shortcomings of the documentation, and the crew's over-reliance on automation [@ntsb2014asiana]. Nothing on the aircraft had failed: every system worked as designed.
+:::
+
+The Asiana accident compresses almost every theme of this chapter into a single story: the loss of situation awareness, mode confusion, the ironies of automation and the warning that sounds too late. It also shows why it is not enough to establish that “human error” occurred.
+
+“Human error” is a recurring phrase in accident investigation reports. In Chapter [-@sec-balesetek], however, we saw that this finding rarely explains anything: the mistakes of those working at the sharp end mostly stem from the design of the system, from working conditions and from the decisions of the organisation, and on most days these same people keep the system safe precisely by adapting to unexpected situations. This chapter examines people as part of the safety-critical system: how and why we err, what determines whether the operator understands the situation, what traps automation conceals, how good alarm systems can be designed, and how human performance can be quantified in risk analysis.
+
+::: {.cel}
+By the end of this chapter you will be able to
+
+- classify human errors according to Rasmussen's levels of behaviour and Reason's error types, and assign suitable preventive measures to each;
+- analyse the levels of situation awareness, and recognise how displays, alarms and automation affect the operator's performance;
+- explain the ironies of automation and the safety consequences of the levels of driving automation;
+- apply the main principles and performance indicators of alarm management;
+- estimate human error probability with the HEART and SPAR-H methods, and interpret the effect of dependence;
+- judge when operator intervention can be credited as an independent protection layer.
+:::
+
+## Human error: symptom or cause? {#sec-emberi-hiba}
+
+There are two views of human error. According to the **traditional view**, the system is basically safe and is endangered by the unreliability of people; the solution is stricter regulation, discipline, and replacing people with automation. According to the **newer view**, human error is a *symptom* of deeper problems in the system: it indicates where tasks, tools, environment and human abilities do not fit together [@reason1997; @leveson2011]. Hollnagel's Safety-II view goes further still: safety is not the absence of errors but the ability of the system to operate successfully under varying conditions, and the most important source of this ability is precisely human adaptation [@hollnagel2014].
+
+The two views are not mutually exclusive, but their practical consequences differ. If an operator closes the wrong valve, the traditional view instructs the operator; the newer view asks why the two valves could be confused (identical appearance, poor labelling, poor lighting, time pressure), and modifies the system so that the mistake becomes harder to make, or remains without consequences.
+
+**Levels of behaviour and error types.** Rasmussen distinguished three levels of behaviour (Figure [-@fig-srk-gems]) [@rasmussen1983]. **Skill-based** behaviour consists of practised, automatic sequences of movements with little conscious attention (a routine switching operation). **Rule-based** behaviour applies learned rules in a familiar situation (“if the pressure is high, open the relief line”). **Knowledge-based** behaviour relies, in a new and unfamiliar situation, on conscious reasoning and on a mental model of the system.
+
+Building on this, Reason classified unintentional errors [@reason1990]. At the skill-based level we find **slips** (the intention is right, the execution wrong: pressing the wrong button) and **lapses** (a step is omitted: forgetting to reset a bypass). At the rule-based and knowledge-based levels we find **mistakes**: a good rule in the wrong situation, a bad rule, or a wrong diagnosis based on an incomplete mental model. A **violation** is different from all of these: a deliberate deviation from the prescribed procedure, which may be routine (everyone does it this way), situational (the procedure cannot be followed in the given situation) or exceptional.
+
+![Rasmussen's levels of behaviour and Reason's error types. The level determines which measure is effective; a violation is not a mistake and therefore has to be managed by other means.](../abrak/gen/srk-gems.svg){#fig-srk-gems width=100%}
+
+The classification has practical benefits, because each type of error responds to a different measure. Protection against slips and lapses comes from good ergonomics, distinguishable controls, checklists, and designs that ask for confirmation; training is of little help here, since the operator knows what should be done. Protection against rule-based mistakes comes from clear indication of the situation and from good procedures. Against knowledge-based mistakes, what helps is a deep understanding of how the system works, simulator training, good displays and decision support. And against violations, what helps is practical, workable procedures, a reduction of workload and time pressure, and an organisational culture that rewards reporting and learning, not blaming [@reason1997].
+
+## Situation awareness and the human–machine interface {#sec-helyzetismeret}
+
+Operators make good decisions when they understand what is happening. According to Endsley's model, **situation awareness** has three levels (Figure [-@fig-helyzetismeret]) [@endsley1995]: **perception** of the essential elements of the situation (what values the instruments show), **comprehension** of them (what they mean together, what state the system is in), and **projection** of the near future (what will happen if I do not intervene). The loss of situation awareness played a part in a considerable proportion of the air accidents investigated, and it is common in process industry and road accidents too.
+
+![Endsley's model of situation awareness. The quality of decision and action depends on the three levels of situation awareness, which is strongly influenced by displays, alarms, automation and workload.](../abrak/gen/helyzetismeret.svg){#fig-helyzetismeret width=88%}
+
+The purpose of designing the human–machine interface is to support situation awareness. Some well-proven principles: the display should follow the *task*, not the internal structure of the system; it should show the deviation from the normal state, not just the raw value; it should show trends as well, because projection requires the direction of change; it should always indicate the operating mode (manual, automatic, bypassed) unambiguously; and rarely used but critical functions should also be easy to reach. The incomprehensible error messages of the Therac-25 (Section [-@sec-szoftver-balesetek]) and the faulty level indication at the Texas refinery (Section [-@sec-hat-baleset]) show that a poor interface is one of the most common latent conditions of accidents.
+
+**Mode awareness** is a particularly vulnerable part of situation awareness. If an automatic system can operate in several modes, and an action by the operator or an external condition switches between the modes automatically, the operator must always know which mode is active, and what the system does, and does *not* do, in that mode. This is exactly what the crew in the Asiana accident lost: the name of the active mode was on the display, but for a long time nobody was watching the falling speed [@ntsb2014asiana]. Protection against mode confusion is a design task: fewer and more clearly separated modes, conspicuous indication of changes, and a “safety net” that warns or intervenes near the critical limits regardless of the mode.
+
+## The ironies of automation {#sec-automatizalas}
+
+Automation performs routine tasks more reliably and more tirelessly than people do. Bainbridge's classic study, however, pointed out the **ironies** of automation [@bainbridge1983]. Designers automate what they can, and people are left with the unexpected situations that are hard to automate. The operator's task becomes monitoring, for which people are decidedly ill-suited: watching displays that rarely change is tiring and boring. Meanwhile, the operator's manual skills and understanding of the system wither for want of practice. And when the automation drops out at the limit of its capabilities, the operator has to take over control at exactly the moment when the situation is most difficult and the operator least prepared.
+
+According to the model of Parasuraman, Sheridan and Wickens, automation can extend to four functions (information acquisition, information analysis, decision selection and action implementation), and to a different degree in each [@parasuraman2000]. From the safety point of view, the automation of decisions is the most critical, because that is where the danger is greatest of **complacency** and of **automation bias**, when the operator accepts the system's recommendation even though other available information contradicts it. The other common problem is **mode confusion**: the operator believes that the system is in one mode while it is operating in another.
+
+::: {.baleset title="Air France 447, 2009: when the automation drops out"}
+On 1 June 2009, an Air France Airbus A330 en route from Rio de Janeiro to Paris was flying at night among storm clouds over the Atlantic Ocean. Ice crystals blocked the Pitot tubes that measure airspeed, the measured speeds became inconsistent, and the autopilot disconnected. Flight control switched to a mode offering less protection. In this unexpected situation, the pilot flying kept pulling the nose up, the aircraft stalled, and in the remaining four minutes the crew did not recognise the stall. The aircraft hit the ocean, and all 228 people on board died [@bea2012].
+
+The report of the French investigation authority analysed human performance in the context of the system as a whole. The pilots had seldom practised manual flying at high altitude or recognising a stall; the unexpected situation triggered a surprise and startle reaction; the division of tasks between the pilots broke down; and the behaviour of the stall warning was itself confusing: at very low measured speeds it fell silent (treating the data as invalid), and when the pilot lowered the nose and the speed began to rise, it sounded again, as if the correct action were causing the danger [@bea2012]. The case is a textbook example of Bainbridge's ironies: the automation handed back control in precisely the most difficult situation, to a crew whose manual skills and situation awareness had not been prepared for it.
+:::
+
+### Vehicle automation {#sec-jarmuautomatizalas}
+
+In road vehicles, the degrees of automation are described by the six levels of SAE J3016 (Figure [-@fig-automatizalasi-szintek]) [@sae3016]. At Levels 0–2, the driver continuously monitors the environment and is the fallback; the system merely provides support. From Level 3, the system monitors the environment within its operational design domain, but at Level 3 the driver must still take over control within a reasonable time when requested to do so. At Levels 4 and 5, the system itself is the fallback.
+
+![The levels of driving automation in SAE J3016. Between Levels 2 and 3, responsibility for monitoring the environment passes from the driver to the system; this is where the safety requirements change fundamentally.](../abrak/gen/automatizalasi-szintek.svg){#fig-automatizalasi-szintek width=100%}
+
+Levels 2 and 3 are the most difficult. At Level 2 the system works so well that drivers tend to lose attention, although it is they who must intervene immediately if the system makes an error. The 2018 Tempe accident discussed in Chapter [-@sec-balesetek] is a dramatic example: according to the investigation, the safety driver of the automated test vehicle was looking at a mobile phone instead of the road, and the company had not provided adequate supervision and attention monitoring [@ntsb2019]. At Level 3 the question is the takeover time: a driver who has not been paying attention for a long time needs seconds, or even many seconds, to rebuild situation awareness. This is why regulations require continuous monitoring of the driver's attention, and also require the system to perform a minimal risk manoeuvre by itself if the driver fails to take over [@unr157].
+
+::: {.eset eset="B" title="AutoBrake: the human as fallback and as source of disturbance"}
+The emergency braking assistant is a Level 1 or Level 2 function: it is the driver's responsibility to pay attention, and the system intervenes only if the driver does not react in time. Human factors act here from two directions. On the one hand, the warning must be such that the driver reacts quickly and correctly (an acoustic signal, a visual signal, a brief brake jerk) and is not so startled as to act wrongly. On the other hand, too many false warnings undermine the driver's trust: the driver switches the system off or ignores its signals. Erroneous braking and false warnings are therefore not only a technical but also a human factors risk, which the analysis of the safety of the intended functionality (Section [-@sec-sotif]) also takes into account.
+:::
+
+## Alarm management {#sec-riasztaskezeles}
+
+An alarm draws the operator's attention to a situation that requires intervention. In modern control systems it costs next to nothing to configure an alarm, so systems often have too many of them. During an upset, dozens of alarms may sound every minute, and the operator cannot pick out the one that matters. An **alarm flood** was in the background of numerous serious industrial accidents, and it was the escalation factor of the operator barrier in the bow-tie diagram of Section [-@sec-csokornyakkendo].
+
+The professional guidelines for alarm management are summarised in Publication 191 of the British Engineering Equipment and Materials Users’ Association (EEMUA) and in the American standard ANSI/ISA-18.2 [@eemua191; @isa182]. Their main principles are that every alarm must require a clear intervention, and the operator must have time for it; that alarms must be rationalised (eliminating unnecessary, repeating and standing alarms); that priorities must be assigned on the basis of the severity of the consequence and the time available; and that alarms must be measured and improved continuously during operation. The usual performance indicators are the average number of alarms per operator (the recommendation is roughly one every ten minutes), the proportion of alarm floods (more than ten alarms within ten minutes count as a flood), the share of the most frequent alarms, the number of standing and permanently suppressed alarms, and the distribution of priorities (most alarms should have low priority and only a small part high priority) [@isa182].
+
+Safety-critical alarms deserve particular attention: if a LOPA credits an alarm and the associated operator intervention as an independent protection layer (Section [-@sec-ipl]), the alarm must be distinguishable from the other alarms, and the operator must be able to recognise what has to be done and carry it out within the specified time.
+
+## Human reliability analysis {#sec-hra}
+
+If human intervention is a protection layer or a basic event of a fault tree, the risk analysis needs a numerical **human error probability** (HEP). This is provided by human reliability analysis (HRA) (Figure [-@fig-hra-folyamat]) [@kirwan1994]. The process begins with an analysis of the task (what steps it consists of, what information and time are needed), then identifies the possible errors, represents them in a human event tree or a fault tree, quantifies their probability, takes the dependences between the steps into account, and incorporates the result into the risk model. The most valuable output is often not the number, but the recognition of what would reduce the error probability.
+
+![The process of human reliability analysis. Quantification is only one step; the task analysis and the proposals for reducing the error probability are at least as important.](../abrak/gen/hra-folyamat.svg){#fig-hra-folyamat width=92%}
+
+The three most widely used quantification methods are:
+
+- **THERP** (*technique for human error rate prediction*): a detailed method developed for the nuclear industry, which breaks the task down into elementary steps, assigns a tabulated basic probability to each, and modifies these with performance shaping factors [@swain1983]. It handles the **dependence** between steps on five levels: if the independent probability is $N$, the conditional probability is $(1 + 19N)/20$ for low, $(1 + 6N)/7$ for moderate, $(1 + N)/2$ for high and 1 for complete dependence. This matters: if operators check their own work, the error probability of the second step is far from independent of the first.
+- **HEART** (*human error assessment and reduction technique*): a simpler method that is quick to apply. It assigns the task to one of nine generic task types, each with a nominal error probability, and then modifies this with the multipliers of the error producing conditions (EPCs), weighted by the assessed proportion of their effect [@williams1988].
+- **SPAR-H** (*Standardized Plant Analysis Risk – Human Reliability Analysis*): the simplified method of the US nuclear regulator, which splits the task into diagnosis (nominal HEP = 0.01) and action (nominal HEP = 0.001), and modifies these with the multipliers of eight performance shaping factors (available time, stress, complexity, experience and training, procedures, ergonomics and human–machine interface, fitness for duty, work processes) [@gertman2005].
+
+::: {.pelda title="Estimating human error probability with the HEART method"}
+An operator has to perform a routine, highly practised, rapid operation requiring a relatively low level of skill (closing a manual valve at a familiar location). According to HEART this is task type E, with a nominal error probability of 0.02 [@williams1988]. Two error producing conditions apply: there is little time to detect and correct the error (multiplier 11), and the operator is inexperienced (multiplier 3). The analyst assesses the proportion of effect of the two conditions as 0.4 and 0.5 respectively. The weighted multipliers are $(11 - 1)\cdot 0.4 + 1 = 5$ and $(3 - 1)\cdot 0.5 + 1 = 2$, so
+
+$$
+\text{HEP} = 0.02 \cdot 5 \cdot 2 = 0.2 .
+$$
+
+This is ten times the nominal value. The calculation also shows where it is worth intervening: if the operator has more time (for example because an automatic pre-alarm gives an earlier signal), the first multiplier falls to 1 and the HEP becomes 0.04; if an experienced operator performs the operation, it falls by a further half.
+:::
+
+The results of HRA methods are uncertain: for the same task, different analysts and methods may obtain values that differ by as much as an order of magnitude [@kirwan1994]. HEP values should therefore be used as order-of-magnitude estimates, with careful documentation of the assumptions and with sensitivity analysis, and the strength of the method lies rather in the systematic identification of error producing conditions.
+
+::: {.eset eset="A" title="ReactorGuard: can the operator be credited?"}
+The LOPA credited the TAH-103 alarm and the operator intervention as an independent protection layer with $\text{PFD} = 0.1$ (Table [-@tbl-lopa-reaktorved]). We check this with the SPAR-H method. The nominal HEP of the *diagnosis* (recognising the alarm and selecting the right action) is 0.01. The available time (at least 20 minutes until the runaway) is sufficient compared with the time required, so its multiplier is 1. Stress is high (danger of a runaway reaction), multiplier 2. The diagnosis is moderately complex (the cause of the alarm may be the cooling water pump, the control valve or a measurement error), multiplier 2. The other factors are nominal. The HEP of the diagnosis is thus $0.01\cdot 2\cdot 2 = 0.04$. The nominal HEP of the *action* (stopping the feed and starting the standby pump from the operator console) is 0.001, or 0.002 with high stress. The combined HEP is ≈ 0.042, which supports the credit of 0.1 and shows that the margin is not very large.
+
+The conditions, however, are critical: the alarm must have high priority and be distinguishable even in an alarm flood; the action must be laid down in a written procedure that the operators practise on a simulator; and a trained operator must be at the console on the night shift too. If the alarm system is overloaded or the procedure is incomplete, the SPAR-H multipliers (ergonomics, procedures) can increase tenfold or even fiftyfold [@gertman2005], and the layer cannot be credited.
+:::
+
+::: {.eset eset="C" title="CobotCell: collaboration, trust and bypassing"}
+In the collaborative robot cell, close cooperation between human and machine raises new human factors questions. The assembly worker has to trust the robot in order to work efficiently beside it, but must not trust it too much. The robot's movement must be predictable (identical paths, indicator lights showing direction and speed of movement), because surprising movements cause fright and sudden, dangerous reactions. If the safety functions intervene too often (Section [-@sec-markov-korlatai]), workers may be encouraged to bypass the protection. For this reason, ISO 12100 explicitly requires risk assessment to examine the possibility of, and the incentives for, defeating the protective measures, as well as foreseeable misuse [@iso12100]. Design must therefore involve the assembly workers and be based on observation of the real work processes.
+:::
+
+::: {.osszefoglalo}
+- Human error is mostly a symptom of deeper problems in the system; according to the Safety-II view, human adaptation is also a source of safety.
+- Rasmussen's skill-, rule- and knowledge-based levels and Reason's error types (slip, lapse, mistake, violation) call for different measures.
+- Situation awareness (perception, comprehension, projection) is a precondition of good decisions; displays, alarms and automation influence it strongly.
+- The ironies of automation: people are left with the most difficult situations, their skills wither, and they have to take over control at the worst moment.
+- According to SAE J3016, monitoring of the environment passes from the driver to the system between Levels 2 and 3; monitoring the driver's attention and the minimal risk manoeuvre are therefore basic requirements.
+- The principles of alarm management: every alarm requires intervention, rationalisation, priority based on consequence and time, continuous measurement.
+- Human error probability can be estimated with the THERP, HEART or SPAR-H method; the result is an order of magnitude, and the dependence between steps can be decisive.
+:::
+
+::: {.onell}
+1. After replacing a pump, a maintenance technician forgets to open the discharge valve. Which type of error is this? What measure is effective against it?
+2. Why is it not enough to retrain the operator after a knowledge-based mistake?
+3. We assess the diagnosis part of a task with SPAR-H: the available time is only just sufficient (multiplier 10), stress is high (2), the other factors are nominal. What is the error probability of the diagnosis?
+4. An operator performs a critical step ($N = 0.01$), and the same operator then checks it. What is the probability that the check also fails if, according to THERP, the dependence is high? What would it be with independence?
+5. Why can a Level 2 driver assistance system be more dangerous than a Level 1 system, even though it helps more?
+
+::: {.megoldas}
+1. A lapse (skill-based level). Effective measures are a checklist, a restoration step recorded in the permit to work, an independent check, and a technical solution that prevents the pump from starting if the valve is closed (an interlock).
+2. Because a knowledge-based mistake is often caused by system behaviour that is hard to understand, by incomplete or misleading information, or by a situation that the training did not cover. Besides training, the displays, the decision support and the transparency of the system must also be improved.
+3. $0.01\cdot 10\cdot 2 = 0.2$.
+4. With high dependence $(1 + N)/2 = (1 + 0.01)/2 \approx 0.505$, so the check misses the error in half of the cases; the joint probability is $0.01\cdot 0.505 \approx 5\cdot10^{-3}$. With independence it is $0.01^2 = 10^{-4}$. An independent check (a different person, a different time) is therefore far more valuable.
+5. Because a Level 2 system steers and accelerates at the same time, so the driver's active role ceases but the responsibility remains: the driver must pay attention continuously and intervene immediately. A system that works well causes excessive trust and loss of attention, so the driver reacts more slowly, or not at all, to the rare errors.
+:::
+:::
+
+::: {.eszkoz}
+- **Exercise:** [Exercise 1: accident analysis](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/laborok/01-balesetelemzes.html) gives you practice in uncovering the human and organisational factors of an accident; you can examine whether operator intervention can be credited as a protection layer with the [LOPA app](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/alkalmazasok/lopa.html) of [Exercise 9: LOPA](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/laborok/09-lopa.html).
+- **Slide deck and quiz:** [Slide deck 16 (PDF)](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/diasorok/16-ember.pdf) and [Self-check quiz 16](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/tesztek/16.html).
+- **Further reading:** the theory of human error is discussed in Reason's two books [@reason1990; @reason1997], situation awareness in Endsley's paper [@endsley1995], the ironies of automation in Bainbridge [@bainbridge1983], and the levels of automation in Parasuraman, Sheridan and Wickens [@parasuraman2000]. The practical handbook of human reliability analysis is Kirwan's work [@kirwan1994], and SPAR-H is described in NUREG/CR-6883 [@gertman2005]; the guidelines for alarm management are EEMUA 191 and ANSI/ISA-18.2 [@eemua191; @isa182]. On the relationship between automation and people, the final report on AF447 also has much to teach, beyond the opening case of this chapter [@bea2012].
+:::

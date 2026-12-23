@@ -1,0 +1,62 @@
+# Fault tree analysis {#sec-gy-hibafa}
+
+::: {.cel}
+By the end of this exercise you will be able to
+
+- build a fault tree from a textual description and check it;
+- determine minimal cut sets, and recognise single points of failure and repeated events;
+- calculate the probability of the top event with several methods, and derive design recommendations from the importance measures;
+- compare design variants using house events, and include common cause failure.
+:::
+
+**Background:** [Chapter 10 of the handbook](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/10-hibafa.html).
+
+## The problem
+
+The top event for the ReactorGuard safety function is: *the function fails to shut off the feed of reactant B on demand* (Figure [-@fig-gy-hibafa]). The fault tree breaks down the failures of the power supply, the logic, the valves and the transmitters. The questions are: what are the minimal cut sets and the single points of failure, what is the probability of the top event, and how does all this change if the design is made fail-safe, or if common cause failure is also taken into account?
+
+![Fault tree of the ReactorGuard safety function. In the energise-to-trip variant, loss of a power supply unit is a single point of failure.](../abrak/gen/reaktorved-hibafa.svg){#fig-gy-hibafa width=100%}
+
+## App: fault tree analyser
+
+```{=html}
+<iframe class="alkalmazas" src="../alkalmazasok/hibafa.html" title="Fault tree analyser" loading="lazy" style="width:100%;height:1650px;border:1px solid #d8dee6;border-radius:4px"></iframe>
+```
+
+[Open the app in a new tab](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/alkalmazasok/hibafa.html)
+
+## Tasks with the app
+
+1. Load the energise-to-trip variant of ReactorGuard. Check the minimal cut sets and the probability of the top event ($2.17\cdot10^{-3}$). What are the single points of failure?
+2. Switch off the house event HEN (de-energise-to-trip, fail-safe design). How do the cut sets and the probability ($1.73\cdot10^{-4}$) change?
+3. Load the variant that also includes common cause failure. Check the value of $1.335\cdot10^{-3}$, and interpret the Fussell–Vesely importances. What is the next most important design step?
+4. Enter the MOCUS example from the handbook, and check the cut sets and the exact value (0.00217) by hand.
+5. Build your own fault tree for the AutoBrake top event “unintended hard braking” with at least six basic events.
+
+## Notebook: MOCUS, BDD, importance, Monte Carlo
+
+[Open in Google Colab](https://colab.research.google.com/github/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/blob/main/gyakorlat/notebookok/08_hibafa.ipynb) · [download the notebook](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/notebookok/08_hibafa.ipynb)
+
+::: {.prompt title="Sample prompts"}
+*“I have drawn up the following fault tree for the event ‘[top event]’: […]. Check it against the construction rules of NUREG-0492 (events stated as faults, complete gates, no gate-to-gate connections). List the violations of the rules, but do not rewrite the tree for me.”*
+
+*“The importance measures of the energise-to-trip variant are: […]. Explain to a plant manager in plain language what a risk achievement worth of 460 means for the power supply units, and what operating rule follows from it.”*
+:::
+
+## Model solution
+
+**1. The energise-to-trip variant.** The minimal cut sets are: first order, loss of either power supply unit ({BE3}, {BE6}) and failure of the logic ({BE4}); second order, joint failure of the two valves ({BE1, BE2}) and of the two transmitters ({BE5, BE7}). The probability of the top event is $2.17\cdot10^{-3}$ (rare event approximation $2.1734\cdot10^{-3}$, exact value $2.1721\cdot10^{-3}$); the power supply units account for 92% of it. The function thus falls within the SIL 2 range but does not meet the LOPA requirement ($\text{PFD} \le 2\cdot10^{-3}$).
+
+**2. Fail-safe design.** If the valves close on loss of power, failure of a power supply unit is not dangerous but causes a shutdown (spurious trip); switching off the house event HEN removes the two first-order cut sets of the power supply. The probability falls to $1.73\cdot10^{-4}$, dominated by the double failure of the valves (about 70%) and the logic ($5\cdot10^{-5}$).
+
+**3. Common cause failure.** With the beta-factor model the probability is $1.335\cdot10^{-3}$, almost eight times that of the independent case. According to the Fussell–Vesely importance, common cause failure of the valves contributes the overwhelming part of the risk, so the next design step is to reduce the common cause factor of the valves (diversity, separation, staggered maintenance) or to introduce partial stroke testing ([Chapter 13 of the handbook](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/13-sil.html)).
+
+**4. MOCUS by hand.** The expression for the example tree in the handbook is $\mathrm{TOP} = (x_1 + x_2 x_3)(x_2 + x_4)$. OR gates add new rows and AND gates new columns; of the four Boolean cut sets ($\{1,2\}$, $\{1,4\}$, $\{2,3\}$, $\{2,3,4\}$), three minimal cut sets remain once the non-minimal one is deleted. With $q_1 = 0.01$, $q_2 = 0.02$, $q_3 = 0.05$, $q_4 = 0.1$, the rare event approximation and the minimal cut set upper bound are both 0.00220, and the exact value is 0.00217; event 2 appears in two branches, so a gate-by-gate calculation would be wrong here.
+
+**5. Your own fault tree (outline).** The AutoBrake top event “unintended hard braking” is an OR gate over three branches: (a) a fault in the decision chain (a software fault in the AEB controller; the brake request signal is corrupted and the communication protection does not detect it); (b) a false obstacle not filtered out by the confirmation: an AND gate between the ghost target of the radar and the false confirmation by the camera; (c) a fault in the brake actuator (the brake valve sticks open). This is at least six basic events. The most important insight is that in branch (b) the AND gate depends on the independence of the two sensors: a common trigger (such as a metal plate on a bridge that deceives both sensors) appears as a common cause event, and it is the SOTIF analysis that has to examine it.
+
+**Question for discussion.** Among the importance measures, why is it worth looking at the Fussell–Vesely and RAW values together? (One shows where the risk comes from, the other how important it is to maintain the performance of an element.)
+
+## What to check
+
+In a good solution the top event is stated precisely, repeated events carry the same name throughout, the cut sets are minimal, the importance measures are interpreted alongside the probability, and the design recommendation targets the dominant cut sets.

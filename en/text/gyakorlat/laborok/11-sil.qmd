@@ -1,0 +1,64 @@
+# PFD and SIL verification {#sec-gy-sil}
+
+::: {.cel}
+By the end of this exercise you will be able to
+
+- calculate the PFD<sub>avg</sub> of a safety function with the formulas of IEC 61508-6;
+- check the architectural constraints, and estimate the spurious trip rate;
+- judge how well the verification holds up, using sensitivity analysis and Monte Carlo simulation;
+- recommend a testing strategy (test interval, partial stroke testing, test coverage).
+:::
+
+**Background:** [Chapter 13 of the handbook](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/13-sil.html).
+
+## The problem
+
+The ReactorGuard safety function (Figure [-@fig-gy-bpcs-sis]) measures the temperature of the reactor with two transmitters (1oo2), decides with a certified safety PLC, and shuts off the feed of reactant B with two quick-closing shut-off valves in series (1oo2). According to the LOPA the function must achieve $\text{PFD} \le 2\cdot10^{-3}$ (RRF ≥ 500, SIL 2). The questions are: is the requirement met, how sensitive is the result to the quality and frequency of the tests, and what does safety cost in terms of spurious trips?
+
+![The basic process control system (BPCS) and the safety instrumented system (SIS) in the ReactorGuard plant. The safety function has its own sensors, logic and final elements.](../abrak/gen/bpcs-sis.svg){#fig-gy-bpcs-sis width=100%}
+
+## App: PFD and SIL calculator
+
+```{=html}
+<iframe class="alkalmazas" src="../alkalmazasok/sil.html" title="PFD and SIL calculator" loading="lazy" style="width:100%;height:1500px;border:1px solid #d8dee6;border-radius:4px"></iframe>
+```
+
+[Open the app in a new tab](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/alkalmazasok/sil.html)
+
+## Tasks with the app
+
+1. Load the ReactorGuard example, and check the values given in the handbook (PFD = $1.37\cdot10^{-3}$, RRF = 731, STR = 0.133/year).
+2. Set the test coverage of the valves to 0.9. Is the requirement met? Then add monthly partial stroke testing with a coverage of 0.6 (PST interval 730 h, DC<sub>PST</sub> 0.6, PTC 1). How large is the margin?
+3. Change the architecture of the transmitters to 2oo3. How do the PFD and the spurious trip rate change?
+4. With a redundant power supply, a spurious trip requires the simultaneous loss of two power supply units: the other spurious trip rate is $2\cdot(2\lambda_{PSU}^2\,\text{MTTR}) = 8\cdot10^{-10}$/h ($\lambda_{PSU} = 5\cdot10^{-6}$/h, MTTR = 8 h). Enter this value, check that the MTTF<sub>S</sub> becomes about 22 years, as in the handbook, and see which subsystem has become dominant.
+5. On the basis of the tornado diagram, state which operational assumptions have to be tracked with an indicator in the safety case.
+
+## Notebook: SIL verification and uncertainty
+
+[Open in Google Colab](https://colab.research.google.com/github/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/blob/main/gyakorlat/notebookok/11_sil.ipynb) · [download the notebook](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/notebookok/11_sil.ipynb)
+
+The notebook reproduces the formulas, draws a tornado diagram and uses Monte Carlo simulation to show the probability of exceeding the requirement once uncertainty is taken into account.
+
+::: {.prompt title="Sample prompt"}
+*“I have carried out the PFD calculation of a safety function: [data, architectures, result]. List the assumptions on which the calculation rests (for example test coverage, repair time, common cause factors, sources of the data), and for each one suggest an indicator that can be measured in operation. Refer to a clause of a standard only if you are certain of it.”*
+:::
+
+## Model solution
+
+**1. Base case.** The PFD of the transmitters is $9.17\cdot10^{-5}$, that of the logic $5\cdot10^{-5}$ and that of the valves $1.227\cdot10^{-3}$ (of which the common cause term is $1.097\cdot10^{-3}$); for the function as a whole it is $1.369\cdot10^{-3}$, RRF = 731. The requirement is met, but 90% of the PFD comes from the valves, and within that from common cause failure. With single power supply units the spurious trip rate is 0.133/year (MTTF~S~ = 7.5 years).
+
+**2. Quality of the test.** With 90% test coverage and an overhaul every ten years, the PFD of the valves rises to $2.55\cdot10^{-3}$ and that of the function to $2.69\cdot10^{-3}$ (RRF = 371): the requirement is *not* met. With monthly partial stroke testing (60% coverage) the PFD of the function is $6.63\cdot10^{-4}$, RRF = 1508: a threefold margin (Figure [-@fig-gy-pfd-hozzajarulas]). A “minor” detail such as the way the test is done can therefore decide whether the verification is valid.
+
+![Contributions to the PFD of the ReactorGuard safety function under three testing strategies. The imperfect test takes the PFD above the requirement; partial stroke testing gives a threefold margin.](../abrak/gen/pfd-hozzajarulas.svg){#fig-gy-pfd-hozzajarulas width=100%}
+
+**3. 2oo3 transmitters.** The PFD hardly changes ($9.94\cdot10^{-5}$ instead of the $9.17\cdot10^{-5}$ of 1oo2), because the PFD of the transmitters is already dominated by the common cause term in 1oo2. Spurious trips, on the other hand, fall considerably: with a redundant power supply, from 0.046/year to 0.026/year (MTTF~S~ from 21.9 years to 38 years). So 2oo3 improves availability, not safety.
+
+**4. Redundant power supply.** With an other spurious trip rate of $8\cdot10^{-10}$/h, the spurious trip rate is 0.046/year and MTTF~S~ = 21.9 years; the dominant terms are then the safe failures of the valves, the transmitters and the logic themselves.
+
+**5. Assumptions to track.** According to the tornado diagram, the test interval, the failure rate and common cause factor of the valves, and the test coverage can each take the PFD above the requirement on its own. In the safety case, an indicator therefore has to be assigned to (1) completion of the proof tests on schedule, (2) the number and nature of the valve failures found in the tests, (3) events pointing to common cause failure (for example failures of two valves in the same month), (4) the actual coverage of the test procedure and (5) the duration of bypasses.
+
+**Question for discussion.** Why is it not enough for the SIL calculation to return “pass”? (Because the assumptions of the calculation become requirements for operation; if they are not met, the verification is no longer valid.)
+
+## What to check
+
+A good verification addresses all three pillars (PFD, architectural constraints, systematic capability), records the source of every item of data, derives operational requirements from the sensitivity analysis, and also evaluates spurious trips.

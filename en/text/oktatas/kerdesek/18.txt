@@ -1,0 +1,116 @@
+# 18. Artificial intelligence in safety-critical systems
+
+@ sec-gepi-tanulas
+T: What are the main challenges to the safety of machine learning components?
++ the data are the specification
++ distributional shift
++ lack of robustness (adversarial inputs)
++ opacity
+- an internal working that is too simple
+= According to Salay and co-authors, a considerable share of the software methods of ISO 26262 cannot be applied to them, or only partly.
+
+E: Why is 99.9% accuracy of a machine learning model on test data not enough to demonstrate safety?
++ because accuracy is an average over the distribution of the test data: it says nothing about rare, dangerous situations, about out-of-distribution inputs or about whether the errors are dangerous
+- because 99.9% is too low
+- because test data are always faulty
+- it is enough
+= Safety requirements must be formulated for the dangerous errors and the scenarios of the ODD.
+
+P: Match each guidance document or standard with its subject!
+~ AMLAS :: a University of York methodology, six stages with safety case patterns
+~ ISO/PAS 8800 :: the safety of AI-based elements of road vehicle systems
+~ ISO/IEC TR 5469 :: the general relationship between artificial intelligence and functional safety
+= All three were created in response to the challenge of assuring ML components.
+
+@ sec-simplex
+E: What is the essence of the Simplex architecture?
++ alongside the high-performance controller that is hard to verify there is a simple, verifiable safety controller and decision logic that switches over when the system approaches the boundary of the safe region
+- three identical controllers vote
+- the machine learning component is run twice
+- the system uses only one, simple controller
+= The same pattern appears in E-Gas monitoring and in the independent safety function of ReactorGuard.
+
+@ sec-uj-szabalyozas
+P: Match each EU regulation with its subject!
+~ (EU) 2023/1230 :: machinery; replaces the Machinery Directive from 20 January 2027
+~ (EU) 2024/1689 :: artificial intelligence, risk-based regulation
+~ (EU) 2024/2847 :: cyber resilience of products with digital elements
+= All three may apply at once to a networked machine containing an AI-based safety component.
+
+@ sec-mi-eszkoz
+T: What are the principles of responsible use of large language models in safety analysis?
++ the model is a partner for gathering ideas, not a decision maker
++ every statement it makes must be checked, especially numbers, references to standards and legal statements
++ its output may enter the minutes only after expert review and acceptance
+- the output of the model can be built directly into the safety case
+= These principles follow from the ironies of automation: excessive trust is dangerous here too.
+
+@ sec-ml-igazolas
+P: Match each role of AI according to ISO/IEC TR 5469 with the typical assurance task!
+~ AI inside the safety function :: the model itself must meet the integrity requirements of the safety function
+~ AI-controlled equipment with conventional protection :: a simple, assured safety function limits the AI's room for action
+~ AI as a development tool :: an expert checks the output, otherwise the tool must be qualified
+= Role a) is the hardest; b) is the most common and the easiest to assure today.
+
+@ sec-iso42001
+E: What does ISO/IEC 42001 regulate?
++ the organisation's AI management system: the regular assessment and treatment of AI risks and impacts, and continual improvement
+- the acceptable error rate of an AI model
+- the architecture of neural networks
+- the SIL classification of machine learning components
+= It is a management system standard; it defines no integrity target.
+
+T: Which statements are true about the concept of risk in ISO/IEC 42001 and in functional safety?
++ the concept of risk in 42001 is broader: it also covers non-physical harms (for example fairness, privacy)
++ functional safety derives a quantitative integrity target (SIL, ASIL, PL)
++ the two complement each other for a safety-critical AI system
+- 42001 replaces IEC 61508
+- functional safety also deals with impacts on fundamental rights
+= 42001 ensures that the questions are asked regularly, functional safety provides the engineering precision.
+
+E: What does an AI system impact assessment under ISO/IEC 42001 examine?
++ the consequences of the intended use and foreseeable misuse of the AI system for individuals, groups and society
+- the run time of the model
+- the energy consumption of the data centre
+- only the frequency of physical injuries
+= The impact assessment appears in clause 6.1.4 of the standard.
+
+@ sec-mi-rendelet
+T: Which requirements apply to high-risk AI systems under the EU AI Act?
++ a risk management system covering the whole lifecycle
++ data governance and data quality requirements
++ human oversight
++ post-market monitoring and the reporting of serious incidents
+- mandatory SIL 4 classification
+= The requirements appear in Articles 9–15, 17 and 72–73 of the Regulation.
+
+E: Under the EU AI Act, when does a change to a system that continues to learn not count as a substantial modification?
++ when the change was pre-determined by the provider and assessed at the initial conformity assessment as part of the technical documentation
+- never
+- when the change takes place in less than a month
+- when the accuracy of the model increases
+= In engineering language, this is the pre-assured change envelope.
+
+E: What does the harmonised standard EN 18286 give a presumption of conformity with?
++ the requirements on the quality management system and technical documentation of providers of high-risk AI systems
+- the accuracy of machine learning models
+- the cybersecurity requirements
+- SIL classification
+= EN 18286 relates to Article 11(1) and Article 17(1) of the EU AI Act.
+
+@ sec-mi-illesztes
+T: Which of these are among the chapter's five design principles for safety-critical systems containing a learning component?
++ start from the hazard, not from the model
++ constrain by architecture what you cannot assure
++ the data are part of the specification
++ learning is change
+- the accuracy of the model makes up for hazard analysis
+= The fifth principle: one safety case, one management system.
+
+@ sec-kitekintes
+E: What is the organisational lesson of the Cruise case (2023)?
++ an organisation must disclose incidents honestly and share them with the authorities; the failure to report had serious consequences in its own right
+- robotaxis cannot be authorised
+- machine learning is always unreliable
+- the authorities need not be informed
+= NHTSA imposed a fine, and the company admitted to filing a false report.

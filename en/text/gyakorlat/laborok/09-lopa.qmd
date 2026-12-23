@@ -1,0 +1,53 @@
+# LOPA and event tree {#sec-gy-lopa}
+
+::: {.cel}
+By the end of this exercise you will be able to
+
+- prepare a LOPA table for a scenario, and determine the required PFD and SIL of the safety function;
+- apply the four criteria for independent protection layers, and explain why a safeguard cannot be credited;
+- assess the effect of conditional modifiers, and interpret the scenario as an event tree as well.
+:::
+
+**Background:** [Chapter 11 of the handbook](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/11-esemenyfa.html); the scenarios come from the HAZOP record of [Exercise 3](03-hazop.qmd).
+
+## The problem
+
+One of the severe HAZOP scenarios of ReactorGuard is loss of cooling water in the exothermic phase (Figure [-@fig-gy-esemenyfa]): if the cooling stops, the reaction may run away, the reactor may rupture, and an operator nearby may be fatally injured. According to the company criterion, the tolerable frequency of such an outcome is $10^{-5}$/year. The question is which existing safeguards can be credited as independent protection layers, and how much risk reduction the safety function must provide. The second example in the exercise is the overfilling of a petrol tank, modelled on the Buncefield accident ([Exercise 1](01-balesetelemzes.qmd)).
+
+![Event tree of the ReactorGuard loss-of-cooling scenario. LOPA is a simplified, order-of-magnitude version of this event tree.](../abrak/gen/esemenyfa-reaktorved.svg){#fig-gy-esemenyfa width=100%}
+
+## App: LOPA and event tree
+
+```{=html}
+<iframe class="alkalmazas" src="../alkalmazasok/lopa.html" title="LOPA and event tree" loading="lazy" style="width:100%;height:1250px;border:1px solid #d8dee6;border-radius:4px"></iframe>
+```
+
+[Open the app in a new tab](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/alkalmazasok/lopa.html)
+
+## Tasks with the app
+
+1. Load the ReactorGuard example and check the result (RRF ≥ 500, SIL 2). Why can TIC-103 and RD-101 not be credited?
+2. Suppose that the sizing of the rupture disc for two-phase flow has been verified. Tick all four criteria: how does the SIL requirement change? What new questions does this decision raise?
+3. Switch on the conditional modifiers. How much is the requirement relaxed? Why do many companies prohibit this?
+4. Load the petrol tank example. Which layer violates the requirement of independence, which that of auditability and which that of effectiveness? Relate this to the Buncefield analysis in the handbook: the failure of which layer played a role there?
+5. Carry out the LOPA for two severe scenarios from your own HAZOP record.
+
+::: {.prompt title="Sample prompts"}
+*“I am carrying out a LOPA for the following scenario: […]. The safeguards credited as independent protection layers are: […]. Examine each of them against the four IPL criteria (effective, independent, dependable, auditable), and ask about any information that is missing for the decision. Mention typical values from the CCPS literature only for orientation, and flag it if you are unsure.”*
+:::
+
+## Model solution
+
+**1. ReactorGuard.** The frequency of the initiating event is 0.1/year and the probability of the enabling condition (exothermic phase) is 0.5, so the hazardous situation arises with a frequency of 0.05 per year. The only independent protection layer that can be credited is alarm TAH-103 with the operator intervention ($\text{PFD} = 0.1$), which leaves a frequency of $5\cdot10^{-3}$/year. To reach the tolerable $10^{-5}$/year, the safety function must achieve $\text{PFD} \le 2\cdot10^{-3}$, that is, $\text{RRF} \ge 500$: this is SIL 2. The TIC-103 control loop cannot be credited because it is one of the causes of the initiating event (not independent); nor can rupture disc RD-101, because its sizing for two-phase discharge has not been verified (not demonstrably effective and not dependable).
+
+**2. If the rupture disc can be credited.** With verified two-phase sizing the disc can be credited with $\text{PFD} = 0.01$; the remaining frequency is $5\cdot10^{-5}$/year and the required risk reduction is RRF = 5, so no safety function with a SIL requirement would be needed. This decision raises new questions, however: where does the discharged toxic reaction mixture go (catch tank, scrubber), what are the consequences of the discharge itself, and who verifies the condition of the disc in operation? The risk does not disappear; it moves into another scenario.
+
+**3. Conditional modifiers.** The presence of the operator (0.25) and the fatal outcome of the injury (0.9) together give a multiplier of 0.225; the required RRF is relaxed from 500 to about 113, which is still SIL 2. Many companies nevertheless prohibit the use of modifiers because their uncertainty is large, they are easily counted twice (both in setting the tolerable frequency and in the LOPA), and they do not reduce the consequence, only estimate its probability differently.
+
+**4. Petrol tank.** The initiating event is 0.1/year and filling takes place for 30% of the year, which gives 0.03/year. None of the existing layers can be credited: the level alarm is *not independent*, because it relies on the same level gauge whose failure is the initiating event; the independent level switch is *not auditable*, because its testing and resetting are not checked (exactly what happened at Buncefield); the bund is *not effective*, because it does not prevent a vapour cloud from forming. The required RRF is therefore 3000, which is SIL 3; with the ignition probability (0.3) taken into account it is 900, SIL 2. The lesson: of three layers on paper, not one works in reality if we take the criteria seriously.
+
+**Question for discussion.** What happens to the result of the LOPA if the operating company changes the alarm setting years later? (Whether the IPL criteria continue to be met in operation has to be tracked by the safety case; [Chapter 17 of the handbook](https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/17-biztonsagi-erveles.html).)
+
+## What to check
+
+In a good LOPA the frequency of the initiating event and the PFDs of the layers are tied to sources, the independence of every credited layer is justified, the use of conditional modifiers is consistent with the company rule, and alongside the required SIL a decision is also made about what happens to the safeguards that were not credited.
