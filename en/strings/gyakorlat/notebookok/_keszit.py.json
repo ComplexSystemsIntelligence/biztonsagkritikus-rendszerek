@@ -58,7 +58,7 @@
  "lS = df.loc[df.kat == \"S\", \"lambda_FIT\"].sum()": "lS = df.loc[df.category == \"S\", \"lambda_FIT\"].sum()",
  "D = df[df.kat == \"D\"]": "D = df[df.category == \"D\"]",
  " %, SFF = {100*m['SFF']:.1f} ": "%, SFF = {100*m['SFF']:.1f}",
- "Az eredmény egyezik a könyv 6.x táblázatával: $\\\\lambda_D = 1000$ FIT, DC = 60%, SFF = 73,3%. A legnagyobb rejtett veszélyes hozzájárulás az érzékelőelem driftje": "The result agrees with the table in Chapter 6 of the book: $\\\\lambda_D = 1000$ FIT, DC = 60%, SFF = 73.3%. The largest dangerous undetected contribution is the drift of the sensing element",
+ "Az eredmény egyezik a könyv 6. fejezetének FMEDA-táblázatával: $\\\\lambda_D = 1000$ FIT, DC = 60%, SFF = 73,3%. A legnagyobb rejtett veszélyes hozzájárulás az érzékelőelem driftje": "The result agrees with the table in Chapter 6 of the book: $\\\\lambda_D = 1000$ FIT, DC = 60%, SFF = 73.3%. The largest dangerous undetected contribution is the drift of the sensing element",
  "Diagnosztikai fejlesztések": "Diagnostic improvements",
  "Vizsgáljunk három lehetséges fejlesztést: (a) a két távadó jelének eltérésfigyelése a logikában, amely a drift 90%-át felfedi; (b) jobb A/D-referenciaellenőrzés (95%); (c) mindkettő": "Consider three possible improvements: (a) discrepancy monitoring of the two transmitter signals in the logic solver, which reveals 90% of the drift; (b) a better A/D reference check (95%); (c) both",
  "valtozatok = {\"alap\": {}, \"(a) eltérésfigyelés\": {2: 0.9}, \"(b) A/D-referencia\": {3: 0.95}, \"(c) mindkettő": "variants = {\"base\": {}, \"(a) discrepancy monitoring\": {2: 0.9}, \"(b) A/D reference\": {3: 0.95}, \"(c) both",

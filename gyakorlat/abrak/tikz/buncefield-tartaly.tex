@@ -33,7 +33,7 @@
   \node[doboz, text width=30mm, align=center, minimum height=10mm] (it) at (-2.2,6.7) {irányítóterem\\ (riasztások)};
   \draw[jel] (lt.north) |- (it.east);
   \draw[jel, draw=peZold] (ls.north) |- ([yshift=-3mm]it.east);
-  \draw[jel, draw=peZold, -{Stealth[length=1.6mm]}] ([yshift=3mm]ls.east) -- ++(1.2,0) |- (6.9,7.4) -| (-4.2,3.6) -| (-2.1,3.25);
+  \draw[jel, draw=peZold, -{Stealth[length=1.6mm]}] ([yshift=3mm]ls.east) -- ++(1.2,0) |- (-4.2,7.4) |- (-2.1,3.6) -- (-2.1,3.25);
   \node[text=peZold, anchor=south] at (2.6,7.4) {leállítás: a betápláló szelep zárása};
   % hibák: számozott jelölők és jelmagyarázat
   \tikzset{szam/.style={circle, fill=pePiros, text=white, font=\tiny\bfseries, inner sep=1pt, minimum size=4mm}}

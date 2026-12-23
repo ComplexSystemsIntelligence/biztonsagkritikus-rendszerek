@@ -84,12 +84,12 @@ E: What are the two main branches of the AutoBrake safety case?
 = The SOTIF branch provides the argument for hazards that arise without any fault, from the limitations of the function.
 
 @ sec-erveles-gyengesegei
-E: What is the lesson of Nimrod XV230 (2006) about the safety case?
-+ a safety case can become paperwork that ticks off compliance but does not reveal the real hazards
-- a safety case is unnecessary
-- an independent consultant always guarantees quality
-- old aircraft do not need a safety case
-= According to the Haddon-Cave review, the safety case was full of errors and missed the key hazards.
+E: What does a good safety case do to counter confirmation bias?
++ it deals explicitly with counter-arguments and doubts, rather than just collecting supporting evidence
+- it attaches as many documents as possible
+- it leaves out the assumptions so that they cannot be disputed
+- it leaves the assessment of the argument to the development team itself
+= By its nature, the safety case encourages us to look for evidence that supports safety, not evidence that refutes it.
 
 @ sec-sotif
 E: How does the cause of phantom braking differ from false braking caused by a faulty radar?

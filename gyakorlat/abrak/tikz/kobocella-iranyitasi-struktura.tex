@@ -26,8 +26,8 @@
   \draw[nyil, draw=peKozep] (scan.north) -- node[vi, right] {személy a zónában} (sc.south);
   \draw[nyilv] (hum.east) -- node[font=\tiny, above, text=peSzurke] {mozgás} (rob.west);
   \draw[nyilv] (hum.south) -- ++(0,-0.45) -| node[pos=0.25, below, font=\tiny, text=peSzurke] {a szkenner észleli} (scan.south);
-  \draw[nyil, draw=peLila] (op.east) -- node[ak, above, text=peLila] {indítás, jóváhagyás,} node[ak, below, text=peLila] {nyugtázás} (plc.west);
+  \draw[nyil, draw=peLila] (op.east) -- node[ak, above, text=peLila, align=center] {indítás, jóváhagyás,\\ nyugtázás} (plc.west);
     \draw[nyil, draw=peLila] (op.south) -- node[ak, left, text=peLila] {saját mozgás} (hum.north);
-  \draw[nyil, draw=peKozep] ($(rc.west)+(0,0.25)$) -- ++(-1.2,0) |- node[pos=0.75, above, vi] {kijelző: üzemmód, sebesség} ($(op.south east)+(0,0.25)$);
+  \draw[nyil, draw=peKozep] ($(rc.west)+(0,0.25)$) -- ++(-1.2,0) |- node[pos=0.25, left, vi, align=right] {kijelző:\\ üzemmód, sebesség} ($(op.south east)+(0,0.2)$);
 \end{tikzpicture}
 \end{document}

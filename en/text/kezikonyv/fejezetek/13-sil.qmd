@@ -187,7 +187,7 @@ The fail-safe redesign (Section [-@sec-ccf-hibafa]) moved the loss of the power 
 
 : Spurious trip rate of ReactorGuard with different designs {#tbl-teves-leallas}
 
-With single power supplies the reactor would trip spuriously once every seven years on average, and two thirds of these trips would be caused by the power supplies. A redundant (diode-OR) power supply practically eliminates this contribution. With 2oo3 transmitters the spurious trips of the transmitters disappear as well, while the PFD remains almost unchanged ($9.94\cdot10^{-5}$ compared with $9.17\cdot10^{-5}$ for 1oo2), because the common cause term dominates in both cases. The same problem, the shared power supply, threatened safety in Chapter [-@sec-hibafa] and threatens availability here; in both cases the solution is to recognise the dependency and eliminate it.
+With single power supplies the reactor would trip spuriously once every seven and a half years on average, and two thirds of these trips would be caused by the power supplies. A redundant (diode-OR) power supply practically eliminates this contribution. With 2oo3 transmitters the spurious trips of the transmitters disappear as well, while the PFD remains almost unchanged ($9.94\cdot10^{-5}$ compared with $9.17\cdot10^{-5}$ for 1oo2), because the common cause term dominates in both cases. The same problem, the shared power supply, threatened safety in Chapter [-@sec-hibafa] and threatens availability here; in both cases the solution is to recognise the dependency and eliminate it.
 :::
 
 ## High demand: calculating the PFH {#sec-pfh}

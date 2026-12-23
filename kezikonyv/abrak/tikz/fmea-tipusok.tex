@@ -1,5 +1,5 @@
 \documentclass[tikz,border=6pt]{standalone}
-\usepackage{peabra}
+\usepackage{peabra}\hyphenpenalty=10000
 \begin{document}
 \begin{tikzpicture}[x=1cm,y=1cm,
   t/.style={doboz=36mm, font=\scriptsize, minimum height=13mm},
@@ -16,7 +16,7 @@
   \node[zk] (hf) at (0,-7.4) {hibafa alapeseményei};
   \node[zk] (pf) at (-6.2,-7.4) {$\lambda_{DU}$, $\lambda_{DD}$, DC, SFF $\rightarrow$ PFD, SIL};
   \draw[nyil] (r) -- node[right, cim] {a rendszerszintű hatás\\ a lenti szint módja} (d);
-  \draw[nyil] (d) -- node[above, cim] {különleges jellemzők} (p);
+  \draw[nyil] (d) -- node[above, cim] {különleges\\ jellemzők} (p);
   \draw[nyil] (d) -- node[above, cim] {diagnosztika} (msr);
   \draw[nyil] (d) -- node[right, cim] {mennyiségi\\ kiterjesztés} (c);
   \draw[nyil] (msr) -- node[right, cim] {biztonsági\\ eszközre} (f);

@@ -11,6 +11,6 @@
  "1. pneumatikus kör": "pneumatic circuit 1",
  "2. pneumatikus kör": "pneumatic circuit 2",
  "elektronikus vezérlés (normál üzem": "electronic control (normal operation",
- "4.6,-4.0) -- ++(0.8,0) node[right, black]{pneumatikus vészkör (tartalék": "5.9,-4.0) -- ++(0.8,0) node[right, black]{pneumatic back-up circuit (fallback",
+ "pneumatikus vészkör (tartalék": "pneumatic back-up circuit (fallback",
  "automatizált vezetéshez:}\\\\a pneumatikus vészkör nem viszi át a külső fékigényt, ezért egy második, független elektronikus kör (redundáns vezérlő és tápellátás) kell: a fék hibatűrővé válik": "for automated driving:}\\\\the pneumatic back-up circuit cannot carry the external brake demand, so a second, independent electronic circuit (redundant controller and power supply) is needed: the brake becomes fail-operational"
 }

@@ -1,7 +1,6 @@
 {
  "alapterv\\\\(évenkénti teljes próba)},{nem tökéletes próba\\\\(PTC = 90\\%)},{részleges löketpróbával\\\\(havonta": "base design\\\\(annual full proof test)},{imperfect proof test\\\\(PTC = 90\\%)},{with partial stroke testing\\\\(monthly",
  "távadók, logika, szelepek (független), szelepek (közös ok": "transmitters, logic, valves (independent), valves (common cause",
- "\\draw[pePiros, line width=1.2pt, dashed] (axis cs:2,-0.6) -- (axis cs:2,2.6);": "\\draw[pePiros, line width=1.2pt, dashed] (axis cs:2,-0.6) -- (axis cs:2,2.44);",
  "-követelmény": " requirement",
  "\\node[font=\\scriptsize\\bfseries, anchor=west] at (axis cs:1.40,0) {1,37};": "\\node[font=\\scriptsize\\bfseries, anchor=west] at (axis cs:1.40,0) {1.37};",
  "\\node[font=\\scriptsize\\bfseries, anchor=west, text=pePiros] at (axis cs:2.72,1) {2,69};": "\\node[font=\\scriptsize\\bfseries, anchor=west, text=pePiros] at (axis cs:2.72,1) {2.69};",

@@ -57,7 +57,7 @@ Minden aktív biztonsági rendszer tervezésének kulcskérdése, hogy a rendsze
 
 **Hibatűrő** vagy **működőképes** (*fail-operational*) rendszer a hiba ellenére teljes egészében ellátja a funkcióját. Erre ott van szükség, ahol nincs biztonságos állapot, vagy az csak a funkció további működésével érhető el: a repülésvezérlésben, a magasan automatizált járművek kormány- és fékrendszerében, ahol a rendszernek a hiba után is biztonságos helyre kell vinnie a járművet (*minimal risk manoeuvre*), vagy a vasúti jelzőrendszerek rendelkezésre állást igénylő részein [@unr157].
 
-A választás a funkciótól és a biztonságos állapot létezésétől függ, nem a műszaki ízléstől. Az SAE J3016 automatizálási szintjei ([-@sec-ember]. fejezet) ebből a szempontból is határvonalat jelentenek: amíg a vezető a tartalék (2. szintig), az automatizált funkció lehet hibára elnémuló; ha a rendszernek kell átvennie a tartalék szerepét is (3. szinttől), legalább egy átmeneti időre hibatűrőnek kell lennie [@sae3016].
+A választás a funkciótól és a biztonságos állapot létezésétől függ, nem a műszaki ízléstől. Az SAE J3016 automatizálási szintjei ([-@sec-ember]. fejezet) ebből a szempontból is határvonalat jelentenek: amíg a vezető a folyamatosan figyelő tartalék (2. szintig), az automatizált funkció lehet hibára elnémuló; a 3. szinten még mindig a vezető a tartalék, de az átvételig a funkciónak rövid ideig működnie kell; ha a rendszer maga a tartalék (4. szinttől), hibatűrőnek kell lennie, amíg a járművet minimális kockázatú állapotba nem viszi [@sae3016].
 
 ## Redundancia {#sec-redundancia}
 

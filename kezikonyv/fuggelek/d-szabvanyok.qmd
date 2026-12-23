@@ -14,7 +14,7 @@ Ez a függelék a könyvben hivatkozott szabványokat, irányelveket és jogszab
 | IEC 60050-192:2015 [@iec60050] | nemzetközi elektrotechnikai szótár: megbízhatóság | [-@sec-fogalmak]., [-@sec-markov]. |
 | IEC 61882:2016 [@iec61882] | HAZOP-vizsgálat | [-@sec-veszelyazonositas]. |
 | IEC 60812:2018 [@iec60812] | FMEA és FMECA | [-@sec-fmea]. |
-| AIAG–VDA FMEA kézikönyv, 2019 [@aiagvda2019] | az autóipari FMEA módszertana, intézkedési prioritás | [-@sec-fmea]. |
+| AIAG–VDA FMEA kézikönyv, 2019 [@aiagvda2019] | az autóipari FMEA módszertana, cselekvési prioritás | [-@sec-fmea]. |
 | IEC 61025:2006 [@iec61025] | hibafa-elemzés | [-@sec-hibafa]. |
 | IEC 62502:2010 [@iec62502] | eseményfa-elemzés | [-@sec-esemenyfa]. |
 | IEC 61078:2016 [@iec61078] | megbízhatósági blokkdiagramok | [-@sec-rbd]. |

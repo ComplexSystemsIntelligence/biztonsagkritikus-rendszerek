@@ -1,6 +1,5 @@
 {
  "% 2024.0 -> x=0 ; 1 év = 3 cm": "% 2024.0 -> x=0 ; 1 year = 3 cm",
- "\\foreach \\y [count=\\i from 0] in {2024,2025,2026,2027,2028} { \\draw[peSotet, line width=0.8pt] (3*\\i,-0.12) -- (3*\\i,0.12); \\node[font=\\scriptsize\\bfseries, anchor=north] at (3*\\i,-0.15) {\\y}; }": "\\foreach \\y [count=\\i from 0] in {2024,2025,2026,2027,2028} { \\draw[peSotet, line width=0.8pt] (3*\\i,-0.12) -- (3*\\i,0.12); \\node[font=\\scriptsize\\bfseries, anchor=north west, inner xsep=1pt] at (3*\\i,-0.15) {\\y}; }",
  "év), szint (y), szín, cím, szöveg": "year), level (y), colour, title, text",
  "2024. aug. 1.}{az MI-rendelet hatályba lép": "1 Aug 2024}{EU AI Act enters into force",
  "2024. dec. 10.}{a kiberrezilienciáról szóló jogszabály hatályba lép": "10 Dec 2024}{Cyber Resilience Act enters into force",
@@ -12,5 +11,5 @@
  "2027. dec. 11.}{CRA: teljes alkalmazás": "11 Dec 2027}{CRA: applies in full",
  "2027. dec. 2.}{önálló (III. melléklet) nagy kockázatú MI-rendszerek": "2 Dec 2027}{stand-alone (Annex III) high-risk AI systems",
  "2028. aug. 2.}{termékbe épített (I. melléklet) nagy kockázatú MI": "2 Aug 2028}{product-embedded (Annex I) high-risk AI",
- "MI-rendelet \\quad \\textcolor{peKek}{\\rule{2mm}{2mm}} kiberrezilienciáról szóló jogszabály (CRA) \\quad \\textcolor{peZold}{\\rule{2mm}{2mm}} gépekre vonatkozó rendelet \\quad -- a nagy kockázatú MI-rendszerek határideje a 2026-os digitális omnibusz-rendelet szerint": "AI Act \\quad \\textcolor{peKek}{\\rule{2mm}{2mm}} Cyber Resilience Act (CRA) \\quad \\textcolor{peZold}{\\rule{2mm}{2mm}} Machinery Regulation \\quad -- deadlines for high-risk AI systems as set by the 2026 Digital Omnibus Regulation"
+ "MI-rendelet \\quad \\textcolor{peKek}{\\rule{2mm}{2mm}} kiberrezilienciáról szóló jogszabály (CRA) \\quad \\textcolor{peZold}{\\rule{2mm}{2mm}} gépekre vonatkozó rendelet\\\\[2pt] A nagy kockázatú MI-rendszerek határideje a 2026-os digitális omnibusz-rendelet szerint": "AI Act \\quad \\textcolor{peKek}{\\rule{2mm}{2mm}} Cyber Resilience Act (CRA) \\quad \\textcolor{peZold}{\\rule{2mm}{2mm}} Machinery Regulation\\\\[2pt] Deadlines for high-risk AI systems are those set by the 2026 Digital Omnibus Regulation"
 }

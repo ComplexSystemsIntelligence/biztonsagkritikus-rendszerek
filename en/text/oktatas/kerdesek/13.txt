@@ -111,7 +111,7 @@ E: Which design reduced the spurious trip rate of ReactorGuard the most?
 - two single power supplies with 1oo2 transmitters (0.133/year)
 - a single transmitter
 - energise-to-trip valves
-= With the single power supplies there would be a spurious trip about every seven years, two thirds of them because of the power supplies.
+= With the single power supplies there would be a spurious trip about every seven and a half years, two thirds of them because of the power supplies.
 
 @ sec-pfh
 E: What is the surprising lesson of the PFH calculation for the two-channel safe stop of CobotCell?

@@ -19,13 +19,13 @@
   \draw[peSotet, line width=2.4pt] (r4.east |- 0,0.65) -- (h1.west);
   \draw[peSotet, line width=2.4pt] (h2.east) -- (r6.west |- 0,-0.05);
   % állvány
-  \foreach \x in {5.3,6.4,7.5} \draw[peSzurke, line width=0.6pt] (\x,1.9) -- (\x,-1.3);
+  \foreach \x in {5.3,7.5} \draw[peSzurke, line width=0.6pt] (\x,1.9) -- (\x,-1.3); \draw[peSzurke, line width=0.6pt] (6.4,1.9) -- (r5.north) (r5.south) -- (6.4,-1.3);
   \draw[peSzurke, line width=0.6pt] (5.1,-1.3) -- (7.7,-1.3);
   % feliratok
-  \node[fel, text=pePiros, anchor=south] at (6.4,2.05) {ideiglenes 20 hüvelykes kerülővezeték,\\ rajz és szilárdsági számítás nélkül};
+  \node[fel, text=pePiros, anchor=south] at (6.7,2.2) {ideiglenes 20 hüvelykes kerülővezeték,\\ rajz és szilárdsági számítás nélkül};
   \node[fel, anchor=north] at (6.4,-1.4) {állványzaton nyugodott};
-  \node[fel, text=peKiemel!70!black, anchor=north] at (4.35,0.25) {harmonika-\\ kompenzátor};
-  \node[fel, text=peKiemel!70!black, anchor=north] at (8.45,-0.45) {harmonika-\\ kompenzátor};
+  \node[fel, text=peKiemel!70!black, anchor=south, inner sep=1pt] at (4.15,1.45) {harmonika-\\ kompenzátor}; \draw[peKiemel!70!black, line width=0.5pt] (4.35,1.4) -- (h1.north);
+  \node[fel, text=peKiemel!70!black, anchor=south, inner sep=1pt] at (8.75,0.8) {harmonika-\\ kompenzátor}; \draw[peKiemel!70!black, line width=0.5pt] (8.45,0.75) -- (h2.north);
   \node[fel, anchor=north, text=peSzurke] at (1.6,0.75) {eredeti\\ 28 hüvelykes\\ összekötő};
 \end{tikzpicture}
 \end{document}

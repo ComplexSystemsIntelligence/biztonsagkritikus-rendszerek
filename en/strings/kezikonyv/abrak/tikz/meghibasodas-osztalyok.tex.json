@@ -6,6 +6,6 @@
  "\\\\téves leállítás, de\\\\a hiba kiderül": "\\\\spurious trip, but\\\\the fault is revealed",
  "\\\\téves leállítást\\\\okozhat": "\\\\may cause a\\\\spurious trip",
  "\\\\a diagnosztika jelzi,\\\\javítható": "\\\\flagged by diagnostics,\\\\can be repaired",
- "igénykor derül ki}\\\\(csak az ismétlődő vizsgálat tárja fel": "surfaces on demand}\\\\(only proof testing reveals it",
+ "igénykor derül ki}\\\\(csak az ismétlődő\\\\vizsgálat tárja fel": "surfaces on demand}\\\\(only proof testing reveals it",
  "diagnosztikai lefedettség": "diagnostic coverage"
 }

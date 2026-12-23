@@ -4,7 +4,6 @@
  "érzékelők": "sensors",
  "MI-modell: a biztonsági döntés": "AI model: the safety decision",
  "beavatkozó": "actuator",
- "1,-0.95) rectangle (7.1": "3,-0.95) rectangle (7.3",
  "A modell maga a biztonsági funkció: neki kell teljesítenie a SIL vagy ASIL követelményét. A legnehezebb eset; ma ritkán igazolható": "The model is the safety function: it has to meet the SIL or ASIL requirement itself. The hardest case; today it can rarely be demonstrated",
  "2. sor": "row 2",
  "MI-vezérelt berendezés, hagyományos védelem": "AI-controlled equipment, conventional protection",

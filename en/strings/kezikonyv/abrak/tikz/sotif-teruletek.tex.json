@@ -8,5 +8,5 @@
  "ismert": "known",
  "ismeretlen": "unknown",
  "feltárás: elemzés,\\\\szimuláció, tesztelés,\\\\terepi adatok": "discovery: analysis,\\\\simulation, testing,\\\\field data",
- "3) -- node[above, text=peZold, font=\\scriptsize, fill=white, inner sep=1pt]{funkciómódosítás, korlátozás} (\\W-1.3,2*\\H-0.3": "5) -- node[above, text=peZold, font=\\scriptsize, fill=white, inner sep=1.5pt, yshift=1pt]{modify or restrict function} (\\W-1.3,2*\\H-0.5"
+ "funkciómódosítás, korlátozás": "modify or restrict function"
 }

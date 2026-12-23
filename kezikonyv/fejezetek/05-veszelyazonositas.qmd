@@ -176,7 +176,7 @@ A funkcionális veszélyelemzés (FHA, *functional hazard assessment*) a repül�
 ::: {.eset eset="B" title="VészFék: funkcionális veszélyelemzés"}
 | Funkció | Meghibásodási állapot | Működési helyzet | Hatás | Besorolás |
 |:--|:--|:--|:--|:--|
-| akadály észlelése és vészfékezés | elmarad a fékezés valós akadály esetén | városi forgalom, gyalogos az úttesten | gyalogos elütése, ha a vezető sem reagál | súlyos (a vezető a felelős, a funkció kiegészítő) |
+| akadály észlelése és vészfékezés | elmarad a fékezés valós akadály esetén | városi forgalom, gyalogos az úttesten | gyalogos elütése, ha a vezető sem reagál | veszélyes (a vezető a felelős, a funkció kiegészítő) |
 | akadály észlelése és vészfékezés | indokolatlan teljes fékezés | autópálya, követő jármű | ráfutásos baleset nagy sebességkülönbséggel | katasztrofális |
 | akadály észlelése és vészfékezés | késve induló fékezés | bármely | csökkenő ütközéscsökkentő hatás | jelentős |
 | figyelmeztetés a vezetőnek | téves figyelmeztetés | bármely | a vezető megzavarása, bizalomvesztés, a funkció kikapcsolása | csekély–jelentős |

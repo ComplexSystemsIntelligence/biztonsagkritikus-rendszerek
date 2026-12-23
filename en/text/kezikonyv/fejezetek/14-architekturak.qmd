@@ -57,7 +57,7 @@ A **fail-degraded** (*fail-soft*) system continues to operate with limited perfo
 
 A **fail-operational** (fault-tolerant) system performs its function in full despite the fault. This is needed where there is no safe state, or where the safe state can be reached only if the function continues to operate: in flight control; in the steering and braking systems of highly automated vehicles, where the system must bring the vehicle to a safe place even after the fault (*minimal risk manoeuvre*); or in those parts of railway signalling systems that require availability [@unr157].
 
-The choice depends on the function and on whether a safe state exists, not on engineering taste. The SAE J3016 levels of driving automation (Chapter [-@sec-ember]) mark a boundary in this respect too: as long as the driver is the fallback (up to Level 2), the automated function may be fail-silent; if the system has to take over the role of the fallback as well (from Level 3), it must be fail-operational for at least a transitional period [@sae3016].
+The choice depends on the function and on whether a safe state exists, not on engineering taste. The SAE J3016 levels of driving automation (Chapter [-@sec-ember]) mark a boundary in this respect too: as long as the driver is the continuously attentive fallback (up to Level 2), the automated function may be fail-silent; at Level 3 the driver is still the fallback, but the function has to keep working for a short time until the driver takes over; if the system itself is the fallback (from Level 4), it must be fail-operational until it has brought the vehicle to a minimal risk condition [@sae3016].
 
 ## Redundancy {#sec-redundancia}
 

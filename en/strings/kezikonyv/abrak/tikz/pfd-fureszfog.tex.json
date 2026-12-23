@@ -1,5 +1,4 @@
 {
  "üzemidő [év": "operating time [years",
- "legend style={font=\\tiny, at={(0.02,0.98)}, anchor=north west, draw=none, fill=white, fill opacity=0.9, text opacity=1}]": "legend style={font=\\tiny, at={(0.02,0.98)}, anchor=north west, draw=none, fill=white, fill opacity=0.9, text opacity=1}, legend cell align=left]",
  "tökéletes proof teszt (PTC = 100\\%), nem tökéletes proof teszt (PTC = 90\\%), átlag: $1{,}09\\cdot10^{-2}$, átlag: $2{,}": "perfect proof test (PTC = 100\\%), imperfect proof test (PTC = 90\\%), average: $1.09\\cdot10^{-2}$, average: $2."
 }

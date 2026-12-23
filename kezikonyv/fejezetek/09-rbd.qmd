@@ -115,7 +115,7 @@ $$ {#eq-koon-esetek}
 
 A [-@fig-koon]. ábra ezeket hasonlítja össze. Egy meglepő tanulság: a 2oo3 rendszer csak akkor jobb az egycsatornásnál, ha $p > 0{,}5$. Hosszú időre nézve (amikor $p$ kicsi) rosszabb is lehet. Exponenciális csatornáknál a 2oo3 rendszer átlagos élettartama $\text{MTTF}_{2\text{oo}3} = 5/(6\lambda)$, *kisebb*, mint egyetlen csatornáé. A 2oo3 előnye tehát nem a hosszú élettartam, hanem az, hogy rövid (például a proof tesztek közötti) időtartamra nagy megbízhatóságot ad, és közben a téves működésekkel szemben is tűrőképes.
 
-![A k-ból-n rendszerek megbízhatósága a csatornamegbízhatóság függvényében. A görbék a $p = 0{,}5$ pontban metszik egymást: e fölött a redundancia javít, e alatt ront, ezért a 2oo3 csak jó csatornák esetén előnyös.](../abrak/gen/koon-gorbek.svg){#fig-koon width=82%}
+![A k-ból-n rendszerek megbízhatósága a csatornamegbízhatóság függvényében. A 2oo3 görbéje a $p = 0{,}5$ pontban metszi az egycsatornás rendszerét: e fölött a szavazás javít, e alatt ront, ezért a 2oo3 csak jó csatornák esetén előnyös. Az 1oo2 mindig jobb, a 2oo2 mindig rosszabb egyetlen csatornánál.](../abrak/gen/koon-gorbek.svg){#fig-koon width=82%}
 
 ::: {.kitekintes title="Mit jelent a „hibakombinációk száma”?"}
 A 2014-es jegyzet a redundáns rendszereket a lehetséges hibakombinációk leszámlálásával tárgyalta (hányféleképpen hibásodhat meg egy 1oo3 rendszer úgy, hogy még működik). A leszámlálás jó kombinatorikai gyakorlat, de önmagában nem ad megbízhatóságot: a kombinációk valószínűsége különböző, és a rendszer megbízhatóságához éppen a valószínűségekkel súlyozott összeg kell. Ezt adja a binomiális modell ([-@eq-koon]. egyenlet), a kombinációk száma pedig a binomiális együtthatókban jelenik meg.
@@ -191,7 +191,7 @@ Azonos elemekre a zárt alak $R = 2p^2 + 2p^3 - 5p^4 + 2p^5$, amely ugyanezt adj
 
 ## A közös okú meghibásodás a blokkdiagramban {#sec-rbd-kozos-ok}
 
-A blokkdiagram második feltevése, a függetlenség, a redundáns rendszereknél a leggyakrabban és a legsúlyosabb következménnyel sérül. A United 232 hidraulikája, az Ariane 5 két inerciális egysége és Fukushima tizenhárom generátora mind ugyanazt mutatja: a párhuzamos ágak egy közös ok miatt egyszerre esnek ki ([-@sec-kozos-ok]. szakasz).
+A blokkdiagram második feltevése, a függetlenség, a redundáns rendszereknél a leggyakrabban és a legsúlyosabb következménnyel sérül. A United 232 hidraulikája, az Ariane 5 két inerciális egysége és Fukushima elárasztott generátorai mind ugyanazt mutatja: a párhuzamos ágak egy közös ok miatt egyszerre esnek ki ([-@sec-kozos-ok]. szakasz).
 
 A legegyszerűbb és a szabványokban (IEC 61508-6) is használt modell a **béta-modell**. Eszerint egy csatorna meghibásodási valószínűségének (vagy rátájának) $\beta$ hányada közös okú, és ilyenkor az összes csatorna egyszerre esik ki; a maradék $(1-\beta)$ hányad független. A blokkdiagramon ez úgy jelenik meg, hogy a párhuzamos ágak után egy soros „közös ok” blokk következik ([-@fig-rbd-kozos-ok]. ábra).
 
@@ -220,7 +220,7 @@ $$
 R_{\text{hideg}}(t) = e^{-\lambda t}(1 + \lambda t), \qquad \text{MTTF}_{\text{hideg}} = \frac{2}{\lambda} .
 $$ {#eq-hideg-tartalek}
 
-Ez jobb, mint a meleg tartalék $1{,}5/\lambda$ értéke ([-@fig-tartalek]. ábra). A valóságban azonban az átkapcsoló maga is meghibásodhat, a hideg tartalék a várakozás alatt is öregedhet (például a szigetelés vagy a kenőanyag), és a bekapcsoláskor nem indul el (*failure to start*). Fukushima dízelgenerátorai hideg tartalékok voltak: elindultak, de a víz egy közös okként mindegyiket elérte. Ezek a hatások a hideg tartalék előnyét gyakran eltüntetik. Pontos modellezésükre a Markov-modell alkalmas ([-@sec-markov]. fejezet).
+Ez jobb, mint a meleg tartalék $1{,}5/\lambda$ értéke ([-@fig-tartalek]. ábra). A valóságban azonban az átkapcsoló maga is meghibásodhat, a hideg tartalék a várakozás alatt is öregedhet (például a szigetelés vagy a kenőanyag), és a bekapcsoláskor nem indul el (*failure to start*). Fukushima dízelgenerátorai hideg tartalékok voltak: elindultak, de a víz egy közös okként egy kivételével mindegyiket elérte. Ezek a hatások a hideg tartalék előnyét gyakran eltüntetik. Pontos modellezésükre a Markov-modell alkalmas ([-@sec-markov]. fejezet).
 
 ![Egy elem, a meleg tartalékos és az ideális hideg tartalékos rendszer megbízhatósága ($\lambda = 10^{-4}\,\text{h}^{-1}$).](../abrak/gen/meleg-hideg-tartalek.svg){#fig-tartalek width=84%}
 

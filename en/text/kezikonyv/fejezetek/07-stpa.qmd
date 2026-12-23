@@ -85,10 +85,10 @@ The four types are in fact a set of guide words which, like the guide words of H
 
 The fourth step examines *why* a UCA can occur, and why a correct action may not be executed. There are two types of scenario:
 
-Air France 447 is a clear example of a type (a) scenario: the pilots commanded nose-up (an unsafe action) because of their incorrect process model, which was fed by unreliable feedback (airspeed indication, flight director, a warning that fell silent).
-
 - **(a) Why does the controller issue the unsafe action?** The control algorithm is flawed or incomplete; the process model is incorrect (the controller has a wrong picture of the state of the process) because the feedback is missing, late, inaccurate or misinterpreted; the controller receives conflicting commands from other controllers.
 - **(b) Why is the correct action not executed, or why does it not have its effect?** The actuator is faulty or slow; the controlled process behaves differently from what was assumed; a disturbance or the action of another controller cancels it out.
+
+Air France 447 is a clear example of a type (a) scenario: the pilots commanded nose-up (an unsafe action) because of their incorrect process model, which was fed by unreliable feedback (airspeed indication, flight director, a warning that fell silent).
 
 The scenarios lead directly to **requirements and design decisions**: redundant or diverse feedback, checking the validity of the process model, mode indication, interlocks, changes to the user interface, organisational procedures.
 
@@ -174,7 +174,7 @@ STPA does not replace the traditional methods; it complements them. Table [-@tbl
 
 : Comparison of STPA with the traditional methods {#tbl-stpa-osszevetes}
 
-STPA is especially recommended if the system is like Air France 447: software-intensive, made up of many controllers, and dependent on human and automation working together. More generally, it is recommended if the system is of this kind or uses new, little-known technology. Since it can be carried out in the concept phase (without knowledge of the detailed design), it can influence the architecture early. For quantitative verification (PFD, PMHF), however, the methods of Part III are still needed: STPA tells you *what* has to be ensured, while the fault tree and the Markov model tell you *how reliably* you have succeeded.
+STPA is especially recommended if the system is software-intensive, made up of many controllers and dependent on human and automation working together, as in the case of Air France 447, or if it uses new, little-known technology. Since it can be carried out in the concept phase (without knowledge of the detailed design), it can influence the architecture early. For quantitative verification (PFD, PMHF), however, the methods of Part III are still needed: STPA tells you *what* has to be ensured, while the fault tree and the Markov model tell you *how reliably* you have succeeded.
 
 The method has several variants and extensions. **CAST** (Causal Analysis based on STAMP) is an accident investigation method built on STAMP; **STPA-Sec** applies the same approach to the analysis of cybersecurity hazards. In the automotive industry, the application of STPA is described in recommended practice J3187 (2022) of the American engineering society SAE, and ISO 21448, which covers the safety of the intended functionality, also mentions it among the possible methods.
 

@@ -1,12 +1,11 @@
 {
  "naiv párhuzamos": "naive parallel",
  "A tervezés feltevése: három független hidraulikus rendszer": "The design assumption: three independent hydraulic systems",
- "26mm] (h\\n) at (3.2,\\y) {\\n. hidraulika": "33mm] (h\\n) at (3.2,\\y) {hydraulic system \\n",
+ "30mm] (h\\n) at (3.2,\\y) {\\n. hidraulika": "33mm] (h\\n) at (3.2,\\y) {hydraulic system \\n",
  "rendszer}} = Q^3$\\\\[2pt] $Q=10^{-2}$ esetén": "system}} = Q^3$\\\\[2pt] for $Q=10^{-2}$",
  "közös okkal": "with common cause",
  "A valóság: egy közös ok mindhárom rendszert eléri (béta-modell": "Reality: one common cause reaches all three systems (beta-factor model",
- "26mm] (g\\n) at (3.2,\\y) {\\n. független rész": "33mm] (g\\n) at (3.2,\\y) {independent part \\n",
- "30mm, text width=28mm, align=center] (cc) at (8.6,0) {közös ok:\\\\ a farokrész sérülése": "36mm, minimum height=11mm, text width=34mm, align=center] (cc) at (8.7,0) {common cause:\\\\ tail section damage",
- "\\draw[rbdel] (ki2) -- (cc.west); \\draw[rbdel] (cc.east) -- (10.7,0);": "\\draw[rbdel] (ki2) -- (cc.west); \\draw[rbdel] (cc.east) -- (11.0,0);",
+ "30mm] (g\\n) at (3.2,\\y) {\\n. független rész": "33mm] (g\\n) at (3.2,\\y) {independent part \\n",
+ "közös ok:\\\\ a farokrész sérülése": "common cause:\\\\ tail section damage",
  "rendszer}} \\approx \\big((1-\\beta)Q\\big)^3 + \\beta Q$\\\\[2pt] $= 7{,}": "system}} \\approx \\big((1-\\beta)Q\\big)^3 + \\beta Q$\\\\[2pt] $= 7."
 }

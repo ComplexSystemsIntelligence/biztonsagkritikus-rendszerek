@@ -110,7 +110,7 @@ def merok(df):
 m = merok(fmeda)
 print(f"λS = {m['lS']:.0f} FIT, λDD = {m['lDD']:.0f} FIT, λDU = {m['lDU']:.0f} FIT")
 print(f"DC = {100*m['DC']:.1f} %, SFF = {100*m['SFF']:.1f} %")'''),
-("md", """Az eredmény egyezik a könyv 6.x táblázatával: $\\lambda_D = 1000$ FIT, DC = 60%, SFF = 73,3%. A legnagyobb rejtett veszélyes hozzájárulás az érzékelőelem driftje.
+("md", """Az eredmény egyezik a könyv 6. fejezetének FMEDA-táblázatával: $\\lambda_D = 1000$ FIT, DC = 60%, SFF = 73,3%. A legnagyobb rejtett veszélyes hozzájárulás az érzékelőelem driftje.
 
 ## Diagnosztikai fejlesztések
 

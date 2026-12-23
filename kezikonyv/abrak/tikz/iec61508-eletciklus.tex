@@ -14,33 +14,33 @@
   \lep{3}{(1.5,-2.0)}{Veszély- és kockázatelemzés}{50mm}{kiemeltdoboz}
   \lep{4}{(1.5,-3.0)}{A teljes biztonsági követelmények}{50mm}{doboz}
   \lep{5}{(1.5,-4.0)}{A biztonsági követelmények kiosztása}{50mm}{doboz}
-  \lep{9}{(-2.3,-5.6)}{E/E/PE biztonsági rendszer (IEC 61508-2, -3)}{34mm}{zolddoboz}
-  \lep{10}{(1.5,-5.6)}{más technológiájú biztonsági rendszer}{34mm}{doboz}
-  \lep{11}{(5.3,-5.6)}{külső kockázat\-csökkentő intézkedések}{34mm}{doboz}
-  \lep{12}{(1.5,-7.2)}{Telepítés és üzembe helyezés}{50mm}{doboz}
-  \lep{13}{(1.5,-8.2)}{A teljes biztonsági validálás}{50mm}{doboz}
-  \lep{14}{(1.5,-9.2)}{Üzemeltetés, karbantartás, javítás}{50mm}{doboz}
-  \lep{15}{(6.3,-9.2)}{Módosítás, átalakítás}{34mm}{doboz}
-  \lep{16}{(1.5,-10.2)}{Leszerelés, ártalmatlanítás}{50mm}{doboz}
-  \lep{8}{(-4.6,-7.2)}{Telepítés, üzembe helyezés tervezése}{34mm}{liladoboz}
-  \lep{7}{(-4.6,-8.2)}{Biztonsági validálás tervezése}{34mm}{liladoboz}
-  \lep{6}{(-4.6,-9.2)}{Üzemeltetés, karbantartás tervezése}{34mm}{liladoboz}
-  \foreach \a/\b in {1/2,2/3,3/4,4/5,12/13,13/14,14/16} \draw[nyilv] (n\a) -- (n\b);
+  \lep{9}{(-0.6,-5.4)}{E/E/PE rendszer: a biztonsági követelmények specifikációja}{46mm}{zolddoboz}
+  \lep{10}{(-0.6,-6.4)}{E/E/PE rendszer: \\ megvalósítás (IEC 61508-2, -3)}{46mm}{zolddoboz}
+  \lep{11}{(4.8,-5.9)}{egyéb kockázatcsökkentő\\ intézkedések}{44mm}{doboz}
+  \lep{12}{(1.5,-7.8)}{Telepítés és üzembe helyezés}{50mm}{doboz}
+  \lep{13}{(1.5,-8.8)}{A teljes biztonsági validálás}{50mm}{doboz}
+  \lep{14}{(1.5,-9.8)}{Üzemeltetés, karbantartás, javítás}{50mm}{doboz}
+  \lep{15}{(6.3,-9.8)}{Módosítás, átalakítás}{34mm}{doboz}
+  \lep{16}{(1.5,-10.8)}{Leszerelés, ártalmatlanítás}{50mm}{doboz}
+  \lep{8}{(-4.6,-7.8)}{Telepítés, üzembe helyezés tervezése}{34mm}{liladoboz}
+  \lep{7}{(-4.6,-8.8)}{Biztonsági validálás tervezése}{34mm}{liladoboz}
+  \lep{6}{(-4.6,-9.8)}{Üzemeltetés, karbantartás tervezése}{34mm}{liladoboz}
+  \foreach \a/\b in {1/2,2/3,3/4,4/5,9/10,12/13,13/14,14/16} \draw[nyilv] (n\a) -- (n\b);
   % elosztó a kiosztás után, gyűjtő a telepítés előtt
-  \draw[peSzurke, line width=0.6pt] (n5.south) -- (1.5,-4.8) (-2.3,-4.8) -- (5.3,-4.8);
-  \foreach \b in {9,10,11} \draw[nyilv] (n\b.north |- 0,-4.8) -- (n\b.north);
-  \foreach \b in {9,10,11} \draw[peSzurke, line width=0.6pt] (n\b.south) -- (n\b.south |- 0,-6.5);
-  \draw[peSzurke, line width=0.6pt] (-2.3,-6.5) -- (5.3,-6.5);
-  \draw[nyilv] (1.5,-6.5) -- (n12.north);
+  \draw[peSzurke, line width=0.6pt] (n5.south) -- (1.5,-4.7) (-0.6,-4.7) -- (4.8,-4.7);
+  \foreach \b in {9,11} \draw[nyilv] (n\b.north |- 0,-4.7) -- (n\b.north);
+  \foreach \b in {10,11} \draw[peSzurke, line width=0.6pt] (n\b.south) -- (n\b.south |- 0,-7.1);
+  \draw[peSzurke, line width=0.6pt] (-0.6,-7.1) -- (4.8,-7.1);
+  \draw[nyilv] (1.5,-7.1) -- (n12.north);
   \draw[nyilv] (n5.west) -| (n8.north);
   \foreach \a/\b in {8/12,7/13,6/14} \draw[nyilv, draw=peLila] (n\a.east) -- (n\b.west);
   \draw[nyilv] (n14.east) -- (n15.west);
   \draw[nyilv] ([xshift=13mm]n15.north) -- (7.6,-2.0) -- (n3.east);
-  \node[font=\scriptsize, text=peSzurke, align=left, anchor=west] at (7.7,-7.6) {módosításnál\\ vissza a megfelelő\\ életciklus-fázisba};
+  \node[font=\scriptsize, text=peSzurke, align=left, anchor=west] at (7.7,-7.8) {módosításnál\\ vissza a megfelelő\\ életciklus-fázisba};
   \node[font=\scriptsize\bfseries, text=peLila, align=right, anchor=east] at (-4.75,-5.6) {a teljes\\ életciklus\\ tervezése};
   % fázisok csoportjai
   \draw[decorate, decoration={brace, amplitude=5pt, mirror}, peKek, line width=0.7pt] (-7.2,0.4) -- (-7.2,-4.45) node[midway, left=6pt, font=\scriptsize, text=peKek, align=right] {elemzés\\(1--5)};
-  \draw[decorate, decoration={brace, amplitude=5pt, mirror}, peZold, line width=0.7pt] (-7.2,-4.75) -- (-7.2,-8.7) node[midway, left=6pt, font=\scriptsize, text=peZold, align=right] {megvalósítás\\(6--13)};
-  \draw[decorate, decoration={brace, amplitude=5pt, mirror}, peSotet, line width=0.7pt] (-7.2,-8.85) -- (-7.2,-10.6) node[midway, left=6pt, font=\scriptsize, text=peSotet, align=right] {üzemeltetés\\(14--16)};
+  \draw[decorate, decoration={brace, amplitude=5pt, mirror}, peZold, line width=0.7pt] (-7.2,-4.75) -- (-7.2,-9.25) node[midway, left=6pt, font=\scriptsize, text=peZold, align=right] {megvalósítás\\(6--13)};
+  \draw[decorate, decoration={brace, amplitude=5pt, mirror}, peSotet, line width=0.7pt] (-7.2,-9.4) -- (-7.2,-11.2) node[midway, left=6pt, font=\scriptsize, text=peSotet, align=right] {üzemeltetés\\(14--16)};
 \end{tikzpicture}
 \end{document}

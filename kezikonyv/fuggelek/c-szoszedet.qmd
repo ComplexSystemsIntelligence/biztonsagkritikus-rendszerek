@@ -20,6 +20,7 @@ A könyv a magyar szakszavakat használja, és első előfordulásukkor megadja 
 | biztonsági teljesítménymutató | safety performance indicator | SPI |
 | biztonságos meghibásodási hányad | safe failure fraction | SFF |
 | célstruktúra-jelölés | goal structuring notation | GSN |
+| cselekvési prioritás | action priority | AP |
 | csokornyakkendő-diagram | bow-tie diagram | |
 | csúcsesemény | top event | |
 | diagnosztikai lefedettség | diagnostic coverage | DC |
@@ -51,7 +52,6 @@ A könyv a magyar szakszavakat használja, és első előfordulásukkor megadja 
 | hibatűrő (működőképes) | fail-operational | |
 | igénykori meghibásodás átlagos valószínűsége | average probability of dangerous failure on demand | PFD~avg~ |
 | inherens biztonság | inherent safety | |
-| intézkedési prioritás | action priority | AP |
 | irányítási struktúra | control structure | |
 | k-ból-n rendszer | k-out-of-n system | koon |
 | kezdő esemény | initiating event | IE |

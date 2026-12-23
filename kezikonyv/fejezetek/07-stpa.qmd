@@ -85,10 +85,10 @@ A négy típus valójában vezérszó-készlet, amely a HAZOP vezérszavaihoz ([
 
 A negyedik lépés azt vizsgálja, *miért* következhet be egy UCA, illetve miért nem hajtódhat végre egy helyes akció. Két forgatókönyv-típus van:
 
-Az Air France 447 az (a) típusú forgatókönyv tiszta példája: a pilóták az orr felhúzását (egy nem biztonságos akciót) a téves folyamatmodelljük miatt adták ki, amelyet a megbízhatatlan visszacsatolás (sebességjelzés, segédkijelző, elhallgató figyelmeztetés) táplált.
-
 - **(a) Miért adja ki az irányító a nem biztonságos akciót?** Az irányítási algoritmus hibás vagy hiányos; a folyamatmodell téves (az irányító rosszul ismeri a folyamat állapotát), mert a visszacsatolás hiányzik, késik, pontatlan, vagy rosszul értelmezik; az irányító más irányítóktól ellentmondó parancsokat kap.
 - **(b) Miért nem hajtódik végre a helyes akció, vagy miért nem éri el a hatását?** A beavatkozó szerv hibás vagy lassú; az irányított folyamat másképp viselkedik, mint feltételezték; zavarás vagy más irányító akciója hatástalanítja.
+
+Az Air France 447 az (a) típusú forgatókönyv tiszta példája: a pilóták az orr felhúzását (egy nem biztonságos akciót) a téves folyamatmodelljük miatt adták ki, amelyet a megbízhatatlan visszacsatolás (sebességjelzés, segédkijelző, elhallgató figyelmeztetés) táplált.
 
 A forgatókönyvekből közvetlenül adódnak a **követelmények és tervezési döntések**: redundáns vagy diverz visszacsatolás, a folyamatmodell érvényességének ellenőrzése, üzemmódjelzés, reteszelés, a kezelői felület módosítása, szervezeti eljárások.
 
@@ -174,7 +174,7 @@ Az STPA nem váltja ki a hagyományos módszereket, hanem kiegészíti őket. A 
 
 : Az STPA és a hagyományos módszerek összevetése {#tbl-stpa-osszevetes}
 
-Az STPA különösen akkor ajánlott, ha a rendszer olyan, mint az Air France 447: szoftverintenzív, sok irányítóból áll, és ember és automatizálás együttműködésén alapul. Általánosabban: akkor ajánlott, ha a rendszer ilyen, vagy új, kevéssé ismert technológiát alkalmaz. Mivel a koncepciós fázisban is elvégezhető (a részletes terv ismerete nélkül), korán befolyásolhatja az architektúrát. A kvantitatív igazoláshoz (PFD, PMHF) viszont továbbra is a III. rész módszerei kellenek: az STPA megmondja, *mit* kell biztosítani, a hibafa és a Markov-modell pedig azt, hogy *mennyire megbízhatóan* sikerült.
+Az STPA különösen akkor ajánlott, ha a rendszer szoftverintenzív, sok irányítóból áll, és ember és automatizálás együttműködésén alapul, mint az Air France 447 esetében, vagy ha új, kevéssé ismert technológiát alkalmaz. Mivel a koncepciós fázisban is elvégezhető (a részletes terv ismerete nélkül), korán befolyásolhatja az architektúrát. A kvantitatív igazoláshoz (PFD, PMHF) viszont továbbra is a III. rész módszerei kellenek: az STPA megmondja, *mit* kell biztosítani, a hibafa és a Markov-modell pedig azt, hogy *mennyire megbízhatóan* sikerült.
 
 A módszernek több változata és kiterjesztése is van. A **CAST** (*Causal Analysis based on STAMP*, ok-okozati elemzés a STAMP alapján) a STAMP-ra épülő balesetvizsgálati módszer; az **STPA-Sec** a kiberbiztonsági veszélyek elemzésére alkalmazza ugyanezt a szemléletet. Az autóiparban az amerikai járműmérnöki társaság (SAE) J3187 ajánlott gyakorlata (2022) írja le az STPA alkalmazását, és a rendeltetésszerű funkció biztonságát szabályozó ISO 21448 is a lehetséges módszerek között említi.
 

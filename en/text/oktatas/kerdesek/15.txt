@@ -97,7 +97,7 @@ E: In the interlock condition D = A ∧ (B ∨ C), the programmer forgot conditi
 = Two tests would be enough for decision coverage, and neither would notice the missing condition.
 
 I-: 100% MC/DC coverage proves that the program is correct.
-= Structural coverage reveals the inadequacy of the test set; it does not prove the correctness of the code. With the mistake (A ∧ B) ∨ C, all four MC/DC tests pass.
+= Structural coverage reveals the inadequacy of the test set; it does not prove the correctness of the code. If the programmer wrote (A ∧ B) ∨ C instead of D = A ∧ (B ∨ C), all four MC/DC tests of the chapter pass.
 
 @ sec-formalis-modszerek
 E: What is the main limitation of formal methods?

@@ -20,12 +20,12 @@
   \addplot[peSotet, line width=1.8pt, domain=10:2e5, samples=160] {0.5/6.25e7*(x/6.25e7)^(-0.5) + 2e-6 + 4/1.2e5*(x/1.2e5)^3};
   \addlegendentry{teljes meghibásodási ráta}
   \node[font=\scriptsize\bfseries, text=peKiemel!70!black] at (axis cs:100,2.2e-8) {I. korai};
-  \node[font=\scriptsize\bfseries, text=peZold!70!black] at (axis cs:7000,2.2e-8) {II. hasznos élettartam};
-  \node[font=\scriptsize\bfseries, text=pePiros, anchor=east] at (axis cs:1.95e5,1.4e-8) {III. elhasználódás};
+  \node[font=\scriptsize\bfseries, text=peZold!70!black, align=center] at (axis cs:3300,2.2e-8) {II. hasznos\\ élettartam};
+  \node[font=\scriptsize\bfseries, text=pePiros, align=center] at (axis cs:9.7e4,2.2e-8) {III. elhasz-\\ nálódás};
   \draw[peSzurke, szaggatott] (axis cs:500,1e-8) -- (axis cs:500,3e-5);
   \node[font=\scriptsize, text=peSzurke, anchor=south, align=center] at (axis cs:500,3e-5) {beégetés\\ 500 h};
-  \draw[peSzurke, szaggatott] (axis cs:47000,1e-8) -- (axis cs:47000,4e-6);
-  \node[font=\scriptsize, text=peSzurke, anchor=west, align=left] at (axis cs:50000,4e-8) {tervezett\\ csere};
+  \draw[peSzurke, szaggatott] (axis cs:47000,1e-8) -- (axis cs:47000,3e-5);
+  \node[font=\scriptsize, text=peSzurke, anchor=south, align=center] at (axis cs:47000,3e-5) {tervezett\\ csere};
 \end{axis}
 \end{tikzpicture}
 \end{document}

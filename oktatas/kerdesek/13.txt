@@ -111,7 +111,7 @@ E: Melyik kialakítás csökkentette legjobban a ReaktorVéd téves leállási g
 - két egyszeres tápegység 1oo2 távadókkal (0,133/év)
 - egyetlen távadó
 - energiával működtetett szelepek
-= Az egyszeres tápegységekkel kb. hétévente egy téves leállás lenne, kétharmada a tápegységek miatt.
+= Az egyszeres tápegységekkel kb. hét és fél évente egy téves leállás lenne, kétharmada a tápegységek miatt.
 
 @ sec-pfh
 E: Mi a meglepő tanulság a KoboCella kétcsatornás biztonságos megállításának PFH-számításában?

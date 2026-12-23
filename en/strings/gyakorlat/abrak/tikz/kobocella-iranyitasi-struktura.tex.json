@@ -18,7 +18,7 @@
  "személy a zónában": "person in zone",
  "mozgás": "movement",
  "a szkenner észleli": "detected by the scanner",
- "] {indítás, jóváhagyás,} node[ak, below, text=peLila] {nyugtázás": ", align=center] {start, confirm,\\\\ acknowledge",
+ "indítás, jóváhagyás,\\\\ nyugtázás": "start, confirm,\\\\ acknowledge",
  "saját mozgás": "own movement",
- "75, above, vi] {kijelző: üzemmód, sebesség} ($(op.south east)+(0,0.25": "25, left, vi, align=right] {display:\\\\ mode, speed} ($(op.south east)+(0,0.2"
+ "kijelző:\\\\ üzemmód, sebesség": "display:\\\\ mode, speed"
 }

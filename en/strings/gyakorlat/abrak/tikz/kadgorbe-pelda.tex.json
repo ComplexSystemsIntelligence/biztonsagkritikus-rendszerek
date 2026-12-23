@@ -7,9 +7,8 @@
  "elhasználódás ($\\beta=4$, $\\eta=120\\,": "wear-out ($\\beta=4$, $\\eta=120{,}",
  "teljes meghibásodási ráta": "total failure rate",
  "korai": "early",
- "7000,2.2e-8) {II. hasznos élettartam": "3300,2.2e-8) {II. useful life",
- "anchor=east] at (axis cs:1.95e5,1.4e-8) {III. elhasználódás": "align=center] at (axis cs:9.7e4,2.2e-8) {III.\\\\ wear-out",
+ ", align=center] at (axis cs:3300,2.2e-8) {II. hasznos\\\\ élettartam": "] at (axis cs:3300,2.2e-8) {II. useful life",
+ " elhasz-\\\\ nálódás": "\\\\ wear-out",
  "beégetés": "burn-in",
- "\\draw[peSzurke, szaggatott] (axis cs:47000,1e-8) -- (axis cs:47000,4e-6);": "\\draw[peSzurke, szaggatott] (axis cs:47000,1e-8) -- (axis cs:47000,3e-5);",
- "west, align=left] at (axis cs:50000,4e-8) {tervezett\\\\ csere": "south, align=center] at (axis cs:47000,3e-5) {planned\\\\ replacement"
+ "tervezett\\\\ csere": "planned\\\\ replacement"
 }

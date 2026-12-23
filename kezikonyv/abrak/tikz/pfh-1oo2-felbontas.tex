@@ -9,9 +9,9 @@
   \node[bk] (f2) at (6.3,2.2) {a másik rejtetten hibásodik meg, mielőtt az elsőt javítják\\ $(1-\beta)\lambda_{DU}\,t_{CE}$};
   \node[bk, draw=peLila, fill=peLilaH] (c1) at (1.9,0.6) {közös okú felfedett hiba\\ $\beta_D\lambda_{DD}$};
   \node[bk, draw=peLila, fill=peLilaH] (c2) at (1.9,-0.8) {közös okú rejtett hiba\\ $\beta\lambda_{DU}$};
-  \node[pirosdoboz, text width=2.2cm, minimum height=10mm, font=\scriptsize, align=center] (v) at (10.0,0.6) {veszélyes\\ meghibásodás\\ (PFH)};
+  \node[pirosdoboz, text width=2.2cm, minimum height=10mm, font=\scriptsize, align=center] (v) at (10.3,0.6) {veszélyes\\ meghibásodás\\ (PFH)};
   \draw[nyil] (f1) -- (f2);
-  \coordinate (J) at ([xshift=-7mm]v.west);
+  \coordinate (J) at ([xshift=-5mm]v.west);
   \draw[peSotet, line width=0.8pt] (f2.east) -| (J);
   \draw[peSotet, line width=0.8pt] (c2.east) -| (J);
   \draw[peSotet, line width=0.8pt] (c1.east) -- (J);
@@ -28,7 +28,7 @@
       y dir=reverse,
       xlabel={PFH [h$^{-1}$]}, xlabel style={font=\scriptsize},
       tick label style={font=\scriptsize},
-      legend style={font=\scriptsize, at={(0.98,0.05)}, anchor=south east, draw=peSzurkeH},
+      legend style={font=\scriptsize, at={(0.81,0.97)}, anchor=north east, draw=peSzurkeH},
       title={b) a KoboCella 1oo2 megállítási funkciójának PFH-ja},
       title style={font=\small\bfseries, text=peSotet, at={(0.0,1.02)}, anchor=south west},
       xmajorgrids, grid style={peSzurkeH}]

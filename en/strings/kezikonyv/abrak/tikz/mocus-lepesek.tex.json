@@ -3,9 +3,9 @@
  "mátrix lépések": "matrix steps",
  "felirat, sorok listája (/ elválasztó soronként, elemek vesszővel), alsó szöveg": "label, list of rows (rows separated by /, items by commas), caption below",
  "a csúcs alatti kapu": "the gate below the top",
- "ÉS-kapu: vízszintesen bővül": "AND gate: grows sideways",
+ "ÉS-kapu: vízszin\\-tesen bővül": "AND gate: grows sideways",
  "VAGY-kapu: új sorok": "OR gate: new rows",
  "C (ÉS) kifejtése": "expand C (AND)",
- "D (VAGY) kifejtése: vágatok": "expand D (OR): cut sets",
- "ismétlés és bővebb sor törölve: minimális vágatok": "repeats and larger rows removed: minimal cut sets"
+ "D (VAGY) kifejtése:\\\\ vágatok": "expand D (OR): cut sets",
+ "ismétlés és bővebb\\\\ sor törölve:\\\\ minimális vágatok": "repeats and larger rows removed: minimal cut sets"
 }

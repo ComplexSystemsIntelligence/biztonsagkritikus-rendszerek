@@ -1,5 +1,4 @@
 {
  "-fontosság": " importance",
- "kockázatnövelési érték": "risk achievement worth",
- "nodes near coords, nodes near coords style={font=\\tiny}, every node near coord/.append style={/pgf/number format/fixed, /pgf/number format/precision=1}]": "nodes near coords, point meta=rawy, nodes near coords style={font=\\tiny}, every node near coord/.append style={/pgf/number format/fixed, /pgf/number format/precision=1}]"
+ "kockázatnövelési érték": "risk achievement worth"
 }

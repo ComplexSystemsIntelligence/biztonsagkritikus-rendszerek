@@ -99,7 +99,6 @@ hibatűrési időkeret,fault tolerant time interval (FTTI)
 hibatűrő (működőképes),fail-operational
 igénykori meghibásodás átlagos valószínűsége,average probability of dangerous failure on demand (PFD~avg~)
 inherens biztonság,inherent safety
-intézkedési prioritás,action priority (AP)
 irányítási struktúra,control structure
 k-ból-n rendszer,k-out-of-n system (koon)
 kezdő esemény,initiating event (IE)

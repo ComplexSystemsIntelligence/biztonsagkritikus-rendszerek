@@ -5,7 +5,7 @@
   all/.style={circle, line width=1pt, minimum size=13mm, align=center, font=\scriptsize, inner sep=1pt},
   lab/.style={font=\scriptsize, fill=white, inner sep=1pt}]
   % a) állapotgráf
-  \node[panelcim] at (-1.4,2.0) {a) az állapotgráf};
+  \node[panelcim] at (-1.4,2.4) {a) az állapotgráf};
   \node[all, draw=peZold, fill=peZoldH] (s0) at (0,0) {0\\ mindkettő\\ jó};
   \node[all, draw=peKek, fill=peHalvany] (s1) at (3.4,0) {1\\ egy jó};
   \node[all, draw=pePiros, fill=pePirosH] (s2) at (6.8,0) {2\\ rendszer-\\ hiba};
@@ -15,7 +15,7 @@
   \draw[nyil] ([yshift=-2mm]s2.west) -- node[below, lab] {$\mu$} ([yshift=-2mm]s1.east);
   % b) egy lehetséges életút
   \begin{scope}[shift={(9.4,-0.9)}]
-  \node[panelcim] at (-0.8,2.9) {b) az állapotváltozó egy lehetséges útja};
+  \node[panelcim] at (-0.8,3.3) {b) az állapotváltozó egy lehetséges útja};
   \draw[nyilv] (0,0) -- (8.6,0) node[anchor=north east, font=\scriptsize, text=peSzurke] {idő};
   \draw[nyilv] (0,0) -- (0,2.5) node[anchor=south, font=\scriptsize, text=peSzurke] {$X(t)$};
   \foreach \y/\t in {0.3/0, 1.2/1, 2.1/2} {\draw[peSzurkeH, line width=0.4pt] (0,\y) -- (8.4,\y); \node[font=\scriptsize, anchor=east] at (-0.05,\y) {\t};}

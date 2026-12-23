@@ -10,6 +10,6 @@
  "zavarások, más irányítók": "disturbances, other controllers",
  "hiányos vagy hibás modell\\\\(nem frissül, rossz feltevés": "incomplete or wrong model\\\\(not updated, false assumption",
  "hibás vagy hiányos\\\\algoritmus": "wrong or incomplete\\\\algorithm",
- "4.95,0) {hiányzó, késő,\\\\pontatlan jel": "5.1,0) {missing, delayed,\\\\inaccurate signal",
- "4.95,0) {az akció nem\\\\hajtódik végre": "5.1,0) {action is not\\\\carried out"
+ "hiányzó, késő,\\\\pontatlan jel": "missing, delayed,\\\\inaccurate signal",
+ "az akció nem\\\\hajtódik végre": "action is not\\\\carried out"
 }

@@ -19,10 +19,10 @@
   \fill[peSotet] (axis cs:10,6e-6) circle (1.4pt);
   % sértés
   \fill[pePiros, opacity=0.45] (axis cs:28.87,6.25e-7) -- (axis cs:28.87,1.2e-6) -- (axis cs:40,1.2e-6) -- (axis cs:40,6.25e-7) -- cycle;
-  \draw[pePiros, line width=0.6pt] (axis cs:34,6.2e-7) -- (axis cs:34,1.6e-7) -- (axis cs:30,1.6e-7);
-  \node[font=\scriptsize, text=pePiros, anchor=east, align=right, fill=white, inner sep=2pt] at (axis cs:30,1.6e-7) {itt sérül a kritérium:\\ a 29--40 áldozatos\\ balesetek túl gyakoriak};
+  \draw[pePiros, line width=0.6pt] (axis cs:34,1.2e-6) -- (axis cs:34,3e-5) -- (axis cs:42,3e-5);
+  \coordinate (cb) at (axis cs:42,3e-5);
 \end{axis}
-% jelmagyarázat a tengely mellett
+\node[font=\scriptsize, text=pePiros, anchor=west, align=left, fill=pePirosH, inner sep=2pt] at (cb) {itt sérül a kritérium:\\ a 29--40 áldozatos\\ balesetek túl gyakoriak};
 \begin{scope}[shift={($(ax.north east)+(0.5,-0.2)$)}, every node/.style={font=\scriptsize, anchor=west, align=left}]
   \fill[pePirosH, draw=peSzurke, line width=0.3pt] (0,-0.15) rectangle ++(0.3,0.3); \node at (0.4,0) {nem tolerálható};
   \fill[peSargaH, draw=peSzurke, line width=0.3pt] (0,-0.75) rectangle ++(0.3,0.3); \node at (0.4,-0.6) {tolerálható, ha ALARP};

@@ -103,7 +103,7 @@ Minden gyakorlat tanulási eredményekkel, számozott feladatokkal, a nagy nyelv
 ```
 kezikonyv/                 a kézikönyv
   _quarto.yml              a könyv konfigurációja (HTML, PDF, EPUB)
-  fejezetek/, fuggelek/    a 18 fejezet és a 4 függelék forrása (Quarto Markdown)
+  fejezetek/, fuggelek/    a 18 fejezet és az 5 függelék forrása (Quarto Markdown)
   abrak/tikz/              a 98 TikZ-ábra forrása; abrak/gen/: a lefordított PDF és SVG
 gyakorlat/                 a gyakorlati útmutató
   laborok/                 a 12 gyakorlat

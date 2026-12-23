@@ -1,7 +1,6 @@
 {
  "\\node[align=center, font=\\scriptsize\\bfseries] at (0.7,1.1) {B reaktáns\\\\ tároló};": "\\node[align=center, font=\\scriptsize\\bfseries] at (0.7,1.1) {Reactant B\\\\ tank};",
  "\\node[align=center, font=\\scriptsize\\bfseries] at (14.0,1.1) {R-101\\\\ reaktor};": "\\node[align=center, font=\\scriptsize\\bfseries] at (14.0,1.1) {R-101\\\\ reactor};",
- "\\node[anchor=south, text=peZold] at (12.6,3.75) {TT-101/102};": "\\node[anchor=south, text=peZold] at (13.4,3.75) {TT-101/102};",
  "\\node[anchor=north west, text=peKiemel, font=\\scriptsize\\bfseries] at (1.95,0.55) {2. csomópont: a B reaktáns adagolása};": "\\node[anchor=north west, text=peKiemel, font=\\scriptsize\\bfseries] at (1.95,0.55) {Node 2: feed of reactant B};",
  "\\node[kiemeltdoboz, text width=105mm, align=left, font=\\scriptsize] at (7.25,-1.15) {\\textbf{Tervezési szándék:} a B reaktáns 0,8–1,0 m\\textsuperscript{3}/h áramlással, 20–30 °C-on, a reakcióhőmérséklet (70 ± 3 °C) elérése \\emph{után}, legfeljebb a recept szerinti összmennyiségig kerüljön a reaktorba. A vezeték visszacsapó szelepet nem tartalmaz.};": "\\node[kiemeltdoboz, text width=105mm, align=left, font=\\scriptsize] at (7.25,-1.15) {\\textbf{Design intent:} reactant B is to enter the reactor at a flow of 0.8–1.0 m\\textsuperscript{3}/h and at 20–30 °C, only \\emph{after} the reaction temperature (70 ± 3 °C) has been reached, and at most up to the total quantity set by the recipe. The line has no non-return valve.};"
 }

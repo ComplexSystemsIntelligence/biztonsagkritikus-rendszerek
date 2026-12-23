@@ -176,7 +176,7 @@ Functional hazard assessment (FHA) is a method that originated in aviation, wher
 ::: {.eset eset="B" title="AutoBrake: functional hazard assessment"}
 | Function | Failure condition | Operational situation | Effect | Classification |
 |:--|:--|:--|:--|:--|
-| obstacle detection and emergency braking | no braking although there is a real obstacle | urban traffic, pedestrian on the road | the pedestrian is hit if the driver does not react either | severe (the driver is responsible, the function is supplementary) |
+| obstacle detection and emergency braking | no braking although there is a real obstacle | urban traffic, pedestrian on the road | the pedestrian is hit if the driver does not react either | hazardous (the driver is responsible, the function is supplementary) |
 | obstacle detection and emergency braking | unintended full braking | motorway, vehicle following behind | rear-end collision at a high speed difference | catastrophic |
 | obstacle detection and emergency braking | braking starts late | any | reduced collision mitigation | major |
 | driver warning | false warning | any | the driver is distracted, loses trust and switches the function off | minor to major |

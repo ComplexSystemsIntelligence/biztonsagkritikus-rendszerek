@@ -10,7 +10,7 @@
 \begin{axis}[name=a, title={sűrűségfüggvény $f(t)$}, ymin=0]
   \addplot[peKek, line width=1.4pt] {\b/\e*(x/\e)^(\b-1)*exp(-(x/\e)^\b)};
   \addplot[fill=peKek!20, draw=none, domain=600:1200] {\b/\e*(x/\e)^(\b-1)*exp(-(x/\e)^\b)} \closedcycle;
-  \node[font=\tiny, text=peKek, align=left] at (axis cs:1900,0.0006) {$P(600<\tau\le 1200)$\\$=\int_{600}^{1200} f(t)\,dt$};
+  \node[font=\tiny, text=peKek, align=left] at (axis cs:1900,0.0006) {$P(600<\tau\le 1200)$\\[4pt]$=\int_{600}^{1200} f(t)\,dt$};
 \end{axis}
 \begin{axis}[name=b, at={(a.east)}, anchor=west, xshift=1.2cm, title={$F(t)$ és $R(t)=1-F(t)$}, ymin=0, ymax=1.05]
   \addplot[pePiros, line width=1.4pt] {1-exp(-(x/\e)^\b)}; \node[font=\scriptsize, text=pePiros] at (axis cs:2400,0.85) {$F(t)$};

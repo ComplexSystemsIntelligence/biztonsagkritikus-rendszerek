@@ -1,15 +1,15 @@
 \documentclass[tikz,border=6pt]{standalone}
-\usepackage{peabra}
+\usepackage{peabra}\hyphenpenalty=10000
 \begin{document}
 \begin{tikzpicture}[x=1cm,y=1cm, every node/.append style={font=\scriptsize}]
   % térbeli
   \node[font=\small\bfseries, text=peSotet] at (2.6,3.3) {térbeli particionálás};
-  \draw[peSotet, line width=0.8pt, fill=peSzurkeH] (0,0) rectangle (5.2,2.9);
+  \draw[peSotet, line width=0.8pt, fill=peSzurkeH] (0,-0.2) rectangle (5.2,2.9);
   \node[pirosdoboz=14mm, minimum height=16mm, inner sep=2pt] at (0.95,1.65) {partíció 1\\ASIL D\\fékvezérlés};
   \node[sargadoboz/.style={}, draw=peSarga, fill=peSargaH, rounded corners=2pt, text width=14mm, minimum height=16mm, align=center, inner sep=2pt] at (2.6,1.65) {partíció 2\\ASIL B\\kijelzés};
   \node[szurkedoboz=14mm, minimum height=16mm, inner sep=2pt] at (4.25,1.65) {partíció 3\\QM\\diagnosztika};
-  \node[sotetdoboz=48mm, minimum height=6mm, font=\scriptsize\bfseries] at (2.6,0.4) {RTOS / hypervisor + memóriavédelem (MPU/MMU)};
-  \node[felirat, font=\tiny, align=center, text width=52mm] at (2.6,-0.45) {egy partíció nem írhat egy másik memóriájába; a hibás alacsonyabb integritású szoftver nem ronthatja el a biztonsági funkciót};
+  \node[sotetdoboz=48mm, minimum height=6mm, font=\scriptsize\bfseries] at (2.6,0.33) {RTOS / hypervisor +\\ memóriavédelem (MPU/MMU)};
+  \node[felirat, font=\tiny, align=center, text width=52mm] at (2.6,-0.65) {egy partíció nem írhat egy másik memóriájába; a hibás alacsonyabb integritású szoftver nem ronthatja el a biztonsági funkciót};
   % időbeli
   \begin{scope}[shift={(7.0,0)}]
   \node[font=\small\bfseries, text=peSotet] at (3.0,3.3) {időbeli particionálás};

@@ -11,7 +11,7 @@
 \begin{axis}[at={(a.east)}, anchor=west, xshift=1.3cm, ybar, width=7.2cm, height=5.4cm, ymode=log, ymin=1, ymax=1000, bar width=4.2mm, log origin=infty,
   symbolic x coords={BE1,BE2,BE3,BE4,BE5,BE6,BE7}, xtick=data, title={kockázatnövelési érték (RAW)}, title style={font=\small\bfseries, text=peSotet},
   tick label style={font=\scriptsize}, axis line style={peSotet}, ymajorgrids, grid style={peSzurkeH},
-  nodes near coords, nodes near coords style={font=\tiny}, every node near coord/.append style={/pgf/number format/fixed, /pgf/number format/precision=1}]
+  nodes near coords, point meta=rawy, nodes near coords style={font=\tiny}, every node near coord/.append style={/pgf/number format/fixed, /pgf/number format/precision=1}]
   \addplot[fill=peKiemel, draw=peKiemel] coordinates {(BE1,6.0) (BE2,6.0) (BE3,460.4) (BE4,460.4) (BE5,1.8) (BE6,460.4) (BE7,1.8)};
 \end{axis}
 \end{tikzpicture}

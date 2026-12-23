@@ -1,5 +1,5 @@
 \documentclass[tikz,border=6pt]{standalone}
-\usepackage{peabra}
+\usepackage{peabra}\hyphenpenalty=10000
 \begin{document}
 \begin{tikzpicture}[x=1cm,y=1cm, lep/.style={doboz=46mm, minimum height=8mm, font=\footnotesize}]
   \node[szurkedoboz=46mm, font=\footnotesize] (k) at (0,0) {\textbf{Hatókör és környezet}\\{\scriptsize rendszerhatár, üzemmódok, kritériumok}};
@@ -11,7 +11,7 @@
   \draw[nyil] (k) -- (a1); \draw[nyil] (a1) -- (a2); \draw[nyil] (a2) -- (e);
   \draw[nyil] (e) -- node[right, font=\scriptsize]{nem tolerálható} (t);
   \draw[nyil] (t.west) -- ++(-0.6,0) |- node[pos=0.25, left, font=\scriptsize, align=right]{új vagy módosult\\veszélyek?} (a1.west);
-  \draw[nyil] (e.east) -- ++(0.7,0) |- node[pos=0.25, right, font=\scriptsize]{tolerálható} (m.east);
+  \draw[nyil] (e.east) -- ++(0.7,0) |- node[pos=0.42, right, font=\scriptsize]{tolerálható} (m.east);
   \draw[decorate, decoration={brace, amplitude=6pt, mirror}, peKek, line width=0.8pt] (-2.75,-0.95) -- (-2.75,-3.25)
     node[midway, left=7pt, font=\scriptsize, text=peKek, align=right]{kockázat-\\elemzés};
   \draw[decorate, decoration={brace, amplitude=6pt, mirror}, peSotet, line width=0.8pt] (-5.05,-0.95) -- (-5.05,-4.75)

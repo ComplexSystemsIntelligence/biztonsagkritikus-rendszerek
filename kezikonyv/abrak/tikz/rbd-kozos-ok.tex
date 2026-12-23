@@ -6,7 +6,7 @@
   \node[panelcim] at (-0.6,1.75) {a) A tervezés feltevése: három független hidraulikus rendszer};
   \node[csatlakozo] (be) at (0,0) {}; \node[csatlakozo] (ki) at (6.4,0) {};
   \foreach \y/\n in {1/1,0/2,-1/3} {
-    \node[blokk, minimum width=26mm] (h\n) at (3.2,\y) {\n. hidraulika};
+    \node[blokk, minimum width=30mm] (h\n) at (3.2,\y) {\n. hidraulika};
     \draw[rbdel] (be) |- (h\n.west); \draw[rbdel] (h\n.east) -| (ki);}
   \draw[rbdel] (-0.6,0) -- (be); \draw[rbdel] (ki) -- (7.0,0);
   \node[font=\scriptsize, anchor=west, align=left] at (7.3,0) {$Q_{\text{rendszer}} = Q^3$\\[2pt] $Q=10^{-2}$ esetén: $10^{-6}$};
@@ -15,11 +15,11 @@
   \node[panelcim] at (-0.6,1.75) {b) A valóság: egy közös ok mindhárom rendszert eléri (béta-modell, $\beta=10\%$)};
   \node[csatlakozo] (be2) at (0,0) {}; \node[csatlakozo] (ki2) at (6.4,0) {};
   \foreach \y/\n in {1/1,0/2,-1/3} {
-    \node[blokk, minimum width=26mm] (g\n) at (3.2,\y) {\n. független rész};
+    \node[blokk, minimum width=30mm] (g\n) at (3.2,\y) {\n. független rész};
     \draw[rbdel] (be2) |- (g\n.west); \draw[rbdel] (g\n.east) -| (ki2);}
   \draw[rbdel] (-0.6,0) -- (be2);
-  \node[blokkhibas, minimum width=30mm, text width=28mm, align=center] (cc) at (8.6,0) {közös ok:\\ a farokrész sérülése};
-  \draw[rbdel] (ki2) -- (cc.west); \draw[rbdel] (cc.east) -- (10.7,0);
+  \node[blokkhibas, minimum width=36mm, minimum height=11mm, text width=34mm, align=center] (cc) at (8.7,0) {közös ok:\\ a farokrész sérülése};
+  \draw[rbdel] (ki2) -- (cc.west); \draw[rbdel] (cc.east) -- (11.0,0);
   \node[font=\scriptsize, anchor=north west, align=left] at (6.9,-0.95) {$Q_{\text{rendszer}} \approx \big((1-\beta)Q\big)^3 + \beta Q$\\[2pt] $= 7{,}3\cdot10^{-7} + 10^{-3} \approx 10^{-3}$};
   \end{scope}
 \end{tikzpicture}

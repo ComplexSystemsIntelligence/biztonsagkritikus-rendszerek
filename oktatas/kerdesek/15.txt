@@ -97,7 +97,7 @@ E: A D = A ∧ (B ∨ C) reteszfeltételnél a programozó elfelejtette a C felt
 = A döntési lefedettséghez két teszt is elég volna, és egyik sem venné észre a hiányzó feltételt.
 
 I-: A 100%-os MC/DC-lefedettség bizonyítja, hogy a program helyes.
-= A strukturális lefedettség a tesztkészlet elégtelenségét mutatja ki, a kód helyességét nem bizonyítja; az (A ∧ B) ∨ C tévesztésnél mind a négy MC/DC-teszt átmegy.
+= A strukturális lefedettség a tesztkészlet elégtelenségét mutatja ki, a kód helyességét nem bizonyítja; ha a programozó D = A ∧ (B ∨ C) helyett (A ∧ B) ∨ C-t írt, a fejezet négy MC/DC-tesztje mind átmegy.
 
 @ sec-formalis-modszerek
 E: Mi a formális módszerek fő korlátja?

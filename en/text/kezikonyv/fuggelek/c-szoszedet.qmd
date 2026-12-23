@@ -4,7 +4,7 @@ The book uses the English technical terms. This glossary collects the more impor
 
 | English | Hungarian | Abbreviation |
 |:--|:--|:--|
-| action priority | intézkedési prioritás | AP |
+| action priority | cselekvési prioritás | AP |
 | alarm flood | riasztásáradat | |
 | automation bias | automatizálási torzítás | |
 | availability | rendelkezésre állás | |

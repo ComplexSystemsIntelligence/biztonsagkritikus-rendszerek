@@ -115,7 +115,7 @@ $$ {#eq-koon-esetek}
 
 Figure [-@fig-koon] compares them. One surprising lesson is that the 2oo3 system is better than a single channel only if $p > 0.5$. Over a long time (when $p$ is small) it can even be worse. For exponential channels, the mean time to failure of the 2oo3 system is $\text{MTTF}_{2\text{oo}3} = 5/(6\lambda)$, *less* than that of a single channel. The advantage of 2oo3 is therefore not a long lifetime. It is that it provides high reliability over a short period (such as the time between proof tests), and at the same time tolerates spurious operation.
 
-![Reliability of k-out-of-n systems as a function of channel reliability. The curves intersect at the point $p = 0.5$: above it redundancy improves reliability, below it redundancy makes it worse, so 2oo3 is advantageous only with good channels.](../abrak/gen/koon-gorbek.svg){#fig-koon width=82%}
+![Reliability of k-out-of-n systems as a function of channel reliability. The 2oo3 curve crosses that of the single-channel system at the point $p = 0.5$: above it voting improves reliability, below it voting makes it worse, so 2oo3 is advantageous only with good channels. 1oo2 is always better, and 2oo2 always worse, than a single channel.](../abrak/gen/koon-gorbek.svg){#fig-koon width=82%}
 
 ::: {.kitekintes title="What does the “number of fault combinations” mean?"}
 The 2014 lecture notes discussed redundant systems by counting the possible fault combinations (in how many ways a 1oo3 system can have faults and still work). The counting is a good exercise in combinatorics, but in itself it does not give a reliability: the combinations have different probabilities, and the reliability of the system requires precisely the sum weighted by the probabilities. This is what the binomial model gives (Equation [-@eq-koon]), and the number of combinations appears in the binomial coefficients.
@@ -191,7 +191,7 @@ For identical items the closed form is $R = 2p^2 + 2p^3 - 5p^4 + 2p^5$, which gi
 
 ## Common cause failure in the block diagram {#sec-rbd-kozos-ok}
 
-The second assumption of the block diagram, independence, is the one that is violated most often in redundant systems, and with the most serious consequences. The hydraulics of United 232, the two inertial units of Ariane 5 and the thirteen generators of Fukushima all show the same thing: the parallel branches drop out together because of a common cause (Section [-@sec-kozos-ok]).
+The second assumption of the block diagram, independence, is the one that is violated most often in redundant systems, and with the most serious consequences. The hydraulics of United 232, the two inertial units of Ariane 5 and the flooded generators of Fukushima all show the same thing: the parallel branches drop out together because of a common cause (Section [-@sec-kozos-ok]).
 
 The simplest model, also used in the standards (IEC 61508-6), is the **beta-factor model**. It says that a fraction $\beta$ of the failure probability (or failure rate) of a channel is due to common cause, in which case all channels fail together; the remaining fraction $(1-\beta)$ is independent. In the block diagram this appears as a “common cause” block in series after the parallel branches (Figure [-@fig-rbd-kozos-ok]).
 
@@ -220,7 +220,7 @@ $$
 R_{\text{cold}}(t) = e^{-\lambda t}(1 + \lambda t), \qquad \text{MTTF}_{\text{cold}} = \frac{2}{\lambda} .
 $$ {#eq-hideg-tartalek}
 
-This is better than the $1.5/\lambda$ of hot standby (Figure [-@fig-tartalek]). In reality, however, the changeover switch itself can fail, the cold standby can age while it waits (its insulation or lubricant, for example), and it may not start when switched on (failure to start). The diesel generators of Fukushima were cold standbys: they started, but the water, as a common cause, reached every one of them. These effects often cancel out the advantage of cold standby. The Markov model is suitable for modelling them accurately (Chapter [-@sec-markov]).
+This is better than the $1.5/\lambda$ of hot standby (Figure [-@fig-tartalek]). In reality, however, the changeover switch itself can fail, the cold standby can age while it waits (its insulation or lubricant, for example), and it may not start when switched on (failure to start). The diesel generators of Fukushima were cold standbys: they started, but the water, as a common cause, reached all but one of them. These effects often cancel out the advantage of cold standby. The Markov model is suitable for modelling them accurately (Chapter [-@sec-markov]).
 
 ![Reliability of a single item, a hot standby system and an ideal cold standby system ($\lambda = 10^{-4}\,\text{h}^{-1}$).](../abrak/gen/meleg-hideg-tartalek.svg){#fig-tartalek width=84%}
 

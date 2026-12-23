@@ -187,7 +187,7 @@ A hibabiztos átalakítás ([-@sec-ccf-hibafa]. szakasz) a tápegységek kiesés
 
 : A ReaktorVéd téves leállási gyakorisága különböző kialakítások mellett {#tbl-teves-leallas}
 
-Az egyszeres tápegységekkel átlagosan hétévente egyszer állna le tévesen a reaktor; ennek kétharmadát a tápegységek okoznák. A redundáns (diódás VAGY-kapcsolású) tápellátás ezt a hozzájárulást gyakorlatilag megszünteti. A 2oo3 távadókkal a távadók téves leállásai is eltűnnek, a PFD pedig szinte változatlan ($9{,}94\cdot10^{-5}$ az 1oo2 $9{,}17\cdot10^{-5}$ értékéhez képest), mert mindkét esetben a közös okú tag dominál. Ugyanaz a probléma, a közös tápellátás, a [-@sec-hibafa]. fejezetben a biztonságot, itt a rendelkezésre állást veszélyeztette; a megoldás mindkét esetben a függőség felismerése és megszüntetése.
+Az egyszeres tápegységekkel átlagosan hét és fél évente egyszer állna le tévesen a reaktor; ennek kétharmadát a tápegységek okoznák. A redundáns (diódás VAGY-kapcsolású) tápellátás ezt a hozzájárulást gyakorlatilag megszünteti. A 2oo3 távadókkal a távadók téves leállásai is eltűnnek, a PFD pedig szinte változatlan ($9{,}94\cdot10^{-5}$ az 1oo2 $9{,}17\cdot10^{-5}$ értékéhez képest), mert mindkét esetben a közös okú tag dominál. Ugyanaz a probléma, a közös tápellátás, a [-@sec-hibafa]. fejezetben a biztonságot, itt a rendelkezésre állást veszélyeztette; a megoldás mindkét esetben a függőség felismerése és megszüntetése.
 :::
 
 ## Nagy igénybevétel: a PFH számítása {#sec-pfh}

@@ -1,30 +1,30 @@
 \documentclass[tikz,border=6pt]{standalone}
-\usepackage{peabra}
+\usepackage{peabra}\hyphenpenalty=10000
 \begin{document}
 \begin{tikzpicture}[x=1cm,y=1cm, every node/.append style={font=\scriptsize},
   bk/.style={doboz, text width=#1, align=center, minimum height=11mm, font=\scriptsize, execute at begin node={\hyphenpenalty=10000\relax}}, bk/.default=24mm,
   mod/.style={pirosdoboz, font=\tiny, text width=#1, align=left, inner sep=2pt}, mod/.default=24mm]
   \node[panelcim, anchor=west] at (-0.3,2.4) {a VészFék radarérzékelője és környezete};
-  \draw[peKek, line width=0.9pt, dashed, rounded corners=3pt] (-0.4,-0.85) rectangle (8.5,1.6);
+  \draw[peKek, line width=0.9pt, dashed, rounded corners=3pt] (-0.6,-0.85) rectangle (8.0,1.6);
   \node[anchor=south west, text=peKek, font=\scriptsize\bfseries] at (-0.35,1.62) {radarérzékelő (a vizsgált elem)};
   \node[bk=20mm] (ant) at (0.8,0.4) {antenna és burkolat (radóm)};
-  \node[bk=22mm] (rf) at (3.3,0.4) {nagyfrekvenciás egység};
-  \node[bk=24mm] (dsp) at (6.1,0.4) {jelfeldolgozás: objektumlista};
+  \node[bk=20mm] (rf) at (3.55,0.4) {nagyfrekvenciás egység};
+  \node[bk=24mm] (dsp) at (6.35,0.4) {jelfeldolgozás: objektumlista};
   \node[bk=22mm] (ecu) at (10.4,0.4) {AEB-vezérlő: döntés};
   \node[bk=20mm] (fek) at (13.4,0.4) {fékrendszer};
   \node[bk=20mm, draw=peKiemel, fill=peKiemelH] (kam) at (10.4,2.35) {kamera (másik csatorna)};
   \draw[nyil] (ant) -- (rf); \draw[nyil] (rf) -- (dsp);
-  \draw[nyil] (dsp) -- node[above] {CAN} (ecu);
+  \draw[nyil] (dsp) -- node[above, pos=0.62] {CAN} (ecu);
   \draw[nyil] (ecu) -- (fek);
   \draw[nyil] (kam) -- (ecu);
   \node[mod] at (0.8,-1.85) {szennyeződés, jég a radómon: csökkent hatótáv};
-  \node[mod] at (3.3,-1.85) {oszcillátor-elhangolódás: hibás távolság};
-  \node[mod] at (6.1,-1.85) {szellemobjektum (híd, fémlemez): téves akadály};
-  \node[mod] at (9.0,-1.85) {elakadt, ismétlődő üzenet: elavult adat};
+  \node[mod] at (3.55,-1.85) {oszcillátor-elhangolódás: hibás távolság};
+  \node[mod] at (6.35,-1.85) {szellemobjektum (híd, fémlemez): téves akadály};
+  \node[mod] at (9.15,-1.85) {elakadt, ismétlődő üzenet: elavult adat};
   \draw[pePiros, line width=0.6pt] (0.8,-1.45) -- (0.8,-0.15);
-  \draw[pePiros, line width=0.6pt] (3.3,-1.45) -- (3.3,-0.15);
-  \draw[pePiros, line width=0.6pt] (6.1,-1.45) -- (6.1,-0.15);
-  \draw[pePiros, line width=0.6pt] (9.0,-1.45) -- (9.0,0.4);
+  \draw[pePiros, line width=0.6pt] (3.55,-1.45) -- (3.55,-0.15);
+  \draw[pePiros, line width=0.6pt] (6.35,-1.45) -- (6.35,-0.15);
+  \draw[pePiros, line width=0.6pt] (8.6,-1.45) -- (8.6,0.4);
   \node[anchor=west, text=peSzurke, align=left] at (11.2,-1.85) {hatások: elmaradó fékezés vagy\\ indokolatlan erős fékezés};
 \end{tikzpicture}
 \end{document}

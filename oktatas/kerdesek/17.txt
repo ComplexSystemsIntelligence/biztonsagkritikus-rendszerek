@@ -84,12 +84,12 @@ E: Milyen két nagy ága van a VészFék biztonsági érvelésének?
 = A SOTIF-ág a hiba nélküli, a funkció korlátaiból fakadó veszélyekre ad érvelést.
 
 @ sec-erveles-gyengesegei
-E: Mi a Nimrod XV230 (2006) tanulsága a biztonsági érvelésről?
-+ az érvelés papírmunkává válhat, amely a megfelelést kipipálja, de a valódi veszélyeket nem tárja fel
-- a biztonsági érvelés fölösleges
-- a független tanácsadó mindig garantálja a minőséget
-- a régi repülőgépekre nem kell érvelés
-= Haddon-Cave vizsgálata szerint az érvelés tele volt hibával, és a kulcsfontosságú veszélyeket nem vette észre.
+E: Mit tesz a jó biztonsági érvelés a megerősítési torzítás ellen?
++ kifejezetten foglalkozik az ellenérvekkel és a kétségekkel, nem csak az alátámasztó bizonyítékokat gyűjti össze
+- minél több dokumentumot csatol
+- elhagyja a feltevéseket, hogy ne lehessen vitatni őket
+- a fejlesztőcsapatra bízza a saját érvelése értékelését
+= Az érvelés természeténél fogva arra ösztönöz, hogy a biztonságot alátámasztó bizonyítékokat keressük, ne a cáfolókat.
 
 @ sec-sotif
 E: Miben különbözik a fantomfékezés oka egy hibás radar okozta téves fékezéstől?
