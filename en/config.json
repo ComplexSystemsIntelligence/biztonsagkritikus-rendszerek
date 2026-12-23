@@ -47,7 +47,8 @@
   "oktatas/generator/*.py",
   "oktatas/generator/*.js",
   "oktatas/konyv.json",
-  "oktatas/fotok/fotok.json"
+  "oktatas/fotok/fotok.json",
+  "_shared/references.bib"
  ],
  "names": [
   "Abonyi",

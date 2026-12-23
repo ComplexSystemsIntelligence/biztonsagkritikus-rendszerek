@@ -97,6 +97,7 @@ def assemble():
     hianyzik = []
     for f in kovetett():
         if illik(f, KIHAGY) or (illik(f, CFG.get("generated", [])) and "/src/" not in f):
+            (CEL / ut_en(f)).parent.mkdir(parents=True, exist_ok=True)
             continue
         cel = CEL / ut_en(f)
         cel.parent.mkdir(parents=True, exist_ok=True)
@@ -189,10 +190,19 @@ def futtat(parancs, **kw):
     subprocess.run(parancs, shell=True, check=True, cwd=CEL, env=env, **kw)
 
 
+def notebookkepek():
+    """A szövegben idézett notebookábrák: {kép: notebook}, a notebook első ábrája."""
+    for kep, nb in CFG.get("notebook_images", {}).items():
+        kepek = [o["data"]["image/png"] for c in json.loads((CEL / nb).read_text(encoding="utf-8"))["cells"] for o in c.get("outputs", []) if "image/png" in o.get("data", {})]
+        (CEL / kep).parent.mkdir(parents=True, exist_ok=True)
+        (CEL / kep).write_bytes(base64.b64decode("".join(kepek[0])))
+
+
 def generate(lepes=None):
     for p in CFG.get("generate", []):
         if not lepes or any(x in p for x in lepes):
             futtat(p)
+    notebookkepek()
     ment()
 
 
@@ -201,6 +211,7 @@ def site(fmt=""):
         sys.exit("Hiányzó fordítás: a fenti fájlok nélkül az angol kiadás nem teljes (--reszleges kapcsolóval így is lefordítható).")
     for p in CFG.get("prepare", []):
         futtat(p)
+    futtat("python3 teaching/generator/keszit.py teszt")
     futtat(f"bash build.sh {fmt}")
     ki = GY / "_site" / "en"
     shutil.rmtree(ki, ignore_errors=True)
@@ -209,7 +220,6 @@ def site(fmt=""):
     for m in CFG.get("publish", []):  # az angol notebookok innen töltik le a közös szkripteket
         shutil.copytree(CEL / m, ki / m, dirs_exist_ok=True, ignore=shutil.ignore_patterns("__pycache__"))
     # órai anyagok
-    futtat("python3 teaching/generator/keszit.py teszt")
     (ki / "teaching").mkdir(exist_ok=True)
     shutil.copy2(CEL / "teaching" / "index.html", ki / "teaching")
     shutil.copytree(CEL / "teaching" / "quizzes", ki / "teaching" / "quizzes", dirs_exist_ok=True)

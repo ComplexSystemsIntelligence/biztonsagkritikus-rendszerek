@@ -251,7 +251,9 @@ def bib_mezok(s: str):
                 q2 = body.index('"', p + 1); val = body[p + 1:q2]
             else:
                 val = re.match(r"[^,\s}]*", body[p:]).group(0)
-            mez.setdefault(k, re.sub(r"\s+", " ", val.replace("{", "").replace("}", "")).strip())
+            if k not in ("author", "editor"):  # a neveknél a zárójel jelzi az egyben maradó (intézményi) nevet
+                val = val.replace("{", "").replace("}", "")
+            mez.setdefault(k, re.sub(r"\s+", " ", val).strip())
         out[m.group(2)] = mez
     return out
 
