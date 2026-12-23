@@ -49,7 +49,7 @@ S: Lamport, Shostak és Pease eredménye szerint legalább hány csatorna kell e
 > 4 ± 0
 = f bizánci hiba tolerálásához legalább 3f + 1 csatorna kell; f = 1-re ez 4.
 
-@ sec-diverzitas
+@ sec-redundancia
 E: Milyen hibák ellen nem véd egy TMR-rendszer, amelynek csatornái azonos szoftvert futtatnak?
 + a szoftver tervezési hibái és a közös okú hardverhibák ellen
 - a független véletlenszerű hardverhibák ellen
@@ -79,7 +79,7 @@ E: Mit tesz a diagnosztika a PFD szempontjából?
 - semmit
 = Ezzel a PFD vagy a PFH csökken.
 
-@ sec-diagnosztika-idozites
+@ sec-diagnosztika
 E: Egy távadó hibáját óránként egyszer futó teszt ismeri fel, a folyamatbiztonsági idő 2 perc. Tekinthető-e ez diagnosztikának a PFD-számításban?
 + nem, mert a felismerés ideje sokkal hosszabb a folyamatbiztonsági időnél; a hibát rejtettnek kell tekinteni
 - igen, minden teszt diagnosztika

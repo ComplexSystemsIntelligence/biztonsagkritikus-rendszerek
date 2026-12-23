@@ -1,4 +1,4 @@
-# 17. Biztonsági érvelés és igazolás
+# 17. Biztonsági érvelés, rendeltetésszerű funkció és kiberbiztonság
 
 @ sec-erveles-eredet
 E: Milyen szabályozási szemléletváltást javasolt a Piper Alpha-katasztrófa (1988) Cullen-vizsgálata?
@@ -82,3 +82,74 @@ E: Milyen két nagy ága van a VészFék biztonsági érvelésének?
 - költség és ütemezés
 - kiberbiztonság és marketing
 = A SOTIF-ág a hiba nélküli, a funkció korlátaiból fakadó veszélyekre ad érvelést.
+
+@ sec-erveles-gyengesegei
+E: Mi a Nimrod XV230 (2006) tanulsága a biztonsági érvelésről?
++ az érvelés papírmunkává válhat, amely a megfelelést kipipálja, de a valódi veszélyeket nem tárja fel
+- a biztonsági érvelés fölösleges
+- a független tanácsadó mindig garantálja a minőséget
+- a régi repülőgépekre nem kell érvelés
+= Haddon-Cave vizsgálata szerint az érvelés tele volt hibával, és a kulcsfontosságú veszélyeket nem vette észre.
+
+@ sec-sotif
+E: Miben különbözik a fantomfékezés oka egy hibás radar okozta téves fékezéstől?
++ a fantomfékezésnél semmi sem hibásodik meg: az érzékelés teljesítőképessége egy kiváltó feltétel (híd, fémlemez) mellett nem elegendő; ez a SOTIF (ISO 21448), a meghibásodás pedig az ISO 26262 tárgya
+- a kettő ugyanaz
+- a fantomfékezés mindig szoftverhiba
+- a hibás radar a SOTIF tárgya
+= A SOTIF a funkcionális elégtelenségekből és a kiváltó feltételekből eredő veszélyekkel foglalkozik.
+
+E: Mely forgatókönyv-területeket kell a SOTIF szerint elfogadhatóan kicsire csökkenteni?
++ a nem biztonságos ismert és különösen a nem biztonságos ismeretlen forgatókönyvekét
+- a biztonságos ismert forgatókönyvekét
+- a biztonságos ismeretlen forgatókönyvekét
+- mind a négy területet egyformán
+= Az ismeretlen területet elemzéssel, szimulációval, célzott teszteléssel és terepi adatokkal kell ismertté tenni.
+
+E: Mi a működési tervezési tartomány (ODD)?
++ azoknak a körülményeknek a köre (úttípus, sebesség, időjárás, napszak), amelyekre a rendszert tervezték; az igazolás csak ezen belül érvényes
+- a jármű maximális sebessége
+- a szoftver memóriatartománya
+- az érzékelők látótere
+= A rendszernek fel kell ismernie, ha elhagyja az ODD-t.
+
+@ sec-mennyi-teszt
+S: Egy automatizált rendszer hibagyakoriságára 10⁻⁷ 1/h felső korlátot szeretnénk igazolni 90%-os konfidenciával, hibamentes üzemi tapasztalatból. Hány millió üzemóra kell? (egy tizedesre)
+> 23 ± 0,1
+= t = −ln(1 − 0,9)/10⁻⁷ = 2,30·10⁷ h: több mint 2600 év egyetlen rendszerre.
+
+E: Kalra és Paddock (2016) számítása szerint nagyságrendileg hány mérföld baleset nélküli vezetés kellene annak 95%-os konfidenciájú kimutatásához, hogy egy automatizált jármű halálozási gyakorisága nem rosszabb az emberi vezetőénél?
++ mintegy 275 millió mérföld
+- mintegy 275 ezer mérföld
+- mintegy 2,75 millió mérföld
+- mintegy 275 milliárd mérföld
+= t = 3,0/1,09·10⁻⁸ mérföld⁻¹ ≈ 2,75·10⁸ mérföld; a ritka eseményekre vonatkozó állítás pusztán üzemi tapasztalattal nem igazolható.
+
+@ sec-kiberbiztonsag
+E: Mi a Triton (Trisis) támadás (2017) legfontosabb tanulsága a biztonsági mérnök számára?
++ a biztonsági funkció, az utolsó műszaki védelmi réteg maga is célpont lehet, és egy sikeres támadás egyszerre iktathatja ki a védelmet és idézheti elő a veszélyes helyzetet
+- a vezérlők nem észlelték a támadást
+- a támadás a vállalati levelezést érintette
+- a biztonsági PLC-k nem programozhatók át
+= A támadás azért derült ki, mert a vezérlők hibát észleltek, és leállították az üzemet.
+
+E: Mi az IEC 62443 zóna- és csatornamodelljének alapgondolata?
++ a rendszert azonos biztonsági követelményű zónákra osztjuk, a köztük lévő kommunikációt ellenőrzött csatornákra korlátozzuk, és minden zónához célzott biztonsági szintet rendelünk
+- minden eszköz azonos hálózatra kerül
+- a biztonsági funkciót a vállalati hálózatra kötjük
+- a kiberbiztonságot a SIL határozza meg
+= A ReaktorVéd biztonsági funkciója külön zónában van, ahonnan csak állapotadat megy ki, befelé nincs írási út.
+
+P: Párosítsd a helyzetet a biztonság és a kiberbiztonság kapcsolatával!
+~ a kezelői állomás néhány hibás jelszó után zárol :: a kiberbiztonsági intézkedés vészhelyzetben ronthatja a biztonságot
+~ egy kötelező frissítés újravalidálás nélkül :: megváltoztathatja a biztonsági funkció viselkedését
+~ a biztonsági funkció külön, írásvédett zónában :: a kettő összehangoltan erősíti egymást
+= A kiberbiztonságot külön, de a funkcionális biztonsággal összehangoltan kell kezelni.
+
+@ sec-integralt-erveles
+E: Miért érdemes a meghibásodásokat, a funkcionális elégtelenségeket és a támadásokat egyetlen biztonsági érvelésbe foglalni?
++ mert így a három ág kölcsönhatásai (például egy kiberbiztonsági intézkedés hatása a vészhelyzeti beavatkozásra) láthatóvá válnak
+- mert így rövidebb a dokumentáció
+- mert a szabványok tiltják a külön érvelést
+- mert a támadások gyakorisága kiszámítható
+= A GSN „érvelés a veszélyforrások szerint” mintája bontja ágakra a legfelső állítást.

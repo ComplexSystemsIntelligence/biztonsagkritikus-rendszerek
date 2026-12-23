@@ -22,10 +22,12 @@ A diasorok bináris fájljai nem a `main` ágon, hanem a különálló `oktatas-
 
 Minden fejezethez egy 90 perces órára szánt diasor tartozik, a tankönyv szakaszainak sorrendjében:
 
-1. **Nyitás:** a fejezet kérdései, a tanulási eredmények és az óra menete (a szakaszok áttekintése).
-2. **Szakaszonként:** szakasznyitó dia a szakasz fókuszával és kulcsfogalmaival, majd a tankönyv fogalmai, ábrái, táblázatai és képletei; a képletek szerkeszthető Office Math (OMML) objektumként szerepelnek.
+1. **Nyitás:** a fejezet valós nyitó esete (saját dián, a fejezet ábrájával vagy fotóval), a fejezet kérdései, a tanulási eredmények és az óra menete (a szakaszok áttekintése).
+2. **Szakaszonként:** szakasznyitó dia a szakasz fókuszával és kulcsfogalmaival, majd a tankönyv fogalmai, ábrái, táblázatai és képletei; a szöveges diákon egy kiemelt fő üzenet és legfeljebb három támogató pont áll, minden ábra saját diát kap; a képletek szerkeszthető Office Math (OMML) objektumként szerepelnek.
 3. **Ellenőrizd magad:** a szakaszok végén 2–3 rövid kérdés a kérdésbankból; a válasz és a magyarázat az előadói jegyzetben áll.
-4. **Zárás:** a fejezet összefoglalása, a tankönyv önellenőrző kérdései, a kapcsolódó gyakorlati feladat, a források és a következő óra témája.
+4. **Zárás:** a fejezet összefoglalása, a tankönyv önellenőrző kérdései, a „Hol próbálhatod ki?” dia (a kapcsolódó gyakorlat, alkalmazás, notebook és teszt QR-kóddal), a források és a következő óra témája.
+
+**Fotók a nyitó esetekhez.** Ha az `oktatas/fotok/` mappában van `NN.jpg` (vagy `.png`) fájl, a generátor a fejezet nyitó esetének diáján ezt használja az ábra helyett, és a `fotok/fotok.json` fájl `{"NN": {"forras": "szerző, cím, licenc, forrás"}}` bejegyzéséből a forrásmegjelölést a kép alá és az előadói jegyzetbe írja. Csak szabad licencű (például Wikimedia Commons, NASA) képet tegyél ide, a licenc feltételei szerinti forrásmegjelöléssel.
 
 Minden diához részletes **előadói jegyzet** tartozik (magyarázat, a tankönyvi szakasz webcíme, a kérdések megoldása). Ahol a gyakorlati útmutató böngészős alkalmazást kínál, a „Próbáld ki!” dia QR-kóddal és linkkel mutat rá.
 

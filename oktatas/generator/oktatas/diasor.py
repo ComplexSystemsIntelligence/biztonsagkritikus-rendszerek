@@ -102,6 +102,8 @@ def kulcsmondatok(blokkok, k: Konyv, max_db=5):
                 pont = 0
                 if "⟨számított érték⟩" in t:
                     continue
+                if len(t.strip()) < 14 or re.fullmatch(r"\s*[\d.()a-z]{1,4}\s*", t):
+                    continue  # felsorolásjel vagy félkövér futócím maradéka („1.”, „4. Az egyenletek.”)
                 if any(st.get("b") for _, st in m):
                     pont += 3
                 if mi == 0:
@@ -291,6 +293,7 @@ class Diasor:
             d = eredeti_uj(*a, **kw); self.utolso = d; return d
         self.b.uj = uj
         self.dia_cim(f)
+        self.dia_valos_eset(f)
         self.dia_nyito(f)
         self.dia_celok(f)
         self.dia_menet(f)
@@ -332,6 +335,55 @@ class Diasor:
                    f"tanítási javaslatokat és az önellenőrző kérdések megoldását tartalmazzák. "
                    f"A fejezethez tartozó gyakorlat, interaktív alkalmazások és önellenőrző teszt a dia végén lévő "
                    f"QR-kódokkal érhető el.")
+
+    def dia_valos_eset(self, f):
+        """A fejezet nyitó valós esete (.nyito doboz): saját dia, fotóval vagy a fejezet első ábrájával."""
+        k = self.k
+        ny = next((b for b in f.bevezeto if b.tipus == "doboz" and b.adat["fajta"] == "nyito"), None)
+        if ny is None:
+            return
+        paras = [b for b in ny.adat["blokkok"] if b.tipus == "para"]
+        if not paras:
+            return
+        s = self.b.uj()
+        cim(s, ny.adat["cim"] or "Egy valós eset", fent=0.25, mag=1.05)
+        y0 = TARTALOM_FENT + 0.05
+        # jobb oldal: fotó (oktatas/fotok/NN.*) forrásmegjelöléssel, különben a bevezető első ábrája
+        foto, forrasmegj = None, ""
+        fotomappa = self.gyoker / "oktatas" / "fotok"
+        for kit in ("jpg", "jpeg", "png"):
+            jel = fotomappa / f"{self.nn}.{kit}"
+            if jel.exists():
+                foto = jel; break
+        if foto is not None:
+            import json as _json
+            meta = fotomappa / "fotok.json"
+            if meta.exists():
+                m = _json.loads(meta.read_text(encoding="utf-8")).get(self.nn, {})
+                forrasmegj = m.get("forras", "")
+        abra = next((b for b in f.bevezeto if b.tipus == "abra"), None)
+        kepfajl = foto or (abra_kep(abra, k, f.fajl, self.cache / "abrak") if abra else None)
+        bal_szel = 6.3 if kepfajl else JOBB - BAL
+        ms = mondatokra(szak(paras[0].adat["inl"], k))
+        szoveg = []
+        for m in ms[:4]:
+            szoveg += m + [(" ", {})]
+        parok = [par(szoveg, elotte=0)]
+        if len(paras) > 1:
+            ms2 = mondatokra(szak(paras[-1].adat["inl"], k))
+            if ms2:
+                parok.append(par(ms2[-1], elotte=10, felkover=True, szin=KEK))
+        panel_szoveggel(s, (BAL, y0, bal_szel, ALSO - y0), parok, kitoltes=NARANCS_VIL, max_pt=19, min_pt=13, vonal=NARANCS)
+        if kepfajl:
+            x = BAL + bal_szel + 0.25
+            also = ALSO - (0.35 if forrasmegj else 0)
+            kep(s, kepfajl, (x, y0, JOBB - x, also - y0))
+            if forrasmegj:
+                szovegdoboz(s, (x, also + 0.02, JOBB - x, 0.33), [par(forrasmegj, meret=9, elotte=0)], pt=9, szin=SZURKE)
+        jegyzet(s, "VALÓS ESET\n\n" + blokk_szoveg(ny.adat["blokkok"], k) +
+                ("\n\nKép: " + forrasmegj if forrasmegj else "") +
+                "\n\nTanítási javaslat: meséld el az esetet, és kérdezd meg a hallgatókat, mi lehetett a baleset oka, "
+                "mielőtt a fejezet fogalmait bevezeted. A fejezet végén térj vissza rá.")
 
     def dia_nyito(self, f):
         k = self.k
@@ -619,8 +671,8 @@ class Diasor:
         if not fg["m"] and not fg["jegyzet"]:
             return
         if len(fg["m"]) >= min_db:
-            self.dia_szoveg(sz, fg["cim"], fg["m"][:5], "\n\n".join(fg["jegyzet"]))
-            fg["m"] = fg["m"][5:]
+            self.dia_szoveg(sz, fg["cim"], fg["m"][:4], "\n\n".join(fg["jegyzet"]))
+            fg["m"] = fg["m"][4:]
             fg["jegyzet"] = [] if not fg["m"] else fg["jegyzet"]
             fg["cim"] = None if not fg["m"] else fg["cim"]
         elif vege:
@@ -634,13 +686,20 @@ class Diasor:
         k = self.k
         s = self.b.uj()
         cim(s, cimsz or sz.cim)
-        parok = [par(m, jel="•" if not lst else "–", elotte=12) for m, lst in km]
-        box = (BAL, TARTALOM_FENT + 0.1, JOBB - BAL, ALSO - TARTALOM_FENT - 0.1)
-        pt = illeszt(parok, box[2] - 0.12, box[3], 26, 16)
-        while (pt is None or pt < 18) and len(parok) > 3:
-            parok = parok[:-1]
-            pt = illeszt(parok, box[2] - 0.12, box[3], 26, 16)
-        szovegdoboz(s, box, parok, pt=pt or 16)
+        km = km[:4]
+        y0 = TARTALOM_FENT + 0.1
+        # az első kulcsmondat a dia fő üzenete, kiemelt panelen; a többi legfeljebb három támogató pont
+        fo, _ = km[0]
+        sh, ptf = panel_szoveggel(s, (BAL, y0, JOBB - BAL, 1.35), [par(fo, elotte=0, felkover=True)],
+                                  kitoltes=NARANCS_VIL, max_pt=24, min_pt=16, vonal=NARANCS, fuggoleges="m")
+        parok = [par(m, jel="•" if not lst else "–", elotte=12) for m, lst in km[1:]]
+        if parok:
+            box = (BAL, y0 + 1.55, JOBB - BAL, ALSO - y0 - 1.6)
+            pt = illeszt(parok, box[2] - 0.12, box[3], 22, 14)
+            while (pt is None or pt < 16) and len(parok) > 1:
+                parok = parok[:-1]
+                pt = illeszt(parok, box[2] - 0.12, box[3], 22, 14)
+            szovegdoboz(s, box, parok, pt=pt or 14)
         jegyzet(s, f"{sz.szam} {cimsz or sz.cim}\n\n" + jegyzetszoveg + f"\n\nTankönyv: {k.urls.get(sz.azon, self.f.url)}")
 
     def dia_abra(self, sz, b):
@@ -1023,15 +1082,21 @@ class Diasor:
 
     def dia_gyakorlat(self, f):
         k = self.k
-        bl = self._zaro_blokkok("labor") + self._zaro_blokkok("projekt") + self._zaro_blokkok("feladatok")
+        bl = self._zaro_blokkok("eszkoz") + self._zaro_blokkok("labor") + self._zaro_blokkok("projekt") + self._zaro_blokkok("feladatok")
         teszt_url = self.cfg.get("oktatas_web", "") + f"tesztek/{self.nn}.html"
         gy = self.cfg.get("gyakorlat_web")
         muh = (gy + self.cfg["muhely_minta"].format(nn=self.nn)) if gy and self.cfg.get("muhely_minta") else gy
         muh_cim = "Gyakorlat" if self.cfg.get("muhely_minta") else self.cfg.get("gyakorlat_cim", "Gyakorlat")
+        # a „Hol próbálhatod ki?” doboz első gyakorlati linkje pontosabb célt ad a QR-kódnak
+        import json as _json
+        szoveg_json = _json.dumps([x.adat for x in self._zaro_blokkok("eszkoz")], ensure_ascii=False, default=str)
+        mlab = re.search(r'https://[^"\\]+/gyakorlat/laborok/[\w-]+\.html', szoveg_json)
+        if mlab:
+            muh, muh_cim = mlab.group(0), "Gyakorlat"
         if not muh and self._notebook():
             muh, muh_cim = self._notebook(), "Colab-jegyzetfüzet"
         s = self.b.uj()
-        cim(s, "Gyakorlás és önellenőrzés")
+        cim(s, "Hol próbálhatod ki?")
         parok = []
         for b in bl[:6]:
             if b.tipus == "para":

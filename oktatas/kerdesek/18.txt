@@ -1,38 +1,4 @@
-# 18. Új kihívások: rendeltetésszerű funkció, mesterséges intelligencia és kiberbiztonság
-
-@ sec-sotif
-E: Miben különbözik a fantomfékezés oka egy hibás radar okozta téves fékezéstől?
-+ a fantomfékezésnél semmi sem hibásodik meg: az érzékelés teljesítőképessége egy kiváltó feltétel (híd, fémlemez) mellett nem elegendő; ez a SOTIF (ISO 21448), a meghibásodás pedig az ISO 26262 tárgya
-- a kettő ugyanaz
-- a fantomfékezés mindig szoftverhiba
-- a hibás radar a SOTIF tárgya
-= A SOTIF a funkcionális elégtelenségekből és a kiváltó feltételekből eredő veszélyekkel foglalkozik.
-
-E: Mely forgatókönyv-területeket kell a SOTIF szerint elfogadhatóan kicsire csökkenteni?
-+ a nem biztonságos ismert és különösen a nem biztonságos ismeretlen forgatókönyvekét
-- a biztonságos ismert forgatókönyvekét
-- a biztonságos ismeretlen forgatókönyvekét
-- mind a négy területet egyformán
-= Az ismeretlen területet elemzéssel, szimulációval, célzott teszteléssel és terepi adatokkal kell ismertté tenni.
-
-E: Mi a működési tervezési tartomány (ODD)?
-+ azoknak a körülményeknek a köre (úttípus, sebesség, időjárás, napszak), amelyekre a rendszert tervezték; az igazolás csak ezen belül érvényes
-- a jármű maximális sebessége
-- a szoftver memóriatartománya
-- az érzékelők látótere
-= A rendszernek fel kell ismernie, ha elhagyja az ODD-t.
-
-@ sec-mennyi-teszt
-S: Egy automatizált rendszer hibagyakoriságára 10⁻⁷ 1/h felső korlátot szeretnénk igazolni 90%-os konfidenciával, hibamentes üzemi tapasztalatból. Hány millió üzemóra kell? (egy tizedesre)
-> 23 ± 0,1
-= t = −ln(1 − 0,9)/10⁻⁷ = 2,30·10⁷ h: több mint 2600 év egyetlen rendszerre.
-
-E: Kalra és Paddock (2016) számítása szerint nagyságrendileg hány mérföld baleset nélküli vezetés kellene annak 95%-os konfidenciájú kimutatásához, hogy egy automatizált jármű halálozási gyakorisága nem rosszabb az emberi vezetőénél?
-+ mintegy 275 millió mérföld
-- mintegy 275 ezer mérföld
-- mintegy 2,75 millió mérföld
-- mintegy 275 milliárd mérföld
-= t = 3,0/1,09·10⁻⁸ mérföld⁻¹ ≈ 2,75·10⁸ mérföld; a ritka eseményekre vonatkozó állítás pusztán üzemi tapasztalattal nem igazolható.
+# 18. Mesterséges intelligencia a biztonságkritikus rendszerekben
 
 @ sec-gepi-tanulas
 T: Melyek a gépi tanulási komponensek biztonságának fő kihívásai?
@@ -64,27 +30,6 @@ E: Mi a Simplex-architektúra lényege?
 - a rendszer csak egyetlen, egyszerű vezérlőt használ
 = Ugyanez a minta az E-Gas felügyeletben és a ReaktorVéd független biztonsági funkciójában.
 
-@ sec-kiberbiztonsag
-E: Mi a Triton (Trisis) támadás (2017) legfontosabb tanulsága a biztonsági mérnök számára?
-+ a biztonsági funkció, az utolsó műszaki védelmi réteg maga is célpont lehet, és egy sikeres támadás egyszerre iktathatja ki a védelmet és idézheti elő a veszélyes helyzetet
-- a vezérlők nem észlelték a támadást
-- a támadás a vállalati levelezést érintette
-- a biztonsági PLC-k nem programozhatók át
-= A támadás azért derült ki, mert a vezérlők hibát észleltek, és leállították az üzemet.
-
-E: Mi az IEC 62443 zóna- és csatornamodelljének alapgondolata?
-+ a rendszert azonos biztonsági követelményű zónákra osztjuk, a köztük lévő kommunikációt ellenőrzött csatornákra korlátozzuk, és minden zónához célzott biztonsági szintet rendelünk
-- minden eszköz azonos hálózatra kerül
-- a biztonsági funkciót a vállalati hálózatra kötjük
-- a kiberbiztonságot a SIL határozza meg
-= A ReaktorVéd biztonsági funkciója külön zónában van, ahonnan csak állapotadat megy ki, befelé nincs írási út.
-
-P: Párosítsd a helyzetet a biztonság és a kiberbiztonság kapcsolatával!
-~ a kezelői állomás néhány hibás jelszó után zárol :: a kiberbiztonsági intézkedés vészhelyzetben ronthatja a biztonságot
-~ egy kötelező frissítés újravalidálás nélkül :: megváltoztathatja a biztonsági funkció viselkedését
-~ a biztonsági funkció külön, írásvédett zónában :: a kettő összehangoltan erősíti egymást
-= A kiberbiztonságot külön, de a funkcionális biztonsággal összehangoltan kell kezelni.
-
 @ sec-uj-szabalyozas
 P: Párosítsd az uniós rendeletet a tárgyával!
 ~ (EU) 2023/1230 :: gépek; 2027. január 20-tól váltja fel a gépi irányelvet
@@ -99,3 +44,73 @@ T: Melyek a nagy nyelvi modellek felelős használatának elvei a biztonsági el
 + a kimenet csak szakértői ellenőrzés és elfogadás után kerülhet a jegyzőkönyvbe
 - a modell kimenete közvetlenül beépíthető a biztonsági érvelésbe
 = Ezek az elvek az automatizálás iróniáiból következnek: a túlzott bizalom itt is veszélyes.
+
+@ sec-ml-igazolas
+P: Párosítsd az MI szerepét az ISO/IEC TR 5469 szerint a jellemző igazolási feladattal!
+~ MI a biztonsági funkción belül :: a modellnek magának kell teljesítenie a biztonsági funkció integritási követelményeit
+~ MI-vezérelt berendezés hagyományos védelemmel :: egy egyszerű, igazolt biztonsági funkció korlátozza az MI mozgásterét
+~ MI mint fejlesztési eszköz :: a kimenetet szakértő ellenőrzi, különben az eszközt minősíteni kell
+= Az a) szerep a legnehezebb; a b) a ma leggyakoribb és legjobban igazolható.
+
+@ sec-iso42001
+E: Mit szabályoz az ISO/IEC 42001?
++ a szervezet MI-irányítási rendszerét: az MI-kockázatok és -hatások rendszeres értékelését, kezelését és a folyamatos fejlesztést
+- egy MI-modell elfogadható tévedési gyakoriságát
+- a neurális hálók architektúráját
+- a gépi tanulási komponensek SIL-besorolását
+= A szabvány irányítási rendszerszabvány; integritási célértéket nem határoz meg.
+
+T: Melyek igazak az ISO/IEC 42001 és a funkcionális biztonság kockázatfogalmára?
++ a 42001 kockázatfogalma tágabb: a nem fizikai ártalmakat (például méltányosság, magánszféra) is magában foglalja
++ a funkcionális biztonság számszerű integritási célt (SIL, ASIL, PL) vezet le
++ a kettő kiegészíti egymást egy biztonságkritikus MI-rendszernél
+- a 42001 helyettesíti az IEC 61508-at
+- a funkcionális biztonság foglalkozik az alapjogi hatásokkal is
+= A 42001 a rendszeres kérdezést, a funkcionális biztonság a mérnöki pontosságot biztosítja.
+
+E: Mit vizsgál az ISO/IEC 42001 szerinti MI-rendszer hatásvizsgálata?
++ az MI-rendszer rendeltetésszerű és előrelátható helytelen használatának következményeit az egyénekre, a csoportokra és a társadalomra
+- a modell futási idejét
+- az adatközpont energiafogyasztását
+- csak a fizikai sérülések gyakoriságát
+= A hatásvizsgálat a szabvány 6.1.4 pontjában szerepel.
+
+@ sec-mi-rendelet
+T: Mely követelmények vonatkoznak az MI-rendelet szerint a nagy kockázatú MI-rendszerekre?
++ kockázatkezelési rendszer a teljes életciklusra
++ adatkezelési és adatminőségi követelmények
++ emberi felügyelet
++ forgalomba hozatal utáni nyomon követés és a súlyos események jelentése
+- kötelező SIL 4 besorolás
+= A követelmények a rendelet 9–15., 17. és 72–73. cikkében szerepelnek.
+
+E: Mikor nem minősül lényeges módosításnak egy tovább tanuló rendszer változása az MI-rendelet szerint?
++ ha a változást a szolgáltató előre meghatározta, és az első megfelelőségértékeléskor a műszaki dokumentáció részeként értékelték
+- soha
+- ha a változás kevesebb mint egy hónap alatt történik
+- ha a modell pontossága nő
+= Mérnöki nyelven ez az előre igazolt változási burok.
+
+E: Mire ad megfelelőségi vélelmet az EN 18286 harmonizált szabvány?
++ a nagy kockázatú MI-rendszerek szolgáltatóinak minőségirányítási rendszerére és műszaki dokumentációjára vonatkozó követelményekre
+- a gépi tanulási modellek pontosságára
+- a kiberbiztonsági követelményekre
+- a SIL-besorolásra
+= Az EN 18286 az MI-rendelet 11. cikk (1) és 17. cikk (1) bekezdéséhez kapcsolódik.
+
+@ sec-mi-illesztes
+T: Melyek a fejezet öt tervezési elve közül valók tanuló komponenst tartalmazó biztonságkritikus rendszerekre?
++ a veszélyből indulj, ne a modellből
++ korlátozd architektúrával, amit nem tudsz igazolni
++ az adat a specifikáció része
++ a tanulás változás
+- a modell pontossága pótolja a veszélyelemzést
+= Az ötödik elv: egy érvelés, egy irányítási rendszer.
+
+@ sec-kitekintes
+E: Mi a Cruise-eset (2023) szervezeti tanulsága?
++ a szervezetnek az eseményeket őszintén fel kell tárnia és a hatóságokkal meg kell osztania; a jelentéstétel hiánya önmagában is súlyos következménnyel járt
+- a robotaxik nem engedélyezhetők
+- a gépi tanulás mindig megbízhatatlan
+- a hatóságokat nem kell tájékoztatni
+= A NHTSA bírságot szabott ki, a cég pedig elismerte a hamis jelentést.

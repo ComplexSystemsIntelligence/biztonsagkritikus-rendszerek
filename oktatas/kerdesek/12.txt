@@ -115,3 +115,15 @@ T: Hogyan kezelhető a Markov-modellek állapotrobbanása?
 + Petri-hálókkal és Monte Carlo-szimulációval
 - az állapotok véletlenszerű elhagyásával
 = A másik korlát az exponenciális tartózkodási idő feltevése; nem exponenciális időkhöz szemi-Markov-modell vagy szimuláció kell.
+
+@ sec-markov-lepesek
+E: Hogyan kapod meg egy Markov-modell intenzitásmátrixának főátlóbeli elemét?
++ a sorból kifelé mutató átmeneti ráták összegének mínusza, így minden sor összege nulla
+- a sorban lévő ráták szorzata
+- mindig 1
+- a javítási ráta reciproka
+= Az állapotvalószínűség változása a be- és kiáramlás különbsége; a kiáramlás a főátlóban áll.
+
+S: Két azonos szivattyú párhuzamosan működik (λ = 10⁻⁴ 1/h, μ = 0,125 1/h, egy javítócsapat, közös ok nélkül). Mekkora a tartós rendelkezésre nem állás? (10⁻⁶ egységben, két tizedesre)
+> 1,28 ± 0,02
+= π₂ = (2λ²/μ²)·π₀ = 1,28·10⁻⁶·0,9984 ≈ 1,28·10⁻⁶.

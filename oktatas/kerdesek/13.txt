@@ -126,3 +126,11 @@ P: Párosítsd az ISO 26262-5 hardvermetrikáját a jelentésével!
 ~ LFM :: a látens (többpontos, rejtett) hibák elleni lefedettség
 ~ PMHF :: a véletlenszerű hardvermeghibásodások miatti biztonsági célsértés valószínűségi mértéke
 = ASIL D-hez SPFM ≥ 99%, LFM ≥ 90%, PMHF < 10⁻⁸ 1/h a célérték.
+
+@ sec-pfh
+E: Miért csak egyetlen időtartam (t_CE) szerepel az 1oo2 PFH-képlet független tagjában, míg a PFD-képletben kettő?
++ mert a PFH gyakoriság: az első meghibásodás gyakoriságát szorozzuk a második hiba valószínűségével az első fennállása alatt
+- mert a PFH-nál nincs proof teszt
+- mert a PFH mindig kisebb a PFD-nél
+- elírás a szabványban
+= A PFD valószínűség, ezért ott két időtartam szorzata áll.

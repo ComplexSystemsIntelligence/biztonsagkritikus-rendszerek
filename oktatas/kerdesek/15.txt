@@ -16,7 +16,7 @@ E: Mit mutatott ki Butler és Finelli a szoftverek megbízhatóságának igazol�
 - a szoftver meghibásodási rátája állandó
 = Ezért a szabványok a szoftvernél folyamat- és termékkövetelményeket írnak elő, nem PFD-t.
 
-@ sec-ariane
+@ sec-szoftver-balesetek
 E: Mi volt az Ariane 5 501-es repülésének közvetlen szoftveres oka?
 + egy 64 bites lebegőpontos érték 16 bites egésszé alakítása túlcsordult, és a konverziót nem védték, mert az Ariane 4 pályáján ez nem fordulhatott elő
 - a fedélzeti számítógép memóriája megtelt
@@ -32,7 +32,7 @@ T: Melyek az Ariane 5 általános tanulságai?
 - a szoftvert mindig újra kell írni
 = Az igazítási funkció a felszállás után már nem kellett, mégis negyven másodpercig futott.
 
-@ sec-therac
+@ sec-szoftver-balesetek
 T: Mi vezetett a Therac-25 baleseteihez?
 + az elődmodellek hardveres reteszeit elhagyták, a biztonságot teljesen a szoftverre bízták
 + versenyhelyzet a szoftverben a gyors kezelői módosításoknál
@@ -40,7 +40,7 @@ T: Mi vezetett a Therac-25 baleseteihez?
 - a sugárforrás anyagfáradása
 = A szoftver nem helyettesítheti a független védelmeket.
 
-@ sec-737max
+@ sec-szoftver-balesetek
 E: Miért nem programozási hiba a Boeing 737 MAX MCAS-balesete?
 + mert a szoftver azt tette, amit a követelmények szerint kellett; a hiba a követelményekben, a rendszerszintű elemzésben, a változáskezelésben és az emberi teljesítményre vonatkozó feltevésekben volt
 - mert a szoftverben nem volt hiba, a pilóták hibáztak

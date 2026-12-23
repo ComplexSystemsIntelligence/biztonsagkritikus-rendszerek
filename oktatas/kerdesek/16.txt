@@ -8,7 +8,7 @@ E: Mit kérdez az újabb szemlélet, ha egy kezelő rossz szelepet zár el?
 - semmit, a hiba véletlen volt
 = Az újabb szemlélet szerint az emberi hiba többnyire a rendszer mélyebb problémáinak tünete.
 
-@ sec-srk-gems
+@ sec-emberi-hiba
 P: Párosítsd Rasmussen viselkedési szintjét a jellemzőjével!
 ~ készségalapú :: begyakorolt, automatikus mozdulatsor, kevés tudatos figyelemmel
 ~ szabályalapú :: ismerős helyzetben betanult szabály alkalmazása
