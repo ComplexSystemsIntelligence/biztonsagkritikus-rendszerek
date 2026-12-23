@@ -1,5 +1,7 @@
 # Veszélyazonosítás: a veszélylistáktól a HAZOP-ig {#sec-veszelyazonositas}
 
+*HAZOP: veszély- és üzemeltethetőségi vizsgálat (hazard and operability study).*
+
 ![](../abrak/gen/terkep-05.svg){width=100%}
 
 ::: {.nyito title="Seveso: egy eltérés, amelyre senki sem gondolt (1976)"}
@@ -114,7 +116,7 @@ A HAZOP-vizsgálat lépéseit a [-@fig-hazop]. ábra mutatja. A módszer lényeg
 
 ![A HAZOP-vizsgálat menete és a szabványos vezérszavak. A folyamatábra három, egymásba ágyazott hurkot tartalmaz: a belső a vezérszavakon, a középső a paramétereken, a külső a csomópontokon megy végig. Egy csomópont tehát csak akkor tekinthető lezártnak, ha minden paraméter minden értelmes vezérszóval sorra került.](../abrak/gen/hazop-folyamat.svg){#fig-hazop width=92%}
 
-1. **Előkészítés.** A vizsgálat hatókörének és céljainak rögzítése, a csapat összeállítása, a dokumentáció (csővezeték- és műszerezési rajz, azaz P&ID, folyamatleírás, üzemeltetési utasítások, anyagbiztonsági adatlapok) összegyűjtése, a csomópontok kijelölése.
+1. **Előkészítés.** A vizsgálat hatókörének és céljainak rögzítése, a csapat összeállítása, a dokumentáció (technológiai és műszerezési rajz, azaz P&ID, folyamatleírás, üzemeltetési utasítások, anyagbiztonsági adatlapok) összegyűjtése, a csomópontok kijelölése.
 2. **Csomópontonkénti vizsgálat.** Minden csomópontra (például egy vezetékszakasz vagy egy tartály a hozzá tartozó berendezésekkel) a tervezési szándék rögzítése, majd a paraméterek és a vezérszavak végigvétele.
 3. **Okok és következmények.** Minden értelmes eltérés okainak felsorolása (berendezés-meghibásodás, emberi hiba, külső hatás), majd a következmények vizsgálata *a védelmek figyelmen kívül hagyásával*. Ez fontos: a következményt először úgy kell felmérni, mintha a védelmek nem működnének, mert csak így látszik, mennyit kell a védelmeknek teljesíteniük.
 4. **Védelmek és kockázat.** A meglévő védelmek rögzítése (szabályozás, riasztás, biztonsági funkció, biztonsági szelep), és sok vállalatnál egy előzetes kockázati besorolás (kockázati mátrixszal).

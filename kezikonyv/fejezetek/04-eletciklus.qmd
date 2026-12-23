@@ -121,7 +121,7 @@ A szükséges SIL-t a kockázatértékelésből kell levezetni. Az IEC 61508-5 �
 - **kalibrált kockázati mátrix:** a [-@sec-kockazati-matrix]. szakaszban tárgyalt mátrix, a cellákhoz SIL-t rendelve.
 
 ::: {.hiba title="A SIL nem a rendszer, hanem a funkció tulajdonsága"}
-Gyakori, de pontatlan szóhasználat: „SIL 2-es érzékelő”, „SIL 3-as PLC”. A SIL egy *biztonsági funkcióhoz* rendelt követelmény. Egy eszközről csak annyi mondható, hogy egy adott SIL-ig *alkalmas* (*SIL capable*) egy funkcióban való felhasználásra, meghatározott feltételekkel (architektúra, ismétlődő vizsgálat, felhasználási előírások). Egy SIL 3-ig tanúsított logikai egységből egycsatornás, rosszul karbantartott érzékelőkkel csak alacsonyabb integritású funkció építhető.
+Gyakori, de pontatlan szóhasználat: „SIL 2-es érzékelő”, „SIL 3-as PLC” (programozható logikai vezérlő). A SIL egy *biztonsági funkcióhoz* rendelt követelmény. Egy eszközről csak annyi mondható, hogy egy adott SIL-ig *alkalmas* (*SIL capable*) egy funkcióban való felhasználásra, meghatározott feltételekkel (architektúra, ismétlődő vizsgálat, felhasználási előírások). Egy SIL 3-ig tanúsított logikai egységből egycsatornás, rosszul karbantartott érzékelőkkel csak alacsonyabb integritású funkció építhető.
 :::
 
 ## Ágazati szabványok {#sec-agazati-szabvanyok}

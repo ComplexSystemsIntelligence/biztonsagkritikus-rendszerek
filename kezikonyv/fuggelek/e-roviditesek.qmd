@@ -1,0 +1,133 @@
+# Rövidítések {#sec-roviditesek}
+
+A könyv minden rövidítést az első előfordulásánál kibont; ez a jegyzék ábécérendben gyűjti össze őket. A szabványok azonosítóit (például IEC 61508, ISO 26262) a [-@sec-szabvanyok]. függelék sorolja fel, a fogalmak magyar–angol megfelelőit a [-@sec-szoszedet]. függelék.
+
+| Rövidítés | Jelentés | Angol (vagy eredeti) alak |
+|:--|:--|:--|
+| ABS | blokkolásgátló rendszer | *anti-lock braking system* |
+| ADIRU | légiadat- és inerciális referenciaegység | *air data inertial reference unit* |
+| AEB | automatikus vészfékezés | *autonomous emergency braking* |
+| AIAG | az amerikai autóipari szövetség | *Automotive Industry Action Group* |
+| AIMS | MI-irányítási rendszer | *artificial intelligence management system* |
+| ALARP | az észszerűen megvalósítható legalacsonyabb szint | *as low as reasonably practicable* |
+| AMLAS | a gépi tanulás igazolásának módszertana autonóm rendszerekben | *Assurance of Machine Learning for use in Autonomous Systems* |
+| AP | cselekvési prioritás (FMEA) | *action priority* |
+| ASIL | autóipari biztonsági integritási szint | *automotive safety integrity level* |
+| ATG | automatikus tartályszintmérő (13. fejezet); az Uber önvezető részlege (1. fejezet) | *automatic tank gauge; Advanced Technologies Group* |
+| BDD | bináris döntési diagram | *binary decision diagram* |
+| BEA | a francia légiközlekedési balesetvizsgáló hivatal | *Bureau d’Enquêtes et d’Analyses* |
+| BOP | kitörésgátló | *blowout preventer* |
+| BPCS | alapfolyamat-irányító rendszer | *basic process control system* |
+| CAST | STAMP-alapú okelemzés | *Causal Analysis based on STAMP* |
+| CCF | közös okú meghibásodás | *common cause failure* |
+| CCPS | a vegyipari folyamatbiztonsági központ (AIChE) | *Center for Chemical Process Safety* |
+| CE | európai megfelelőségi jelölés | *Conformité Européenne* |
+| CHAZOP | számítógépes rendszerek HAZOP-ja | *computer HAZOP* |
+| CRA | a kiberrezilienciáról szóló rendelet | *Cyber Resilience Act* |
+| CSB | az amerikai vegyi biztonsági és veszélyvizsgálati testület | *U.S. Chemical Safety and Hazard Investigation Board* |
+| DAL | fejlesztési bizonyossági szint (légiközlekedés) | *development assurance level* |
+| DC | diagnosztikai lefedettség | *diagnostic coverage* |
+| DD | felfedett veszélyes (meghibásodás) | *dangerous detected* |
+| DFMEA | tervezési FMEA | *design FMEA* |
+| DU | rejtett veszélyes (meghibásodás) | *dangerous undetected* |
+| EBS | elektronikus fékrendszer | *electronic braking system* |
+| EEMUA | a berendezés- és anyagfelhasználók mérnöki szövetsége | *Engineering Equipment and Materials Users’ Association* |
+| E/E/PE | elektromos, elektronikus és programozható elektronikus | *electrical/electronic/programmable electronic* |
+| ETA | eseményfa-elemzés | *event tree analysis* |
+| ETTO | a hatékonyság és az alaposság közötti egyensúlyozás | *efficiency–thoroughness trade-off* |
+| EUC | irányított berendezés | *equipment under control* |
+| FDEP | funkcionális függőségi kapu (dinamikus hibafa) | *functional dependency* |
+| FDTI | hibafelismerési idő | *fault detection time interval* |
+| FHA | funkcionális veszélyelemzés | *functional hazard assessment* |
+| FIT | meghibásodás milliárd üzemóránként | *failures in time* |
+| FMEA | hibamód- és hatáselemzés | *failure mode and effects analysis* |
+| FMECA | hibamód-, hatás- és kritikusságelemzés | *failure mode, effects and criticality analysis* |
+| FMEDA | hibamód-, hatás- és diagnosztikai elemzés | *failure modes, effects and diagnostic analysis* |
+| FRTI | hibareakciós idő | *fault reaction time interval* |
+| FSA | funkcionális biztonsági értékelés | *functional safety assessment* |
+| FSM | a funkcionális biztonság menedzsmentje | *functional safety management* |
+| FTA | hibafa-elemzés | *fault tree analysis* |
+| FTTI | hibatűrési időkeret | *fault tolerant time interval* |
+| GAMAB | összességében legalább ugyanolyan jó | *globalement au moins aussi bon* |
+| GSN | célstruktúra-jelölés | *goal structuring notation* |
+| HARA | veszélyelemzés és kockázatértékelés | *hazard analysis and risk assessment* |
+| HAZOP | veszély- és működőképesség-elemzés | *hazard and operability study* |
+| HEART | emberi hibák értékelésének és csökkentésének módszere | *Human Error Assessment and Reduction Technique* |
+| HEP | emberi hibavalószínűség | *human error probability* |
+| HFT | hardveres hibatűrés | *hardware fault tolerance* |
+| HRA | az emberi megbízhatóság elemzése | *human reliability analysis* |
+| HRO | magas megbízhatóságú szervezet | *high reliability organisation* |
+| HSE | a brit munkabiztonsági és egészségvédelmi hatóság | *Health and Safety Executive* |
+| IEC | Nemzetközi Elektrotechnikai Bizottság | *International Electrotechnical Commission* |
+| IHLS | független szintkapcsoló | *independent high-level switch* |
+| IPL | független védelmi réteg | *independent protection layer* |
+| IRPA | egyéni kockázat évente | *individual risk per annum* |
+| ISO | Nemzetközi Szabványügyi Szervezet | *International Organization for Standardization* |
+| LFM | a látens hibák metrikája | *latent fault metric* |
+| LOPA | rétegzett védelem elemzése | *layer of protection analysis* |
+| MCAS | a manőverezési jellemzőket javító rendszer (Boeing 737 MAX) | *Maneuvering Characteristics Augmentation System* |
+| MC/DC | módosított feltétel- és döntéslefedettség | *modified condition/decision coverage* |
+| MCS | minimális vágat | *minimal cut set* |
+| MEM | minimális endogén halálozás | *minimale endogene Mortalität* |
+| MI | mesterséges intelligencia | *artificial intelligence (AI)* |
+| MIC | metil-izocianát | *methyl isocyanate* |
+| MISRA | a gépjárműipari szoftvermegbízhatósági szövetség | *Motor Industry Software Reliability Association* |
+| ML | gépi tanulás | *machine learning* |
+| MOCUS | a minimális vágatok előállításának módszere | *Method for Obtaining Cut Sets* |
+| MRT | átlagos javítási idő (a rejtett hiba felfedése után) | *mean repair time* |
+| MTBF | két meghibásodás közötti átlagos idő | *mean time between failures* |
+| MTTF | átlagos meghibásodásig eltelt idő | *mean time to failure* |
+| MTTFF | átlagos idő az első meghibásodásig | *mean time to first failure* |
+| MTTR | átlagos javítási (helyreállítási) idő | *mean time to restoration* |
+| NASA | az amerikai Nemzeti Repülési és Űrhajózási Hivatal | *National Aeronautics and Space Administration* |
+| NHTSA | az amerikai közúti közlekedésbiztonsági hivatal | *National Highway Traffic Safety Administration* |
+| NTSB | az amerikai közlekedésbiztonsági testület | *National Transportation Safety Board* |
+| ODD | működési tervezési tartomány | *operational design domain* |
+| P&ID | technológiai és műszerezési rajz | *piping and instrumentation diagram* |
+| PAND | prioritásos ÉS kapu (dinamikus hibafa) | *priority AND* |
+| PFD | igénykori meghibásodás valószínűsége | *probability of failure on demand* |
+| PFH | veszélyes meghibásodás átlagos gyakorisága óránként | *average frequency of dangerous failure per hour* |
+| PFMEA | folyamat-FMEA | *process FMEA* |
+| PHA | előzetes veszélyelemzés | *preliminary hazard analysis* |
+| PHL | előzetes veszélylista | *preliminary hazard list* |
+| PL | teljesítményszint (ISO 13849) | *performance level* |
+| PLC | programozható logikai vezérlő | *programmable logic controller* |
+| PMHF | a véletlenszerű hardvermeghibásodások valószínűségi metrikája | *probabilistic metric for random hardware failures* |
+| PSSA | előzetes rendszerbiztonsági értékelés | *preliminary system safety assessment* |
+| PST | részleges löketpróba | *partial stroke testing* |
+| PTC | a proof teszt lefedettsége | *proof test coverage* |
+| QM | minőségirányítás (ASIL nélküli besorolás) | *quality management* |
+| QRA | kvantitatív kockázatelemzés | *quantitative risk assessment* |
+| RAMS | megbízhatóság, rendelkezésre állás, karbantarthatóság és biztonság | *reliability, availability, maintainability, safety* |
+| RAW | kockázatnövelési érték | *risk achievement worth* |
+| RBD | megbízhatósági blokkdiagram | *reliability block diagram* |
+| RPN | kockázati prioritásszám | *risk priority number* |
+| RRF | kockázatcsökkentési tényező | *risk reduction factor* |
+| RRW | kockázatcsökkentési érték | *risk reduction worth* |
+| SFAIRP | ameddig észszerűen megvalósítható | *so far as is reasonably practicable* |
+| SFF | biztonságos meghibásodási hányad | *safe failure fraction* |
+| SIF | biztonsági műszeres funkció | *safety instrumented function* |
+| SIL | biztonsági integritási szint | *safety integrity level* |
+| SIS | biztonsági műszeres rendszer | *safety instrumented system* |
+| SOTIF | a rendeltetésszerű funkció biztonsága | *safety of the intended functionality* |
+| SOUP | ismeretlen eredetű szoftver | *software of unknown provenance* |
+| SPAR-H | az emberi megbízhatóság szabványosított üzemi kockázatelemzési módszere | *Standardized Plant Analysis Risk – Human Reliability Analysis* |
+| SPFM | az egypontos hibák metrikája | *single-point fault metric* |
+| SPI | biztonsági teljesítménymutató | *safety performance indicator* |
+| SRS | biztonsági követelményspecifikáció | *safety requirements specification* |
+| SSA | rendszerbiztonsági értékelés | *system safety assessment* |
+| STAMP | rendszerelméleti baleseti modell | *Systems-Theoretic Accident Model and Processes* |
+| STO | biztonságos nyomatékkikapcsolás | *safe torque off* |
+| STPA | rendszerelméleti folyamatelemzés | *System-Theoretic Process Analysis* |
+| STR | téves leállási gyakoriság | *spurious trip rate* |
+| SWIFT | strukturált „mi lenne, ha” technika | *structured what-if technique* |
+| TARA | fenyegetés- és kockázatelemzés | *threat analysis and risk assessment* |
+| THERP | emberi hibagyakoriság-előrejelző módszer | *Technique for Human Error Rate Prediction* |
+| THR | tolerálható veszélyességi ráta | *tolerable hazard rate* |
+| TMR | háromszoros moduláris redundancia | *triple modular redundancy* |
+| UCA | nem biztonságos irányítási művelet | *unsafe control action* |
+| V&V | verifikáció és validálás | *verification and validation* |
+| VDA | a német autóipari szövetség | *Verband der Automobilindustrie* |
+| VPF | egy megelőzött haláleset értéke | *value of preventing a fatality* |
+
+: A könyvben használt rövidítések {#tbl-roviditesek tbl-colwidths="[14,46,40]"}

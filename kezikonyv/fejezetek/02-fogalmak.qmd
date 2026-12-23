@@ -187,7 +187,7 @@ A magyar szakirodalomban a *reliability* fordítására a megbízhatóság és a
 
 ### Hogyan oszlik meg az idő? MTTF, MTTR és MTBF {#sec-ido-felosztas}
 
-A megbízhatóság és a rendelkezésre állás különbségét a legkönnyebben úgy érted meg, ha megnézed, hogyan oszlik meg egy elem élete működésre és kiesésre ([-@fig-ido-felosztas]. ábra).
+A szakasz három rövidítése: MTTF, az átlagos meghibásodásig eltelt idő (*mean time to failure*); MTTR, az átlagos javítási vagy helyreállítási idő (*mean time to restoration*); MTBF, a két meghibásodás közötti átlagos idő (*mean time between failures*). A megbízhatóság és a rendelkezésre állás különbségét a legkönnyebben úgy érted meg, ha megnézed, hogyan oszlik meg egy elem élete működésre és kiesésre ([-@fig-ido-felosztas]. ábra).
 
 ![Az idő felosztása működésre és kiesésre. (a) Egy nem javítható elem az első meghibásodásig működik; ennek az időnek a várható értéke az MTTF. (b) Egy javítható elem élete működési ($U_i$) és kiesési ($D_i$) szakaszok váltakozása. A működési szakaszok átlaga az MTTF, a kiesésieké az MTTR, két egymást követő meghibásodás között átlagosan MTBF = MTTF + MTTR idő telik el.](../abrak/gen/ido-felosztas.svg){#fig-ido-felosztas width=100%}
 

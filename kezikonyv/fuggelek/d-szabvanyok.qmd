@@ -1,6 +1,6 @@
 # Szabványok és jogszabályok {#sec-szabvanyok}
 
-Ez a függelék a könyvben hivatkozott szabványokat, irányelveket és jogszabályokat foglalja össze területenként, a könyv lezárásakor (2026 novemberében) érvényes kiadással. A szabványokat rendszeresen felülvizsgálják; alkalmazásuk előtt mindig a legfrissebb kiadást kell ellenőrizni. Ahol új kiadás készül, azt a megjegyzés jelzi.
+Ez a függelék a könyvben hivatkozott szabványokat, irányelveket és jogszabályokat foglalja össze területenként, a könyv lezárásakor (2026 decemberében) érvényes kiadással. A szabványokat rendszeresen felülvizsgálják; alkalmazásuk előtt mindig a legfrissebb kiadást kell ellenőrizni. Ahol új kiadás készül, azt a megjegyzés jelzi.
 
 ## Általános és módszertani szabványok {#sec-d-altalanos}
 
@@ -53,6 +53,10 @@ Ez a függelék a könyvben hivatkozott szabványokat, irányelveket és jogszab
 | kiberbiztonság | IEC 62443 sorozat [@iec62443] | az ipari automatizálás kiberbiztonsága |
 | | IEC TR 63069:2019 [@iec63069] | a funkcionális biztonság és a kiberbiztonság összehangolása |
 | mesterséges intelligencia | ISO/IEC TR 5469:2024 [@isotr5469] | funkcionális biztonság és MI-rendszerek |
+| | ISO/IEC TS 22440-1 [@isots22440] | funkcionális biztonság és MI-rendszerek: követelmények (bizottsági tervezet) |
+| | ISO/IEC 42001:2023 [@iso42001] | MI-irányítási rendszer |
+| | EN 18286:2026 [@en18286] | minőségirányítási rendszer az MI-rendelet céljaira (harmonizált szabvány, [@eu2026hs]) |
+| | prEN 18228 [@pren18228] | MI-kockázatkezelés (tervezet) |
 | autonóm termékek | UL 4600, 3. kiadás, 2023 [@ul4600] | az autonóm termékek biztonsági értékelése |
 
 : Ágazati szabványok {#tbl-d-agazati}

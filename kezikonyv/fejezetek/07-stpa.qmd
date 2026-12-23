@@ -1,5 +1,7 @@
 # Rendszerelméleti veszélyelemzés: STAMP és STPA {#sec-stpa}
 
+*STAMP: rendszerelméleti baleseti modell (Systems-Theoretic Accident Model and Processes); STPA: rendszerelméleti folyamatelemzés (System-Theoretic Process Analysis).*
+
 ![](../abrak/gen/terkep-07.svg){width=100%}
 
 ::: {.nyito title="Air France 447: amikor a gép és a pilóták mást hittek (2009)"}

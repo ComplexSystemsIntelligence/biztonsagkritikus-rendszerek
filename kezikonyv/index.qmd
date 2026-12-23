@@ -14,17 +14,17 @@ A **biztonságkritikus rendszer** olyan rendszer, amelynek hibás működése em
 
 **Alapképzésben tanuló mérnökhallgatóknak**, akik most ismerkednek a kockázat, a megbízhatóság és a funkcionális biztonság fogalmaival. A könyv nem feltételez előzetes biztonságtechnikai ismeretet: a fejezetek valós esetekkel indulnak, minden fogalmat ábrával és példával vezetnek be, és a szükséges valószínűségszámítási alapokat az [-@sec-valoszinuseg]. függelék összefoglalja.
 
-**Mesterképzésben és posztgraduális képzésben részt vevőknek**, akiknek a módszerek mélyebb, számszerű alkalmazására van szükségük: hibafára, Markov-modellre, a biztonsági funkciók PFD- és PFH-számítására, a biztonsági érvelés felépítésére.
+**Mesterképzésben és posztgraduális képzésben részt vevőknek**, akiknek a módszerek mélyebb, számszerű alkalmazására van szükségük: hibafára, Markov-modellre, a biztonsági funkciók igénykori meghibásodási valószínűségének (PFD) és veszélyes meghibásodási gyakoriságának (PFH) számítására, a biztonsági érvelés felépítésére.
 
 **Gyakorló mérnököknek**, akik biztonságkritikus rendszert terveznek, fejlesztenek, üzemeltetnek, értékelnek vagy engedélyeznek. A gépészmérnök, a vegyészmérnök, a villamosmérnök, a mechatronikai mérnök, a mérnökinformatikus és a minőségügyi szakember ugyanazokra a módszerekre támaszkodik, csak más szabványok más szavaival. A könyv ezért a közös elméleti magot tanítja, és mindig megmutatja, hogyan jelenik meg ugyanaz a gondolat a folyamatiparban (IEC 61511), a közúti járműveknél (ISO 26262, ISO 21448), a gépiparban (ISO 13849, IEC 62061), a vasútnál (EN 50126-sorozat), a repülésben (ARP4754B, ARP4761A, DO-178C) és az orvostechnikában (ISO 14971, IEC 62304). Nekik szól a gyakorlati útmutató eszköztára is: a böngészőben futó alkalmazások, a Python-notebookok és a kockázatelemzési mintapromptok.
 
-**Mindenkinek, aki nem ezen a területen dolgozik**, de döntései biztonsági következményekkel járnak: projektvezetőknek, beszerzőknek, szoftverfejlesztőknek, MI-rendszerek fejlesztőinek és vezetőknek. Számukra a könyv első része és a válogatott útvonalak közül a gyors bevezetés a legjobb belépő. Ha csak annyit viszel magaddal, hogy a „mi romolhat el, és mi történik akkor?” kérdést minden döntésnél felteszed, a könyv már elérte a célját.
+**Mindenkinek, aki nem ezen a területen dolgozik**, de döntései biztonsági következményekkel járnak: projektvezetőknek, beszerzőknek, szoftverfejlesztőknek, mesterségesintelligencia-rendszerek (MI-rendszerek) fejlesztőinek és vezetőknek. Számukra a könyv első része és a válogatott útvonalak közül a gyors bevezetés a legjobb belépő. Ha csak annyit viszel magaddal, hogy a „mi romolhat el, és mi történik akkor?” kérdést minden döntésnél felteszed, a könyv már elérte a célját.
 
 ## Mit ad a könyv?
 
 A könyv három képességet fejleszt, és ezek egymásra épülnek ([-@fig-koncepcio]. ábra).
 
-1. **Látni a veszélyt.** A balesetek mintázatai és a veszélyazonosítás módszerei (a HAZOP, az FMEA és az STPA) után módszeresen fel tudod tárni, mi romolhat el, és milyen következménnyel.
+1. **Látni a veszélyt.** A balesetek mintázatai és a veszélyazonosítás módszerei (a veszély- és üzemeltethetőségi vizsgálat, HAZOP; a hibamód- és hatáselemzés, FMEA; a rendszerelméleti folyamatelemzés, STPA) után módszeresen fel tudod tárni, mi romolhat el, és milyen következménnyel.
 2. **Számolni a kockázattal.** A megbízhatóság-elmélet, a blokkdiagramok, a hibafák, az eseményfák, a Markov-modellek és a biztonsági funkciók integritásának számítása megmutatja, mekkora a maradó kockázat, és hol érdemes csökkenteni.
 3. **Érvelni a biztonságról.** A biztonsági architektúrák, a szoftverre és az emberre vonatkozó követelmények, valamint a biztonsági érvelés eszközei abban segítenek, hogy a rendszer biztonságát a megrendelő, a hatóság és a független értékelő számára is átláthatóan igazold.
 
@@ -57,7 +57,7 @@ Félszakaszos üzemű keverős reaktor, amelyben exoterm reakció zajlik. Ha a h
 :::
 
 ::: {.eset eset="B" title="B – VészFék: automatikus vészfékező asszisztens"}
-Személygépkocsi radaros és kamerás vészfékező asszisztense (AEB, *autonomous emergency braking*) elektrohidraulikus fékaktuátorral. Ezen az eseten mutatjuk be a veszélyelemzést és kockázatbecslést (HARA, *hazard analysis and risk assessment*), az ASIL-besorolást (*automotive safety integrity level*), az FMEA-t és az FMEDA-t, a hibatűrő architektúrákat, valamint a rendeltetésszerű funkció biztonságát és a gépi tanulás biztonsági kérdéseit.
+Személygépkocsi radaros és kamerás vészfékező asszisztense (AEB, *autonomous emergency braking*) elektrohidraulikus fékaktuátorral. Ezen az eseten mutatjuk be a veszélyelemzést és kockázatbecslést (HARA, *hazard analysis and risk assessment*), az ASIL-besorolást (*automotive safety integrity level*), az FMEA-t és diagnosztikai változatát, az FMEDA-t (*failure modes, effects and diagnostic analysis*), a hibatűrő architektúrákat, valamint a rendeltetésszerű funkció biztonságát és a gépi tanulás biztonsági kérdéseit.
 :::
 
 ::: {.eset eset="C" title="C – KoboCella: kollaboratív robotcella"}

@@ -86,6 +86,7 @@ book:
     - fuggelek/b-esettanulmanyok.qmd
     - fuggelek/c-szoszedet.qmd
     - fuggelek/d-szabvanyok.qmd
+    - fuggelek/e-roviditesek.qmd
 
 lang: hu
 language: ../_shared/_language-hu.yml

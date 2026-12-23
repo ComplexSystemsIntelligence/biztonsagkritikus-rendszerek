@@ -10,7 +10,7 @@ A Hivatal azzal védekezett, hogy ha minden vágatot minden pontján ki kellene 
 
 Ebből a hetvenöt éves ítéletből nőtt ki az ALARP-elv, a kockázat elfogadhatóságának ma legszélesebb körben használt kritériuma. A történet azért fontos, mert megmutatja, hogy a „mennyire biztonságos elég biztonságos?” kérdés nem tisztán mérnöki kérdés. Társadalmi, jogi és etikai mérlegelés kell hozzá, de ez a mérlegelés nem önkényes: van mércéje, és van, akinek bizonyítania kell.
 
-A veszélyek azonosítása után tehát két kérdésre kell válaszolnod: mekkora a kockázat, és elfogadható-e. Az első kérdés mérnöki becslés, a második értékítélet. Ez a fejezet a kockázatkezelés folyamatával kezdődik, aztán bemutatja a kockázat elfogadhatóságának nemzetközileg használt kritériumait (ALARP, GAMAB, MEM, F–N görbe). Részletesen tárgyalja a [-@sec-kockazat-fogalom]. szakaszban bevezetett kockázati mátrix tervezését, kalibrálását és korlátait. Végül azt mutatja meg, hogyan lesz a kockázatértékelés eredményéből a biztonsági funkciókra kiosztható, számszerű kockázatcsökkentési követelmény.
+A veszélyek azonosítása után tehát két kérdésre kell válaszolnod: mekkora a kockázat, és elfogadható-e. Az első kérdés mérnöki becslés, a második értékítélet. Ez a fejezet a kockázatkezelés folyamatával kezdődik, aztán bemutatja a kockázat elfogadhatóságának nemzetközileg használt kritériumait (az ALARP-elv, a francia GAMAB- és a német MEM-elv, valamint az F–N görbe). Részletesen tárgyalja a [-@sec-kockazat-fogalom]. szakaszban bevezetett kockázati mátrix tervezését, kalibrálását és korlátait. Végül azt mutatja meg, hogyan lesz a kockázatértékelés eredményéből a biztonsági funkciókra kiosztható, számszerű kockázatcsökkentési követelmény.
 
 ::: {.cel}
 A fejezet végére képes leszel

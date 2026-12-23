@@ -1,5 +1,7 @@
 # FMEA, FMECA és FMEDA {#sec-fmea}
 
+*FMEA: hibamód- és hatáselemzés (failure mode and effects analysis); FMECA: hibamód-, hatás- és kritikusságelemzés (… and criticality analysis); FMEDA: hibamód-, hatás- és diagnosztikai elemzés (failure modes, effects and diagnostic analysis).*
+
 ![](../abrak/gen/terkep-06.svg){width=100%}
 
 ::: {.nyito title="Apollo 13: egy kapcsoló, amely nem bírta a feszültséget (1970)"}
