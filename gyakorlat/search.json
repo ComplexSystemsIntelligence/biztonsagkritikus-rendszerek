@@ -1,0 +1,1004 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Biztonságkritikus rendszerek – gyakorlati útmutató",
+    "section": "",
+    "text": "Bevezetés\nEz a gyakorlati útmutató a Biztonságkritikus rendszerek kézikönyv párja. A kézikönyv a módszerek elméletét és indoklását adja, az útmutató pedig azt, hogy a módszereket a saját kezeddel, valós léptékű példákon alkalmazd. A tizenkét gyakorlat a kézikönyv fejezeteit követi, és ugyanazt a három futó esetet használja: a ReaktorVéd exoterm reaktor védelmi rendszerét, a VészFék vészfékező asszisztenst és a KoboCella kollaboratív robotcellát.",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Bevezetés"
+    ]
+  },
+  {
+    "objectID": "index.html#mit-kínál-az-útmutató",
+    "href": "index.html#mit-kínál-az-útmutató",
+    "title": "Biztonságkritikus rendszerek – gyakorlati útmutató",
+    "section": "Mit kínál az útmutató?",
+    "text": "Mit kínál az útmutató?\nBöngészős alkalmazások. Kilenc gyakorlathoz önálló, telepítés nélkül futó alkalmazás tartozik (kockázati mátrix, FMEA-munkalap, STPA-munkalap, élettartam-eloszlások, blokkdiagram, hibafa-elemző, LOPA és eseményfa, Markov-szerkesztő, PFD- és SIL-kalkulátor). Az alkalmazások az útmutató oldalaiba ágyazva és külön lapon is megnyithatók, internetkapcsolat nélkül is működnek, és a munkádat a böngésző helyi tárolójában megőrzik (ha a böngésző ezt engedi). Az eredmények CSV- vagy Markdown-fájlként letölthetők.\nColab-notebookok. Hét gyakorlathoz Python-notebook tartozik, amely a Google Colab felületén egy kattintással megnyílik, és a kézikönyv számpéldáit reprodukálja: a megbízhatósági becslésektől a hibafa-elemzésen és a Markov-modelleken át a SIL-igazolás Monte Carlo-bizonytalanságáig. A notebookok kódja szabadon módosítható; a feladatcellák a továbbgondolást segítik.\nMintapromptok. Minden gyakorlat ad mintapromptokat a nagy nyelvi modellek felelős használatához: kritikus olvasótársként, ötletgyűjtő partnerként vagy a saját számításaid ellenőrzőjeként. A promptok mindig kérik, hogy a modell jelölje a bizonytalanságait, és ne találjon ki adatokat vagy hivatkozásokat.",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Bevezetés"
+    ]
+  },
+  {
+    "objectID": "index.html#tanulási-eredmények",
+    "href": "index.html#tanulási-eredmények",
+    "title": "Biztonságkritikus rendszerek – gyakorlati útmutató",
+    "section": "Tanulási eredmények",
+    "text": "Tanulási eredmények\nAz útmutató teljes feldolgozása után képes leszel\n\negy balesetvizsgálati jelentést a lineáris, a rétegmodell alapú és a rendszerelméleti balesetmodell szemléletével elemezni, és a tanulságokat tervezési követelményekké alakítani;\nveszélyazonosítást végezni HAZOP-, FMEA- és STPA-módszerrel, és a módszerek eredményeit összevetni;\nkalibrált kockázati mátrixot tervezni, felismerni a korlátait, és egyéni és társadalmi kockázatot számolni;\nélettartam-adatokból megbízhatósági jellemzőket becsülni, és a becslés bizonytalanságát számszerűsíteni;\nblokkdiagramot, hibafát, eseményfát és Markov-modellt felállítani és kiértékelni, és tudni, melyik kérdéshez melyik modell illik;\nLOPA-val meghatározni egy biztonsági funkció integritási követelményét, és a tervezett funkcióról PFD-számítással, architekturális korlátokkal és érzékenységvizsgálattal igazolni, hogy teljesíti;\negy választott rendszer teljes biztonsági elemzését elkészíteni, és az eredményeket biztonsági érvelésbe rendezni;\na nagy nyelvi modelleket a biztonsági elemzés támogatására felelősen, a kimenetek ellenőrzésével használni.\n\n\n\n\ntáblázat 1: A gyakorlatok áttekintése\n\n\n\n\n\n\n\n\n\n\n\n\nGyakorlat\nKézikönyv\nAlkalmazás\nNotebook\nFő kompetencia\n\n\n\n\n1. balesetelemzés\n1., 7. fejezet\n–\n–\nbaleseti okok rendszerszintű elemzése\n\n\n2. kockázati mátrix, IRPA, F–N\n3. fejezet\nigen\nigen\nkockázatértékelés és -elfogadhatóság\n\n\n3. HAZOP\n5. fejezet\n–\n–\nszisztematikus veszélyazonosítás\n\n\n4. FMEA, FMEDA\n6. fejezet\nigen\nigen\nmeghibásodási módok és diagnosztika\n\n\n5. STPA\n7. fejezet\nigen\n–\nirányítási hibák feltárása\n\n\n6. élettartam-eloszlások\n8. fejezet\nigen\nigen\nmegbízhatósági becslés adatokból\n\n\n7. blokkdiagramok\n9. fejezet\nigen\nigen\nrendszermegbízhatóság\n\n\n8. hibafa\n10. fejezet\nigen\nigen\ndeduktív elemzés, fontosság\n\n\n9. LOPA, eseményfa\n11. fejezet\nigen\n–\nintegritási követelmény meghatározása\n\n\n10. Markov-modellek\n12. fejezet\nigen\nigen\njavítható és tesztelt rendszerek\n\n\n11. PFD és SIL\n13. fejezet\nigen\nigen\na biztonsági integritás igazolása\n\n\n12. projektfeladat\n14–18. fejezet\n–\n–\nteljes elemzés és biztonsági érvelés",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Bevezetés"
+    ]
+  },
+  {
+    "objectID": "index.html#hogyan-dolgozz-a-nagy-nyelvi-modellekkel",
+    "href": "index.html#hogyan-dolgozz-a-nagy-nyelvi-modellekkel",
+    "title": "Biztonságkritikus rendszerek – gyakorlati útmutató",
+    "section": "Hogyan dolgozz a nagy nyelvi modellekkel?",
+    "text": "Hogyan dolgozz a nagy nyelvi modellekkel?\nA nagy nyelvi modellek hasznos segítők lehetnek a biztonsági elemzésben: ötleteket adnak a veszélyazonosításhoz, összefoglalnak hosszú jelentéseket, magyaráznak, kódot írnak és ellenőriznek. A kézikönyv 18. fejezete azonban arra is figyelmeztet, hogy a javaslataik egy része téves vagy irreleváns, és a magabiztos megfogalmazás könnyen automatizálási torzításhoz vezet. Néhány elv, amelyet minden gyakorlatban érdemes követni:\n\nElőbb te gondolkodj. Készítsd el a saját elemzésed első változatát, és csak utána kérd a modell véleményét. Így a modell kiegészít, nem helyettesít.\nAdj kontextust, és kérj bizonytalanságjelölést. Írd le a rendszert, a feltevéseket és a célt; kérd, hogy a modell jelölje a bizonytalan állításait, és ne találjon ki számokat vagy hivatkozásokat.\nEllenőrizz mindent. Különösen a számokat, a szabványpontokat, a jogi állításokat és a hivatkozásokat. A modell kimenete csak akkor kerülhet az elemzésbe, ha egy szakértő ellenőrizte.\nDokumentáld a modell szerepét. A jegyzőkönyvben vagy a biztonsági érvelésben rögzítsd, mire használtad a modellt, és ki ellenőrizte a kimenetét.\nVigyázz a bizalmas adatokkal. Valós tervadatokat csak a munkahelyed adatvédelmi szabályainak megfelelő eszközzel ossz meg.\n\nÁltalános keretprompt\n„Biztonságkritikus rendszerek elemzésében segítesz. A feladat: [a feladat rövid leírása]. A rendszer: [a rendszer leírása, határai, üzemállapotai]. Az eddigi elemzésem: [saját eredmény]. Kérlek, (1) mutass rá a hiányosságokra és a téves feltevésekre, (2) javasolj kiegészítéseket, (3) minden állításodnál jelöld, mennyire vagy biztos benne, (4) ne találj ki számadatot, szabványpontot vagy hivatkozást; ha valamit nem tudsz, mondd meg.”",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Bevezetés"
+    ]
+  },
+  {
+    "objectID": "index.html#technikai-tudnivalók",
+    "href": "index.html#technikai-tudnivalók",
+    "title": "Biztonságkritikus rendszerek – gyakorlati útmutató",
+    "section": "Technikai tudnivalók",
+    "text": "Technikai tudnivalók\nAz alkalmazások modern böngészőben (Chrome, Firefox, Edge, Safari) futnak. A notebookok megnyitásához Google-fiók kell; a Colab ingyenes változata minden számításhoz elegendő. A notebookok helyi Jupyter-környezetben is futtathatók (NumPy, SciPy, Matplotlib és pandas szükséges). Az útmutató, az alkalmazások és a notebookok forrása a könyv GitHub-tárolójában található. A szöveg CC BY-NC-SA 4.0, a kód MIT licenc alatt használható.",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Bevezetés"
+    ]
+  },
+  {
+    "objectID": "laborok/01-balesetelemzes.html",
+    "href": "laborok/01-balesetelemzes.html",
+    "title": "1  Balesetelemzés három szemüvegen át",
+    "section": "",
+    "text": "1.1 A probléma\nHáttér: a kézikönyv 1. fejezete (balesetmodellek) és 7. fejezete (STAMP és STPA).\nA gyakorlat egy valódi baleset rendszerszintű elemzése. A feladatot bármelyik választható jelentésen elvégezheted; a mintamegoldás a buncefieldi olajtároló 2005-ös robbanását dolgozza fel, mert ennél a balesetnél a műszaki, a karbantartási és a szervezeti hibák különösen jól szétválaszthatók (1.1. ábra). A 912-es tartályt éjszaka egy távvezetékről töltötték. Két szintvédelem volt rajta: az automatikus szintmérő (ATG) riasztásai, amelyek alapján a kezelők a töltést felügyelték, és egy független magasszint-kapcsoló (IHLS), amelynek túltöltésnél le kellett volna állítania a betáplálást. Egyik sem működött, a tartály túltelt, és a kiömlő benzinből képződő gőzfelhő felrobbant (Buncefield Major Incident Investigation Board 2008; COMAH Competent Authority 2011).\nA kérdés tehát nem az, mi romlott el (ezt a jelentés megmondja), hanem az, hogy miért maradhatott fenn hónapokig két rejtett hiba egy olyan rendszerben, amelynek a biztonsága éppen ezen a két védelmen múlt.",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Veszélyazonosítás és kockázat",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Balesetelemzés három szemüvegen át</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/01-balesetelemzes.html#a-probléma",
+    "href": "laborok/01-balesetelemzes.html#a-probléma",
+    "title": "1  Balesetelemzés három szemüvegen át",
+    "section": "",
+    "text": "ábra 1.1: A buncefieldi 912-es tartály és védelmei. Két, egymástól függetlennek szánt szintvédelem volt a tartályon; mindkettő rejtett hibával működött, és a kezelők ezt nem tudták.",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Veszélyazonosítás és kockázat",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Balesetelemzés három szemüvegen át</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/01-balesetelemzes.html#választható-jelentések",
+    "href": "laborok/01-balesetelemzes.html#választható-jelentések",
+    "title": "1  Balesetelemzés három szemüvegen át",
+    "section": "1.2 Választható jelentések",
+    "text": "1.2 Választható jelentések\nVálassz egyet az alábbi, nyilvánosan elérhető vizsgálati jelentések közül (vagy egy hasonló terjedelmű másikat, a gyakorlatvezetővel egyeztetve):\n\na texasi finomító 2005-ös robbanásáról szóló CSB-jelentés (U.S. Chemical Safety and Hazard Investigation Board 2007);\na Buncefield-olajtároló 2005-ös robbanásáról szóló vizsgálóbizottsági zárójelentés (Buncefield Major Incident Investigation Board 2008);\naz Air France 447 2009-es katasztrófájáról szóló BEA-zárójelentés (Bureau d’Enquêtes et d’Analyses pour la sécurité de l’aviation civile 2012);\naz Uber automatizált tesztjárművének 2018-as tempei balesetéről szóló NTSB-jelentés (National Transportation Safety Board 2019);\naz Ariane 5 501-es repüléséről szóló vizsgálóbizottsági jelentés (Lions 1996).",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Veszélyazonosítás és kockázat",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Balesetelemzés három szemüvegen át</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/01-balesetelemzes.html#feladatok",
+    "href": "laborok/01-balesetelemzes.html#feladatok",
+    "title": "1  Balesetelemzés három szemüvegen át",
+    "section": "1.3 Feladatok",
+    "text": "1.3 Feladatok\n\nEseménysor. Készíts időrendi táblázatot a baleset közvetlen előzményeiről (legalább tíz esemény): időpont, esemény, szereplő, forrás (a jelentés oldalszáma).\nSajtszelet-modell. Gyűjtsd össze a frontvonalbeli aktív hibákat és a látens feltételeket (tervezési, karbantartási, szervezeti, szabályozói). Rendezd őket rétegekbe, és jelöld, melyik „lyuk” mióta állt fenn.\nIrányítási struktúra. Rajzold fel a releváns irányítási struktúrát legalább négy szinten (például üzemeltetői kezelő, műszakvezető, üzemvezetés, vállalati vezetés, hatóság). Minden szinten add meg az irányítási műveleteket és a visszacsatolásokat.\nNem biztonságos irányítás. Legalább három szinten azonosíts egy-egy nem biztonságos irányítási műveletet, és magyarázd meg, miért volt a döntéshozó folyamatmodellje hibás (milyen információ hiányzott, torzult vagy késett).\nÖsszevetés. Egy rövid bekezdésben hasonlítsd össze a két magyarázatot: mit tesz láthatóvá a STAMP, amit a sajtszelet-modell nem, és fordítva?\nKövetelmények. Fogalmazz meg legalább öt tanulságot ellenőrizhető követelményként („A …-nak … kell …, amit … igazol”). Legalább egy szervezeti, egy emberi tényezői és egy műszaki követelmény legyen köztük.\n\nA modell mint kritikus olvasótárs\n„Egy balesetvizsgálati jelentést elemzek: [a jelentés címe]. Az eseménysor általam készített összefoglalóját alább másolom. Kérlek, (1) jelöld, mely állításaim nem következnek egyértelműen a jelentésből, (2) kérdezz rá, hol hiányzik forrás, (3) javasolj további látens feltételeket, de mindegyiknél add meg, a jelentés melyik részéből következtetsz rá; ha nem tudod, írd, hogy ez feltételezés. Ne találj ki idézetet vagy oldalszámot.”\n„Az alábbi irányítási struktúrát rajzoltam fel a balesethez: […]. Milyen visszacsatolások hiányoznak belőle? Melyik szinten látsz olyan irányítási műveletet, amelynek nincs megfelelő visszacsatolása?”",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Veszélyazonosítás és kockázat",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Balesetelemzés három szemüvegen át</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/01-balesetelemzes.html#mintamegoldás-buncefield",
+    "href": "laborok/01-balesetelemzes.html#mintamegoldás-buncefield",
+    "title": "1  Balesetelemzés három szemüvegen át",
+    "section": "1.4 Mintamegoldás: Buncefield",
+    "text": "1.4 Mintamegoldás: Buncefield\nAz alábbi megoldás azt mutatja meg, hogyan néz ki egy jó elemzés, és milyen gondolatmenetet érdemes követni. A tényeket a vizsgálóbizottság és az illetékes hatóságok jelentéséből vettük (Buncefield Major Incident Investigation Board 2008; COMAH Competent Authority 2011; Institution of Chemical Engineers, é. n.); a saját megoldásodban minden állítás mellé a jelentés megfelelő bekezdését is írd oda.\n1. Eseménysor (részlet). A táblázat a formátumot mutatja; a teljes megoldásban legalább tíz esemény kell.\n\n\n\ntáblázat 1.1: Az eseménysor formátuma a buncefieldi baleseten\n\n\n\n\n\n\n\n\n\n\nIdőpont\nEsemény\nSzereplő\n\n\n\n\n2005. augusztus\na 912-es tartály karbantartása; utána az ATG szintmérő többször megakad\nkarbantartó vállalkozó\n\n\ndecember 10., este\na tartály töltése megkezdődik a távvezetékről\nirányítóterem\n\n\ndecember 11., hajnal\naz ATG szintkijelzése megakad, a mért érték nem változik, a töltés folytatódik\nATG\n\n\nhajnal\na szintmérőre épülő riasztások nem szólalnak meg, mert a mért szint nem emelkedik\nATG, kezelők\n\n\nhajnal\na szint eléri a független kapcsolót, amely nem old ki\nIHLS\n\n\nhajnal\na benzin a tető szellőzőin át kiömlik, gőzfelhő képződik\n–\n\n\nreggel\na gőzfelhő meggyullad és felrobban; a tűz 23 tartályra terjed át\n–\n\n\n\n\n\n\n2. Sajtszelet-modell. A frontvonalbeli aktív hibák helyett itt főleg látens feltételeket találsz, és ez a legfontosabb felismerés:\n\nműszaki réteg: az ATG a karbantartás óta ismételten megakadt; a kezelőfelület a töltés felügyeletéhez kevés információt adott egyszerre (Institution of Chemical Engineers, é. n.);\nkarbantartási réteg: az IHLS próbájához használt kart a próba után lakattal kellett volna üzemi helyzetben rögzíteni; ennek jelentőségét senki sem értette, így a kapcsoló működésképtelen maradt (COMAH Competent Authority 2011);\nbeszállítói réteg: a kapcsoló szállítója a lakat kritikus szerepét nem közölte sem a telepítővel, sem a karbantartóval, sem az üzemeltetővel (COMAH Competent Authority 2011);\nszervezeti réteg: sem az üzem vezetése, sem a karbantartó vállalkozók nem reagáltak hatékonyan a szintmérő nyilvánvaló megbízhatatlanságára; a változáskezelés (a kapcsoló cseréje) hiányos volt (COMAH Competent Authority 2011; Institution of Chemical Engineers, é. n.).\n\nA „lyukak” egy része hónapokig fennállt (a szintmérő hibája augusztus óta, a kapcsolóé egy korábbi próba óta). Ez a Reason-modell lényege: a balesetet nem a hajnali események okozták, hanem a hónapok óta nyitott lyukak, amelyeken a hajnali események átjutottak.\n3–4. Irányítási struktúra és nem biztonságos irányítás. Egy négyszintű struktúra: a hatóság az üzemeltető biztonsági jelentését értékeli; a vállalati vezetés erőforrásokat és eljárásokat ad az üzemnek; az üzem vezetése és a karbantartó vállalkozó a berendezések állapotáért felel; a kezelők a töltést irányítják a szintmérő visszacsatolása alapján. Három nem biztonságos irányítási művelet kontextussal:\n\nkezelői szint: a töltés folytatása, amikor a tartály tényleges szintje ismeretlen volt; a folyamatmodell hibás volt, mert a visszacsatolás (a szintkijelzés) megakadt, és ezt semmi sem jelezte;\nkarbantartói szint: a kapcsoló üzembe visszaadása rögzítetlen karral; a folyamatmodellből hiányzott, hogy a kar helyzete a működés feltétele, mert ez az információ a beszállítótól nem érkezett meg;\nvezetői szint: a szintmérő ismétlődő hibáinak elfogadása rendkívüli intézkedés nélkül; a visszacsatolás (hibajelentések) megvolt, de a döntéshozó nem értelmezte biztonsági kockázatként.\n\n5. Összevetés. A sajtszelet-modell megmutatja, melyik védelmen és mióta volt lyuk. A STAMP azt mutatja meg, miért nem zárták be a lyukakat: melyik irányító melyik visszacsatolás nélkül döntött, és hol szakadt meg az információ a beszállító, a karbantartó és az üzemeltető között. Fordítva: a sajtszelet-modell szemléletesebben mutatja, hogy a két védelem papíron független volt, a gyakorlatban viszont ugyanaz a szervezeti gyengeség érintette mindkettőt.\n6. Követelmények (minta).\n\nMűszaki: a szintmérőnek érzékelnie és riasztania kell, ha a mért szint töltés közben egy beállított időn belül nem változik; ezt a próba során szimulált megakadással kell igazolni.\nKarbantartási: a független szintkapcsoló próbája után a karbantartó a kar üzemi helyzetét rögzíti és fényképpel dokumentálja; ezt a próbajegyzőkönyv és egy második személy aláírása igazolja.\nBeszállítói: minden biztonsági eszközhöz a szállító biztonsági kézikönyvet ad, amely a próba és a visszaállítás kritikus lépéseit is tartalmazza; ezt a beszerzés átvételi ellenőrzése igazolja.\nEmberi tényezői: a töltés felügyeletéhez a kezelőnek egyszerre kell látnia a tartály szintjét, a töltési sebességet és a várható teltségi időt; ezt a kezelőfelület ergonómiai felülvizsgálata igazolja.\nSzervezeti: a biztonsági funkciók ismétlődő hibáit (három hónapon belül kettő) a vezetés kötelezően kivizsgálja, és az eredményt a biztonsági érvelés mutatói között követi; ezt a negyedéves vezetői átvizsgálás jegyzőkönyve igazolja.\n\nMegvitatandó kérdések. Mennyiben volt a két védelem valóban független? Mit jelent ez a 9. gyakorlat LOPA-elemzésére nézve? Hogyan jelenne meg a 2. követelmény a kézikönyv 13. fejezetének PFD-számításában?",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Veszélyazonosítás és kockázat",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Balesetelemzés három szemüvegen át</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/01-balesetelemzes.html#ellenőrző-szempontok",
+    "href": "laborok/01-balesetelemzes.html#ellenőrző-szempontok",
+    "title": "1  Balesetelemzés három szemüvegen át",
+    "section": "1.5 Ellenőrző szempontok",
+    "text": "1.5 Ellenőrző szempontok\nEgy jó megoldásban az eseménysor minden eleme forrásra visszakereshető; a látens feltételek nem csak a frontvonalat érintik; az irányítási struktúra visszacsatolásokat is tartalmaz; a nem biztonságos irányítási műveletek kontextussal együtt vannak megfogalmazva; és a követelmények ellenőrizhetők, nem általános jókívánságok („legyen jobb a biztonsági kultúra”).\n\n\n\n\nBuncefield Major Incident Investigation Board. 2008. The Buncefield Incident 11 December 2005: The Final Report of the Major Incident Investigation Board. HSE Books.\n\n\nBureau d’Enquêtes et d’Analyses pour la sécurité de l’aviation civile. 2012. Final Report on the Accident on 1st June 2009 to the Airbus A330-203 Registered F-GZCP Operated by Air France, Flight AF 447 Rio de Janeiro – Paris. BEA.\n\n\nCOMAH Competent Authority. 2011. Buncefield: Why Did It Happen? The Underlying Causes of the Explosion and Fire at the Buncefield Oil Storage Depot, Hemel Hempstead, Hertfordshire on 11 December 2005. Health; Safety Executive, Environment Agency, Scottish Environment Protection Agency.\n\n\nInstitution of Chemical Engineers. é. n. Buncefield Incident Summary, 11 December 2005. Esetösszefoglaló. https://www.icheme.org/media/14090/buncefield-incident-summary-11-dec-05.pdf.\n\n\nLions, Jacques-Louis. 1996. ARIANE 5 Flight 501 Failure: Report by the Inquiry Board. European Space Agency.\n\n\nNational Transportation Safety Board. 2019. Collision Between Vehicle Controlled by Developmental Automated Driving System and Pedestrian, Tempe, Arizona, March 18, 2018. NTSB/HAR-19/03. NTSB.\n\n\nU.S. Chemical Safety and Hazard Investigation Board. 2007. Investigation Report: Refinery Explosion and Fire, BP Texas City, Texas, March 23, 2005. 2005-04-I-TX. CSB.",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Veszélyazonosítás és kockázat",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Balesetelemzés három szemüvegen át</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/02-kockazati-matrix.html",
+    "href": "laborok/02-kockazati-matrix.html",
+    "title": "2  Kockázati mátrix, egyéni és társadalmi kockázat",
+    "section": "",
+    "text": "2.1 A probléma\nHáttér: a kézikönyv 3. fejezete.\nA ReaktorVéd üzem (2.1. ábra) vezetése egy kockázati mátrixszal szeretné rangsorolni az üzem veszélyes forgatókönyveit: a reaktor felhasadását a biztonsági funkcióval és anélkül, egy mérgező gőz kis szivárgását, egy tüzet a betöltőnyílásnál és egy kezelői megcsúszást a rámpán. A kérdés az, hogy a mátrix színei ugyanazt a sorrendet adják-e, mint a gyakoriság és a következmény szorzata, és hol tévedhet a mátrix.",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Veszélyazonosítás és kockázat",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Kockázati mátrix, egyéni és társadalmi kockázat</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/02-kockazati-matrix.html#a-probléma",
+    "href": "laborok/02-kockazati-matrix.html#a-probléma",
+    "title": "2  Kockázati mátrix, egyéni és társadalmi kockázat",
+    "section": "",
+    "text": "ábra 2.1: A ReaktorVéd félszakaszos reaktorának egyszerűsített folyamatábrája. A gyakorlat forgatókönyvei ezen az üzemen játszódnak.",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Veszélyazonosítás és kockázat",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Kockázati mátrix, egyéni és társadalmi kockázat</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/02-kockazati-matrix.html#alkalmazás-kockázati-mátrix-tervező",
+    "href": "laborok/02-kockazati-matrix.html#alkalmazás-kockázati-mátrix-tervező",
+    "title": "2  Kockázati mátrix, egyéni és társadalmi kockázat",
+    "section": "2.2 Alkalmazás: kockázati mátrix tervező",
+    "text": "2.2 Alkalmazás: kockázati mátrix tervező\n\nAz alkalmazás megnyitása külön lapon",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Veszélyazonosítás és kockázat",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Kockázati mátrix, egyéni és társadalmi kockázat</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/02-kockazati-matrix.html#feladatok-az-alkalmazással",
+    "href": "laborok/02-kockazati-matrix.html#feladatok-az-alkalmazással",
+    "title": "2  Kockázati mátrix, egyéni és társadalmi kockázat",
+    "section": "2.3 Feladatok az alkalmazással",
+    "text": "2.3 Feladatok az alkalmazással\n\nKalibrálás. Töltsd be a ReaktorVéd példát. Nézd meg, melyik cellába kerül a reaktorfelhasadás a biztonsági funkcióval és anélkül. Mennyit változik a kvantitatív kockázat, és mennyit a mátrix színe?\nRangsorhiba. Töltsd be a „Cox rangsorhibája” példát. Magyarázd meg, miért kap az A forgatókönyv magasabb színt, mint a nyolcszor nagyobb kockázatú B. Keress egy olyan színezési szabályt, amely ezt megszünteti; okoz-e ez máshol új ellentmondást?\nTartományösszevonás. Keress két saját forgatókönyvet, amelyek ugyanabba a cellába esnek, de kockázatuk legalább százszorosan eltér. Mi a következménye ennek a döntéshozatalban?\nTervezés. Javasolj a ReaktorVéd üzemre egy 5×5-ös mátrixot a vállalati kritériumokkal összhangban (a halálos kimenetelű forgatókönyv tolerálható gyakorisága \\(10^{-5}\\)/év). Indokold a kategóriahatárokat.",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Veszélyazonosítás és kockázat",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Kockázati mátrix, egyéni és társadalmi kockázat</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/02-kockazati-matrix.html#notebook-egyéni-kockázat-és-fn-görbe",
+    "href": "laborok/02-kockazati-matrix.html#notebook-egyéni-kockázat-és-fn-görbe",
+    "title": "2  Kockázati mátrix, egyéni és társadalmi kockázat",
+    "section": "2.4 Notebook: egyéni kockázat és F–N görbe",
+    "text": "2.4 Notebook: egyéni kockázat és F–N görbe\nMegnyitás a Google Colabban · a notebook letöltése\nA notebook a kézikönyv IRPA-példáját reprodukálja (egy kezelő egyéni kockázata \\(4{,}3\\cdot10^{-6}\\)/év), és egy kis létesítmény F–N görbéjét veti össze kockázatkerülő kritériumvonallal. Oldd meg a notebook három feladatát.\nMintapromptok\n„Egy 5×5-ös kockázati mátrixot terveztem az alábbi kategóriahatárokkal: […]. Mutass rá, hol okozhat a mátrix rangsorhibát, és javasolj olyan forgatókönyvpárt, amely ezt szemlélteti! Számolj a gyakoriság és a következmény szorzatával, és ellenőrizd a számaidat.”\n„Magyarázd el egy vezetőnek közérthetően, miért nem szabad a kockázati mátrix színeit összeadni vagy átlagolni több forgatókönyvre! Maximum öt mondatban.”",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Veszélyazonosítás és kockázat",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Kockázati mátrix, egyéni és társadalmi kockázat</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/02-kockazati-matrix.html#mintamegoldás",
+    "href": "laborok/02-kockazati-matrix.html#mintamegoldás",
+    "title": "2  Kockázati mátrix, egyéni és társadalmi kockázat",
+    "section": "2.5 Mintamegoldás",
+    "text": "2.5 Mintamegoldás\nAz alkalmazás alapbeállításai (tizedes gyakorisági és súlyossági kategóriák, a magas szint küszöbe 8, a közepesé 6) mellett a ReaktorVéd példa a következő képet adja:\n\n\n\ntáblázat 2.1: A ReaktorVéd forgatókönyvei a kockázati mátrixban (az alkalmazás alapbeállításaival)\n\n\n\n\n\n\n\n\n\n\n\nForgatókönyv\nCella (F/S)\nMátrix\nKockázat (f·c)\n\n\n\n\nreaktor felhasadása SIF nélkül\n3/4\nM\n\\(4{,}5\\cdot10^{-3}\\)\n\n\nkezelői megcsúszás a rámpán\n5/2\nM\n\\(3{,}0\\cdot10^{-4}\\)\n\n\ntűz a betöltőnyílásnál\n2/4\nM\n\\(1{,}0\\cdot10^{-5}\\)\n\n\nreaktor felhasadása SIF-fel\n1/4\nL\n\\(6{,}1\\cdot10^{-6}\\)\n\n\nmérgező gőz kis szivárgása\n4/1\nL\n\\(1{,}0\\cdot10^{-6}\\)\n\n\n\n\n\n\n1. Kalibrálás. A biztonsági funkció a felhasadás gyakoriságát \\(5\\cdot10^{-3}\\)-ról \\(6{,}8\\cdot10^{-6}\\)/évre, a kvantitatív kockázatot több mint hétszázad részére csökkenti; a mátrixban ebből mindössze egy színváltás lesz (M-ről L-re). Ugyanakkor a SIF nélküli felhasadás ugyanazt a közepes színt kapja, mint a betöltőnyílás tüze, pedig a kockázata 450-szer nagyobb.\n2. Rangsorhiba. A Cox-példában az A forgatókönyv magas színt kap (\\(1{,}2\\cdot10^{-3}\\)), a B csak közepeset, pedig a kockázata nyolcszor nagyobb (\\(9{,}8\\cdot10^{-3}\\)). Az ok: A egy kategóriával súlyosabb, de a gyakorisága a kategória alsó szélén van, B pedig mindkét tengelyen a kategória felső szélén. Egy olyan színezés, amely a cellák felső sarkának kockázatát veszi alapul, megszünteti ezt az ellentmondást, de máshol felülértékel: a kategória alján lévő forgatókönyvek is a legrosszabb esetet kapják. A mátrix felbontása határt szab annak, mennyire lehet pontos.\n3. Tartományösszevonás. A Cox-példa C forgatókönyve ugyanabba a cellába esik, mint B, de a kockázata 80-szor kisebb. A döntéshozatalban ez azt jelenti, hogy egy erőforrás-elosztás, amely a színek alapján rangsorol, a két forgatókönyvre ugyanakkora figyelmet fordítana.\n4. Tervezés (egy jó megoldás vázlata). A gyakorisági kategóriák határai legyenek tizedes hatványok \\(10^{-6}\\)-tól \\(10^{-1}\\)/évig, a súlyossági kategóriák pedig kötődjenek a következményhez (elsősegély, munkaidő-kieséses sérülés, maradandó sérülés, egy haláleset, több haláleset). A tolerálhatatlan zóna határa az „egy haláleset” oszlopban a \\(10^{-5}\\)/éves vállalati kritériumnál legyen, és ettől lefelé és balra egy-egy kategóriánként haladjon (izokockázati átló); a több halálesetes oszlopban a kockázatkerülés miatt egy kategóriával szigorúbb. A határokat írásban kell indokolni.\nNotebook. A kezelő egyéni kockázata \\(4{,}3\\cdot10^{-6}\\)/év. Ez a munkavállalókra vonatkozó brit határok között az ALARP-tartományba esik: nem tolerálhatatlan, de nem is elhanyagolható, ezért igazolni kell, hogy további csökkentése aránytalan volna (a kézikönyv 3. fejezete). Az F–N görbét a notebookban mindenhol a kritériumvonal alatt kell látnod; ahol közel kerül hozzá, ott érdemes a forgatókönyvet a LOPA-ban részletesebben megvizsgálni.\nMegvitatandó kérdések. Mire jó mégis a mátrix, ha ennyi korlátja van? (Gyors szűrésre és kommunikációra, ha a kategóriák kalibráltak.) Mikor kell feltétlenül kvantitatív elemzésre váltani?",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Veszélyazonosítás és kockázat",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Kockázati mátrix, egyéni és társadalmi kockázat</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/02-kockazati-matrix.html#ellenőrző-szempontok",
+    "href": "laborok/02-kockazati-matrix.html#ellenőrző-szempontok",
+    "title": "2  Kockázati mátrix, egyéni és társadalmi kockázat",
+    "section": "2.6 Ellenőrző szempontok",
+    "text": "2.6 Ellenőrző szempontok\nA jó megoldás számszerű kategóriahatárokat használ, a rangsorhibákat konkrét számokkal mutatja ki, és megkülönbözteti a mátrix szerepét (gyors szűrés, kommunikáció) a kvantitatív döntéstámogatástól.",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Veszélyazonosítás és kockázat",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Kockázati mátrix, egyéni és társadalmi kockázat</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/03-hazop.html",
+    "href": "laborok/03-hazop.html",
+    "title": "3  HAZOP a ReaktorVéd adagolókörére",
+    "section": "",
+    "text": "3.1 A probléma: a 2. csomópont\nHáttér: a kézikönyv 5. fejezete (a ReaktorVéd folyamatábrája és a hűtőkör HAZOP-részlete).\n2. csomópont: a B reaktáns adagolása a tárolótartálytól a P-101 szivattyún és a két sorba kötött gyorszáró szelepen (XV-101, XV-102) át a reaktorig, a FIC-102 áramlásszabályozóval. Tervezési szándék: a B reaktáns 0,8–1,0 m³/h áramlással, 20–30 °C-on, a reakcióhőmérséklet (70 ± 3 °C) elérése után, legfeljebb a recept szerinti összmennyiségig kerüljön a reaktorba.\nA kézikönyv egyszerűsített folyamatábrájához képest a gyakorlathoz két elemet feltételezünk: az adagolást a FIC-102 áramlásszabályozó (FT-102 áramlásmérő, FV-102 szabályozószelep) tartja az alapjelen, és az FAH-102 nagyáramlás-riasztás a kezelőt figyelmezteti. A vezeték visszacsapó szelepet nem tartalmaz.",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Veszélyazonosítás és kockázat",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>HAZOP a ReaktorVéd adagolókörére</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/03-hazop.html#a-probléma-a-2.-csomópont",
+    "href": "laborok/03-hazop.html#a-probléma-a-2.-csomópont",
+    "title": "3  HAZOP a ReaktorVéd adagolókörére",
+    "section": "",
+    "text": "ábra 3.1: A HAZOP-gyakorlat csomópontja: a B reaktáns adagolása a tárolótól a reaktorig. A szaggatott keret a csomópont határa; a zöld elemek a biztonsági funkcióhoz tartoznak.",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Veszélyazonosítás és kockázat",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>HAZOP a ReaktorVéd adagolókörére</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/03-hazop.html#feladatok",
+    "href": "laborok/03-hazop.html#feladatok",
+    "title": "3  HAZOP a ReaktorVéd adagolókörére",
+    "section": "3.2 Feladatok",
+    "text": "3.2 Feladatok\n\nKészíts HAZOP-jegyzőkönyvet a csomópontra az alábbi oszlopokkal: vezérszó és paraméter, eltérés, okok, következmények (a védelmek figyelmen kívül hagyásával), meglévő védelmek, javaslat, felelős. Legalább a következő kombinációkat vizsgáld: NINCS / TÖBB / KEVESEBB / FORDÍTOTT áramlás; TÖBB / KEVESEBB hőmérséklet; MÁS MINT összetétel; KORÁN / KÉSŐN (az adagolás időzítése); TÖBB mennyiség.\nJelöld meg azokat a forgatókönyveket, amelyek súlyos következményhez (megfutó reakció, mérgező kibocsátás) vezethetnek. Ezek kerülnek a 9. gyakorlat LOPA-elemzésébe.\nVizsgáld meg, hogy a meglévő védelmek közül melyik független a kezdő eseménytől. Például: véd-e a FIC-102 szabályozó a saját meghibásodása ellen?\nFogalmazz meg legalább három javaslatot, amelyek közül legalább egy inherens megoldás legyen (a kézikönyv 14. fejezete).\n\n\n\n\ntáblázat 3.1: Minta a jegyzőkönyv egy sorára\n\n\n\n\n\n\n\n\n\n\n\n\n\nVezérszó + paraméter\nEltérés\nOkok\nKövetkezmények\nVédelmek\nJavaslat\n\n\n\n\nTÖBB áramlás\na B adagolása a tervezettnél gyorsabb\nFIC-102 hibája; a szabályozószelep nyitva ragad; kezelői beállítási hiba\na B felhalmozódik, a hőfejlődés meghaladja a hűtés kapacitását, megfutó reakció\nFAH-102 riasztás; SIF (TT-101/102 → XV-101/102)\naz adagolás fizikai korlátozása szűkítőperemmel; LOPA\n\n\n\n\n\n\nMintaprompt a vezérszavas ötletgyűjtéshez\n„Egy félszakaszos reaktor B reaktáns adagolókörének HAZOP-vizsgálatát végezzük. A tervezési szándék: [lásd fent]. Az elemek: tárolótartály, P-101 szivattyú, FIC-102 áramlásszabályozó (FT-102, FV-102), FAH-102 riasztás, XV-101 és XV-102 gyorszáró szelep, visszacsapó szelep nincs. Vedd sorra a KORÁN, KÉSŐN és FORDÍTOTT vezérszót az adagolásra! Minden eltérésnél sorolj fel okokat (berendezés, ember, közmű, külső hatás) és következményeket a védelmek figyelmen kívül hagyásával. Jelöld, ha egy állításod bizonytalan, és ne adj meg konkrét számértéket.”\n\nÖnellenőrzés\nEllenőrizd a jegyzőkönyvedet: szerepel-e benne a következő négy, gyakran kimaradó forgatókönyv?\nMegoldás\n\nKORÁN: az adagolás a reakcióhőmérséklet elérése előtt indul, a B nem reagál, felhalmozódik, majd egyszerre reagál el (a kézikönyv hűtőkörös HAZOP-jának harmadik sorához hasonló „rejtett” veszély). (2) FORDÍTOTT áramlás: a szivattyú leállásakor a reaktor tartalma visszaáramolhat a B tárolótartályba, ahol nem kívánt reakció indulhat; visszacsapó szelep vagy reteszelés kell. (3) MÁS MINT összetétel: rossz anyag vagy szennyezett B kerül a reaktorba (címkézés, mintavétel, betöltési eljárás). (4) TÖBB mennyiség: a teljes adagolt mennyiség meghaladja a receptet, mert a mennyiségmérés hibás vagy a szakaszt kétszer indítják; adagoltmennyiség-felügyelet és szakaszos reteszelés kell.",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Veszélyazonosítás és kockázat",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>HAZOP a ReaktorVéd adagolókörére</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/03-hazop.html#mintamegoldás",
+    "href": "laborok/03-hazop.html#mintamegoldás",
+    "title": "3  HAZOP a ReaktorVéd adagolókörére",
+    "section": "3.3 Mintamegoldás",
+    "text": "3.3 Mintamegoldás\nA jegyzőkönyv legfontosabb sorai, a vizsgált kombinációk mindegyikére egy-egy. A következmények a védelmek figyelmen kívül hagyásával értendők.\n\n\n\ntáblázat 3.2: A 2. csomópont HAZOP-jegyzőkönyvének kulcssorai (mintamegoldás)\n\n\n\n\n\n\n\n\n\n\n\n\nVezérszó + paraméter\nOkok\nKövetkezmények\nMeglévő védelmek\nJavaslat\n\n\n\n\nNINCS áramlás\nP-101 leáll; XV-101/102 zárva ragad; üres tároló\na reakció nem fut végig, termékminőség\nFT-102 jelzése\nnincs biztonsági következmény; minőségi kérdés\n\n\nTÖBB áramlás\nFIC-102 hiba; FV-102 nyitva ragad; kezelői alapjelhiba\na B felhalmozódik, a hőfejlődés meghaladja a hűtést: megfutó reakció\nFAH-102; SIF\nszűkítőperem az adagolóágban (inherens); LOPA\n\n\nKEVESEBB áramlás\nrészben elzárt szelep, szivattyúkopás\nhosszabb szakasz, minőség\nFT-102\nnincs biztonsági következmény\n\n\nFORDÍTOTT áramlás\nP-101 leáll, a reaktor nyomása visszanyom\na reaktor tartalma a B tárolóba jut, ott nem kívánt reakció\nnincs\nvisszacsapó szelep vagy reteszelés a szivattyú leállására\n\n\nTÖBB hőmérséklet\na B tároló napsütésnek vagy fűtésnek kitett\ngyorsabb kezdeti reakció\nnincs\nhőmérsékletmérés a tárolón, adagolás tiltása 30 °C felett\n\n\nKEVESEBB hőmérséklet\nhideg tároló télen\nlassabb reakció, felhalmozódás\nnincs\naz adagolás csak a reaktor 67 °C fölötti hőmérsékletén\n\n\nMÁS MINT összetétel\nrossz anyag, szennyezett B\nismeretlen reakció, gázfejlődés\nbetöltési eljárás\nmintavétel és azonosítás betöltés előtt\n\n\nKORÁN (adagolás)\nkezelői hiba, receptlépés átugrása\na B hidegen felhalmozódik, majd egyszerre reagál el\nnincs\nreteszelés: az adagolás csak a reakcióhőmérséklet elérése után indulhat\n\n\nTÖBB mennyiség\nhibás mennyiségmérés; a szakasz kétszeri indítása\ntúladagolás, megfutó reakció\nnincs\nadagoltmennyiség-számláló és szakaszonkénti reteszelés\n\n\n\n\n\n\nSúlyos forgatókönyvek a LOPA-hoz. A TÖBB áramlás, a KORÁN adagolás és a TÖBB mennyiség vezethet megfutó reakcióhoz; ezek kerülnek a 9. gyakorlat elemzésébe. A FORDÍTOTT áramlás a tárolóban okozhat bajt; ez külön forgatókönyv a tároló csomópontjában.\nA védelmek függetlensége. A FIC-102 nem véd a saját meghibásodása ellen: ha a szabályozó a kezdő esemény oka, nem lehet egyben védelmi réteg is. Az FAH-102 riasztás ugyanarra az FT-102 távadóra épül, mint a szabályozó, ezért a távadó hibájából eredő forgatókönyvben nem független; a szelep beragadásából eredőben viszont az lehet. A biztonsági funkció (TT-101/102 → XV-101/102) független a BPCS-től, mert saját érzékelői, logikája és beavatkozói vannak; a kézikönyv 11. fejezetének LOPA-ja ezért számíthatja be.\nInherens javaslatok. A szűkítőperem fizikailag korlátozza a legnagyobb áramlást, így a TÖBB áramlás forgatókönyv súlyossága csökken; egy kisebb, szakaszonként feltöltött adagolótartály a TÖBB mennyiség forgatókönyvet szünteti meg, mert több B nem is juthat a reaktorba, mint amennyi a tartályban van.\nMegvitatandó kérdés. Melyik forgatókönyvet a legnehezebb észrevenni, és miért? (A KORÁN adagolást: rövid távon semmi sem történik, a veszély késleltetve jelentkezik.)",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Veszélyazonosítás és kockázat",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>HAZOP a ReaktorVéd adagolókörére</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/03-hazop.html#ellenőrző-szempontok",
+    "href": "laborok/03-hazop.html#ellenőrző-szempontok",
+    "title": "3  HAZOP a ReaktorVéd adagolókörére",
+    "section": "3.4 Ellenőrző szempontok",
+    "text": "3.4 Ellenőrző szempontok\nA jó jegyzőkönyvben a tervezési szándék számszerű, az okok konkrét eszközökhöz vagy tevékenységekhez kötődnek, a következmények a védelmek nélkül értendők, a védelmeknél a függetlenség is szerepel, és a javaslatok között az inherens megoldások is megjelennek.",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Veszélyazonosítás és kockázat",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>HAZOP a ReaktorVéd adagolókörére</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/04-fmea.html",
+    "href": "laborok/04-fmea.html",
+    "title": "4  FMEA és FMEDA",
+    "section": "",
+    "text": "4.1 A probléma\nHáttér: a kézikönyv 6. fejezete.\nA VészFék vészfékező asszisztens radarérzékelője (4.1. ábra) méri az előtte lévő akadályok távolságát és sebességét, és objektumlistát küld a vészfékezésről döntő vezérlőnek. A tervezési FMEA azt vizsgálja, hogyan hibásodhat meg az érzékelő egyes része, milyen hatással, és mekkora a kockázat. A radar meghibásodása kétféle veszélyt okozhat: elmaradó fékezést és indokolatlan erős fékezést. A gyakorlat azt is megmutatja, miért vezethet félre a hagyományos kockázati prioritásszám (RPN).",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Veszélyazonosítás és kockázat",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>FMEA és FMEDA</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/04-fmea.html#a-probléma",
+    "href": "laborok/04-fmea.html#a-probléma",
+    "title": "4  FMEA és FMEDA",
+    "section": "",
+    "text": "ábra 4.1: A VészFék radarérzékelője és környezete. A piros mezők jellegzetes meghibásodási módokat jelölnek; a hatásuk a vezérlőn át a fékezésben jelentkezik.",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Veszélyazonosítás és kockázat",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>FMEA és FMEDA</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/04-fmea.html#alkalmazás-fmea-munkalap",
+    "href": "laborok/04-fmea.html#alkalmazás-fmea-munkalap",
+    "title": "4  FMEA és FMEDA",
+    "section": "4.2 Alkalmazás: FMEA-munkalap",
+    "text": "4.2 Alkalmazás: FMEA-munkalap\n\nAz alkalmazás megnyitása külön lapon",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Veszélyazonosítás és kockázat",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>FMEA és FMEDA</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/04-fmea.html#feladatok-az-alkalmazással",
+    "href": "laborok/04-fmea.html#feladatok-az-alkalmazással",
+    "title": "4  FMEA és FMEDA",
+    "section": "4.3 Feladatok az alkalmazással",
+    "text": "4.3 Feladatok az alkalmazással\n\nTöltsd be a VészFék radarérzékelő példáját. Keresd meg azokat a sorpárokat, ahol az RPN és a cselekvési prioritás sorrendje ellentmond egymásnak, és magyarázd meg az okát.\nKészíts saját FMEA-t a VészFék kamerájára vagy a KoboCella lézerszkennerére legalább nyolc meghibásodási móddal. Minden módnál add meg a megelőző és az észlelő intézkedést.\nVálassz ki két magas prioritású sort, és javasolj intézkedéseket először a súlyosság, majd az előfordulás, végül az észlelés csökkentésére. Hogyan változik az RPN és a prioritás?\nFigyeld meg az RPN-értékek eloszlását az alkalmazás alján: miért félrevezető az „RPN &gt; 100” típusú küszöb?",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Veszélyazonosítás és kockázat",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>FMEA és FMEDA</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/04-fmea.html#notebook-fmeda",
+    "href": "laborok/04-fmea.html#notebook-fmeda",
+    "title": "4  FMEA és FMEDA",
+    "section": "4.4 Notebook: FMEDA",
+    "text": "4.4 Notebook: FMEDA\nMegnyitás a Google Colabban · a notebook letöltése\nA notebook a TT-101 távadó FMEDA-ját számolja végig (DC = 60%, SFF = 73,3%), majd megmutatja a két távadó eltérésfigyelésének és egy jobb A/D-ellenőrzésnek a hatását.\nMintapromptok\n„Egy autóipari radarérzékelő tervezési FMEA-ját készítem. Az alábbi meghibásodási módokat azonosítottam: […]. Milyen fontos meghibásodási módok hiányozhatnak a listámból (környezeti hatások, öregedés, szoftver, interfészek)? Mindegyiknél add meg, mi alapján gondolod, és jelöld, ha bizonytalan vagy.”\n„Magyarázd el, miért lehet egy alacsony RPN-ű, de 10-es súlyosságú meghibásodási mód fontosabb, mint egy 300-as RPN-ű, 4-es súlyosságú! Hivatkozz az AIAG–VDA módszertan elveire, de konkrét táblázatértéket ne idézz fejből.”",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Veszélyazonosítás és kockázat",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>FMEA és FMEDA</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/04-fmea.html#mintamegoldás",
+    "href": "laborok/04-fmea.html#mintamegoldás",
+    "title": "4  FMEA és FMEDA",
+    "section": "4.5 Mintamegoldás",
+    "text": "4.5 Mintamegoldás\n1. RPN és cselekvési prioritás. Az alkalmazás radarpéldájában az értékek:\n\n\n\ntáblázat 4.1: A radarpélda RPN- és AP-értékei\n\n\n\n\n\n\n\n\n\n\n\n\n\nMeghibásodási mód\nS\nO\nD\nRPN\nAP\n\n\n\n\ntéves (szellem-) célpont\n10\n4\n6\n240\nH\n\n\na burkolatfűtés kiesik\n3\n7\n8\n168\nL\n\n\nnem észleli az akadályt\n8\n4\n4\n128\nM\n\n\na mért távolság eltolódik\n7\n3\n3\n63\nM\n\n\na konzol eltörik\n9\n2\n3\n54\nM\n\n\nkésve érkező adat\n7\n2\n2\n28\nM\n\n\n\n\n\n\nKét ellentmondást érdemes megtalálni. A burkolatfűtés kiesése az RPN szerint a második legfontosabb (168), az AP szerint a legkevésbé fontos (L), mert a hatása csak kényelmetlenség (S = 3); a nagy szorzatot a gyakori ok és a gyenge észlelés adja. A konzol törése ezzel szemben 54-es RPN-nel a lista alján van, pedig a hatása súlyos (S = 9); az AP közepes prioritást ad neki. Az AP-táblázat a súlyosságot teszi az első helyre, az RPN egyformán súlyozza a három tényezőt.\n2. Saját FMEA (vázlat a kamerára). A jó megoldás legalább nyolc módot tartalmaz, például: a lencse szennyeződik vagy bepárásodik; a kamera az alacsony naptól elvakul; a képérzékelő pixelhibái; az objektumfelismerés téves osztályozása; a kalibráció elállítódik (a kamera elfordul); a képkocka késik vagy kimarad; a kamera tápellátása kiesik; a szoftverfrissítés után megváltozik a felismerés viselkedése. Mindegyikhez kell megelőző intézkedés (például fűtött ablak, kalibrációs ellenőrzés gyártáskor) és észlelő intézkedés (például vakulásdiagnosztika, a radar és a kamera eredményének összevetése).\n3. Intézkedések sorrendje. A téves célpontnál a súlyosság csak tervezési változtatással csökkenthető: ha az erős fékezéshez a kamera megerősítése is kell, a hatás (S) enyhébb lesz, mert egyetlen érzékelő tévedése legfeljebb figyelmeztetést okoz. Az előfordulás a többutas visszaverődés elleni jelfeldolgozással, az észlelés a szimulációs tesztek bővítésével csökkenthető. A sorrend: először S, aztán O, végül D, mert az észlelés javítása csak azt mondja meg, hogy a hiba ott van, megszüntetni nem szünteti meg.\n4. Az RPN-küszöb. Az RPN ezer lehetséges kombinációból csak 120 különböző értéket vehet fel, és az eloszlása erősen ferde; egy „RPN &gt; 100” küszöb ezért egyszerre enged át súlyos, de ritka hibákat (a konzol törése) és jelöl meg ártalmatlanokat (a fűtés kiesése).\nNotebook. A TT-101 távadó FMEDA-ja szerint DC = 60%, SFF = 73,3% (a kézikönyv 6. fejezete). A két távadó eltérésfigyelése a rejtett veszélyes hibák egy részét felfedetté teszi, ezért a DC és az SFF nő; ennek a 11. gyakorlat PFD-számításában lesz jelentősége.\nMegvitatandó kérdés. Mikor lehet indokolt mégis az RPN használata? (Például egy belső, azonos súlyosságú hibák közötti rangsoroláshoz, ha a csapat tudja, hogy a szorzat csak sorrendet ad, nem kockázatot.)",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Veszélyazonosítás és kockázat",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>FMEA és FMEDA</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/04-fmea.html#ellenőrző-szempontok",
+    "href": "laborok/04-fmea.html#ellenőrző-szempontok",
+    "title": "4  FMEA és FMEDA",
+    "section": "4.6 Ellenőrző szempontok",
+    "text": "4.6 Ellenőrző szempontok\nA jó FMEA-ban a hatás és az ok egyértelműen elkülönül, a súlyosság a hatáshoz, az előfordulás az okhoz, az észlelés az intézkedéshez kötődik; a prioritásoknál a súlyosság az elsődleges; az FMEDA-nál pedig minden veszélyes módhoz konkrét diagnosztika és lefedettség tartozik.",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Veszélyazonosítás és kockázat",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>FMEA és FMEDA</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/05-stpa.html",
+    "href": "laborok/05-stpa.html",
+    "title": "5  STPA-munkalap",
+    "section": "",
+    "text": "5.1 A probléma\nHáttér: a kézikönyv 7. fejezete.\nA KoboCella kollaboratív robotcellájában (5.1. ábra) a szerelő és a robot közös munkatérben dolgozik. A biztonsági vezérlő a lézerszkenner jelei alapján korlátozza a robot sebességét, és szükség esetén biztonságosan megállítja; a szerelő a kezelőpanelen hagyja jóvá a következő lépést, és indítja újra a cellát. A veszélyek nagy része nem alkatrész-meghibásodásból, hanem az irányítók (a biztonsági vezérlő és a szerelő) hibás folyamatmodelljéből fakad. Ezért ezt a rendszert STPA-val elemezzük.",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Veszélyazonosítás és kockázat",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>STPA-munkalap</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/05-stpa.html#a-probléma",
+    "href": "laborok/05-stpa.html#a-probléma",
+    "title": "5  STPA-munkalap",
+    "section": "",
+    "text": "ábra 5.1: A KoboCella irányítási struktúrája. Lefelé az irányítási akciók, felfelé a visszacsatolások; a zöld elemek a biztonsági funkcióhoz, a lila elemek a szerelőhöz tartoznak.",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Veszélyazonosítás és kockázat",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>STPA-munkalap</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/05-stpa.html#alkalmazás-stpa-munkalap",
+    "href": "laborok/05-stpa.html#alkalmazás-stpa-munkalap",
+    "title": "5  STPA-munkalap",
+    "section": "5.2 Alkalmazás: STPA-munkalap",
+    "text": "5.2 Alkalmazás: STPA-munkalap\n\nAz alkalmazás megnyitása külön lapon",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Veszélyazonosítás és kockázat",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>STPA-munkalap</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/05-stpa.html#feladatok",
+    "href": "laborok/05-stpa.html#feladatok",
+    "title": "5  STPA-munkalap",
+    "section": "5.3 Feladatok",
+    "text": "5.3 Feladatok\nVálaszd a VészFék vagy a KoboCella esetet (a példák betölthetők), és egészítsd ki az elemzést:\n\nLegalább két veszteség és három rendszerszintű veszély, mindegyik veszélynél a kapcsolódó veszteségekkel.\nAz irányítási struktúra legalább két szinten (például a vezető vagy a szerelő mint irányító is szerepeljen).\nMinden irányítási műveletre mind a négy UCA-típus vizsgálata; ahol egy típus nem értelmezhető, indokold.\nMinden UCA-hoz legalább két okozati forgatókönyv (F1, F2…) a négy jellegzetes csoportból (hibás folyamatmodell, hiányos vagy késő visszacsatolás, a művelet nem hajtódik végre, külső zavar), és legalább egy követelmény (K1…).\nAz alkalmazás „Ellenőrzés” része jelzi a hiányosságokat; a végén töltsd le a munkalapot Markdown-fájlként.\n\nMintapromptok\n„STPA-elemzést végzek egy kollaboratív robotcellára. Az irányítási struktúra: […]. Az irányítási műveletek: sebességcsökkentés, biztonságos megállás, újraindítás. Mind a négy UCA-típusra javasolj eseteket kontextussal! Utána kérdezz rá azokra a visszacsatolásokra, amelyek a javasolt UCA-k megelőzéséhez hiányoznak a struktúrámból.”\n„Az alábbi UCA-hoz írtam két okozati forgatókönyvet: […]. A négy jellegzetes forgatókönyvcsoport közül melyik hiányzik? Javasolj egyet abból a csoportból, és fogalmazz meg hozzá egy ellenőrizhető követelményt!”",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Veszélyazonosítás és kockázat",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>STPA-munkalap</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/05-stpa.html#mintamegoldás",
+    "href": "laborok/05-stpa.html#mintamegoldás",
+    "title": "5  STPA-munkalap",
+    "section": "5.4 Mintamegoldás",
+    "text": "5.4 Mintamegoldás\nA sebességkorlátozás és a jóváhagyás UCA-elemzését és négy forgatókönyvét a kézikönyv 7. fejezete részletesen tárgyalja; a gyakorlatban egy harmadik akciót, az újraindítást érdemes hozzá venni, mert ezt a hallgatók többsége kihagyja.\nVeszteségek és veszélyek. L1: a szerelő sérülése; L2: a berendezés vagy a munkadarab károsodása; L3: a termelés kiesése. H1: a robotkar a szerelőhöz közel a biztonságos határnál nagyobb sebességgel mozog [L1]; H2: a robot a szerelő testére a biomechanikai határértéknél nagyobb erőt fejt ki [L1]; H3: a megfogó a munkadarabot ellenőrizetlenül engedi el [L1, L2]; H4: a cella indokolatlanul leáll, vagy nem indítható újra [L3].\nAz újraindítás UCA-i.\n\n\n\ntáblázat 5.1: Az újraindítás UCA-elemzése (mintamegoldás)\n\n\n\n\n\n\n\n\n\n\n\n\nAkció\nNem adja ki\nKiadja\nRossz időben vagy sorrendben\nRossz ideig\n\n\n\n\nszerelő vagy kezelő: újraindítás\n(nem veszélyes; a cella áll) [H4]\nUCA-7: újraindít, miközben valaki még a figyelt zónában van [H1]\nUCA-8: újraindít, mielőtt a biztonsági vezérlő a zónát üresnek látja, egy áthidalt állapotból [H1]\nnem értelmezhető (pillanatszerű akció)\n\n\n\n\n\n\nOkozati forgatókönyvek és követelmények.\n\nF-5 (hiányos visszacsatolás): a kezelőpanel a cellán kívül, olyan helyen van, ahonnan a teljes munkatér nem látható; a kezelő nem látja a cella túloldalán dolgozó karbantartót. → K-5: az újraindító nyomógomb helyéről a teljes veszélyes terület belátható legyen, vagy az újraindításhoz minden zónában külön nyugtázás kelljen.\nF-6 (hibás folyamatmodell): karbantartás után a szkenner egy zónáját ideiglenesen kiiktatták, és a kezelő úgy tudja, hogy a cella teljes védelemmel indul. → K-6: kiiktatott zóna mellett az újraindítás csak a karbantartási üzemmódban, csökkentett sebességgel lehetséges, és a kiiktatást a panel folyamatosan jelzi.\nF-7 (a beavatkozás nem hat): a robotvezérlő egy szoftverhiba miatt az újraindítás után a korábbi, nem korlátozott sebességprofillal indul. → K-7: az újraindítás utáni első mozgást a biztonsági vezérlő független sebességméréssel felügyeli.\n\nAmi a jó megoldásban látszik. A veszélyek rendszerállapotok (H1: „a robot gyorsan mozog, miközben a szerelő közel van”), nem meghibásodások; minden UCA mellett ott a kontextus; a forgatókönyvek között van karbantartási és szoftveres eredetű is, és a követelmények közvetlenül a forgatókönyvekből következnek.\nMegvitatandó kérdés. Melyik forgatókönyvet találná meg egy FMEA? (Az F-7 egy részét, ha a szoftverhibát meghibásodási módként felveszik; az F-5 és az F-6 nem alkatrészhiba, ezért nem.)",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Veszélyazonosítás és kockázat",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>STPA-munkalap</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/05-stpa.html#ellenőrző-szempontok",
+    "href": "laborok/05-stpa.html#ellenőrző-szempontok",
+    "title": "5  STPA-munkalap",
+    "section": "5.5 Ellenőrző szempontok",
+    "text": "5.5 Ellenőrző szempontok\nA jó elemzésben a veszélyek rendszerállapotok (nem meghibásodások), az UCA-k kontextussal együtt szerepelnek, a forgatókönyvek az irányító folyamatmodelljének hibáit is vizsgálják, és a követelmények a forgatókönyvekből vezethetők le, nem általánosak.",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Veszélyazonosítás és kockázat",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>STPA-munkalap</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/06-megbizhatosag.html",
+    "href": "laborok/06-megbizhatosag.html",
+    "title": "6  Élettartam-eloszlások és megbízhatósági becslés",
+    "section": "",
+    "text": "6.1 A probléma\nHáttér: a kézikönyv 8. fejezete és az A függelék.\nKét kérdésre keresünk választ terepi adatokból. Az első: mekkora a ReaktorVéd hőmérséklet-távadóinak meghibásodási rátája, ha egy nagy állomány néhány éves üzemi tapasztalata áll rendelkezésre, és csak néhány meghibásodás történt? A második: milyen eloszlás írja le a KoboCella robotjának csapágyait, amelyek közül néhány már meghibásodott, a többi még működik? Mindkét esetben cenzurált adatokkal dolgozunk: nem minden elem élettartamát ismerjük, csak azt, hogy egy adott ideig működött (6.1. ábra).",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Kvantitatív módszerek",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Élettartam-eloszlások és megbízhatósági becslés</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/06-megbizhatosag.html#a-probléma",
+    "href": "laborok/06-megbizhatosag.html#a-probléma",
+    "title": "6  Élettartam-eloszlások és megbízhatósági becslés",
+    "section": "",
+    "text": "ábra 6.1: Cenzurált élettartam-adatok. A teli körök meghibásodások, az üres körök a megfigyelés végén még működő elemek; az utóbbiakról csak annyit tudunk, hogy az élettartamuk hosszabb a megfigyelt időnél.",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Kvantitatív módszerek",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Élettartam-eloszlások és megbízhatósági becslés</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/06-megbizhatosag.html#alkalmazás-élettartam-eloszlások",
+    "href": "laborok/06-megbizhatosag.html#alkalmazás-élettartam-eloszlások",
+    "title": "6  Élettartam-eloszlások és megbízhatósági becslés",
+    "section": "6.2 Alkalmazás: élettartam-eloszlások",
+    "text": "6.2 Alkalmazás: élettartam-eloszlások\n\nAz alkalmazás megnyitása külön lapon",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Kvantitatív módszerek",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Élettartam-eloszlások és megbízhatósági becslés</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/06-megbizhatosag.html#feladatok-az-alkalmazással",
+    "href": "laborok/06-megbizhatosag.html#feladatok-az-alkalmazással",
+    "title": "6  Élettartam-eloszlások és megbízhatósági becslés",
+    "section": "6.3 Feladatok az alkalmazással",
+    "text": "6.3 Feladatok az alkalmazással\n\nÁllítsd a Weibull-eloszlás alakparaméterét 0,5-re, 1-re és 3,5-re. Hogyan változik a meghibásodási ráta és a B10-élettartam? Melyik esetben értelmes a megelőző csere?\nExponenciális eloszlásnál ellenőrizd, hogy \\(R(\\text{MTTF}) = e^{-1} \\approx 0{,}368\\) bármely \\(\\lambda\\)-ra. Mi ennek a gyakorlati jelentése?\nA kádgörbe nézetben változtasd a korai szakasz paramétereit (β₁, η₁). Mennyi idő után csökken az összesített ráta a hasznos élettartam szintjére? Ebből becsüld meg, mennyi ideig érdemes beégetni (burn-in) az eszközöket, és mi szól a beégetés ellen (költség, élettartam-fogyasztás).",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Kvantitatív módszerek",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Élettartam-eloszlások és megbízhatósági becslés</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/06-megbizhatosag.html#notebook-terepi-becslés-és-weibull-elemzés",
+    "href": "laborok/06-megbizhatosag.html#notebook-terepi-becslés-és-weibull-elemzés",
+    "title": "6  Élettartam-eloszlások és megbízhatósági becslés",
+    "section": "6.4 Notebook: terepi becslés és Weibull-elemzés",
+    "text": "6.4 Notebook: terepi becslés és Weibull-elemzés\nMegnyitás a Google Colabban · a notebook letöltése\nA notebook a kézikönyv két esetét számolja végig: a távadók terepi adataiból \\(\\hat\\lambda = 3{,}42\\cdot10^{-7}\\)/h és a 70%-os felső korlát \\(5{,}44\\cdot10^{-7}\\)/h; a KoboCella csapágyaira \\(\\hat\\beta = 2{,}73\\), \\(\\hat\\eta = 10\\,170\\) h (rangregresszióval \\(3{,}19\\) és \\(9460\\) h), majd bootstrap-intervallumot ad: \\(\\beta\\) 90%-os intervalluma 1,83–4,87.\nMintaprompt\n„Weibull-elemzést végeztem 12 csapágy adatán, amelyek közül három cenzúrázott. A ML-becslés β = 2,73, η = 10 170 h, a rangregresszió β = 3,19, η = 9460 h. Magyarázd el, miért térhet el a két módszer eredménye, és melyiket mikor érdemes előnyben részesíteni! Hivatkozz megbízható forrásra, ha tudsz, és jelöld, ha bizonytalan vagy.”",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Kvantitatív módszerek",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Élettartam-eloszlások és megbízhatósági becslés</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/06-megbizhatosag.html#mintamegoldás",
+    "href": "laborok/06-megbizhatosag.html#mintamegoldás",
+    "title": "6  Élettartam-eloszlások és megbízhatósági becslés",
+    "section": "6.5 Mintamegoldás",
+    "text": "6.5 Mintamegoldás\n1. Weibull-alakparaméter. A B10-élettartam (amikor az elemek 10%-a meghibásodott) \\(B_{10} = \\eta\\,(-\\ln 0{,}9)^{1/\\beta} = \\eta \\cdot 0{,}105^{1/\\beta}\\). \\(\\beta = 0{,}5\\) esetén \\(B_{10} \\approx 0{,}011\\,\\eta\\), a ráta csökkenő (korai meghibásodások); \\(\\beta = 1\\) esetén \\(B_{10} \\approx 0{,}105\\,\\eta\\), a ráta állandó; \\(\\beta = 3{,}5\\) esetén \\(B_{10} \\approx 0{,}53\\,\\eta\\), a ráta erősen növekvő (elhasználódás). Megelőző csere csak \\(\\beta &gt; 1\\) esetén értelmes, mert csak akkor kockázatosabb egy régi elem egy újnál.\n2. Az exponenciális eloszlás. \\(R(\\text{MTTF}) = e^{-\\lambda/\\lambda} = e^{-1} \\approx 0{,}368\\) minden \\(\\lambda\\)-ra: az elemek mintegy 63%-a az MTTF előtt meghibásodik. Az MTTF tehát nem „garantált élettartam”, hanem egy átlag, amelyet a többség nem ér meg.\n3. Kádgörbe és beégetés. A kézikönyv frekvenciaváltós példájának paramétereivel (\\(\\beta_1 = 0{,}5\\), \\(\\eta_1 = 6{,}25\\cdot10^{7}\\) óra, \\(\\lambda_0 = 2\\cdot10^{-6}\\,\\text{h}^{-1}\\)) a korai meghibásodások rátája 1000 óránál éri el a véletlen meghibásodásokét; tízezer óránál már csak harmadakkora. Egy 500 órás beégetés a korai mechanizmus miatt meghibásodó darabok 0,28%-át szűri ki a gyárban (a kézikönyv 8. fejezete). A beégetés ellen szól a költség, az átfutási idő, és hogy a jó darabok élettartamából is elhasznál egy keveset.\nNotebook. A távadók pontbecslése \\(\\hat\\lambda = 3{,}42\\cdot10^{-7}\\,\\text{h}^{-1}\\), a 70%-os felső konfidenciakorlát \\(5{,}44\\cdot10^{-7}\\,\\text{h}^{-1}\\), a pontbecslés mintegy 1,6-szerese. A SIL-igazolásban (IEC 61508 2H útja) a felső korláttal kell számolni, mert kevés meghibásodásból a pontbecslés nagyon bizonytalan. A csapágyakra \\(\\hat\\beta = 2{,}73\\), \\(\\hat\\eta = 10\\,170\\) óra; a \\(\\beta &gt; 1\\) elhasználódást jelez, tehát a megelőző csere indokolt. A B10-élettartam ezekkel a paraméterekkel \\(10\\,170 \\cdot 0{,}105^{1/2{,}73} \\approx 4460\\) óra. A bootstrap-intervallum (\\(\\beta\\): 1,83–4,87) azt mutatja, hogy az alakparaméter bizonytalan, de a 90%-os intervallum egésze 1 fölött van: az elhasználódás megállapítása szilárd, a pontos csereidőköz kevésbé. A rangregresszió (\\(\\beta = 3{,}19\\), \\(\\eta = 9460\\) óra) eltérése a maximum likelihood becsléstől szintén a kis mintára figyelmeztet.\nMegvitatandó kérdés. Mit jelent a csereidőköz megválasztására, hogy a \\(\\beta\\) bizonytalan? (Érdemes több forgatókönyvvel számolni, és a csereidőközt a bizonytalanság óvatos oldalán megválasztani, a terepi adatok gyűjtését pedig folytatni.)",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Kvantitatív módszerek",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Élettartam-eloszlások és megbízhatósági becslés</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/06-megbizhatosag.html#ellenőrző-szempontok",
+    "href": "laborok/06-megbizhatosag.html#ellenőrző-szempontok",
+    "title": "6  Élettartam-eloszlások és megbízhatósági becslés",
+    "section": "6.6 Ellenőrző szempontok",
+    "text": "6.6 Ellenőrző szempontok\nA jó megoldás megkülönbözteti a pontbecslést és a konfidenciakorlátot, helyesen kezeli a cenzúrázott adatokat, és a karbantartási következtetést (csere vagy nem) az alakparaméterre és a bizonytalanságra alapozza.",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Kvantitatív módszerek",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Élettartam-eloszlások és megbízhatósági becslés</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/07-rbd.html",
+    "href": "laborok/07-rbd.html",
+    "title": "7  Megbízhatósági blokkdiagramok",
+    "section": "",
+    "text": "7.1 A probléma\nHáttér: a kézikönyv 9. fejezete.\nKét rendszert vizsgálunk blokkdiagrammal. Az első egy ötelemes hídkapcsolás (7.1. ábra), amelyet nem lehet soros és párhuzamos részekre bontani, ezért a hagyományos képletek nem működnek rá. A második a ReaktorVéd biztonsági funkciója (7.2. ábra): két távadó, egy biztonsági PLC és két sorba kötött gyorszáró szelep. A kérdés mindkét esetben az, mennyire megbízható a rendszer, és melyik elem javítása éri meg a legjobban.",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Kvantitatív módszerek",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Megbízhatósági blokkdiagramok</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/07-rbd.html#a-probléma",
+    "href": "laborok/07-rbd.html#a-probléma",
+    "title": "7  Megbízhatósági blokkdiagramok",
+    "section": "",
+    "text": "ábra 7.1: Ötelemes hídkapcsolás. Az E elem két úton is szerepel, ezért a rendszer nem írható fel soros–párhuzamos kifejezéssel.\n\n\n\n\n\n\n\n\n\nábra 7.2: A ReaktorVéd biztonsági funkciójának blokkdiagramja: 1oo2 érzékelés, 1oo1 logika és 1oo2 beavatkozás.",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Kvantitatív módszerek",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Megbízhatósági blokkdiagramok</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/07-rbd.html#alkalmazás-blokkdiagram",
+    "href": "laborok/07-rbd.html#alkalmazás-blokkdiagram",
+    "title": "7  Megbízhatósági blokkdiagramok",
+    "section": "7.2 Alkalmazás: blokkdiagram",
+    "text": "7.2 Alkalmazás: blokkdiagram\n\nAz alkalmazás megnyitása külön lapon",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Kvantitatív módszerek",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Megbízhatósági blokkdiagramok</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/07-rbd.html#feladatok-az-alkalmazással",
+    "href": "laborok/07-rbd.html#feladatok-az-alkalmazással",
+    "title": "7  Megbízhatósági blokkdiagramok",
+    "section": "7.3 Feladatok az alkalmazással",
+    "text": "7.3 Feladatok az alkalmazással\n\nHasonlítsd össze az 1oo2, a 2oo3 és az 1oo1 struktúra megbízhatóságát az idő függvényében azonos elemekkel. Ellenőrizd, hogy a 2oo3 MTTF-je \\(5/(6\\lambda)\\), azaz kisebb, mint egyetlen elemé!\nTöltsd be a hídkapcsolást, és ellenőrizd, hogy \\(t_0 = 1053{,}6\\) óránál (ahol egy elem megbízhatósága 0,9) a rendszeré 0,97848. Melyik elem Birnbaum-fontossága a legnagyobb, és miért?\nPróbáld meg a hídkapcsolást kifejezéssel leírni úgy, hogy az E elem kétszer szerepel. Miért ad hibás eredményt? (Az alkalmazás figyelmeztet.)\nA ReaktorVéd példában melyik alrendszer javítása növeli leginkább a rendszer megbízhatóságát?",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Kvantitatív módszerek",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Megbízhatósági blokkdiagramok</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/07-rbd.html#notebook-hídkapcsolás-monte-carlo-közös-ok",
+    "href": "laborok/07-rbd.html#notebook-hídkapcsolás-monte-carlo-közös-ok",
+    "title": "7  Megbízhatósági blokkdiagramok",
+    "section": "7.4 Notebook: hídkapcsolás, Monte Carlo, közös ok",
+    "text": "7.4 Notebook: hídkapcsolás, Monte Carlo, közös ok\nMegnyitás a Google Colabban · a notebook letöltése\nMintaprompt\n„Egy 2oo3 szavazású érzékelőrendszer megbízhatóságát számoltam binomiális képlettel: […]. Ellenőrizd a levezetést, és magyarázd el, miért lehet a 2oo3 hosszú távon rosszabb, mint egyetlen érzékelő! Ne a végeredményt add meg, hanem a gondolatmenet hibáit jelöld.”",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Kvantitatív módszerek",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Megbízhatósági blokkdiagramok</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/07-rbd.html#mintamegoldás",
+    "href": "laborok/07-rbd.html#mintamegoldás",
+    "title": "7  Megbízhatósági blokkdiagramok",
+    "section": "7.5 Mintamegoldás",
+    "text": "7.5 Mintamegoldás\n1. k-ból-n struktúrák. Azonos, \\(\\lambda\\) rátájú elemekkel \\(\\text{MTTF}_{1\\text{oo}1} = 1/\\lambda\\), \\(\\text{MTTF}_{1\\text{oo}2} = 1{,}5/\\lambda\\) és \\(\\text{MTTF}_{2\\text{oo}3} = 5/(6\\lambda) \\approx 0{,}83/\\lambda\\). A 2oo3 MTTF-je tehát kisebb egyetlen elemnél, mert hosszú távon három elemből kettő hamarabb hibásodik meg, mint egyetlen elem. A 2oo3 előnye a rövid időtartamokban (például két proof teszt között) mutatkozik meg: amíg egy elem megbízhatósága 0,5 fölött van, a 2oo3 jobb az egycsatornásnál, és közben a téves működésekkel szemben is tűrőképes.\n2. Hídkapcsolás. \\(t_0 = 1053{,}6\\) óránál minden elem megbízhatósága 0,9. Az E elem állapota szerint feltételezve:\n\\[\nR = p_E\\,\\bigl[1-(1-p_A)(1-p_B)\\bigr]\\bigl[1-(1-p_C)(1-p_D)\\bigr] + (1-p_E)\\bigl[1-(1-p_A p_C)(1-p_B p_D)\\bigr] = 0{,}9\\cdot0{,}9801 + 0{,}1\\cdot0{,}9639 = 0{,}97848 .\n\\]\nA Birnbaum-fontosság \\(I^B_i = R(p_i = 1) - R(p_i = 0)\\): a négy külső elemé egyaránt 0,106, az E elemé csak 0,016. A külső elemek a legfontosabbak, mert mindegyik két útnak is része; az E csak akkor számít, ha a két ág egy-egy eleme egyszerre hibás.\n3. Kétszer szereplő elem. Ha az E elem két kifejezésrészben is szerepel, a képlet úgy kezeli, mintha két független elem volna, és a megbízhatóságát kétszer számolja be. Az eredmény ezért túl optimista. A helyes kezelés a feltételezés (ahogy a fenti képlet teszi) vagy a minimális utak és vágatok használata.\n4. ReaktorVéd. A naiv, közös ok nélküli számítás szerint (\\(T_1 = 1\\) év) a távadók 1oo2 hozzájárulása \\((4\\cdot10^{-7}\\cdot4380)^2 \\approx 3{,}1\\cdot10^{-6}\\), a logikáé \\(5\\cdot10^{-5}\\), a szelepeké \\((2{,}5\\cdot10^{-6}\\cdot4380)^2 \\approx 1{,}2\\cdot10^{-4}\\); összesen \\(1{,}7\\cdot10^{-4}\\). A szelepek javítása éri meg a legjobban. Vigyázat: a blokkdiagram nem kezeli a közös okú meghibásodást, ezért a valódi PFD ennél csaknem egy nagyságrenddel nagyobb (a kézikönyv 13. fejezete).\nNotebook. A Monte Carlo-szimuláció a hídkapcsolás analitikus eredményét a mintavételi hibán belül visszaadja; a közös okú hibák beépítése után a redundáns ágak előnye látványosan csökken.\nMegvitatandó kérdés. Miért ad a blokkdiagram optimista eredményt egy biztonsági funkcióra? (Mert feltételezi az elemek függetlenségét, és nem kezeli az időátlagolást a próbák között.)",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Kvantitatív módszerek",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Megbízhatósági blokkdiagramok</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/07-rbd.html#ellenőrző-szempontok",
+    "href": "laborok/07-rbd.html#ellenőrző-szempontok",
+    "title": "7  Megbízhatósági blokkdiagramok",
+    "section": "7.6 Ellenőrző szempontok",
+    "text": "7.6 Ellenőrző szempontok\nA jó megoldás tudatosan kezeli a függetlenségi feltevést, a többször előforduló elemeket minimális utakkal vagy dekompozícióval számolja, és a redundancia értékét a közös okú meghibásodás figyelembevételével ítéli meg.",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Kvantitatív módszerek",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Megbízhatósági blokkdiagramok</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/08-hibafa.html",
+    "href": "laborok/08-hibafa.html",
+    "title": "8  Hibafa-elemzés",
+    "section": "",
+    "text": "8.1 A probléma\nHáttér: a kézikönyv 10. fejezete.\nA ReaktorVéd biztonsági funkciójának csúcseseménye: a funkció igény esetén nem zárja el a B reaktáns betáplálását (8.1. ábra). A hibafa a tápellátás, a logika, a szelepek és a távadók meghibásodásait bontja le. A kérdések: melyek a minimális vágatok és az egypontos hibák, mekkora a csúcsesemény valószínűsége, és hogyan változik mindez, ha a kialakítást hibabiztossá tesszük, illetve ha a közös okú meghibásodást is figyelembe vesszük?",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Kvantitatív módszerek",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Hibafa-elemzés</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/08-hibafa.html#a-probléma",
+    "href": "laborok/08-hibafa.html#a-probléma",
+    "title": "8  Hibafa-elemzés",
+    "section": "",
+    "text": "ábra 8.1: A ReaktorVéd biztonsági funkciójának hibafája. Az energiával működtetett változatban a tápegységek kiesése egypontos hiba.",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Kvantitatív módszerek",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Hibafa-elemzés</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/08-hibafa.html#alkalmazás-hibafa-elemző",
+    "href": "laborok/08-hibafa.html#alkalmazás-hibafa-elemző",
+    "title": "8  Hibafa-elemzés",
+    "section": "8.2 Alkalmazás: hibafa-elemző",
+    "text": "8.2 Alkalmazás: hibafa-elemző\n\nAz alkalmazás megnyitása külön lapon",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Kvantitatív módszerek",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Hibafa-elemzés</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/08-hibafa.html#feladatok-az-alkalmazással",
+    "href": "laborok/08-hibafa.html#feladatok-az-alkalmazással",
+    "title": "8  Hibafa-elemzés",
+    "section": "8.3 Feladatok az alkalmazással",
+    "text": "8.3 Feladatok az alkalmazással\n\nTöltsd be a ReaktorVéd energiával működtetett változatát. Ellenőrizd a minimális vágatokat és a csúcsesemény valószínűségét (\\(2{,}17\\cdot10^{-3}\\)). Melyek az egypontos hibák?\nKapcsold ki a HEN házeseményt (energiamentesítéssel működtetett, hibabiztos kialakítás). Hogyan változnak a vágatok és a valószínűség (\\(1{,}73\\cdot10^{-4}\\))?\nTöltsd be a közös okú meghibásodást is tartalmazó változatot. Ellenőrizd az \\(1{,}335\\cdot10^{-3}\\) értéket, és értelmezd a Fussell–Vesely-fontosságokat. Mi a következő legfontosabb tervezési lépés?\nÍrd be a kézikönyv MOCUS-példáját, és ellenőrizd kézzel a vágatokat és a pontos értéket (0,00217).\nÉpíts saját hibafát a VészFék „indokolatlan erős fékezés” csúcseseményére legalább hat alapeseménnyel!",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Kvantitatív módszerek",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Hibafa-elemzés</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/08-hibafa.html#notebook-mocus-bdd-fontosság-monte-carlo",
+    "href": "laborok/08-hibafa.html#notebook-mocus-bdd-fontosság-monte-carlo",
+    "title": "8  Hibafa-elemzés",
+    "section": "8.4 Notebook: MOCUS, BDD, fontosság, Monte Carlo",
+    "text": "8.4 Notebook: MOCUS, BDD, fontosság, Monte Carlo\nMegnyitás a Google Colabban · a notebook letöltése\nMintapromptok\n„Az alábbi hibafát írtam fel a »[csúcsesemény]« eseményre: […]. Ellenőrizd a NUREG-0492 szerkesztési szabályai alapján (hibaként megfogalmazott események, teljes kapuk, nincs kapu–kapu kapcsolat)! Sorold fel a szabálysértéseket, de ne írd át helyettem a fát.”\n„Az energiával működtetett változat fontossági mértékei: […]. Magyarázd el közérthetően egy üzemvezetőnek, mit jelent a 460-as kockázatnövelési érték a tápegységekre, és milyen üzemeltetési szabály következik belőle!”",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Kvantitatív módszerek",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Hibafa-elemzés</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/08-hibafa.html#mintamegoldás",
+    "href": "laborok/08-hibafa.html#mintamegoldás",
+    "title": "8  Hibafa-elemzés",
+    "section": "8.5 Mintamegoldás",
+    "text": "8.5 Mintamegoldás\n1. Az energiával működtetett változat. A minimális vágatok: elsőrendű a két tápegység kiesése ({BE3}, {BE6}) és a logika hibája ({BE4}); másodrendű a két szelep ({BE1, BE2}) és a két távadó ({BE5, BE7}) együttes hibája. A csúcsesemény valószínűsége \\(2{,}17\\cdot10^{-3}\\) (a ritkaesemény-közelítés \\(2{,}1734\\cdot10^{-3}\\), a pontos érték \\(2{,}1721\\cdot10^{-3}\\)); a tápegységek adják a 92%-át. A funkció tehát a SIL 2 tartományába esik, de nem teljesíti a LOPA követelményét (\\(\\text{PFD} \\le 2\\cdot10^{-3}\\)).\n2. Hibabiztos kialakítás. Ha a szelepek energiamentesítésre zárnak, a tápegység kiesése nem veszélyes, hanem leállít (téves leállás); a HEN házesemény kikapcsolásával a két elsőrendű tápegység-vágat eltűnik. A valószínűség \\(1{,}73\\cdot10^{-4}\\)-re csökken; ezt a szelepek kettős hibája (mintegy 70%) és a logika (\\(5\\cdot10^{-5}\\)) uralja.\n3. Közös okú meghibásodás. A β-tényezős modellel a valószínűség \\(1{,}335\\cdot10^{-3}\\), csaknem nyolcszorosa a független esetnek. A Fussell–Vesely-fontosság szerint a szelepek közös okú hibája a kockázat túlnyomó részét adja, ezért a következő tervezési lépés a szelepek közös okú tényezőjének csökkentése (diverzitás, szétválasztás, eltolt karbantartás) vagy a részleges löketpróba (a kézikönyv 13. fejezete).\n4. MOCUS kézzel. A kézikönyv példafájának kifejezése \\(\\mathrm{TOP} = (x_1 + x_2 x_3)(x_2 + x_4)\\). A VAGY-kapuk új sorokat, az ÉS-kapuk új oszlopokat adnak; a négy logikai vágatból (\\(\\{1,2\\}\\), \\(\\{1,4\\}\\), \\(\\{2,3\\}\\), \\(\\{2,3,4\\}\\)) a bővebbet törölve három minimális vágat marad. A \\(q_1 = 0{,}01\\), \\(q_2 = 0{,}02\\), \\(q_3 = 0{,}05\\), \\(q_4 = 0{,}1\\) értékekkel a ritkaesemény-közelítés és a minimálisvágat-felsőkorlát egyaránt 0,00220, a pontos érték 0,00217; a 2-es esemény két ágban szerepel, ezért a kapunkénti számítás itt hibás volna.\n5. Saját hibafa (vázlat). A VészFék „indokolatlan erős fékezés” csúcseseménye VAGY-kapu három ágon: (a) a döntési lánc hibája (az AEB-vezérlő szoftverhibája; a fékigény-jel sérül, és a kommunikációs védelem nem észleli); (b) téves akadály, amelyet a megerősítés nem szűr ki: ÉS-kapu a radar szellemcélja és a kamera téves megerősítése között; (c) a fékbeavatkozó hibája (a fékszelep nyitva ragad). Ez legalább hat alapesemény. A legfontosabb felismerés, hogy a (b) ágban az ÉS-kapu a két érzékelő függetlenségén múlik: egy közös kiváltó (például egy fémlemez a hídon, amely mindkét érzékelőt megtéveszti) közös okú eseményként jelenik meg, és ezt a SOTIF-elemzésnek kell vizsgálnia.\nMegvitatandó kérdés. Miért érdemes a fontossági mértékek közül a Fussell–Vesely- és a RAW-értéket együtt nézni? (Az egyik azt mutatja, honnan jön a kockázat, a másik azt, mennyire kell megtartani egy elem teljesítményét.)",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Kvantitatív módszerek",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Hibafa-elemzés</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/08-hibafa.html#ellenőrző-szempontok",
+    "href": "laborok/08-hibafa.html#ellenőrző-szempontok",
+    "title": "8  Hibafa-elemzés",
+    "section": "8.6 Ellenőrző szempontok",
+    "text": "8.6 Ellenőrző szempontok\nA jó megoldásban a csúcsesemény pontosan megfogalmazott, az ismétlődő események következetesen azonos névvel szerepelnek, a vágatok minimálisak, a valószínűség mellett a fontossági mértékek értelmezése is megjelenik, és a tervezési javaslat a domináns vágatokra irányul.",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Kvantitatív módszerek",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Hibafa-elemzés</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/09-lopa.html",
+    "href": "laborok/09-lopa.html",
+    "title": "9  LOPA és eseményfa",
+    "section": "",
+    "text": "9.1 A probléma\nHáttér: a kézikönyv 11. fejezete; a forgatókönyvek a 3. gyakorlat HAZOP-jegyzőkönyvéből származnak.\nA ReaktorVéd egyik súlyos HAZOP-forgatókönyve a hűtővíz kiesése az exoterm fázisban (9.1. ábra): ha a hűtés leáll, a reakció megfuthat, a reaktor felhasadhat, és a közelben tartózkodó kezelő halálosan megsérülhet. A vállalati kritérium szerint az ilyen kimenetel tolerálható gyakorisága \\(10^{-5}\\)/év. A kérdés: mely meglévő védelmek számíthatók be független védelmi rétegként, és mekkora kockázatcsökkentést kell a biztonsági funkciónak biztosítania? A gyakorlat második példája egy benzintartály túltöltése, amely a buncefieldi baleset (1. gyakorlat) mintájára épül.",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Kvantitatív módszerek",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>LOPA és eseményfa</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/09-lopa.html#a-probléma",
+    "href": "laborok/09-lopa.html#a-probléma",
+    "title": "9  LOPA és eseményfa",
+    "section": "",
+    "text": "ábra 9.1: A ReaktorVéd hűtésvesztési forgatókönyvének eseményfája. A LOPA ennek az eseményfának egyszerűsített, nagyságrendi változata.",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Kvantitatív módszerek",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>LOPA és eseményfa</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/09-lopa.html#alkalmazás-lopa-és-eseményfa",
+    "href": "laborok/09-lopa.html#alkalmazás-lopa-és-eseményfa",
+    "title": "9  LOPA és eseményfa",
+    "section": "9.2 Alkalmazás: LOPA és eseményfa",
+    "text": "9.2 Alkalmazás: LOPA és eseményfa\n\nAz alkalmazás megnyitása külön lapon",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Kvantitatív módszerek",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>LOPA és eseményfa</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/09-lopa.html#feladatok-az-alkalmazással",
+    "href": "laborok/09-lopa.html#feladatok-az-alkalmazással",
+    "title": "9  LOPA és eseményfa",
+    "section": "9.3 Feladatok az alkalmazással",
+    "text": "9.3 Feladatok az alkalmazással\n\nTöltsd be a ReaktorVéd példát, és ellenőrizd az eredményt (RRF ≥ 500, SIL 2). Miért nem számítható be a TIC-103 és az RD-101?\nTegyük fel, hogy a hasadótárcsa kétfázisú méretezését igazolták. Jelöld be mind a négy kritériumot: hogyan változik a SIL-követelmény? Milyen új kérdéseket vet fel ez a döntés?\nKapcsold be a feltételes módosítókat. Mennyivel enyhül a követelmény? Miért tiltja ezt sok vállalat?\nTöltsd be a benzintartály-példát. Melyik réteg sérti a függetlenség, melyik az auditálhatóság és melyik a hatásosság követelményét? Kapcsold össze a kézikönyv Buncefield-elemzésével: melyik réteg hibája játszott ott szerepet?\nVégezd el a LOPA-t a saját HAZOP-jegyzőkönyved két súlyos forgatókönyvére.\n\nMintapromptok\n„LOPA-t végzek az alábbi forgatókönyvre: […]. A független védelmi rétegként beszámított védelmek: […]. Vizsgáld meg mindegyiket a négy IPL-kritérium (hatásos, független, megbízható, auditálható) szerint, és kérdezz rá azokra az információkra, amelyek a döntéshez hiányoznak! A CCPS-irodalom tipikus értékeit csak tájékoztatásul említsd, és jelöld, ha bizonytalan vagy.”",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Kvantitatív módszerek",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>LOPA és eseményfa</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/09-lopa.html#mintamegoldás",
+    "href": "laborok/09-lopa.html#mintamegoldás",
+    "title": "9  LOPA és eseményfa",
+    "section": "9.4 Mintamegoldás",
+    "text": "9.4 Mintamegoldás\n1. ReaktorVéd. A kezdő esemény gyakorisága 0,1/év, a feltétel (exoterm fázis) valószínűsége 0,5, így a veszélyes helyzet évi 0,05 gyakorisággal áll elő. Független védelmi rétegként csak a TAH-103 riasztás és a kezelői beavatkozás számítható be (\\(\\text{PFD} = 0{,}1\\)), így a maradó gyakoriság \\(5\\cdot10^{-3}\\)/év. A tolerálható \\(10^{-5}\\)/évhez a biztonsági funkciónak \\(\\text{PFD} \\le 2\\cdot10^{-3}\\)-t, azaz \\(\\text{RRF} \\ge 500\\)-at kell elérnie: ez SIL 2. A TIC-103 szabályozás nem számítható be, mert a kezdő esemény egyik oka (nem független); az RD-101 hasadótárcsa sem, mert a kétfázisú kiáramlásra való méretezése nem igazolt (nem igazoltan hatásos és nem megbízható).\n2. Ha a hasadótárcsa beszámítható. Igazolt kétfázisú méretezéssel a tárcsa \\(\\text{PFD} = 0{,}01\\)-gyel beszámítható; a maradó gyakoriság \\(5\\cdot10^{-5}\\)/év, a szükséges kockázatcsökkentés RRF = 5, vagyis biztonsági funkcióra SIL-követelményként nem lenne szükség. Ez a döntés azonban új kérdéseket vet fel: hová jut a lefúvatott, mérgező reakcióelegy (felfogótartály, gázmosó), mi a következménye magának a lefúvatásnak, és ki igazolja a tárcsa állapotát üzem közben? A kockázat nem tűnik el, hanem egy másik forgatókönyvbe kerül át.\n3. Feltételes módosítók. A kezelő jelenléte (0,25) és a sérülés halálos kimenetele (0,9) együtt 0,225-ös szorzót ad; a szükséges RRF 500-ról mintegy 113-ra enyhül, ami még mindig SIL 2. Sok vállalat mégis tiltja a módosítók használatát, mert a bizonytalanságuk nagy, könnyen kétszer számolnak velük (a tolerálható gyakoriság megállapításánál és a LOPA-ban is), és a következményt nem csökkentik, csak a valószínűségét becsülik másként.\n4. Benzintartály. A kezdő esemény 0,1/év, a töltés az év 30%-ában folyik, így 0,03/év. Egyik meglévő réteg sem számítható be: a szintriasztás nem független, mert ugyanarra a szintmérőre épül, amelynek a hibája a kezdő esemény; a független szintkapcsoló nem auditálható, mert a próbája és a visszaállítása nem ellenőrzött (Buncefieldben pontosan ez történt); a felfogó gát nem hatásos, mert a gőzfelhő kialakulását nem akadályozza meg. A szükséges RRF így 3000, ami SIL 3; a gyújtási valószínűség (0,3) beszámításával 900, SIL 2. A tanulság: a papíron három rétegből a valóságban egy sem működik, ha a kritériumokat komolyan vesszük.\nMegvitatandó kérdés. Mi történik a LOPA eredményével, ha az üzemeltető évek múlva a riasztás beállítását megváltoztatja? (Az IPL-kritériumok üzem közbeni teljesülését a biztonsági érvelésnek kell követnie; a kézikönyv 17. fejezete.)",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Kvantitatív módszerek",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>LOPA és eseményfa</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/09-lopa.html#ellenőrző-szempontok",
+    "href": "laborok/09-lopa.html#ellenőrző-szempontok",
+    "title": "9  LOPA és eseményfa",
+    "section": "9.5 Ellenőrző szempontok",
+    "text": "9.5 Ellenőrző szempontok\nA jó LOPA-ban a kezdő esemény gyakorisága és a rétegek PFD-je forráshoz kötött, minden beszámított réteg függetlensége indokolt, a feltételes módosítók használata a vállalati szabállyal összhangban van, és a szükséges SIL mellett a nem beszámított védelmek sorsáról is döntés születik.",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Kvantitatív módszerek",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>LOPA és eseményfa</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/10-markov.html",
+    "href": "laborok/10-markov.html",
+    "title": "10  Markov-modellek és rendelkezésre állás",
+    "section": "",
+    "text": "10.1 A probléma\nHáttér: a kézikönyv 12. fejezete.\nKét hűtővízszivattyú párhuzamosan működik (1oo2); mindkettő meghibásodási rátája \\(\\lambda = 10^{-4}\\,\\text{h}^{-1}\\), az átlagos javítási idő 8 óra, egy javítócsapat dolgozik (10.1. ábra). A szivattyúk közös okú meghibásodását a β-tényezős modell írja le (\\(\\beta = 5\\%\\)). A kérdések: mekkora a rendszer tartós rendelkezésre nem állása és átlagos meghibásodásig eltelt ideje, mennyit ér a javítás, mennyit ront a közös ok, és mikor jobb a hideg tartalék a melegnél?",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Kvantitatív módszerek",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Markov-modellek és rendelkezésre állás</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/10-markov.html#a-probléma",
+    "href": "laborok/10-markov.html#a-probléma",
+    "title": "10  Markov-modellek és rendelkezésre állás",
+    "section": "",
+    "text": "ábra 10.1: A javítható 1oo2 rendszer Markov-modellje közös okú meghibásodással. Az állapotok a hibás egységek számát jelölik; a türkiz nyíl a közös okú átmenet.",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Kvantitatív módszerek",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Markov-modellek és rendelkezésre állás</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/10-markov.html#alkalmazás-markov-szerkesztő",
+    "href": "laborok/10-markov.html#alkalmazás-markov-szerkesztő",
+    "title": "10  Markov-modellek és rendelkezésre állás",
+    "section": "10.2 Alkalmazás: Markov-szerkesztő",
+    "text": "10.2 Alkalmazás: Markov-szerkesztő\n\nAz alkalmazás megnyitása külön lapon",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Kvantitatív módszerek",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Markov-modellek és rendelkezésre állás</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/10-markov.html#feladatok-az-alkalmazással",
+    "href": "laborok/10-markov.html#feladatok-az-alkalmazással",
+    "title": "10  Markov-modellek és rendelkezésre állás",
+    "section": "10.3 Feladatok az alkalmazással",
+    "text": "10.3 Feladatok az alkalmazással\n\nTöltsd be a javítható elem szemléltető változatát, és figyeld meg, hogyan közelít a rendelkezésre állás a tartós értékhez. Mitől függ az időállandó?\nAz 1oo2 példában ellenőrizd a kézikönyv értékeit (\\(U = 4{,}1\\cdot10^{-5}\\), MTTF \\(= 1{,}94\\cdot10^5\\) h). Állítsd a közös okú átmenetet nullára: mennyivel nő az MTTF?\nModellezz két javítócsapatot: a „rendszerhiba → egy jó” átmenet rátáját állítsd \\(2\\mu = 0{,}25\\)/h-ra. Mi változik és mi nem? Miért hat ez a módosítás jóval kevésbé, mint a közös okú átmenet csökkentése?\nA hideg tartalék példájában az A elem \\(\\lambda = 10^{-4}\\)/h rátája két átmenetre oszlik: sikeres átkapcsolás \\((1-p)\\lambda\\) és sikertelen indulás \\(p\\lambda\\) (a példában \\(p = 0{,}02\\)). Változtasd \\(p\\)-t, és keresd meg, mekkora indulási hiba mellett lesz a hideg tartalék MTTF-je kisebb, mint a meleg tartaléké (\\(1{,}5/\\lambda\\))! Hogyan módosítja az eredményt a tartalék rejtett meghibásodása (a „B rejtett hiba” állapot)?",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Kvantitatív módszerek",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Markov-modellek és rendelkezésre állás</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/10-markov.html#notebook-markov-modellek-és-többfázisú-pfd",
+    "href": "laborok/10-markov.html#notebook-markov-modellek-és-többfázisú-pfd",
+    "title": "10  Markov-modellek és rendelkezésre állás",
+    "section": "10.4 Notebook: Markov-modellek és többfázisú PFD",
+    "text": "10.4 Notebook: Markov-modellek és többfázisú PFD\nMegnyitás a Google Colabban · a notebook letöltése\nMintaprompt\n„Egy 2oo3 szavazású, javítható rendszer Markov-modelljét írtam fel: [állapotok és átmenetek]. Ellenőrizd, hogy az intenzitásmátrix sorösszegei nullák-e, hogy minden fizikailag lehetséges átmenetet felvettem-e, és hogy a közös okú meghibásodást helyesen modelleztem-e! A megoldást ne számold ki.”",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Kvantitatív módszerek",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Markov-modellek és rendelkezésre állás</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/10-markov.html#mintamegoldás",
+    "href": "laborok/10-markov.html#mintamegoldás",
+    "title": "10  Markov-modellek és rendelkezésre állás",
+    "section": "10.5 Mintamegoldás",
+    "text": "10.5 Mintamegoldás\n1. Egyetlen javítható elem. A rendelkezésre állás \\(1/(\\lambda + \\mu)\\) időállandóval áll be a tartós értékére; mivel a javítás sokkal gyorsabb a meghibásodásnál, az időállandó közel az MTTR. A szivattyú adataival az időállandó mintegy 8 óra, a tartós rendelkezésre állás 0,99920.\n2. Az 1oo2 rendszer. A kézikönyv értékei: \\(\\beta = 5\\%\\) mellett \\(U = 4{,}1\\cdot10^{-5}\\), \\(\\text{MTTF} = 1{,}94\\cdot10^{5}\\) óra. A közös okú átmenet nullázásával \\(U = 1{,}28\\cdot10^{-6}\\) és \\(\\text{MTTF} = 6{,}27\\cdot10^{6}\\) óra: az MTTF 32-szeresére nő. Javítás nélkül az MTTF csak \\(1{,}5/\\lambda = 15\\,000\\) óra volna. A redundancia ereje tehát a gyors javításban rejlik, és a közös ok ennek nagy részét elveszi.\n3. Két javítócsapat. A „rendszerhiba → egy jó” átmenet \\(2\\mu\\) rátája a tartós rendelkezésre nem állást csaknem felére csökkenti, de az MTTF-et nem változtatja, mert az MTTF az első rendszerhibáig tart, és a második csapat csak a rendszerhiba után dolgozik. A közös okú átmenet csökkentése viszont mindkét mutatót javítja, mert éppen a rendszerhiba leggyakoribb útját szűkíti.\n4. Hideg tartalék. Indulási hibával (\\(p\\)) és a tartalék rejtett meghibásodásával (\\(\\lambda_d = r\\lambda\\)) a hideg tartalék MTTF-je\n\\[\n\\text{MTTF} = \\frac{2 - p + r}{\\lambda\\,(1 + r)} .\n\\]\nRejtett hiba nélkül (\\(r = 0\\)) az \\(\\text{MTTF} = (2 - p)/\\lambda\\), amely \\(p &gt; 0{,}5\\) esetén lesz kisebb a meleg tartalék \\(1{,}5/\\lambda\\) értékénél. A rejtett hiba ezt a határt lejjebb viszi: \\(r = 0{,}2\\) mellett már \\(p &gt; 0{,}4\\) elég. A gyakorlatban ennél jóval kisebb indulási hibák is számítanak, mert a hideg tartalék előnye a melegével szemben gyorsan olvad: \\(p = 0{,}05\\) és \\(r = 0{,}2\\) mellett az MTTF \\(1{,}79/\\lambda\\) (a kézikönyv 12. fejezete).\nNotebook. A többfázisú modell a gyorszáró szelepek PFD-jének fűrészfog-görbéjét adja: évenkénti tökéletes próbánál az időátlag \\(1{,}22\\cdot10^{-3}\\), az IEC 61508-6 képlete \\(1{,}23\\cdot10^{-3}\\). A nem tökéletes próba (90%-os lefedettség, tízévenkénti nagyjavítás) mellett a fűrészfog alapvonala évről évre emelkedik.\nMegvitatandó kérdés. Mikor érdemes Markov-modellt használni a képletek helyett? (Ha a képletek feltevései sérülnek: eltolt próbák, nem tökéletes próba, állapotfüggő javítás, korlátozott javítási erőforrások.)",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Kvantitatív módszerek",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Markov-modellek és rendelkezésre állás</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/10-markov.html#ellenőrző-szempontok",
+    "href": "laborok/10-markov.html#ellenőrző-szempontok",
+    "title": "10  Markov-modellek és rendelkezésre állás",
+    "section": "10.6 Ellenőrző szempontok",
+    "text": "10.6 Ellenőrző szempontok\nA jó modellben minden állapot fizikai jelentése egyértelmű, az átmenetek rátái forráshoz kötöttek, a kérdéstípus (tranziens, tartós, elnyelő állapotos) helyesen választott, és az eredmény értelmezése a modell feltevéseinek (exponenciális tartózkodási idő) korlátait is figyelembe veszi.",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Kvantitatív módszerek",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Markov-modellek és rendelkezésre állás</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/11-sil.html",
+    "href": "laborok/11-sil.html",
+    "title": "11  PFD és SIL-igazolás",
+    "section": "",
+    "text": "11.1 A probléma\nHáttér: a kézikönyv 13. fejezete.\nA ReaktorVéd biztonsági funkciója (11.1. ábra) a reaktor hőmérsékletét két távadóval méri (1oo2), egy tanúsított biztonsági PLC-vel dönt, és két sorba kötött gyorszáró szeleppel zárja el a B reaktáns betáplálását (1oo2). A LOPA szerint a funkciónak \\(\\text{PFD} \\le 2\\cdot10^{-3}\\)-t (RRF ≥ 500, SIL 2) kell elérnie. A kérdések: teljesül-e a követelmény, mennyire érzékeny az eredmény a próbák minőségére és gyakoriságára, és mennyibe kerül a biztonság a téves leállások nyelvén?",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Kvantitatív módszerek",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>PFD és SIL-igazolás</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/11-sil.html#a-probléma",
+    "href": "laborok/11-sil.html#a-probléma",
+    "title": "11  PFD és SIL-igazolás",
+    "section": "",
+    "text": "ábra 11.1: Az alapfolyamat-irányító rendszer (BPCS) és a biztonsági műszeres rendszer (SIS) a ReaktorVéd üzemben. A biztonsági funkciónak saját érzékelői, logikája és beavatkozói vannak.",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Kvantitatív módszerek",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>PFD és SIL-igazolás</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/11-sil.html#alkalmazás-pfd--és-sil-kalkulátor",
+    "href": "laborok/11-sil.html#alkalmazás-pfd--és-sil-kalkulátor",
+    "title": "11  PFD és SIL-igazolás",
+    "section": "11.2 Alkalmazás: PFD- és SIL-kalkulátor",
+    "text": "11.2 Alkalmazás: PFD- és SIL-kalkulátor\n\nAz alkalmazás megnyitása külön lapon",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Kvantitatív módszerek",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>PFD és SIL-igazolás</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/11-sil.html#feladatok-az-alkalmazással",
+    "href": "laborok/11-sil.html#feladatok-az-alkalmazással",
+    "title": "11  PFD és SIL-igazolás",
+    "section": "11.3 Feladatok az alkalmazással",
+    "text": "11.3 Feladatok az alkalmazással\n\nTöltsd be a ReaktorVéd példát, és ellenőrizd a kézikönyv értékeit (PFD = \\(1{,}37\\cdot10^{-3}\\), RRF = 731, STR = 0,133/év).\nÁllítsd a szelepek próbalefedettségét 0,9-re. Teljesül-e a követelmény? Ezután adj meg havi részleges löketpróbát 0,6-os lefedettséggel (PST időköz 730 h, DCPST 0,6, PTC 1). Mekkora a tartalék?\nCseréld a távadók architektúráját 2oo3-ra. Hogyan változik a PFD és a téves leállások gyakorisága?\nRedundáns tápellátásnál két tápegység egyidejű kiesése kell a téves leálláshoz: az egyéb téves leállási ráta \\(2\\cdot(2\\lambda_{PSU}^2\\,\\text{MTTR}) = 8\\cdot10^{-10}\\)/h (\\(\\lambda_{PSU} = 5\\cdot10^{-6}\\)/h, MTTR = 8 h). Írd be ezt az értéket: ellenőrizd, hogy az MTTFS a kézikönyv szerinti mintegy 22 év lesz, és nézd meg, melyik alrendszer vált dominánssá.\nA tornádódiagram alapján fogalmazd meg, mely üzemeltetési feltevéseket kell a biztonsági érvelésben mutatóval követni!",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Kvantitatív módszerek",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>PFD és SIL-igazolás</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/11-sil.html#notebook-sil-igazolás-és-bizonytalanság",
+    "href": "laborok/11-sil.html#notebook-sil-igazolás-és-bizonytalanság",
+    "title": "11  PFD és SIL-igazolás",
+    "section": "11.4 Notebook: SIL-igazolás és bizonytalanság",
+    "text": "11.4 Notebook: SIL-igazolás és bizonytalanság\nMegnyitás a Google Colabban · a notebook letöltése\nA notebook a képleteket reprodukálja, tornádódiagramot rajzol, és Monte Carlo-szimulációval megmutatja, hogy a bizonytalanság figyelembevételével mekkora a valószínűsége a követelmény túllépésének.\nMintaprompt\n„Egy biztonsági funkció PFD-számítását végeztem: [adatok, architektúrák, eredmény]. Készíts listát azokról a feltevésekről, amelyekre a számítás épül (például a próba lefedettsége, a javítási idő, a közös okú tényezők, az adatok forrása), és mindegyikhez javasolj egy üzem közben mérhető mutatót! Szabványpontra csak akkor hivatkozz, ha biztos vagy benne.”",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Kvantitatív módszerek",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>PFD és SIL-igazolás</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/11-sil.html#mintamegoldás",
+    "href": "laborok/11-sil.html#mintamegoldás",
+    "title": "11  PFD és SIL-igazolás",
+    "section": "11.5 Mintamegoldás",
+    "text": "11.5 Mintamegoldás\n1. Alapeset. A távadók PFD-je \\(9{,}17\\cdot10^{-5}\\), a logikáé \\(5\\cdot10^{-5}\\), a szelepeké \\(1{,}227\\cdot10^{-3}\\) (ebből a közös okú tag \\(1{,}097\\cdot10^{-3}\\)); a funkcióé \\(1{,}369\\cdot10^{-3}\\), RRF = 731. A követelmény teljesül, de a PFD 90%-át a szelepek adják, és azon belül a közös okú meghibásodás. A téves leállási gyakoriság egyszeres tápegységekkel 0,133/év (MTTFS = 7,5 év).\n2. A próba minősége. 90%-os próbalefedettséggel és tízévenkénti nagyjavítással a szelepek PFD-je \\(2{,}55\\cdot10^{-3}\\)-ra, a funkcióé \\(2{,}69\\cdot10^{-3}\\)-ra nő (RRF = 371): a követelmény nem teljesül. Havi részleges löketpróbával (60%-os lefedettség) a funkció PFD-je \\(6{,}63\\cdot10^{-4}\\), RRF = 1508: háromszoros tartalék (11.2. ábra). Egy „apró” részlet, a próba módja tehát eldöntheti, hogy az igazolás érvényes-e.\n\n\n\n\n\n\nábra 11.2: A ReaktorVéd biztonsági funkciójának PFD-összetevői három tesztelési stratégia mellett. A nem tökéletes próba a követelmény fölé viszi a PFD-t, a részleges löketpróba háromszoros tartalékot ad.\n\n\n\n3. 2oo3 távadók. A PFD alig változik (\\(9{,}94\\cdot10^{-5}\\) az 1oo2 \\(9{,}17\\cdot10^{-5}\\) értéke helyett), mert a távadók PFD-jét már 1oo2-ben is a közös okú tag uralja. A téves leállások viszont jelentősen csökkennek: redundáns tápellátással 0,046/évről 0,026/évre (MTTFS 21,9 évről 38 évre). A 2oo3 tehát nem a biztonságot, hanem a rendelkezésre állást javítja.\n4. Redundáns tápellátás. A \\(8\\cdot10^{-10}\\)/h egyéb téves leállási rátával a téves leállási gyakoriság 0,046/év, MTTFS = 21,9 év; a domináns tagok ezután a szelepek, a távadók és a logika saját biztonságos meghibásodásai.\n5. A követendő feltevések. A tornádódiagram szerint a próbaidőköz, a szelepek meghibásodási rátája és közös okú tényezője, valamint a próba lefedettsége bármelyike önmagában a követelmény fölé viheti a PFD-t. A biztonsági érvelésben ezért mutatót kell rendelni (1) a proof tesztek ütemtervszerű teljesítéséhez, (2) a próbákon talált szelephibák számához és jellegéhez, (3) a közös okú hibára utaló eseményekhez (például ugyanabban a hónapban két szelep hibája), (4) a próbaeljárás tényleges lefedettségéhez és (5) a kiiktatások időtartamához.\nMegvitatandó kérdés. Miért kevés az, ha a SIL-számítás „megfelelt” eredményt ad? (Mert a számítás feltevései az üzemeltetés követelményeivé válnak; ha azok nem teljesülnek, az igazolás érvényét veszti.)",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Kvantitatív módszerek",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>PFD és SIL-igazolás</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/11-sil.html#ellenőrző-szempontok",
+    "href": "laborok/11-sil.html#ellenőrző-szempontok",
+    "title": "11  PFD és SIL-igazolás",
+    "section": "11.6 Ellenőrző szempontok",
+    "text": "11.6 Ellenőrző szempontok\nA jó igazolás mindhárom pillért (PFD, architekturális korlátok, szisztematikus képesség) kezeli, minden adat forrását rögzíti, az érzékenységvizsgálatból üzemeltetési követelményeket vezet le, és a téves leállásokat is értékeli.",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Kvantitatív módszerek",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>PFD és SIL-igazolás</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/12-projekt.html",
+    "href": "laborok/12-projekt.html",
+    "title": "12  Projektfeladat: egy rendszer teljes biztonsági elemzése",
+    "section": "",
+    "text": "12.1 A probléma\nHáttér: a kézikönyv egésze, különösen a 14., 15., 16., 17. és 18. fejezet.\nA projektfeladat egy teljes biztonsági életciklus végigjárása egyetlen rendszeren, a rendszer határainak kijelölésétől a biztonsági érvelésig. A választható rendszerek közös vonása, hogy mindegyikben van egy jól körülhatárolható veszély (az ember és a gép közös tere, a túladagolás, a vonat és a közúti forgalom találkozása, a túlnyomás), egy vagy több biztonsági funkció, és olyan szempont (szoftver, ember, kiberbiztonság, gépi tanulás), amelyet a meghibásodásokra épülő módszerek önmagukban nem fednek le. A mintamegoldás az első rendszert, egy automatizált raktári szállítójárművet dolgoz fel.",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Összegzés",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Projektfeladat: egy rendszer teljes biztonsági elemzése</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/12-projekt.html#választható-rendszerek",
+    "href": "laborok/12-projekt.html#választható-rendszerek",
+    "title": "12  Projektfeladat: egy rendszer teljes biztonsági elemzése",
+    "section": "12.2 Választható rendszerek",
+    "text": "12.2 Választható rendszerek\n\nautomatizált raktári szállítójármű (AMR) emberekkel közös térben;\norvostechnikai infúziós pumpa;\nvasúti átjáró sorompójának vezérlése;\nhidrogéntöltő állomás nyomásvédelme;\negy saját, munkahelyi vagy kutatási rendszer (a gyakorlatvezetővel egyeztetve).",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Összegzés",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Projektfeladat: egy rendszer teljes biztonsági elemzése</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/12-projekt.html#a-munka-menete",
+    "href": "laborok/12-projekt.html#a-munka-menete",
+    "title": "12  Projektfeladat: egy rendszer teljes biztonsági elemzése",
+    "section": "12.3 A munka menete",
+    "text": "12.3 A munka menete\nA projekt hét lépésből áll (12.1. ábra). A lépések egymásra épülnek, de a tervezés természeténél fogva iteratív: ha a kvantitatív igazolás nem teljesül, az architektúrához kell visszatérni.\n\n\n\n\n\n\nábra 12.1: A projektfeladat lépései. Az architektúra és az igazolás között iteráció zajlik, amíg minden követelmény teljesül.\n\n\n\n\n\n\ntáblázat 12.1: A projektfeladat lépései és elvárt eredményei\n\n\n\n\n\n\n\n\n\n\nLépés\nElvárt eredmény\nKézikönyv\n\n\n\n\n1. rendszer és határok\na funkciók, az üzemállapotok, a környezet és a határok leírása; feltevések\n2., 4. fejezet\n\n\n2. veszélyazonosítás\nPHA, illetve a rendszerhez illő HAZOP, FHA/HARA vagy STPA\n5–7. fejezet\n\n\n3. kockázat és integritás\nkockázatértékelés; LOPA, HARA vagy PLr alapján a biztonsági funkciók integritási követelménye\n3., 4., 11. fejezet\n\n\n4. architektúra\nhibaviselkedési stratégia, redundancia, diagnosztika, közös okok elleni intézkedések\n14. fejezet\n\n\n5. kvantitatív igazolás\nhibafa vagy blokkdiagram, szükség esetén Markov-modell; PFD vagy PFH, érzékenység\n8–13. fejezet\n\n\n6. szoftver, ember, kiberbiztonság, MI\na releváns szempontok elemzése és intézkedései\n15–18. fejezet\n\n\n7. biztonsági érvelés\nGSN-váz a fő állításokkal, bizonyítékokkal és feltevésekkel; az üzemeltetési mutatók\n17. fejezet",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Összegzés",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Projektfeladat: egy rendszer teljes biztonsági elemzése</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/12-projekt.html#mintapromptok-a-lépésekhez",
+    "href": "laborok/12-projekt.html#mintapromptok-a-lépésekhez",
+    "title": "12  Projektfeladat: egy rendszer teljes biztonsági elemzése",
+    "section": "12.4 Mintapromptok a lépésekhez",
+    "text": "12.4 Mintapromptok a lépésekhez\n1–2. lépés: rendszerleírás és veszélyazonosítás\n„Egy [rendszer] biztonsági elemzését kezdem. A rendszerleírásom: […]. Kérdezz rá azokra a határokra, üzemállapotokra és külső feltételekre, amelyeket nem adtam meg, és amelyek a veszélyazonosításhoz szükségesek! Utána javasolj egy előzetes veszélylistát, de mindegyik veszélynél jelöld, hogy ez a leírásomból következik vagy általános tapasztalat.”\n\n3–5. lépés: integritási követelmény és igazolás\n„Az alábbi biztonsági funkcióra [SIL/PL] követelményt határoztam meg ezzel az indoklással: […]. Ellenőrizd a gondolatmenetet: van-e benne kettős beszámítás, nem független védelem vagy indokolatlan feltevés? Az architektúrámra kapott PFD/PFH-értéket ne számold újra; a feltevéseimet vizsgáld.”\n\n6. lépés: szoftver, ember, kiberbiztonság, MI\n„A rendszeremben [szoftveres / emberi / hálózati / gépi tanulási] elem is van: […]. Sorold fel azokat a veszélyforrásokat, amelyeket a hagyományos meghibásodás-alapú elemzés nem tár fel (például a rendeltetésszerű funkció korlátai, az automatizálás iróniái, támadási útvonalak), és mindegyikhez javasolj egy tervezési intézkedést!”\n\n7. lépés: biztonsági érvelés\n„Az alábbi GSN-vázat készítettem a biztonsági érvelésemhez: […]. Keress benne rejtett feltevéseket, a bizonyíték és az állítás közötti réseket, és olyan állításokat, amelyek nem ellenőrizhetők! Mindegyikre javasolj pontosabb megfogalmazást.”",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Összegzés",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Projektfeladat: egy rendszer teljes biztonsági elemzése</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/12-projekt.html#mintamegoldás-automatizált-raktári-szállítójármű-vázlat",
+    "href": "laborok/12-projekt.html#mintamegoldás-automatizált-raktári-szállítójármű-vázlat",
+    "title": "12  Projektfeladat: egy rendszer teljes biztonsági elemzése",
+    "section": "12.5 Mintamegoldás: automatizált raktári szállítójármű (vázlat)",
+    "text": "12.5 Mintamegoldás: automatizált raktári szállítójármű (vázlat)\nA vázlat azt mutatja, milyen mélységű és szerkezetű eredményt várunk az egyes lépésekben. A számok szemléltetők: a saját projektedben mindegyiket forrásból vagy számításból kell igazolnod.\n\nRendszer és határok. Egy autonóm mobil robot (AMR) rakodólapokat szállít egy raktárban, ahol gyalogos dolgozók és targoncák is közlekednek. Funkciók: navigáció, akadályfelismerés, sebességszabályozás, vészmegállás. Üzemállapotok: szállítás, dokkolás, töltés, kézi mozgatás. Feltevés: a raktár padlója sík, a gyalogosok képzettek, a látogatók a kijelölt útvonalon járnak.\nVeszélyazonosítás. Előzetes veszélyelemzéssel (PHA) és STPA-val. Fő veszélyek: H1: a jármű a gyalogoshoz közel a biztonságos határnál nagyobb sebességgel halad; H2: a jármű elüti a gyalogost a szűk kereszteződésben; H3: a rakomány leesik. Egy jellegzetes UCA: a jármű nem lassít, amikor egy gyalogos a rakomány mögül lép ki (takarás a lézerszkenner látóterében).\nKockázat és integritás. A gépekre vonatkozó szabályok szerint a személyfelismerő és a sebességkorlátozó funkcióra a kockázati gráf szemléltető besorolással (súlyos sérülés, gyakori jelenlét, bizonyos feltételek mellett lehetséges elkerülés) a PLr = d szintet adja.\nArchitektúra. Kétcsatornás biztonsági lézerszkenner és biztonsági vezérlő (3. kategória), a sebesség független mérése a kerekeken, hibabiztos fékek (energiamentesítésre fékeznek). A közös okok ellen: két csatorna külön tápellátással, a szkenner zónakonfigurációjának naplózott, jelszóval védett módosítása.\nKvantitatív igazolás. A biztonsági funkció PFH-ja a csatornánkénti MTTFD, a diagnosztikai lefedettség és a közös ok elleni intézkedések pontszáma alapján számolható; a PL d határa \\(10^{-6}\\,\\text{h}^{-1}\\). Az érzékenységvizsgálat mutassa meg, hogy a PFH-t a közös okú hiba vagy a diagnosztika gyengesége uralja-e.\nSzoftver, ember, kiberbiztonság, MI. A navigációs szoftver nem része a biztonsági funkciónak (a biztonsági burok független tőle); a gyalogosok viselkedése a forgatókönyvekben szerepel; a flottairányítás vezeték nélküli kapcsolata nem adhat ki a biztonsági funkciót gyengítő parancsot (zónák és csatornák). Ha a jármű kamerás, gépi tanulásos személyfelismerést is használ, az csak a termelékenységet javíthatja a tanúsított biztonsági burkon belül.\nBiztonsági érvelés. A legfelső állítás: a jármű a raktár meghatározott működési tartományában elfogadhatóan biztonságos. Ágak: meghibásodások (PL d igazolás), funkcionális elégtelenségek (takarás, visszaverődő felületek, kiváltó feltételek), támadások (vezeték nélküli kapcsolat), üzem közbeni feltevések. Mutatók: a szkenner tisztításának és próbájának teljesítése, a vészmegállások és a közeli események száma, a zónakonfiguráció módosításai.\n\nMegvitatandó kérdés. Melyik lépésnél volt a legnagyobb a bizonytalanság, és hogyan jelenik meg ez a biztonsági érvelés feltevései között?",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Összegzés",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Projektfeladat: egy rendszer teljes biztonsági elemzése</span>"
+    ]
+  },
+  {
+    "objectID": "laborok/12-projekt.html#ellenőrző-szempontok",
+    "href": "laborok/12-projekt.html#ellenőrző-szempontok",
+    "title": "12  Projektfeladat: egy rendszer teljes biztonsági elemzése",
+    "section": "12.6 Ellenőrző szempontok",
+    "text": "12.6 Ellenőrző szempontok\nA projekt akkor jó, ha a lépések következetesen egymásra épülnek (a veszélyekből követelmények, a követelményekből architektúra, az architektúrából igazolás lesz); a módszerválasztás indokolt; minden szám és feltevés forráshoz kötött; a kvantitatív eredmény mellett az érzékenység és a bizonytalanság is szerepel; a biztonsági érvelés a gyenge pontokat is őszintén megmutatja; és dokumentált, mire és hogyan használtad a nagy nyelvi modelleket.",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Összegzés",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Projektfeladat: egy rendszer teljes biztonsági elemzése</span>"
+    ]
+  },
+  {
+    "objectID": "irodalom.html",
+    "href": "irodalom.html",
+    "title": "Irodalom",
+    "section": "",
+    "text": "Buncefield Major Incident Investigation Board. 2008. The\nBuncefield Incident 11 December 2005: The Final Report of\nthe Major Incident Investigation Board. HSE Books.\n\n\nBureau d’Enquêtes et d’Analyses pour la sécurité de l’aviation civile.\n2012. Final Report on the Accident on 1st June 2009 to the\nAirbus A330-203 Registered F-GZCP Operated by\nAir France, Flight AF 447 Rio de Janeiro – Paris. BEA.\n\n\nCOMAH Competent Authority. 2011. Buncefield: Why Did It Happen? The\nUnderlying Causes of the Explosion and Fire at the\nBuncefield Oil Storage Depot, Hemel Hempstead,\nHertfordshire on 11 December 2005. Health; Safety\nExecutive, Environment Agency, Scottish Environment Protection Agency.\n\n\nInstitution of Chemical Engineers. n.d. Buncefield Incident Summary,\n11 December 2005. Esetösszefoglaló. https://www.icheme.org/media/14090/buncefield-incident-summary-11-dec-05.pdf.\n\n\nLions, Jacques-Louis. 1996. ARIANE 5 Flight 501\nFailure: Report by the Inquiry Board. European Space Agency.\n\n\nNational Transportation Safety Board. 2019. Collision Between\nVehicle Controlled by Developmental Automated Driving System and\nPedestrian, Tempe, Arizona, March 18,\n2018. NTSB/HAR-19/03. NTSB.\n\n\nU.S. Chemical Safety and Hazard Investigation Board. 2007.\nInvestigation Report: Refinery Explosion and Fire, BP\nTexas City, Texas, March 23, 2005.\n2005-04-I-TX. CSB.",
+    "crumbs": [
+      "Gyakorlati útmutató",
+      "Irodalom"
+    ]
+  }
+]

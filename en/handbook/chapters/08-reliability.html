@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Open-access handbook on the design and assurance of safety-critical systems: accident models, risk assessment, HAZOP, FMEA, STPA, fault trees, LOPA, Markov models, SIL verification, safe architectures, software, human factors, the safety case, SOTIF, machine learning and cybersecurity.">
+
+<title>8&nbsp; Reliability theory and lifetime data – Safety-Critical Systems</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/09-rbd.html" rel="next">
+<link href="../chapters/07-stpa.html" rel="prev">
+<link href="../assets/logo/pe-favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-18038207a4bfd50187eff2b2f0526436.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-b782e8c9483d78fae688a1cc86c2872f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="8&nbsp; Reliability theory and lifetime data – Safety-Critical Systems">
+<meta property="og:description" content="Open-access handbook on the design and assurance of safety-critical systems: accident models, risk assessment, HAZOP, FMEA, STPA, fault trees, LOPA, Markov models, SIL verification, safe architectures, software, human factors, the safety case, SOTIF, machine learning and cybersecurity.">
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/handbook/abrak/gen/terkep-08.svg">
+<meta property="og:site_name" content="Safety-Critical Systems">
+<link rel="alternate" hreflang="hu" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/08-megbizhatosag.html"><link rel="alternate" hreflang="en" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/handbook/chapters/08-reliability.html"><link rel="alternate" hreflang="x-default" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/handbook/chapters/08-reliability.html"></head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/">
+    <span class="navbar-title">Safety-Critical Systems</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Handbook</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/"> 
+<span class="menu-text">Practical guide</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/08-megbizhatosag.html"> 
+<span class="menu-text">Magyar</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">All textbooks</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/tree/main/en/text/kezikonyv/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../safety-critical-systems.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Download PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../safety-critical-systems.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Download ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/08-reliability.html">Part III – Quantitative reliability and safety</a></li><li class="breadcrumb-item"><a href="../chapters/08-reliability.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Reliability theory and lifetime data</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/" class="sidebar-logo-link">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I – Foundations</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-accidents.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Why do systems fail? Accidents and accident models</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-concepts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Concepts: hazard, risk, safety, reliability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-risk-assessment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Risk assessment and the acceptability of risk</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-lifecycle.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">The safety life cycle and the system of standards</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II – Hazard identification</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-hazard-identification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Hazard identification: from hazard lists to HAZOP</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-fmea.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">FMEA, FMECA and FMEDA</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-stpa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Systems-theoretic hazard analysis: STAMP and STPA</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III – Quantitative reliability and safety</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-reliability.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Reliability theory and lifetime data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-rbd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">System reliability: block diagrams and k-out-of-n systems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-fault-tree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Fault tree analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-event-tree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Event trees, layers of protection and the bow-tie model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-markov.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Markov models and availability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-sil.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Verifying safety integrity: PFD, PFH and SIL</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part IV – Designing for safety</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-architectures.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Safe architectures and design principles</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-software.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Software safety</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-human.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">People in safety-critical systems</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Part V – Assurance and artificial intelligence</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-safety-case.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Safety case, intended functionality and cybersecurity</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-artificial-intelligence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Artificial intelligence in safety-critical systems</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/a-probability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Summary of probability theory</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/b-case-studies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">The three case studies</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/c-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">English–Hungarian glossary</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/d-standards.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Standards and legislation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/e-abbreviations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Abbreviations</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-elettartam" id="toc-sec-elettartam" class="nav-link active" data-scroll-target="#sec-elettartam"><span class="header-section-number">8.1</span> Lifetime as a random variable</a>
+  <ul class="collapse">
+  <li><a href="#sec-mttf" id="toc-sec-mttf" class="nav-link" data-scroll-target="#sec-mttf"><span class="header-section-number">8.1.1</span> Mean time to failure</a></li>
+  <li><a href="#sec-meghibasodasi-rata" id="toc-sec-meghibasodasi-rata" class="nav-link" data-scroll-target="#sec-meghibasodasi-rata"><span class="header-section-number">8.1.2</span> The failure rate</a></li>
+  </ul></li>
+  <li><a href="#sec-kadgorbe" id="toc-sec-kadgorbe" class="nav-link" data-scroll-target="#sec-kadgorbe"><span class="header-section-number">8.2</span> The bathtub curve</a></li>
+  <li><a href="#sec-eloszlasok" id="toc-sec-eloszlasok" class="nav-link" data-scroll-target="#sec-eloszlasok"><span class="header-section-number">8.3</span> Lifetime distributions</a>
+  <ul class="collapse">
+  <li><a href="#sec-exponencialis" id="toc-sec-exponencialis" class="nav-link" data-scroll-target="#sec-exponencialis"><span class="header-section-number">8.3.1</span> The exponential distribution</a></li>
+  <li><a href="#sec-weibull" id="toc-sec-weibull" class="nav-link" data-scroll-target="#sec-weibull"><span class="header-section-number">8.3.2</span> The Weibull distribution</a></li>
+  <li><a href="#sec-tovabbi-eloszlasok" id="toc-sec-tovabbi-eloszlasok" class="nav-link" data-scroll-target="#sec-tovabbi-eloszlasok"><span class="header-section-number">8.3.3</span> Other distributions</a></li>
+  </ul></li>
+  <li><a href="#sec-javithato" id="toc-sec-javithato" class="nav-link" data-scroll-target="#sec-javithato"><span class="header-section-number">8.4</span> Characteristics of repairable systems</a></li>
+  <li><a href="#sec-adatbecsles" id="toc-sec-adatbecsles" class="nav-link" data-scroll-target="#sec-adatbecsles"><span class="header-section-number">8.5</span> Reliability data and their estimation</a>
+  <ul class="collapse">
+  <li><a href="#sec-adatforrasok" id="toc-sec-adatforrasok" class="nav-link" data-scroll-target="#sec-adatforrasok"><span class="header-section-number">8.5.1</span> Data sources</a></li>
+  <li><a href="#sec-lambda-becsles" id="toc-sec-lambda-becsles" class="nav-link" data-scroll-target="#sec-lambda-becsles"><span class="header-section-number">8.5.2</span> Estimating the failure rate from field data</a></li>
+  <li><a href="#sec-cenzura" id="toc-sec-cenzura" class="nav-link" data-scroll-target="#sec-cenzura"><span class="header-section-number">8.5.3</span> Censored data</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/08-reliability.html">Part III – Quantitative reliability and safety</a></li><li class="breadcrumb-item"><a href="../chapters/08-reliability.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Reliability theory and lifetime data</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-megbizhatosag" class="quarto-section-identifier"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Reliability theory and lifetime data</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="../abrak/gen/terkep-08.svg" class="img-fluid" style="width:100.0%"></p>
+<div class="doboz doboz-nyito"><div class="doboz-cim">The Comet: the fatigue that the tests did not reveal (1954)</div><div class="doboz-tartalom">
+<p>The de Havilland Comet was the world’s first jet airliner. It entered service on 2 May 1952, and at a stroke it put the British aircraft industry ahead of the rest of the world <span class="citation" data-cites="cohen1955">(<a href="../references.html#ref-cohen1955" role="doc-biblioref">Ministry of Transport and Civil Aviation 1955</a>)</span>. On 10 January 1954, BOAC Flight 781, the Comet registered G-ALYP, broke up in the air near the island of Elba on its way from Rome to London; the 35 people on board died. The fleet was inspected, and at the end of March it was flying again. On 8 April another Comet, G-ALYY, fell into the sea near Naples in the same way. The certificate of airworthiness was withdrawn <span class="citation" data-cites="faacomet">(<a href="../references.html#ref-faacomet" role="doc-biblioref">Federal Aviation Administration 2026</a>)</span>.</p>
+<p>At Farnborough, Britain’s Royal Aircraft Establishment (RAE) immersed a complete Comet fuselage in a huge water tank and filled it with water, over and over again, to the pressure it would experience in flight; each filling simulated one flight. After about 3060 “flights”, counting the cycles in the air and in the tank together, the fuselage burst open along a fatigue crack that started from the corner of a window opening <span class="citation" data-cites="faacomet">(<a href="../references.html#ref-faacomet" role="doc-biblioref">Federal Aviation Administration 2026</a>)</span>. On the section of roof recovered from the wreck off Elba, at the corner of the direction-finding aerial window, traces of the same fatigue were found. The court of inquiry established that the cause of the accident was structural failure of the pressure cabin, brought about by fatigue <span class="citation" data-cites="cohen1955">(<a href="../references.html#ref-cohen1955" role="doc-biblioref">Ministry of Transport and Civil Aviation 1955</a>)</span>. The fatigue life of the fuselage was far shorter than the earlier tests had indicated <span class="citation" data-cites="faacomet">(<a href="../references.html#ref-faacomet" role="doc-biblioref">Federal Aviation Administration 2026</a>)</span>.</p>
+</div></div>
+<p>The tragedy of the Comet raises the basic question of reliability theory: how long will a structure go on working, and how do we know? The lifetime of a single test specimen does not say enough, because lifetime is a <strong>random variable</strong>: even specimens of the same design and the same material last for different lengths of time. Fatigue, moreover, is a failure mechanism whose risk <strong>grows</strong> with time: a young structure fails rarely, one that has flown a great deal fails more and more often. You need to describe these two things (the scatter and the time-dependent risk) mathematically before you can calculate anything about the integrity of a safety function.</p>
+<p>Part III deals with the tools for quantifying safety, and their foundation is reliability theory. In this chapter we treat lifetime as a random variable, derive the reliability function, the failure rate and the mean lifetime, and then you will meet the distributions that matter most in practice (exponential, Weibull, lognormal). The second half of the chapter shows how these characteristics can be estimated from real, often incomplete (censored) data, and with what uncertainty. The chapters that follow (block diagram, fault tree, Markov model, PFD calculation) are all built on this foundation. The background in probability theory is summarised in Appendix <a href="../appendices/a-probability.html" class="quarto-xref"><span>A</span></a>.</p>
+<div class="doboz doboz-cel"><div class="doboz-cim">Learning outcomes</div><div class="doboz-tartalom">
+<p>By the end of this chapter you will be able to</p>
+<ul>
+<li>define the functions <span class="math inline">\(F(t)\)</span>, <span class="math inline">\(R(t)\)</span>, <span class="math inline">\(f(t)\)</span>, <span class="math inline">\(h(t)\)</span> and <span class="math inline">\(H(t)\)</span> and derive them from one another, along with the MTTF;</li>
+<li>interpret the bathtub curve and what the shape of the failure rate over time implies for maintenance;</li>
+<li>apply the exponential, Weibull and lognormal distributions, and know their assumptions;</li>
+<li>distinguish between MTTF, MTBF, MTTR and MTTFF, and calculate availability;</li>
+<li>estimate a failure rate from field data with a confidence limit, and fit a Weibull distribution to censored data.</li>
+</ul>
+</div></div>
+<section id="sec-elettartam" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="sec-elettartam"><span class="header-section-number">8.1</span> Lifetime as a random variable</h2>
+<p>Consider a non-repairable item that starts operating at time <span class="math inline">\(t=0\)</span> and works until its first failure. The time elapsed until failure, the <strong>time to failure</strong> <span class="math inline">\(\tau\)</span>, is a non-negative, continuous random variable. We cannot say in advance when a particular item will fail, but the behaviour of a population of many identical items can be described well statistically.</p>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">Functions that characterise lifetime</div><div class="doboz-tartalom">
+<ul>
+<li><strong>Distribution function</strong> (probability of failure): <span class="math inline">\(F(t) = P(\tau \le t)\)</span>, the probability that the item fails by time <span class="math inline">\(t\)</span>.</li>
+<li><strong>Reliability function</strong> (survival function): <span class="math inline">\(R(t) = P(\tau &gt; t) = 1 - F(t)\)</span>, the probability that the item works without failure up to time <span class="math inline">\(t\)</span>.</li>
+<li><strong>Probability density function:</strong> <span class="math inline">\(f(t) = \dfrac{\mathrm{d}F(t)}{\mathrm{d}t} = -\dfrac{\mathrm{d}R(t)}{\mathrm{d}t}\)</span>.</li>
+</ul>
+</div></div>
+<p>IEC 61508 denotes the probability of failure by PF, Hungarian standards by <span class="math inline">\(Q(t)\)</span>; in this book we use the notation <span class="math inline">\(F(t)\)</span>. With the density function, the probability of a failure falling in any time interval can be calculated:</p>
+<p><span id="eq-intervallum"><span class="math display">\[
+P(a &lt; \tau \le b) = \int_a^b f(t)\,\mathrm{d}t = F(b) - F(a) = R(a) - R(b) .
+\tag{8.1}\]</span></span></p>
+<p>Figure <a href="#fig-elettartam" class="quarto-xref"><span>8.1</span></a> shows the course of the functions for an item with a Weibull distribution. <span class="math inline">\(R(t)\)</span> starts from 1 and decreases monotonically to zero; <span class="math inline">\(F(t)\)</span> is its mirror image.</p>
+<div id="fig-elettartam" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-elettartam-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/eletartam-fuggvenyek.svg" class="img-fluid figure-img" style="width:94.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-elettartam-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.1: The functions characterising the lifetime of an item with a Weibull distribution (<span class="math inline">\(\beta = 2\)</span>, <span class="math inline">\(\eta = 1000\)</span> h).
+</figcaption>
+</figure>
+</div>
+<section id="sec-mttf" class="level3" data-number="8.1.1">
+<h3 data-number="8.1.1" class="anchored" data-anchor-id="sec-mttf"><span class="header-section-number">8.1.1</span> Mean time to failure</h3>
+<p>The expected value of the failure-free operating time is the <strong>mean time to failure</strong> (MTTF):</p>
+<p><span id="eq-mttf-def"><span class="math display">\[
+\text{MTTF} = E[\tau] = \int_0^\infty t\, f(t)\,\mathrm{d}t .
+\tag{8.2}\]</span></span></p>
+<p>Since <span class="math inline">\(f(t) = -R'(t)\)</span>, integration by parts gives a form that is often more convenient:</p>
+<p><span id="eq-mttf"><span class="math display">\[
+\text{MTTF} = \int_0^\infty t\,\bigl(-R'(t)\bigr)\,\mathrm{d}t = \bigl[-t\,R(t)\bigr]_0^\infty + \int_0^\infty R(t)\,\mathrm{d}t = \int_0^\infty R(t)\,\mathrm{d}t ,
+\tag{8.3}\]</span></span></p>
+<p>because, if the expected value is finite, <span class="math inline">\(t\,R(t) \to 0\)</span> as <span class="math inline">\(t \to \infty\)</span>. The MTTF is thus the area under the reliability curve.</p>
+</section>
+<section id="sec-meghibasodasi-rata" class="level3" data-number="8.1.2">
+<h3 data-number="8.1.2" class="anchored" data-anchor-id="sec-meghibasodasi-rata"><span class="header-section-number">8.1.2</span> The failure rate</h3>
+<p>Perhaps the most important concept in reliability theory is the <strong>failure rate</strong> (also called the hazard rate). The question is this: if an item has worked without failure up to time <span class="math inline">\(t\)</span>, what is the probability that it fails in the next interval <span class="math inline">\(\Delta t\)</span>? Let <span class="math inline">\(A\)</span> be the event of a failure in the interval <span class="math inline">\((t, t+\Delta t]\)</span>, and <span class="math inline">\(B\)</span> the event of failure-free operation up to time <span class="math inline">\(t\)</span>. By the definition of conditional probability:</p>
+<p><span id="eq-felteteles"><span class="math display">\[
+P(A \mid B) = \frac{P(A \cap B)}{P(B)} = \frac{P(t &lt; \tau \le t+\Delta t)}{P(\tau &gt; t)} = \frac{R(t) - R(t+\Delta t)}{R(t)} .
+\tag{8.4}\]</span></span></p>
+<p>Dividing by the length of the interval and taking the limit <span class="math inline">\(\Delta t \to 0\)</span>, we obtain the failure rate:</p>
+<p><span id="eq-rata"><span class="math display">\[
+h(t) = \lim_{\Delta t \to 0} \frac{R(t) - R(t+\Delta t)}{\Delta t \, R(t)} = \frac{-R'(t)}{R(t)} = \frac{f(t)}{R(t)} .
+\tag{8.5}\]</span></span></p>
+<p>The product <span class="math inline">\(h(t)\,\Delta t\)</span> is thus approximately the probability that an item <em>still working at that point</em> fails in the next short interval <span class="math inline">\(\Delta t\)</span>. What distinguishes it from the density function is that it is conditional: <span class="math inline">\(f(t)\,\Delta t\)</span> refers to the original population, <span class="math inline">\(h(t)\,\Delta t\)</span> to the items that are still working.</p>
+<p>Equation (<a href="#eq-rata" class="quarto-xref"><span>8.5</span></a>) is a simple differential equation for <span class="math inline">\(R(t)\)</span>: <span class="math inline">\(R'(t) = -h(t)\,R(t)\)</span>, <span class="math inline">\(R(0)=1\)</span>. Its solution is</p>
+<p><span id="eq-r-h"><span class="math display">\[
+R(t) = \exp\!\left( -\int_0^t h(u)\,\mathrm{d}u \right) = e^{-H(t)} ,
+\tag{8.6}\]</span></span></p>
+<p>where <span class="math inline">\(H(t)\)</span> is the <strong>cumulative failure rate</strong>. This relationship shows that the failure rate uniquely determines the lifetime distribution: it is enough to know the shape of <span class="math inline">\(h(t)\)</span>.</p>
+</section>
+</section>
+<section id="sec-kadgorbe" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="sec-kadgorbe"><span class="header-section-number">8.2</span> The bathtub curve</h2>
+<p>Over their lifetime, the failure rate of many component populations follows the “bathtub curve” shown in Figure <a href="#fig-kadgorbe" class="quarto-xref"><span>8.2</span></a>. The name comes from its shape: the failure rate is high at the beginning, then falls and stays low for a long time, and finally rises again, like the cross-section of a bathtub.</p>
+<div id="fig-kadgorbe" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-kadgorbe-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/kadgorbe.svg" class="img-fluid figure-img" style="width:92.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kadgorbe-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.2: The bathtub curve: the typical shape of the failure rate over time, with three phases. In the early phase the weak items drop out, in the middle phase random external stresses dominate, and at the end wear-out does.
+</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong>Phase I: early failures</strong> (decreasing rate). Weak items with manufacturing defects drop out quickly, so the rate decreases. Typical causes: inadequate quality control or manufacturing process, poor-quality material, assembly errors, insufficient debugging, poor handling or packaging. Remedy: burn-in, environmental stress screening, strict acceptance testing.</li>
+<li><strong>Phase II: random failures</strong> (nearly constant rate). The failures result from random external stresses (overload, voltage spike, impact) that do not depend on the age of the item. This is the phase of useful life; most safety calculations refer to it.</li>
+<li><strong>Phase III: wear-out</strong> (increasing rate). Irreversible physical and chemical processes (wear, fatigue, corrosion, ageing) make the rate increase. Typical causes: insufficient maintenance, wear due to friction, material fatigue, corrosion, poor inspection practice. Remedy: preventive replacement before the rate starts to rise steeply.</li>
+</ul>
+<div class="doboz doboz-pelda"><div class="doboz-cim">The bathtub curve of a variable-frequency drive</div><div class="doboz-tartalom">
+<p>We model the failure rate of the variable-frequency drive of a pump as the sum of three mechanisms (the parameters are illustrative, but of the order of magnitude usual in the literature):</p>
+<ul>
+<li><strong>early failures</strong> (defective solder joints, weak components): Weibull rate with shape parameter <span class="math inline">\(\beta_1 = 0.5\)</span> and scale parameter <span class="math inline">\(\eta_1 = 6.25\cdot10^{7}\)</span> h;</li>
+<li><strong>random failures</strong> (voltage spikes, overload): constant rate, <span class="math inline">\(\lambda_0 = 2\cdot10^{-6}\,\text{h}^{-1}\)</span>;</li>
+<li><strong>wear-out</strong> (drying out of the electrolytic capacitors): Weibull rate with <span class="math inline">\(\beta_3 = 4\)</span>, <span class="math inline">\(\eta_3 = 120{,}000\)</span> h.</li>
+</ul>
+<p>The total failure rate is the sum of the three terms (in the notation of Section <a href="#sec-weibull" class="quarto-xref"><span>8.3.2</span></a>):</p>
+<p><span class="math display">\[
+h(t) = \frac{\beta_1}{\eta_1}\left(\frac{t}{\eta_1}\right)^{\beta_1-1} + \lambda_0 + \frac{\beta_3}{\eta_3}\left(\frac{t}{\eta_3}\right)^{\beta_3-1}.
+\]</span></p>
+<p>The result is shown in Figure <a href="#fig-kadgorbe-pelda" class="quarto-xref"><span>8.3</span></a>. The early term is above the random level up to 1000 hours: at 100 hours the total rate is <span class="math inline">\(8.3\cdot10^{-6}\,\text{h}^{-1}\)</span>, four times the level of the useful life. Between 1000 and about 47,000 hours (5.4 years) random failures dominate, and the total rate stays between <span class="math inline">\(2.6\)</span> and <span class="math inline">\(4.3\cdot10^{-6}\,\text{h}^{-1}\)</span>. After that, wear-out takes the lead: at 80,000 hours (9.1 years) the rate is already <span class="math inline">\(1.2\cdot10^{-5}\,\text{h}^{-1}\)</span>, six times the level of the useful life.</p>
+<div id="fig-kadgorbe-pelda" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-kadgorbe-pelda-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/kadgorbe-pelda.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kadgorbe-pelda-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.3: Modelled bathtub curve of a variable-frequency drive as the sum of three failure mechanisms (with illustrative parameters). Both axes are logarithmic. The dashed lines are the individual terms, the thick line is the sum; the vertical lines mark the time of burn-in and of planned replacement.
+</figcaption>
+</figure>
+</div>
+<p>What can you do with this knowledge? A 500-hour burn-in screens out most of the units prone to early failure: according to the model, 0.28% of the units fail within this time because of the early mechanism, and they drop out in the factory, not next to the reactor. Planned replacement protects against wear-out: if you replace the drive at 47,000 hours, 13.5% of the units fail before then, but only a smaller part of this (2.3%) is due to wear-out. If you leave it in service until 100,000 hours, 51% of the units fail, 38% because of wear-out. The shape of the bathtub curve therefore determines the maintenance strategy directly.</p>
+</div></div>
+<p>The bathtub curve is an illustrative model, but it does not hold for every component. For most electronic components phase III would begin long after the useful life, and phase II dominates. Mechanical components (bearings, seals, valves), on the other hand, often have no truly constant phase, and wear-out appears early. For software the bathtub curve has no meaning at all, because software does not age (Chapter <a href="15-software.html" class="quarto-xref"><span>15</span></a>).</p>
+<p>The shape of the failure rate determines the maintenance strategy. <strong>Preventive replacement reduces the number of failures only if the failure rate is increasing.</strong> With a constant rate, replacement has no effect (the new item is just as likely to fail as the old one), and with a decreasing rate it is positively harmful, because it puts a fresh, higher-risk item in the place of one that has been well run in.</p>
+</section>
+<section id="sec-eloszlasok" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="sec-eloszlasok"><span class="header-section-number">8.3</span> Lifetime distributions</h2>
+<section id="sec-exponencialis" class="level3" data-number="8.3.1">
+<h3 data-number="8.3.1" class="anchored" data-anchor-id="sec-exponencialis"><span class="header-section-number">8.3.1</span> The exponential distribution</h3>
+<p>If the failure rate is constant, <span class="math inline">\(h(t) = \lambda\)</span>, then from Equation (<a href="#eq-r-h" class="quarto-xref"><span>8.6</span></a>)</p>
+<p><span id="eq-exponencialis"><span class="math display">\[
+R(t) = e^{-\lambda t}, \qquad F(t) = 1 - e^{-\lambda t}, \qquad f(t) = \lambda e^{-\lambda t}, \qquad t \ge 0 .
+\tag{8.7}\]</span></span></p>
+<p>The mean time to failure and the variance are</p>
+<p><span id="eq-exp-mttf"><span class="math display">\[
+\text{MTTF} = \int_0^\infty e^{-\lambda t}\,\mathrm{d}t = \frac{1}{\lambda}, \qquad \mathrm{Var}(\tau) = \frac{1}{\lambda^2} .
+\tag{8.8}\]</span></span></p>
+<p>The failure rate is thus the reciprocal of the mean time to failure. It is worth remembering that <span class="math inline">\(R(\text{MTTF}) = e^{-1} \approx 0.368\)</span>: almost two thirds of the items fail before reaching the mean time to failure.</p>
+<p>The most important property of the exponential distribution is that it is <strong>memoryless</strong>:</p>
+<p><span id="eq-emlekezetnelkuli"><span class="math display">\[
+P(\tau &gt; t + s \mid \tau &gt; t) = \frac{e^{-\lambda (t+s)}}{e^{-\lambda t}} = e^{-\lambda s} = P(\tau &gt; s) .
+\tag{8.9}\]</span></span></p>
+<p>The remaining lifetime of an item that has worked without failure for a time <span class="math inline">\(t\)</span> has the same distribution as that of a new one: the item “does not age”. This is how the random failures of phase II are to be interpreted. The property is convenient (calculations become simple, and Markov models are built on it), but using it is always an assumption that has to be checked.</p>
+<p>The failure rate of an exponential distribution can also be expressed in FIT, the unit customary in the electronics industry: 1 FIT is one failure per <span class="math inline">\(10^9\)</span> hours. The dangerous failure rate <span class="math inline">\(\lambda_D = 1000\)</span> FIT of transmitter TT-101 (Section <a href="06-fmea.html#sec-fmeda" class="quarto-xref"><span>6.5</span></a>) is therefore <span class="math inline">\(10^{-6}\,\text{h}^{-1}\)</span>, which means one dangerous failure every 114 years on average for a single unit. This does not mean that a transmitter works for 114 years (wear-out appears much earlier). It means that, in a large population during its useful life, random failures appear with this frequency.</p>
+</section>
+<section id="sec-weibull" class="level3" data-number="8.3.2">
+<h3 data-number="8.3.2" class="anchored" data-anchor-id="sec-weibull"><span class="header-section-number">8.3.2</span> The Weibull distribution</h3>
+<p>In reliability practice, especially for mechanical components and maintenance planning, the most frequently used distribution is the one named after the Swedish engineer Waloddi Weibull <span class="citation" data-cites="weibull1951">(<a href="../references.html#ref-weibull1951" role="doc-biblioref">Weibull 1951</a>)</span>:</p>
+<p><span id="eq-weibull"><span class="math display">\[
+F(t) = 1 - \exp\!\left[ -\left( \frac{t}{\eta} \right)^{\beta} \right], \qquad h(t) = \frac{\beta}{\eta}\left( \frac{t}{\eta} \right)^{\beta-1}, \qquad t \ge 0,
+\tag{8.10}\]</span></span></p>
+<p>where <span class="math inline">\(\eta &gt; 0\)</span> is the <strong>scale parameter</strong> (characteristic life: <span class="math inline">\(F(\eta) = 1 - e^{-1} \approx 63.2\%\)</span>) and <span class="math inline">\(\beta &gt; 0\)</span> is the <strong>shape parameter</strong>. The 2014 lecture notes used the form <span class="math inline">\(F(t) = 1 - e^{-a t^b}\)</span>; the two correspond through <span class="math inline">\(b = \beta\)</span>, <span class="math inline">\(a = \eta^{-\beta}\)</span>.</p>
+<p>The failure rate is a power function (Figure <a href="#fig-weibull-alakok" class="quarto-xref"><span>8.4</span></a>): for <span class="math inline">\(\beta &lt; 1\)</span> it decreases monotonically (early failures), for <span class="math inline">\(\beta = 1\)</span> it is constant (exponential distribution), and for <span class="math inline">\(\beta &gt; 1\)</span> it increases monotonically (wear-out). The Weibull distribution can thus describe all three phases of the bathtub curve; around <span class="math inline">\(\beta \approx 3.5\)</span> its shape resembles the normal distribution.</p>
+<div id="fig-weibull-alakok" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-weibull-alakok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/weibull-alakok.svg" class="img-fluid figure-img" style="width:96.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-weibull-alakok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.4: Probability density function and failure rate of the Weibull distribution for different shape parameters.
+</figcaption>
+</figure>
+</div>
+<p>The mean time to failure and the variance can be expressed with Euler’s gamma function (<span class="math inline">\(\Gamma\)</span>):</p>
+<p><span id="eq-weibull-mttf"><span class="math display">\[
+\text{MTTF} = \eta\,\Gamma\!\left(1 + \frac{1}{\beta}\right), \qquad
+\mathrm{Var}(\tau) = \eta^2 \left[ \Gamma\!\left(1 + \frac{2}{\beta}\right) - \Gamma^2\!\left(1 + \frac{1}{\beta}\right) \right].
+\tag{8.11}\]</span></span></p>
+<p>A useful quantity in practice is the <span class="math inline">\(B_p\)</span> life: the time by which <span class="math inline">\(p\)</span> per cent of the population has failed. For a Weibull distribution, <span class="math inline">\(B_p = \eta\,[-\ln(1-p/100)]^{1/\beta}\)</span>. In the bearing industry, for example, the <span class="math inline">\(B_{10}\)</span> life is the usual design parameter.</p>
+</section>
+<section id="sec-tovabbi-eloszlasok" class="level3" data-number="8.3.3">
+<h3 data-number="8.3.3" class="anchored" data-anchor-id="sec-tovabbi-eloszlasok"><span class="header-section-number">8.3.3</span> Other distributions</h3>
+<ul>
+<li>The <strong>lognormal distribution</strong> (<span class="math inline">\(\ln \tau\)</span> is normally distributed) describes repair times well, and also certain failures due to fatigue and crack propagation. Its failure rate first increases, then decreases.</li>
+<li>The <strong>normal distribution</strong> can be applied to failures that are clearly due to wear-out (such as wearing parts) if the standard deviation is small compared with the mean.</li>
+<li>The <strong>gamma distribution</strong> describes the lifetime of a system that fails after <span class="math inline">\(k\)</span> successive, exponentially distributed “shocks” (such as cold standby systems, Chapter <a href="09-rbd.html" class="quarto-xref"><span>9</span></a>).</li>
+</ul>
+<div id="tbl-eloszlasok" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-eloszlasok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;8.1: The most important lifetime distributions
+</figcaption>
+<div aria-describedby="tbl-eloszlasok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Distribution</th>
+<th style="text-align: left;">Shape of <span class="math inline">\(h(t)\)</span></th>
+<th style="text-align: left;">Typical application</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">exponential</td>
+<td style="text-align: left;">constant</td>
+<td style="text-align: left;">electronics during useful life; basic assumption of safety calculations</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Weibull, <span class="math inline">\(\beta&lt;1\)</span></td>
+<td style="text-align: left;">decreasing</td>
+<td style="text-align: left;">early failures, manufacturing defects</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Weibull, <span class="math inline">\(\beta&gt;1\)</span></td>
+<td style="text-align: left;">increasing</td>
+<td style="text-align: left;">wear, fatigue, ageing; maintenance planning</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">lognormal</td>
+<td style="text-align: left;">increases, then decreases</td>
+<td style="text-align: left;">repair times, crack propagation</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">normal</td>
+<td style="text-align: left;">rapidly increasing</td>
+<td style="text-align: left;">components with pronounced wear-out</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">gamma</td>
+<td style="text-align: left;">increasing for <span class="math inline">\(k&gt;1\)</span></td>
+<td style="text-align: left;">cold standby systems</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+</section>
+<section id="sec-javithato" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="sec-javithato"><span class="header-section-number">8.4</span> Characteristics of repairable systems</h2>
+<p>Repairable (restorable) systems are put back into service by repair after a failure. Their life history is an alternation of operating and repair periods, as shown by Figure <a href="02-concepts.html#fig-ido-felosztas" class="quarto-xref"><span>2.5</span></a> in Section <a href="02-concepts.html#sec-ido-felosztas" class="quarto-xref"><span>2.4.1</span></a>. The following quantities, which are often confused, are used to characterise it:</p>
+<ul>
+<li><strong>MTTF</strong> (mean time to failure): the mean failure-free operating time (for a repairable system: between two failures, if repair restores an “as good as new” condition);</li>
+<li><strong>MTTFF</strong> (mean time to first failure): the mean time to the first failure; for redundant systems it may differ from the MTTF;</li>
+<li><strong>MTTR</strong> (mean time to restoration/repair): the mean time to restoration, which includes detecting the fault, troubleshooting, obtaining the part, the repair and the restart;</li>
+<li><strong>MTBF</strong> (mean time between failures): the mean time between two consecutive failures, including the repair: <span class="math inline">\(\text{MTBF} = \text{MTTF} + \text{MTTR}\)</span>.</li>
+</ul>
+<p>In practice, especially on component data sheets, MTBF is often used as a synonym for MTTF, because the repair time is negligible compared with the operating time. It is always worth checking which definition is being applied.</p>
+<p>A basic characteristic of a process made up of failures and restorations is the <strong>availability</strong>: the probability that the system is working at an arbitrary, sufficiently late point in time. If the mean of the operating times is <span class="math inline">\(T_1 = \text{MTTF}\)</span> and the mean of the restoration times is <span class="math inline">\(T_2 = \text{MTTR}\)</span>, then the steady-state availability is</p>
+<p><span id="eq-rendelkezesre-allas"><span class="math display">\[
+A = \frac{\text{MTTF}}{\text{MTTF} + \text{MTTR}} .
+\tag{8.12}\]</span></span></p>
+<p>It is important to stress once more that reliability expresses correct operation <em>continuously</em> up to time <span class="math inline">\(t\)</span>, while availability expresses correct operation <em>at</em> time <span class="math inline">\(t\)</span>. Figure <a href="#fig-rendelkezesre-allas-ido" class="quarto-xref"><span>8.5</span></a> illustrates the difference for an item with an MTTF of 2000 hours and an MTTR of 10 hours. Reliability tends to zero with time: after 2000 hours there is only a 37% chance that the item has not failed even once. Availability, by contrast, settles at 0.995 within a few tens of hours and stays there, because after every failure the item is quickly repaired.</p>
+<div id="fig-rendelkezesre-allas-ido" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rendelkezesre-allas-ido-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/rendelkezesre-allas-ido.svg" class="img-fluid figure-img" style="width:92.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rendelkezesre-allas-ido-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.5: Reliability and availability over time for a repairable item (<span class="math inline">\(\text{MTTF} = 2000\)</span> h, <span class="math inline">\(\text{MTTR} = 10\)</span> h, logarithmic time axis). Reliability is about the time to the first failure, and tends to zero; availability, thanks to the repairs, tends to a high, constant value.
+</figcaption>
+</figure>
+</div>
+<p>The time dependence of availability, <span class="math inline">\(A(t)\)</span>, and the derivation of the long-term value from a Markov model are given in Chapter <a href="12-markov.html" class="quarto-xref"><span>12</span></a>.</p>
+</section>
+<section id="sec-adatbecsles" class="level2" data-number="8.5">
+<h2 data-number="8.5" class="anchored" data-anchor-id="sec-adatbecsles"><span class="header-section-number">8.5</span> Reliability data and their estimation</h2>
+<section id="sec-adatforrasok" class="level3" data-number="8.5.1">
+<h3 data-number="8.5.1" class="anchored" data-anchor-id="sec-adatforrasok"><span class="header-section-number">8.5.1</span> Data sources</h3>
+<p>The input data of reliability calculations come from three main sources:</p>
+<ul>
+<li><strong>Component databases and handbooks:</strong> for example Siemens SN 29500, IEC 61709 (reference conditions for components and models of stress dependence), the French FIDES methodology, the process industry’s OREDA handbook (field data for offshore equipment) or SINTEF’s PDS data handbook. The old US military handbook (MIL-HDBK-217F) is still cited today, but is strongly criticised for being outdated: for modern components it often gives an estimate that is pessimistic by orders of magnitude.</li>
+<li><strong>Manufacturer data:</strong> certificates, FMEDA reports, results of accelerated life tests.</li>
+<li><strong>Field data:</strong> the plant’s own maintenance and failure records. These are the most relevant, but they are often incomplete (the failure mode, the operating time or the environment is not recorded), and the population is small.</li>
+</ul>
+<p>The uncertainty of the data is large: for the same type of component, different sources often differ by an order of magnitude. Good practice is therefore to document the data source, to use conservative (upper limit) values, and to carry out a sensitivity analysis.</p>
+</section>
+<section id="sec-lambda-becsles" class="level3" data-number="8.5.2">
+<h3 data-number="8.5.2" class="anchored" data-anchor-id="sec-lambda-becsles"><span class="header-section-number">8.5.2</span> Estimating the failure rate from field data</h3>
+<p>Assuming a constant failure rate, if a population has accumulated a total of <span class="math inline">\(T\)</span> operating hours and <span class="math inline">\(r\)</span> failures occurred during that time, the maximum likelihood (ML) estimate of the failure rate is</p>
+<p><span id="eq-lambda-ml"><span class="math display">\[
+\hat{\lambda} = \frac{r}{T} .
+\tag{8.13}\]</span></span></p>
+<p>The point estimate alone can be misleading if there are few failures. For time-censored observation (observation lasts until a point in time fixed in advance), the one-sided upper confidence limit of <span class="math inline">\(\lambda\)</span> at level <span class="math inline">\(1-\alpha\)</span> can be expressed with the chi-square distribution <span class="citation" data-cites="rausand2020">(<a href="../references.html#ref-rausand2020" role="doc-biblioref">Rausand et al. 2020</a>)</span>:</p>
+<p><span id="eq-lambda-felso"><span class="math display">\[
+\lambda_{U} = \frac{\chi^2_{1-\alpha}(2r+2)}{2T} ,
+\tag{8.14}\]</span></span></p>
+<p>where <span class="math inline">\(\chi^2_{1-\alpha}(\nu)\)</span> is the <span class="math inline">\(1-\alpha\)</span> quantile of the chi-square distribution with <span class="math inline">\(\nu\)</span> degrees of freedom. If there was no failure at all (<span class="math inline">\(r = 0\)</span>), the upper limit is <span class="math inline">\(\lambda_U = -\ln\alpha / T\)</span>; at the 95% level this is <span class="math inline">\(\approx 3/T\)</span> (“the rule of three”).</p>
+<div class="doboz doboz-esetA"><div class="doboz-cim">ReactorGuard: field data for the transmitters</div><div class="doboz-tartalom">
+<p>At its various sites, the operating company has 250 temperature transmitters of the same type working in safety functions. Over four years, proof tests revealed three dangerous undetected failures (all three were a downward drift of the sensing element). The total operating time is <span class="math inline">\(T = 250 \cdot 4 \cdot 8760 = 8.76 \cdot 10^6\)</span> hours.</p>
+<p><span class="math display">\[
+\hat{\lambda}_{DU} = \frac{3}{8.76 \cdot 10^6} = 3.4\cdot 10^{-7}\,\text{h}^{-1} .
+\]</span></p>
+<p>The 70% upper confidence limit (on what is known as Route 2H, which is based on field data, IEC 61508 requires a confidence level of at least 70%), using <span class="math inline">\(\chi^2_{0.7}(8) = 9.52\)</span>, is</p>
+<p><span class="math display">\[
+\lambda_{DU,U} = \frac{9.52}{2 \cdot 8.76\cdot 10^6} = 5.4\cdot 10^{-7}\,\text{h}^{-1},
+\]</span></p>
+<p>and the 90% upper limit is <span class="math inline">\(7.6\cdot 10^{-7}\,\text{h}^{-1}\)</span>. The value of <span class="math inline">\(4\cdot 10^{-7}\,\text{h}^{-1}\)</span> from the manufacturer’s FMEDA (Section <a href="06-fmea.html#sec-fmeda" class="quarto-xref"><span>6.5</span></a>) lies between the point estimate from the field and the 70% limit, so field experience supports it. Had the field data been much less favourable, the SIL verification would have had to be recalculated with the field value.</p>
+</div></div>
+</section>
+<section id="sec-cenzura" class="level3" data-number="8.5.3">
+<h3 data-number="8.5.3" class="anchored" data-anchor-id="sec-cenzura"><span class="header-section-number">8.5.3</span> Censored data</h3>
+<p>Life tests and field observations rarely end with every item having failed. It is common for some units to be still working at the end of the observation, or to leave the observation for another reason (such as preventive replacement). We do not know the lifetime of these units, only that it is <em>greater</em> than a certain value. Such data are called <strong>right-censored</strong> (Figure <a href="#fig-cenzura" class="quarto-xref"><span>8.6</span></a>).</p>
+<div id="fig-cenzura" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-cenzura-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/cenzurazott-adatok.svg" class="img-fluid figure-img" style="width:92.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-cenzura-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.6: Censored lifetime data: nine units have failed, three are still working at the end of the observation. All we know about the censored units is that their lifetime is longer than the time observed, and that is information too.
+</figcaption>
+</figure>
+</div>
+<p>Omitting the censored data and treating them as failures both cause serious bias: the former leaves out the best units (and underestimates the lifetime), the latter assumes a failure where there was none. Two families of methods are available for handling them correctly:</p>
+<ul>
+<li><strong>Non-parametric estimation:</strong> the Kaplan–Meier estimator <span class="citation" data-cites="kaplan1958">(<a href="../references.html#ref-kaplan1958" role="doc-biblioref">Kaplan and Meier 1958</a>)</span> estimates the reliability function by a step function, corrected at every failure time by the number of units still under observation: <span class="math inline">\(\hat{R}(t) = \prod_{t_i \le t} \left(1 - d_i/n_i\right)\)</span>, where <span class="math inline">\(d_i\)</span> is the number of failures at time <span class="math inline">\(t_i\)</span> and <span class="math inline">\(n_i\)</span> is the number of units still at risk at that time.</li>
+<li><strong>Parametric estimation:</strong> the parameters of an assumed distribution (such as the Weibull) are estimated by the method of maximum likelihood, in which the failed units contribute to the likelihood with the density function and the censored ones with the reliability function:</li>
+</ul>
+<p><span id="eq-likelihood"><span class="math display">\[
+L(\beta, \eta) = \prod_{i \in \text{failed}} f(t_i;\beta,\eta) \; \prod_{j \in \text{cens.}} R(t_j;\beta,\eta) .
+\tag{8.15}\]</span></span></p>
+<div class="doboz doboz-esetC"><div class="doboz-cim">CobotCell: lifetime of the bearings in the robot drives</div><div class="doboz-tartalom">
+<p>For the bearings in one of the drives of CobotCell-type robots, a fleet monitoring system collected 12 data points (Figure <a href="#fig-cenzura" class="quarto-xref"><span>8.6</span></a>): nine bearings failed between 4100 and 10,500 operating hours, and three were still working at 12,000 hours. Numerical maximisation of the Weibull likelihood (see the notebook of the practical guide) gives the following estimate:</p>
+<p><span class="math display">\[
+\hat{\beta} = 2.73, \qquad \hat{\eta} = 10{,}170~\text{h}, \qquad \widehat{\text{MTTF}} = \hat{\eta}\,\Gamma(1 + 1/\hat{\beta}) \approx 9050~\text{h} .
+\]</span></p>
+<p>The shape parameter is clearly above 1, so these are wear-out failures, and preventive replacement is a sensible strategy. The <span class="math inline">\(B_{10}\)</span> life is <span class="math inline">\(\hat{\eta}\,(-\ln 0.9)^{1/\hat{\beta}} \approx 4460\)</span> hours: 10% of the bearings fail within this time. The probability that a bearing which has already completed 6000 hours survives another 2000 hours is</p>
+<p><span class="math display">\[
+R(8000 \mid 6000) = \frac{R(8000)}{R(6000)} \approx 0.75 ,
+\]</span></p>
+<p>compared with <span class="math inline">\(R(2000) \approx 0.99\)</span> for a new bearing. The memoryless property of the exponential distribution clearly does not hold here.</p>
+<p>The estimate can be checked graphically on <strong>Weibull paper</strong> (Figure <a href="#fig-weibull-papir" class="quarto-xref"><span>8.7</span></a>): in the coordinate system <span class="math inline">\(x = \ln t\)</span>, <span class="math inline">\(y = \ln[-\ln(1-F)]\)</span> the Weibull distribution is a straight line with slope <span class="math inline">\(\beta\)</span>. The points are plotted at the median ranks (Benard’s approximation: <span class="math inline">\(F_i \approx (i - 0.3)/(n + 0.4)\)</span>). The difference between rank regression (<span class="math inline">\(\beta = 3.19\)</span>) and the ML estimate (<span class="math inline">\(\beta = 2.73\)</span>) shows clearly that, for a small sample, the choice of method has a real influence on the result. For censored data, the likelihood method has the firmer theoretical basis <span class="citation" data-cites="meeker1998 abernethy2006">(<a href="../references.html#ref-meeker1998" role="doc-biblioref">Meeker and Escobar 1998</a>; <a href="../references.html#ref-abernethy2006" role="doc-biblioref">Abernethy 2006</a>)</span>.</p>
+</div></div>
+<div id="fig-weibull-papir" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-weibull-papir-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/weibull-papir.svg" class="img-fluid figure-img" style="width:80.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-weibull-papir-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.7: The bearing data on Weibull paper. The points are the median ranks of the failed units; the lines are the results of the two estimation methods.
+</figcaption>
+</figure>
+</div>
+<div class="doboz doboz-kitekintes"><div class="doboz-cim">Analysing lifetime data with the survml package</div><div class="doboz-tartalom">
+<p>The open-source Python package <em>survml</em> <span class="citation" data-cites="survml">(<a href="../references.html#ref-survml" role="doc-biblioref">Csalódi and Abonyi 2026</a>)</span>, developed by our research group (<code>pip install survml</code>), offers most of the methods of this chapter in one place. With the Kaplan–Meier estimator and the Nelson–Aalen cumulative rate you can plot the reliability function and the cumulative failure rate from censored data without assuming a distribution; from the curvature of the cumulative rate you can see at a glance whether the failure rate is decreasing, constant or increasing, that is, which phase of the bathtub curve you are in. The package fits Weibull, exponential, lognormal and log-logistic lifetime models to censored data, and its mixture models built from local Weibull models (in which the likelihood also handles censoring) can be used to separate, for example, a subpopulation prone to early failure from the rest of the population. The package also contains the capacitor data of an accelerated life test, on which the whole process can be tried out. The documentation and an open access book are available at <a href="https://complexsystemsintelligence.github.io/survml">complexsystemsintelligence.github.io/survml</a>.</p>
+</div></div>
+<div class="doboz doboz-hiba"><div class="doboz-cim">MTBF as a guaranteed lifetime</div><div class="doboz-tartalom">
+<p>It is a common misunderstanding that a device “with an MTBF of 100,000 hours” works for 100,000 hours (11 years). The MTBF is an average characteristic of a <em>population</em> during its useful life, assuming a constant failure rate. With an exponential distribution, 63% of the devices fail before the MTBF has elapsed, and wear-out (which the MTBF does not include) may in reality appear much earlier. For a device with a planned lifetime of 5 years, the MTBF tells you only how frequently random failures can be expected in a large population during those 5 years.</p>
+</div></div>
+<div class="doboz doboz-eszkoz"><div class="doboz-cim">Where can you try it?</div><div class="doboz-tartalom">
+<ul>
+<li><strong>Exercise and app:</strong> in the <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/apps/distributions.html" target="_blank" rel="noopener">distributions app</a> of <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/labs/06-reliability.html">Exercise 6: Reliability</a> you can use sliders to explore the functions of the exponential, Weibull and lognormal distributions and the bathtub curve.</li>
+<li><strong>Notebook:</strong> the Colab notebook <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/blob/gh-pages/en/practice/notebooks/06_reliability_weibull.ipynb" target="_blank" rel="noopener">06_megbizhatosag_weibull</a> works through the two cases of the chapter (<span class="math inline">\(\lambda\)</span> estimation from field data, Weibull fitting to censored data), with a bootstrap confidence interval.</li>
+<li><strong>survml:</strong> with the Kaplan–Meier, Nelson–Aalen and mixture models of the <a href="https://complexsystemsintelligence.github.io/survml">survml</a> package you can analyse lifetime data of your own.</li>
+<li><strong>Slide deck and quiz:</strong> <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/teaching/slides/08-reliability.pdf">Slide deck 8 (PDF)</a> and <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/teaching/quizzes/08.html">self-check quiz 8</a>.</li>
+<li><strong>Further reading:</strong> a comprehensive textbook of reliability theory is the work of Rausand, Barros and Høyland <span class="citation" data-cites="rausand2020">(<a href="../references.html#ref-rausand2020" role="doc-biblioref">Rausand et al. 2020</a>)</span>, and for the statistical analysis of lifetime data, the book by Meeker and Escobar <span class="citation" data-cites="meeker1998">(<a href="../references.html#ref-meeker1998" role="doc-biblioref">Meeker and Escobar 1998</a>)</span>; Modarres and co-authors give an overview from an engineering viewpoint <span class="citation" data-cites="modarres2016">(<a href="../references.html#ref-modarres2016" role="doc-biblioref">Modarres et al. 2016</a>)</span>.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-osszefoglalo"><div class="doboz-cim">Summary</div><div class="doboz-tartalom">
+<ul>
+<li>Lifetime is a random variable; it is characterised by the functions <span class="math inline">\(F(t)\)</span>, <span class="math inline">\(R(t)=1-F(t)\)</span> and <span class="math inline">\(f(t)\)</span>, and by the conditional failure rate <span class="math inline">\(h(t)=f(t)/R(t)\)</span>. Because <span class="math inline">\(R(t) = \exp(-\int_0^t h)\)</span>, the rate uniquely determines the distribution.</li>
+<li>The mean time to failure is the area under the reliability curve: <span class="math inline">\(\text{MTTF} = \int_0^\infty R(t)\,\mathrm{d}t\)</span>.</li>
+<li>The three phases of the bathtub curve: early (decreasing), random (constant) and wear-out (increasing) failures; the total rate is often the sum of the rates of several mechanisms. Burn-in protects against the early phase, planned replacement against wear-out; preventive replacement is useful only if the rate is increasing.</li>
+<li>The exponential distribution is memoryless, <span class="math inline">\(\text{MTTF}=1/\lambda\)</span>; the shape parameter of the Weibull distribution allows it to describe all three phases of the bathtub curve.</li>
+<li>For repairable systems, <span class="math inline">\(A = \text{MTTF}/(\text{MTTF} + \text{MTTR})\)</span>; the MTBF is not a guaranteed lifetime.</li>
+<li>A rate estimated from field data must be accompanied by a confidence limit; censored data must enter the likelihood through the reliability function.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-onell"><div class="doboz-cim">Check yourself</div><div class="doboz-tartalom">
+<ol type="1">
+<li>Show that for an exponential distribution the failure rate is constant.</li>
+<li>The lifetime of an item is exponential, with <span class="math inline">\(\lambda = 2\cdot10^{-5}\,\text{h}^{-1}\)</span>. What is the probability that it fails within one year (8760 h)? What is the MTTF?</li>
+<li>A component with a Weibull distribution has <span class="math inline">\(\beta = 0.7\)</span>. Is preventive replacement worthwhile? Why?</li>
+<li>A population of 40 devices has produced no failure in 5 years. Give a 95% upper limit for the failure rate.</li>
+<li>Why does it cause bias if we simply omit the censored units from the analysis?</li>
+<li>Why was a single test specimen not enough to decide on the fatigue life of the Comet’s fuselage?</li>
+</ol>
+<details class="megoldas"><summary>Solution</summary>
+<ol type="1">
+<li><span class="math inline">\(h(t) = f(t)/R(t) = \lambda e^{-\lambda t} / e^{-\lambda t} = \lambda\)</span>.</li>
+<li><span class="math inline">\(F(8760) = 1 - e^{-2\cdot10^{-5}\cdot 8760} = 1 - e^{-0.1752} \approx 0.161\)</span>, that is, 16.1%. <span class="math inline">\(\text{MTTF} = 1/\lambda = 50{,}000\)</span> hours.</li>
+<li>No, it is not. <span class="math inline">\(\beta &lt; 1\)</span> means a decreasing failure rate (early failures): a new component is more likely to fail than one already run in. Preventive replacement would increase the number of failures; burn-in or better manufacturing quality helps instead.</li>
+<li><span class="math inline">\(T = 40 \cdot 5 \cdot 8760 = 1.752\cdot10^6\)</span> hours, <span class="math inline">\(\lambda_U = -\ln 0.05 / T \approx 3.0/1.752\cdot10^6 \approx 1.7\cdot10^{-6}\,\text{h}^{-1}\)</span>.</li>
+<li>Because the censored units are precisely the ones with longer lifetimes (they lasted until the end of the observation). Omitting them biases the sample towards shorter lifetimes, so we underestimate the mean lifetime and overestimate the failure rate.</li>
+<li>Because lifetime is a random variable: the fatigue lives of structures of the same design show a large scatter, and the lifetime of a test specimen is only one sample from the distribution of the population. The safe service life must be set by the lower range of the distribution (not by its mean), and this requires more samples or a well-founded assumption about the scatter, and realistic load cycles in the tests.</li>
+</ol>
+</details>
+</div></div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-abernethy2006" class="csl-entry" role="listitem">
+Abernethy, Robert B. 2006. <em>The New Weibull Handbook</em>. 5th edn. R. B. Abernethy.
+</div>
+<div id="ref-survml" class="csl-entry" role="listitem">
+Csalódi, Róbert, and János Abonyi. 2026. <em>Survml: Integrated Survival Analysis and Machine Learning in <span>Python</span></em>. Python-csomag, <a href="https://complexsystemsintelligence.github.io/survml" class="uri">https://complexsystemsintelligence.github.io/survml</a>. <a href="https://doi.org/10.5281/zenodo.24851665">https://doi.org/10.5281/zenodo.24851665</a>.
+</div>
+<div id="ref-faacomet" class="csl-entry" role="listitem">
+Federal Aviation Administration. 2026. <em>De Havilland <span>DH-106 Comet 1</span>: Lessons Learned from Transport Airplane Accidents</em>. <a href="https://www.faa.gov/lessonslearned/transportairplane/accidents/G-ALYV" class="uri">Https://www.faa.gov/lessonslearned/transportairplane/accidents/G-ALYV</a>.
+</div>
+<div id="ref-kaplan1958" class="csl-entry" role="listitem">
+Kaplan, Edward L., and Paul Meier. 1958. <span>‘Nonparametric Estimation from Incomplete Observations’</span>. <em>Journal of the American Statistical Association</em> 53 (282): 457–81. <a href="https://doi.org/10.1080/01621459.1958.10501452">https://doi.org/10.1080/01621459.1958.10501452</a>.
+</div>
+<div id="ref-meeker1998" class="csl-entry" role="listitem">
+Meeker, William Q., and Luis A. Escobar. 1998. <em>Statistical Methods for Reliability Data</em>. Wiley.
+</div>
+<div id="ref-cohen1955" class="csl-entry" role="listitem">
+Ministry of Transport and Civil Aviation. 1955. <em>Civil Aircraft Accident: Report of the Court of Inquiry into the Accidents to <span>Comet G-ALYP</span> on 10th January, 1954 and <span>Comet G-ALYY</span> on 8th April, 1954</em>. Her Majesty’s Stationery Office.
+</div>
+<div id="ref-modarres2016" class="csl-entry" role="listitem">
+Modarres, Mohammad, Mark P. Kaminskiy, and Vasiliy Krivtsov. 2016. <em>Reliability Engineering and Risk Analysis: A Practical Guide</em>. 3rd edn. CRC Press.
+</div>
+<div id="ref-rausand2020" class="csl-entry" role="listitem">
+Rausand, Marvin, Anne Barros, and Arnljot Høyland. 2020. <em>System Reliability Theory: Models, Statistical Methods, and Applications</em>. 3rd edn. Wiley. <a href="https://doi.org/10.1002/9781119373940">https://doi.org/10.1002/9781119373940</a>.
+</div>
+<div id="ref-weibull1951" class="csl-entry" role="listitem">
+Weibull, Waloddi. 1951. <span>‘A Statistical Distribution Function of Wide Applicability’</span>. <em>Journal of Applied Mechanics</em> 18: 293–97.
+</div>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/biztonsagkritikus-rendszerek\/en\/handbook\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/07-stpa.html" class="pagination-link" aria-label="Systems-theoretic hazard analysis: STAMP and STPA">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Systems-theoretic hazard analysis: STAMP and STPA</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/09-rbd.html" class="pagination-link" aria-label="System reliability: block diagrams and k-out-of-n systems">
+        <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">System reliability: block diagrams and k-out-of-n systems</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 János Abonyi · University of Pannonia · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/">Practical guide</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

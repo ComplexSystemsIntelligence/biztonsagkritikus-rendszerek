@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Open-access handbook on the design and assurance of safety-critical systems: accident models, risk assessment, HAZOP, FMEA, STPA, fault trees, LOPA, Markov models, SIL verification, safe architectures, software, human factors, the safety case, SOTIF, machine learning and cybersecurity.">
+
+<title>3&nbsp; Risk assessment and the acceptability of risk – Safety-Critical Systems</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/04-lifecycle.html" rel="next">
+<link href="../chapters/02-concepts.html" rel="prev">
+<link href="../assets/logo/pe-favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-18038207a4bfd50187eff2b2f0526436.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-b782e8c9483d78fae688a1cc86c2872f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="3&nbsp; Risk assessment and the acceptability of risk – Safety-Critical Systems">
+<meta property="og:description" content="Open-access handbook on the design and assurance of safety-critical systems: accident models, risk assessment, HAZOP, FMEA, STPA, fault trees, LOPA, Markov models, SIL verification, safe architectures, software, human factors, the safety case, SOTIF, machine learning and cybersecurity.">
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/handbook/abrak/gen/terkep-03.svg">
+<meta property="og:site_name" content="Safety-Critical Systems">
+<link rel="alternate" hreflang="hu" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/03-kockazatertekeles.html"><link rel="alternate" hreflang="en" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/handbook/chapters/03-risk-assessment.html"><link rel="alternate" hreflang="x-default" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/handbook/chapters/03-risk-assessment.html"></head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/">
+    <span class="navbar-title">Safety-Critical Systems</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Handbook</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/"> 
+<span class="menu-text">Practical guide</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/03-kockazatertekeles.html"> 
+<span class="menu-text">Magyar</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">All textbooks</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/tree/main/en/text/kezikonyv/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../safety-critical-systems.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Download PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../safety-critical-systems.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Download ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/01-accidents.html">Part I – Foundations</a></li><li class="breadcrumb-item"><a href="../chapters/03-risk-assessment.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Risk assessment and the acceptability of risk</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/" class="sidebar-logo-link">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I – Foundations</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-accidents.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Why do systems fail? Accidents and accident models</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-concepts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Concepts: hazard, risk, safety, reliability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-risk-assessment.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Risk assessment and the acceptability of risk</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-lifecycle.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">The safety life cycle and the system of standards</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II – Hazard identification</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-hazard-identification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Hazard identification: from hazard lists to HAZOP</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-fmea.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">FMEA, FMECA and FMEDA</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-stpa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Systems-theoretic hazard analysis: STAMP and STPA</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III – Quantitative reliability and safety</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-reliability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Reliability theory and lifetime data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-rbd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">System reliability: block diagrams and k-out-of-n systems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-fault-tree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Fault tree analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-event-tree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Event trees, layers of protection and the bow-tie model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-markov.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Markov models and availability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-sil.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Verifying safety integrity: PFD, PFH and SIL</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part IV – Designing for safety</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-architectures.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Safe architectures and design principles</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-software.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Software safety</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-human.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">People in safety-critical systems</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Part V – Assurance and artificial intelligence</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-safety-case.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Safety case, intended functionality and cybersecurity</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-artificial-intelligence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Artificial intelligence in safety-critical systems</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/a-probability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Summary of probability theory</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/b-case-studies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">The three case studies</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/c-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">English–Hungarian glossary</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/d-standards.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Standards and legislation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/e-abbreviations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Abbreviations</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-kockazatkezeles-folyamat" id="toc-sec-kockazatkezeles-folyamat" class="nav-link active" data-scroll-target="#sec-kockazatkezeles-folyamat"><span class="header-section-number">3.1</span> The risk management process</a>
+  <ul class="collapse">
+  <li><a href="#sec-kval-kvant" id="toc-sec-kval-kvant" class="nav-link" data-scroll-target="#sec-kval-kvant"><span class="header-section-number">3.1.1</span> Qualitative, semi-quantitative and quantitative assessment</a></li>
+  </ul></li>
+  <li><a href="#sec-elfogadhatosag" id="toc-sec-elfogadhatosag" class="nav-link" data-scroll-target="#sec-elfogadhatosag"><span class="header-section-number">3.2</span> When is a risk acceptable?</a>
+  <ul class="collapse">
+  <li><a href="#sec-alarp" id="toc-sec-alarp" class="nav-link" data-scroll-target="#sec-alarp"><span class="header-section-number">3.2.1</span> The ALARP principle</a></li>
+  <li><a href="#sec-gamab-mem" id="toc-sec-gamab-mem" class="nav-link" data-scroll-target="#sec-gamab-mem"><span class="header-section-number">3.2.2</span> Other criteria: GAMAB and MEM</a></li>
+  <li><a href="#sec-egyeni-kockazat" id="toc-sec-egyeni-kockazat" class="nav-link" data-scroll-target="#sec-egyeni-kockazat"><span class="header-section-number">3.2.3</span> Individual risk</a></li>
+  <li><a href="#sec-fn-gorbe" id="toc-sec-fn-gorbe" class="nav-link" data-scroll-target="#sec-fn-gorbe"><span class="header-section-number">3.2.4</span> Societal risk and the F–N curve</a></li>
+  </ul></li>
+  <li><a href="#sec-kockazati-matrix" id="toc-sec-kockazati-matrix" class="nav-link" data-scroll-target="#sec-kockazati-matrix"><span class="header-section-number">3.3</span> Designing the risk matrix, and its limitations</a>
+  <ul class="collapse">
+  <li><a href="#sec-matrix-felepites" id="toc-sec-matrix-felepites" class="nav-link" data-scroll-target="#sec-matrix-felepites"><span class="header-section-number">3.3.1</span> Structure of the matrix</a></li>
+  <li><a href="#sec-matrix-szabalyok" id="toc-sec-matrix-szabalyok" class="nav-link" data-scroll-target="#sec-matrix-szabalyok"><span class="header-section-number">3.3.2</span> Design rules</a></li>
+  <li><a href="#sec-matrix-korlatai" id="toc-sec-matrix-korlatai" class="nav-link" data-scroll-target="#sec-matrix-korlatai"><span class="header-section-number">3.3.3</span> Limitations of risk matrices</a></li>
+  </ul></li>
+  <li><a href="#sec-szukseges-csokkentes" id="toc-sec-szukseges-csokkentes" class="nav-link" data-scroll-target="#sec-szukseges-csokkentes"><span class="header-section-number">3.4</span> Determining the necessary risk reduction</a>
+  <ul class="collapse">
+  <li><a href="#sec-intezkedes-hierarchia" id="toc-sec-intezkedes-hierarchia" class="nav-link" data-scroll-target="#sec-intezkedes-hierarchia"><span class="header-section-number">3.4.1</span> The hierarchy of measures</a></li>
+  </ul></li>
+  <li><a href="#sec-bizonytalansag" id="toc-sec-bizonytalansag" class="nav-link" data-scroll-target="#sec-bizonytalansag"><span class="header-section-number">3.5</span> Dealing with uncertainty</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/01-accidents.html">Part I – Foundations</a></li><li class="breadcrumb-item"><a href="../chapters/03-risk-assessment.html"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Risk assessment and the acceptability of risk</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-kockazatertekeles" class="quarto-section-identifier"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Risk assessment and the acceptability of risk</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="../abrak/gen/terkep-03.svg" class="img-fluid" style="width:100.0%"></p>
+<div class="doboz doboz-nyito"><div class="doboz-cim">Edwards v National Coal Board: how much is enough? (1949)</div><div class="doboz-tartalom">
+<p>Joseph Edwards worked as a timberman deep in the Marine Colliery, a coal mine in South Wales. One day, as he was making his way along one of the haulage roads, a large mass of rock broke away from the side of the roadway and killed him. His widow sued the operator of the mine, the National Coal Board, because that section of the road had not been secured with timbering. By law the mine operator had to make the roads safe “so far as was reasonably practicable” <span class="citation" data-cites="edwards1949">(<a href="../references.html#ref-edwards1949" role="doc-biblioref">Court of Appeal of England and Wales 1949</a>)</span>.</p>
+<p>The Board’s defence was that having to timber every road at every point would involve a cost that was not reasonably practicable. In 1949 the Court of Appeal found for the widow, and in the judgment Lord Justice Asquith formulated the yardstick that British law and safety engineering still use today. “Reasonably practicable” is a narrower term than “physically possible”: the magnitude of the risk goes into one pan of the scales, and the sacrifice needed to avert it (money, time, trouble) into the other. The operator is relieved of the duty only by proving that there is a gross disproportion between the two, that is, that the risk is insignificant in relation to the sacrifice <span class="citation" data-cites="edwards1949 hsealarp">(<a href="../references.html#ref-edwards1949" role="doc-biblioref">Court of Appeal of England and Wales 1949</a>; <a href="../references.html#ref-hsealarp" role="doc-biblioref">Health and Safety Executive 2026</a>)</span>. The burden of proof is therefore on whoever creates the risk, not on the injured party.</p>
+</div></div>
+<p>From this seventy-five-year-old judgment grew the ALARP principle, today the most widely used criterion for the acceptability of risk. The story matters because it shows that the question “how safe is safe enough?” is not a purely engineering one. It calls for social, legal and ethical judgement, but that judgement is not arbitrary: there is a yardstick for it, and there is somebody who has to provide the proof.</p>
+<p>Once the hazards have been identified, then, you have two questions to answer: how great is the risk, and is it acceptable? The first is an engineering estimate, the second a value judgement. This chapter begins with the risk management process and then presents the internationally used criteria for the acceptability of risk (the ALARP principle, the French GAMAB and German MEM principles, and the F–N curve). It discusses in detail the design, calibration and limitations of the risk matrix introduced in Section <a href="02-concepts.html#sec-kockazat-fogalom" class="quarto-xref"><span>2.2</span></a>. Finally, it shows how the result of the risk assessment becomes a numerical risk reduction requirement that can be allocated to safety functions.</p>
+<div class="doboz doboz-cel"><div class="doboz-cim">Learning outcomes</div><div class="doboz-tartalom">
+<p>By the end of this chapter you will be able to</p>
+<ul>
+<li>describe the process and concepts of risk management (risk analysis, evaluation, assessment and treatment);</li>
+<li>apply the ALARP principle, and distinguish between the intolerable, the tolerable and the broadly acceptable regions of risk;</li>
+<li>calculate individual and societal risk, and interpret an F–N curve;</li>
+<li>design and calibrate a consistent risk matrix, and recognise the typical flaws of matrices;</li>
+<li>determine the necessary risk reduction from the tolerable risk, and say how sensitive it is to the uncertainty of the estimate.</li>
+</ul>
+</div></div>
+<section id="sec-kockazatkezeles-folyamat" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="sec-kockazatkezeles-folyamat"><span class="header-section-number">3.1</span> The risk management process</h2>
+<p>Risk management is the coordinated system of activities aimed at identifying, analysing, evaluating and treating risks. Its general framework is ISO 31000 <span class="citation" data-cites="iso31000">(<a href="../references.html#ref-iso31000" role="doc-biblioref">ISO 2018</a>)</span>, its repository of methods is IEC 31010 <span class="citation" data-cites="iec31010">(<a href="../references.html#ref-iec31010" role="doc-biblioref">IEC 2019</a>)</span>, and the safety standards follow the same process using their own terms (Figure <a href="#fig-kockazatkezeles" class="quarto-xref"><span>3.1</span></a>).</p>
+<div id="fig-kockazatkezeles" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-kockazatkezeles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/kockazatkezeles-folyamat.svg" class="img-fluid figure-img" style="width:95.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kockazatkezeles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.1: The risk management process. Risk analysis (hazard identification and risk estimation) and risk evaluation together make up risk assessment. If the risk is not tolerable, risk reduction measures follow, after which the analysis has to be repeated; the feedback arrow shows this iteration.
+</figcaption>
+</figure>
+</div>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">The concepts of risk management</div><div class="doboz-tartalom">
+<ul>
+<li><strong>Risk analysis</strong>: the systematic use of available information to identify hazards and to estimate the risk.</li>
+<li><strong>Risk estimation</strong>: determining the magnitude of the risk by means of frequency and consequence analysis.</li>
+<li><strong>Risk evaluation</strong>: comparing the estimated risk with the risk criteria in order to decide whether the risk is tolerable.</li>
+<li><strong>Risk assessment</strong>: risk analysis and risk evaluation taken together.</li>
+<li><strong>Risk reduction, risk treatment</strong>: selecting and implementing measures to reduce the risk, then reassessing the residual risk.</li>
+</ul>
+</div></div>
+<p>The process is iterative, not a one-off. A risk reduction measure (a new protective function, for example) can itself introduce new hazards (spurious trips, maintenance errors), so the analysis has to be repeated. Continuous risk management (CRM), a form that is also widespread in project management, describes this as a recurring cycle: identify, analyse, plan, track and control, with communication and documentation accompanying every step <span class="citation" data-cites="goldberg1994">(<a href="../references.html#ref-goldberg1994" role="doc-biblioref">Goldberg et al. 1994</a>)</span>. Documentation is not an administrative burden: the result of the risk assessment is one of the most important pieces of evidence in the safety case (Chapter <a href="17-safety-case.html" class="quarto-xref"><span>17</span></a>). If there is an investigation after an accident, the first question will always be: what was known about the risk, and what was done about it?</p>
+<section id="sec-kval-kvant" class="level3" data-number="3.1.1">
+<h3 data-number="3.1.1" class="anchored" data-anchor-id="sec-kval-kvant"><span class="header-section-number">3.1.1</span> Qualitative, semi-quantitative and quantitative assessment</h3>
+<p>The accuracy and effort of risk estimation vary over a wide range, and good practice is always to invest as much work as the magnitude of the risk and the stakes of the decision justify (Figure <a href="#fig-ertekelesi-szintek" class="quarto-xref"><span>3.2</span></a>).</p>
+<div id="fig-ertekelesi-szintek" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ertekelesi-szintek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/ertekelesi-szintek.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ertekelesi-szintek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.2: Levels of assessment. Every identified scenario goes through qualitative screening; scenarios close to or above the limit of tolerability receive a semi-quantitative analysis, and those with the greatest or most uncertain risk a quantitative one. Moving downwards, effort and accuracy increase and the number of scenarios examined falls.
+</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong>Qualitative</strong> assessment works with verbal categories (such as “rare” or “severe”). It is quick and comprehensive, and can be used to classify as many as several hundred scenarios in a hazard identification meeting, but it is subjective: two experts may put the same event into different categories.</li>
+<li><strong>Semi-quantitative</strong> assessment assigns numerical ranges (orders of magnitude of frequency, for example) to the categories, which makes it more consistent and easier to check. Examples are the calibrated form of the risk matrix and layer of protection analysis (LOPA, Chapter <a href="11-event-tree.html" class="quarto-xref"><span>11</span></a>).</li>
+<li><strong>Quantitative risk assessment</strong> (QRA) calculates frequencies and consequences with models (fault tree, event tree, dispersion and effect models) and yields measures of individual and societal risk. A QRA can take weeks or months and requires a team of experts.</li>
+</ul>
+<p>Working in levels is not only a matter of efficiency. If you tried to prepare a QRA for every scenario, your resources would go on the small risks and no attention would be left for the large ones. If, on the other hand, you assess everything only qualitatively, you cannot tell on which side the borderline cases fall. The aim of screening is to direct your attention to where the decision really depends on it.</p>
+</section>
+</section>
+<section id="sec-elfogadhatosag" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="sec-elfogadhatosag"><span class="header-section-number">3.2</span> When is a risk acceptable?</h2>
+<p>Determining the tolerable risk is not a purely engineering task. Society does not judge risk by the size of the expected harm alone: it takes a different attitude to risks taken voluntarily (driving a car) and those imposed on people (living near a hazardous plant), to the known and the new, to the familiar and the catastrophic. In 2023, 472 people died in road accidents in Hungary and 20,380 in the European Union <span class="citation" data-cites="otvos2025">(<a href="../references.html#ref-otvos2025" role="doc-biblioref">Ötvös and Pauer 2025</a>)</span>, yet millions travel by road every day, so in practice society accepts this risk. If an industrial facility caused even a fraction of that number of deaths each year, its operation would be unthinkable. Engineering practice therefore uses a few well-defined, internationally established sets of criteria.</p>
+<section id="sec-alarp" class="level3" data-number="3.2.1">
+<h3 data-number="3.2.1" class="anchored" data-anchor-id="sec-alarp"><span class="header-section-number">3.2.1</span> The ALARP principle</h3>
+<p>The abbreviation ALARP comes from <em>as low as reasonably practicable</em>: the risk should be as small as it can be made by reasonably practicable means. The principle was placed in a unified framework, the tolerability of risk model, by the UK Health and Safety Executive (HSE) in its publication <em>Reducing Risks, Protecting People</em> (R2P2) <span class="citation" data-cites="hse2001">(<a href="../references.html#ref-hse2001" role="doc-biblioref">Health and Safety Executive 2001</a>)</span>.</p>
+<p>You already know this framework. In Section <a href="02-concepts.html#sec-kockazat-abrazolas" class="quarto-xref"><span>2.2.1</span></a> we divided the risk map and the risk matrix into three regions (Figure <a href="02-concepts.html#fig-iso-matrix" class="quarto-xref"><span>2.2</span></a>) and called the middle, yellow band the “tolerable if ALARP” region. The HSE model shows the same three regions along a single axis, individual risk, in the form of a triangle standing on its tip (Figure <a href="#fig-alarp" class="quarto-xref"><span>3.3</span></a>). The width of the triangle symbolises the magnitude of the risk: greatest at the top, smallest at the bottom.</p>
+<div id="fig-alarp" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-alarp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/alarp-haromszog.svg" class="img-fluid figure-img" style="width:96.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-alarp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.3: The tolerability of risk model (HSE, R2P2) with guideline values for the individual risk of death. The three regions are the same as the three colours of the risk matrix; the lines on the left show where the limits lie for workers and for the public.
+</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong>Intolerable region</strong> (the red cells of the matrix): the risk can be taken only in exceptional circumstances; it must be reduced whatever the cost, or the activity must be abandoned.</li>
+<li><strong>Tolerable region, if ALARP</strong> (yellow cells): the risk may be taken if the cost of further risk reduction (in money, time and effort) would be in <strong>gross disproportion</strong> to the safety benefit that could be achieved. This is Lord Justice Asquith’s yardstick from 1949.</li>
+<li><strong>Broadly acceptable region</strong> (green cells): the risk is so small that no detailed ALARP demonstration is needed, but it must still be monitored.</li>
+</ul>
+<p>The HSE’s guideline values for the individual risk of death are as follows: the boundary between the intolerable and the tolerable region is <span class="math inline">\(10^{-3}\)</span> per year for workers and <span class="math inline">\(10^{-4}\)</span> per year for the public; the upper limit of the broadly acceptable region is <span class="math inline">\(10^{-6}\)</span> per year for both groups <span class="citation" data-cites="hse2001">(<a href="../references.html#ref-hse2001" role="doc-biblioref">Health and Safety Executive 2001</a>)</span>. The limit for workers is higher because they take the risk as part of their job, with training and to some extent voluntarily. These are guideline values, not statutory limits, but they serve as a reference in international practice and in many corporate risk criteria.</p>
+<div class="doboz doboz-hiba"><div class="doboz-cim">ALARP: “Reasonably Practicable”, not “Possible”</div><div class="doboz-tartalom">
+<p>The abbreviation is often wrongly expanded as “As Low As Reasonably Possible”; the 2014 predecessor of this book also contained this mistake. The distinction is not hair-splitting. <em>Practicable</em> means that the cost and benefit of reducing the risk have to be weighed up, and that a measure may be omitted only if its cost is <em>grossly disproportionate</em> to the benefit. <em>Possible</em> would demand everything that is physically feasible, and this is what the court expressly rejected in the Edwards case. The burden of proof is on whoever creates the risk: they have to demonstrate that they have taken every reasonably practicable measure. The related concept in British law is SFAIRP (<em>so far as is reasonably practicable</em>), which the HSE regards as the same requirement as ALARP <span class="citation" data-cites="hsealarp">(<a href="../references.html#ref-hsealarp" role="doc-biblioref">Health and Safety Executive 2026</a>)</span>.</p>
+</div></div>
+<p>ALARP is often demonstrated by means of a cost–benefit analysis. If a measure brings a risk reduction <span class="math inline">\(\Delta R\)</span> (for example, a reduction in the expected number of deaths per year) over a lifetime of <span class="math inline">\(T\)</span> years, and its cost is <span class="math inline">\(K\)</span>, then the measure must be implemented if</p>
+<p><span id="eq-alarp-koltseg"><span class="math display">\[
+K &lt; d \cdot \Delta R \cdot T \cdot V_{\mathrm{VPF}},
+\tag{3.1}\]</span></span></p>
+<p>where <span class="math inline">\(V_{\mathrm{VPF}}\)</span> is the value of preventing a statistical fatality (VPF) and <span class="math inline">\(d \ge 1\)</span> is the disproportion factor. The latter grows with the magnitude of the risk: the closer the risk is to the limit of intolerability, the greater the disproportion that has to be borne before a measure may be omitted. In practice a factor greater than 10 is rarely used.</p>
+<div class="doboz doboz-pelda"><div class="doboz-cim">Is closed charging mandatory?</div><div class="doboz-tartalom">
+<p>A plant is planning a closed charging system that practically eliminates the scenario of a fire at the charging opening. According to the analysis the measure reduces the expected number of deaths by <span class="math inline">\(\Delta R = 2\cdot10^{-5}\)</span> per year, and the remaining lifetime of the plant is <span class="math inline">\(T = 25\)</span> years. Suppose that the company has set the value of preventing a statistical fatality at <span class="math inline">\(V_{\mathrm{VPF}} = 10^{9}\)</span> HUF and, since the risk is in the middle of the tolerable region, uses a disproportion factor of <span class="math inline">\(d = 3\)</span>. The measure is then mandatory if it costs less than</p>
+<p><span class="math display">\[
+d \cdot \Delta R \cdot T \cdot V_{\mathrm{VPF}} = 3 \cdot 2\cdot10^{-5} \cdot 25 \cdot 10^{9} = 1.5\cdot 10^{6}~\text{HUF}.
+\]</span></p>
+<p>If closed charging costs less than HUF 1.5 million, it must be implemented. If it costs more, the company may document that the measure is not reasonably practicable, but it is worth looking for cheaper alternatives first. Notice that the values of <span class="math inline">\(V_{\mathrm{VPF}}\)</span> and <span class="math inline">\(d\)</span> do not come from the calculation but from the value judgements of the organisation and of society; the formula only makes the decision transparent, it does not replace it.</p>
+</div></div>
+</section>
+<section id="sec-gamab-mem" class="level3" data-number="3.2.2">
+<h3 data-number="3.2.2" class="anchored" data-anchor-id="sec-gamab-mem"><span class="header-section-number">3.2.2</span> Other criteria: GAMAB and MEM</h3>
+<p>The two abbreviations in the title denote two principles from continental Europe, which the railway standards (EN 50126 <span class="citation" data-cites="en50126">(<a href="../references.html#ref-en50126" role="doc-biblioref">CENELEC 2017</a>)</span>) recognise alongside ALARP. <strong>GAMAB</strong> comes from the French <em>globalement au moins aussi bon</em> (globally at least as good), and <strong>MEM</strong> stands for the German <em>minimale endogene Mortalität</em> (minimum endogenous mortality).</p>
+<p>According to GAMAB a new system should be, taken as a whole, at least as safe as the already accepted system it replaces. The principle takes a known reference as its basis for comparison, so it works well when a proven system is being modernised: a new railway signalling system should be at least as safe as the old one. The words “taken as a whole” are important: the new system may be worse with respect to certain hazards if it is so much better with respect to others that the balance is positive. Its weakness is that it provides no incentive to improve if the old system was poor too.</p>
+<p>MEM starts from natural mortality. In developed countries the lowest death rate, that of the 5–15 age group, is roughly <span class="math inline">\(2\cdot 10^{-4}\)</span> per year, and part of this is already attributable to technical systems. The principle says that no single new technical system should noticeably increase this basic risk: in the usual interpretation the individual risk from one system may be at most 5% of it, that is, <span class="math inline">\(10^{-5}\)</span> per year.</p>
+<div id="tbl-elvek" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-elvek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3.1: Comparison of three acceptability principles
+</figcaption>
+<div aria-describedby="tbl-elvek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Principle</th>
+<th style="text-align: left;">Origin</th>
+<th style="text-align: left;">The question it answers</th>
+<th style="text-align: left;">Strength</th>
+<th style="text-align: left;">Weakness</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">ALARP</td>
+<td style="text-align: left;">British law (1949)</td>
+<td style="text-align: left;">Have we done everything reasonably practicable?</td>
+<td style="text-align: left;">encourages continuous improvement</td>
+<td style="text-align: left;">the VPF and the disproportion factor are value judgements</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">GAMAB</td>
+<td style="text-align: left;">French railway practice</td>
+<td style="text-align: left;">Is it at least as good as its accepted predecessor?</td>
+<td style="text-align: left;">simple, easy to demonstrate</td>
+<td style="text-align: left;">brings no improvement if the reference is poor</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">MEM</td>
+<td style="text-align: left;">German railway practice</td>
+<td style="text-align: left;">Does it leave the natural basic risk essentially unchanged?</td>
+<td style="text-align: left;">absolute limit for the individual</td>
+<td style="text-align: left;">natural mortality varies from country to country</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The three principles answer different questions (Table <a href="#tbl-elvek" class="quarto-xref"><span>3.1</span></a>), but in practice they lead to criteria of a similar order of magnitude: for the public, an individual risk between <span class="math inline">\(10^{-5}\)</span> and <span class="math inline">\(10^{-6}\)</span> per year is acceptable under all three.</p>
+</section>
+<section id="sec-egyeni-kockazat" class="level3" data-number="3.2.3">
+<h3 data-number="3.2.3" class="anchored" data-anchor-id="sec-egyeni-kockazat"><span class="header-section-number">3.2.3</span> Individual risk</h3>
+<p>Individual risk per annum (IRPA) is the annual probability that a particular person will die because of the activity in question. This is the quantity to be compared with the limits of the HSE model. If the frequency of the <span class="math inline">\(i\)</span>-th hazardous scenario is <span class="math inline">\(F_i\)</span>, the conditional probability of a fatal outcome is <span class="math inline">\(P_{\mathrm{f},i}\)</span>, and the probability that the person is present is <span class="math inline">\(P_{\mathrm{p},i}\)</span>, then</p>
+<p><span id="eq-irpa"><span class="math display">\[
+\text{IRPA} = \sum_i F_i \, P_{\mathrm{f},i} \, P_{\mathrm{p},i} .
+\tag{3.2}\]</span></span></p>
+<p>The three factors in the formula are three different questions: how often does the trouble happen, how deadly is it when it does, and is the person there when it happens? The third factor depends on siting decisions, as the office trailers at Texas City tragically showed.</p>
+<div class="doboz doboz-pelda"><div class="doboz-cim">An operator's individual risk</div><div class="doboz-tartalom">
+<p>During a shift an operator spends 25% of the time in the ReactorGuard reactor hall and the rest in the control room. Three scenarios are examined:</p>
+<div id="tbl-irpa-pelda" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-irpa-pelda-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3.2: Components of an operator’s individual risk
+</figcaption>
+<div aria-describedby="tbl-irpa-pelda-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Scenario</th>
+<th style="text-align: right;"><span class="math inline">\(F_i\)</span> [1/year]</th>
+<th style="text-align: right;"><span class="math inline">\(P_{\mathrm{f},i}\)</span></th>
+<th style="text-align: right;"><span class="math inline">\(P_{\mathrm{p},i}\)</span></th>
+<th style="text-align: right;">contribution [1/year]</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">reactor rupture due to runaway reaction</td>
+<td style="text-align: right;"><span class="math inline">\(6.8\cdot 10^{-6}\)</span></td>
+<td style="text-align: right;">0.9</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;"><span class="math inline">\(1.5\cdot 10^{-6}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">small leak of toxic vapour</td>
+<td style="text-align: right;"><span class="math inline">\(10^{-2}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(10^{-4}\)</span></td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;"><span class="math inline">\(2.5\cdot 10^{-7}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">fire at the charging opening</td>
+<td style="text-align: right;"><span class="math inline">\(10^{-4}\)</span></td>
+<td style="text-align: right;">0.1</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;"><span class="math inline">\(2.5\cdot 10^{-6}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>total</strong></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{4.3\cdot 10^{-6}}\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The result falls into the lower part of the tolerable region, so an ALARP demonstration is required. The largest contribution comes from the fire scenario, so that is where it is worth starting to reduce the risk (for example, with the closed charging of the previous example), not with the more spectacular but rarer reactor rupture. The frequency given for the reactor rupture already takes the safety function into account; this value comes from the event tree in Chapter <a href="11-event-tree.html" class="quarto-xref"><span>11</span></a>.</p>
+</div></div>
+</section>
+<section id="sec-fn-gorbe" class="level3" data-number="3.2.4">
+<h3 data-number="3.2.4" class="anchored" data-anchor-id="sec-fn-gorbe"><span class="header-section-number">3.2.4</span> Societal risk and the F–N curve</h3>
+<p>Individual risk says nothing about how many people a single accident may affect. A plant whose individual risk is small for every resident, but which could kill a hundred people in a rare accident, means something quite different in the eyes of society from one whose equal expected harm is made up of many small accidents. Societal risk captures this difference.</p>
+<p>Societal risk is represented by the <strong>F–N curve</strong> (Figure <a href="#fig-fn" class="quarto-xref"><span>3.4</span></a>). The horizontal axis shows the number of victims (<span class="math inline">\(N\)</span>), the vertical axis the frequency (<span class="math inline">\(F\)</span>) with which an accident claiming <span class="math inline">\(N\)</span> or more victims happens in a year. Both axes are logarithmic. The curve is therefore always stepped and monotonically decreasing: if accidents with 10 or more victims happen with an average frequency of <span class="math inline">\(6\cdot10^{-6}\)</span> per year, those with 20 or more victims can only be rarer than that.</p>
+<div id="fig-fn" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-fn-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/fn-gorbe.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fn-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.4: F–N curve with the three regions of tolerability. The blue stepped curve is that of the plant under study; above the criterion line the societal risk is intolerable, between the two lines it is tolerable with an ALARP demonstration, and below the negligibility line it is negligible. The curve crosses the criterion in the range of 29–40 victims, so risk reduction is needed there, even though the curve stays below the limit everywhere else.
+</figcaption>
+</figure>
+</div>
+<p>The general form of the criterion line is</p>
+<p><span id="eq-fn-kriterium"><span class="math display">\[
+F(N) = \frac{C}{N^{\alpha}},
+\tag{3.3}\]</span></span></p>
+<p>where <span class="math inline">\(\alpha = 1\)</span> expresses a risk-neutral and <span class="math inline">\(\alpha &gt; 1\)</span> a risk-averse attitude: the latter limits the frequency of accidents with many victims disproportionately more. The Dutch external safety regulations, for example, use <span class="math inline">\(C = 10^{-3}\)</span> and <span class="math inline">\(\alpha = 2\)</span> (for ten or more victims). The two lines in the figure are straight on a log-log scale, with a slope of <span class="math inline">\(-\alpha\)</span>. The negligibility line runs two orders of magnitude below the criterion line, and between the two lies the ALARP region, exactly as in the risk matrix.</p>
+<p>The most important rule in reading an F–N curve is that it must not rise above the criterion line <strong>anywhere</strong>. It is not enough for it to stay below “on average”. The plant in Figure <a href="#fig-fn" class="quarto-xref"><span>3.4</span></a> is in order over most of the range, but the frequency of accidents with 29–40 victims is too high. This typically points to one particular scenario (for example, a release of toxic gas that could reach a nearby residential area) and calls for a targeted measure.</p>
+<p>Risk aversion (<span class="math inline">\(\alpha&gt;1\)</span>) also appears in the calibration of the risk matrix. The generalised form of the iso-risk curve is <span class="math inline">\(F \cdot C^{\alpha} = \text{constant}\)</span>. If the tolerable frequency for an event of almost negligible severity (<span class="math inline">\(C_0\)</span>) is <span class="math inline">\(F_0\)</span>, then for an event of severity <span class="math inline">\(C\)</span> it is</p>
+<p><span id="eq-iso-kockazat"><span class="math display">\[
+F_{\mathrm{tol}}(C) = F_0 \left( \frac{C_0}{C} \right)^{\alpha}.
+\tag{3.4}\]</span></span></p>
+<p>This relationship provides a basis in principle for calibrating the cells of the risk matrix.</p>
+</section>
+</section>
+<section id="sec-kockazati-matrix" class="level2" data-number="3.3">
+<h2 data-number="3.3" class="anchored" data-anchor-id="sec-kockazati-matrix"><span class="header-section-number">3.3</span> Designing the risk matrix, and its limitations</h2>
+<p>In Section <a href="02-concepts.html#sec-kockazat-abrazolas" class="quarto-xref"><span>2.2.1</span></a> we introduced the risk matrix as an approximation of the risk map divided into categories (Figure <a href="02-concepts.html#fig-iso-matrix" class="quarto-xref"><span>2.2</span></a>). It is the most widespread qualitative and semi-quantitative tool of risk assessment: it owes its popularity to its simplicity and clarity, and NASA’s engineering toolbox also presents it as the basic tool of preliminary risk analysis <span class="citation" data-cites="goldberg1994">(<a href="../references.html#ref-goldberg1994" role="doc-biblioref">Goldberg et al. 1994</a>)</span>. At the same time it is also one of the most frequently misused tools. In this section we look at how to construct it well, and what it must not be used for.</p>
+<section id="sec-matrix-felepites" class="level3" data-number="3.3.1">
+<h3 data-number="3.3.1" class="anchored" data-anchor-id="sec-matrix-felepites"><span class="header-section-number">3.3.1</span> Structure of the matrix</h3>
+<p>The matrix is a discrete approximation of the iso-risk curves. If you turn back to Figure <a href="02-concepts.html#fig-iso-matrix" class="quarto-xref"><span>2.2</span></a>, you will see that the cells in part b) follow the curves in steps. The matrix is built up as follows:</p>
+<ol type="1">
+<li><strong>Defining the frequency categories.</strong> One example is the set of levels in MIL-STD-882E, the US military standard for system safety <span class="citation" data-cites="milstd882e">(<a href="../references.html#ref-milstd882e" role="doc-biblioref">U.S. Department of Defense 2012</a>)</span>: frequent, probable, occasional, remote, improbable, eliminated. In the semi-quantitative version each category has an order-of-magnitude range.</li>
+<li><strong>Defining the severity categories.</strong> For example: catastrophic, critical, marginal, negligible. It is worth defining every category in several dimensions (human injury, environmental damage, material damage, reputation), with the most severe dimension deciding.</li>
+<li><strong>Assigning risk levels to the cells.</strong> The cells approximate the iso-risk curves. It is important that the limits of acceptability are set not by the analyst but by the management responsible for risk.</li>
+<li><strong>Calibration.</strong> You place a few known hazardous situations that are regarded as accepted in the matrix, and check whether their classification matches the organisation’s value judgement. These calibration points are the frame of reference for later assessments.</li>
+</ol>
+<p>It is advisable to define the categories of a semi-quantitative matrix logarithmically, in steps of one order of magnitude (Table <a href="#tbl-matrix-kategoriak" class="quarto-xref"><span>3.3</span></a>). The diagonal lines between the cells are then truly iso-risk lines: one step down in frequency and one step up in severity give the same risk (when <span class="math inline">\(\alpha = 1\)</span>). The colouring of part b) of Figure <a href="02-concepts.html#fig-iso-matrix" class="quarto-xref"><span>2.2</span></a> follows precisely this: the colour of a cell is determined by the sum of its frequency and severity levels.</p>
+<div id="tbl-matrix-kategoriak" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-matrix-kategoriak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3.3: Categories of a semi-quantitative risk matrix (example)
+</figcaption>
+<div aria-describedby="tbl-matrix-kategoriak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Frequency</th>
+<th style="text-align: left;">Range [1/year]</th>
+<th style="text-align: left;">Severity</th>
+<th style="text-align: left;">Consequence for people</th>
+<th style="text-align: left;">Material damage</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">frequent</td>
+<td style="text-align: left;"><span class="math inline">\(&gt; 10^{-1}\)</span></td>
+<td style="text-align: left;">catastrophic</td>
+<td style="text-align: left;">several deaths</td>
+<td style="text-align: left;"><span class="math inline">\(&gt; 10^{10}\)</span> HUF</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">probable</td>
+<td style="text-align: left;"><span class="math inline">\(10^{-2}\)</span> – <span class="math inline">\(10^{-1}\)</span></td>
+<td style="text-align: left;">severe</td>
+<td style="text-align: left;">one death or permanent damage to health</td>
+<td style="text-align: left;"><span class="math inline">\(10^{9}\)</span> – <span class="math inline">\(10^{10}\)</span> HUF</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">occasional</td>
+<td style="text-align: left;"><span class="math inline">\(10^{-3}\)</span> – <span class="math inline">\(10^{-2}\)</span></td>
+<td style="text-align: left;">significant</td>
+<td style="text-align: left;">serious, reversible injury</td>
+<td style="text-align: left;"><span class="math inline">\(10^{8}\)</span> – <span class="math inline">\(10^{9}\)</span> HUF</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">remote</td>
+<td style="text-align: left;"><span class="math inline">\(10^{-4}\)</span> – <span class="math inline">\(10^{-3}\)</span></td>
+<td style="text-align: left;">minor</td>
+<td style="text-align: left;">slight injury, first aid</td>
+<td style="text-align: left;"><span class="math inline">\(10^{7}\)</span> – <span class="math inline">\(10^{8}\)</span> HUF</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">improbable</td>
+<td style="text-align: left;"><span class="math inline">\(&lt; 10^{-4}\)</span></td>
+<td style="text-align: left;">negligible</td>
+<td style="text-align: left;">no injury</td>
+<td style="text-align: left;"><span class="math inline">\(&lt; 10^{7}\)</span> HUF</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-matrix-szabalyok" class="level3" data-number="3.3.2">
+<h3 data-number="3.3.2" class="anchored" data-anchor-id="sec-matrix-szabalyok"><span class="header-section-number">3.3.2</span> Design rules</h3>
+<p>Following NASA’s toolbox, the 2014 lecture notes <span class="citation" data-cites="abonyi2014">(<a href="../references.html#ref-abonyi2014" role="doc-biblioref">Abonyi and Fülep 2014</a>)</span> formulated a few important design rules that are still valid today and have been confirmed by later research:</p>
+<ul>
+<li><strong>Few categories.</strong> The assessment is subjective, so too fine a resolution (such as a 12 × 8 matrix) does not increase accuracy, only inconsistency. A <span class="math inline">\(4\times 4\)</span> or <span class="math inline">\(5 \times 5\)</span> matrix is generally enough.</li>
+<li><strong>Few risk zones.</strong> Three zones (intolerable, tolerable subject to ALARP, broadly acceptable) are sufficient for most purposes and fit the ALARP model directly.</li>
+<li><strong>Continuous, monotonic zones.</strong> Moving from one cell to its neighbour should change the risk by no more than one level, and the risk must not decrease when frequency or severity increases.</li>
+<li><strong>Calibrated and documented.</strong> The definition of every category should be recorded in writing, with measurable ranges, and the matrix must be calibrated against known cases.</li>
+</ul>
+</section>
+<section id="sec-matrix-korlatai" class="level3" data-number="3.3.3">
+<h3 data-number="3.3.3" class="anchored" data-anchor-id="sec-matrix-korlatai"><span class="header-section-number">3.3.3</span> Limitations of risk matrices</h3>
+<p>In an influential paper published in 2008 <span class="citation" data-cites="cox2008">(<a href="../references.html#ref-cox2008" role="doc-biblioref">Cox 2008</a>)</span>, Louis Anthony Cox showed mathematically that risk matrices have serious limitations:</p>
+<ul>
+<li><strong>Poor resolution:</strong> the matrix may assign quantitatively very different risks to the same cell, and barely different ones to different cells.</li>
+<li><strong>Ranking errors:</strong> when frequency and severity are negatively correlated (frequent but mild events versus rare but severe ones), the matrix may assign a higher level to the smaller risk. This can lead to poor allocation of resources.</li>
+<li><strong>Subjective inputs:</strong> the assignment to categories depends on interpretation, and the uncertainty is not visible in the matrix.</li>
+<li><strong>No aggregation:</strong> the matrix assesses each scenario separately but does not add up the total risk of the system. Many risks that are individually “green” may together be intolerable.</li>
+</ul>
+<div class="doboz doboz-pelda"><div class="doboz-cim">A ranking error in the matrix</div><div class="doboz-tartalom">
+<p>Take the categories of Table <a href="#tbl-matrix-kategoriak" class="quarto-xref"><span>3.3</span></a> and two scenarios. The frequency of scenario X is <span class="math inline">\(0.095\)</span> per year (probable) and its damage <span class="math inline">\(9.5\cdot10^{8}\)</span> HUF (significant). The frequency of scenario Y is <span class="math inline">\(0.011\)</span> per year (also probable) and its damage <span class="math inline">\(1.05\cdot10^{9}\)</span> HUF (severe). In the matrix X goes into a yellow cell and Y into a red one, because Y is one level more severe.</p>
+<p>The expected damage, however, is</p>
+<p><span class="math display">\[
+R_X = 0.095 \cdot 9.5\cdot10^{8} \approx 9.0\cdot10^{7}~\text{HUF/year}, \qquad R_Y = 0.011 \cdot 1.05\cdot10^{9} \approx 1.2\cdot10^{7}~\text{HUF/year}.
+\]</span></p>
+<p>The risk of X is nearly eight times that of Y, yet the matrix ranks Y higher. The reason for the error is that X sits at the upper edge of its cell and Y at the lower edge of its own, and the cell boundary happens to fall between them. If you decided on the basis of the matrix alone, you would spend your resources on the smaller risk.</p>
+</div></div>
+<p>Cox’s conclusion is not that the matrix should be discarded but that it should be used carefully, with an awareness of its limitations: primarily for screening and communication, not for allocating resources or demonstrating quantitative targets. Borderline cases and high-risk scenarios should be examined further using the quantitative methods of Part III, as Figure <a href="#fig-ertekelesi-szintek" class="quarto-xref"><span>3.2</span></a> also shows.</p>
+<div class="doboz doboz-kitekintes"><div class="doboz-cim">Active and passive safety measures in the matrix</div><div class="doboz-tartalom">
+<p>The risk matrix illustrates the two directions of risk reduction well. <strong>Passive safety features</strong> (such as the crumple zone, the protective enclosure or the containment bund) mainly reduce the severity of the consequence, and so move the point to the left. <strong>Active safety measures</strong> (such as the emergency braking assistant or the safety shutdown of the reactor) mainly reduce the frequency of occurrence, and so move the point down.</p>
+</div></div>
+</section>
+</section>
+<section id="sec-szukseges-csokkentes" class="level2" data-number="3.4">
+<h2 data-number="3.4" class="anchored" data-anchor-id="sec-szukseges-csokkentes"><span class="header-section-number">3.4</span> Determining the necessary risk reduction</h2>
+<p>The ultimate aim of risk assessment is a numerical requirement: by how much does the risk have to be reduced, and how much of this must the safety functions deliver? IEC 61508 describes this as shown in Figure <a href="#fig-kockazatcsokkentes" class="quarto-xref"><span>3.5</span></a>.</p>
+<div id="fig-kockazatcsokkentes" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-kockazatcsokkentes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/kockazatcsokkentes-61508.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kockazatcsokkentes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.5: Dividing up the necessary risk reduction according to IEC 61508. Several protection layers together cover the distance from the risk of the equipment under control to the tolerable risk; the safety functions are left with the part that the other layers do not cover.
+</figcaption>
+</figure>
+</div>
+<p>Without protection, the risk of the equipment under control (EUC) has a frequency <span class="math inline">\(F_{\mathrm{EUC}}\)</span> for a given hazardous event. If the tolerable frequency is <span class="math inline">\(F_{\mathrm{tol}}\)</span>, the total risk reduction factor required is <span class="math inline">\(F_{\mathrm{EUC}}/F_{\mathrm{tol}}\)</span>. The various protection layers deliver this together: external risk reduction measures (such as a mechanical relief valve), safety-related systems based on other technologies, and the E/E/PE safety functions. If the probability of failure on demand (PFD) of the other layers is <span class="math inline">\(PFD_j\)</span>, then the risk reduction factor (RRF) that falls to the safety function, and the highest permissible PFD of the safety function, are</p>
+<p><span id="eq-rrf"><span class="math display">\[
+RRF_{\mathrm{SIF}} = \frac{F_{\mathrm{EUC}} \cdot \prod_j PFD_j}{F_{\mathrm{tol}}}, \qquad PFD_{\mathrm{SIF}} \le \frac{1}{RRF_{\mathrm{SIF}}} .
+\tag{3.5}\]</span></span></p>
+<p>The subscript refers to the safety instrumented function (SIF). In this connection IEC 61508 lays down three basic principles, which the 2014 lecture notes also highlighted: a state of zero risk can never be reached; safety must be considered from the very beginning of the design process; and intolerable risk must be reduced in all cases.</p>
+<div class="doboz doboz-esetA"><div class="doboz-cim">ReactorGuard: how much risk reduction is needed?</div><div class="doboz-tartalom">
+<p>According to the company’s risk criteria, the tolerable frequency of a scenario that could cause the death of a worker is <span class="math inline">\(F_{\mathrm{tol}} = 10^{-5}/\text{year}\)</span> (this falls in the middle of the HSE range, leaving a sufficient margin for other scenarios). Loss of cooling occurs with a frequency of <span class="math inline">\(0.1\)</span> per year, and in half of the cases (<span class="math inline">\(0.5\)</span>) the reactor is in the exothermic phase. The high temperature alarm with operator intervention, as an independent protection layer, fails with probability <span class="math inline">\(PFD = 0.1\)</span>. Without the safety function, therefore, the frequency of the hazardous event is</p>
+<p><span class="math display">\[
+F = 0.1 \cdot 0.5 \cdot 0.1 = 5\cdot 10^{-3}/\text{year},
+\]</span></p>
+<p>and the necessary risk reduction that falls to the safety function is <span class="math inline">\(RRF \ge 5\cdot 10^{-3}/10^{-5} = 500\)</span>, that is, <span class="math inline">\(PFD_{\mathrm{SIF}} \le 2 \cdot 10^{-3}\)</span>. This falls into the SIL 2 range introduced in Chapter <a href="04-lifecycle.html" class="quarto-xref"><span>4</span></a> (<span class="math inline">\(10^{-3} \le PFD &lt; 10^{-2}\)</span>), and into its stricter half at that. Chapter <a href="11-event-tree.html" class="quarto-xref"><span>11</span></a> formalises this reasoning with the LOPA method, and Chapter <a href="13-sil.html" class="quarto-xref"><span>13</span></a> verifies that the safety function as designed meets the requirement.</p>
+</div></div>
+<section id="sec-intezkedes-hierarchia" class="level3" data-number="3.4.1">
+<h3 data-number="3.4.1" class="anchored" data-anchor-id="sec-intezkedes-hierarchia"><span class="header-section-number">3.4.1</span> The hierarchy of measures</h3>
+<p>Risk reduction measures are not all of equal value. The <strong>three-step method</strong> of ISO 12100 <span class="citation" data-cites="iso12100">(<a href="../references.html#ref-iso12100" role="doc-biblioref">ISO 2010</a>)</span>, the basic standard for machinery safety, and the hierarchy of controls used in occupational safety both state that we must begin with the more effective and more reliable measures (Figure <a href="#fig-haromlepcsos" class="quarto-xref"><span>3.6</span></a>). This is the same idea as the order of Haddon’s countermeasure strategies in Section <a href="01-accidents.html#sec-energia-gat" class="quarto-xref"><span>1.4.2</span></a>: the closer a measure acts to the source of the hazard, the better.</p>
+<div id="fig-haromlepcsos" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-haromlepcsos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/haromlepcsos-modszer.svg" class="img-fluid figure-img" style="width:86.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-haromlepcsos-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3.6: The hierarchy of measures. Moving from top to bottom, protection depends more and more on human behaviour. Inherently safe design is the most effective; information and organisational measures only supplement the technical solutions.
+</figcaption>
+</figure>
+</div>
+<ol type="1">
+<li><strong>Inherently safe design:</strong> eliminating or reducing the hazard in the design itself. According to Trevor Kletz’s principles of process safety <span class="citation" data-cites="kletz2010">(<a href="../references.html#ref-kletz2010" role="doc-biblioref">Kletz and Amyotte 2010</a>)</span>: reduce the amount of hazardous material (<em>minimise</em>), replace it with something less hazardous (<em>substitute</em>), make the conditions milder (<em>moderate</em>: lower pressure and temperature), and make the system simpler (<em>simplify</em>).</li>
+<li><strong>Safeguarding:</strong> guards, interlocks and safety functions that protect against the remaining hazards.</li>
+<li><strong>Complementary protective measures:</strong> emergency stop, means of escape, rescue equipment.</li>
+<li><strong>Information:</strong> markings, warnings and instructions for use concerning the residual risks.</li>
+<li><strong>Organisational measures and personal protective equipment:</strong> procedures, training, permit systems, protective clothing.</li>
+</ol>
+<p>The point of the order is that the further down you go, the more the protection depends on human behaviour and the less reliable it is. A hazard that has been designed out can never cause an accident again; the effect of a warning sign depends on the attention, training and momentary condition of the operator. The ALARP demonstration must therefore always document why the hazard could not be dealt with at a higher step.</p>
+<div class="doboz doboz-esetC"><div class="doboz-cim">CobotCell: the three-step method in practice</div><div class="doboz-tartalom">
+<p>The designers of CobotCell first examine whether the magnitude of the hazard itself can be reduced: a robot arm of lower mass, rounded edges, limited speed near humans. This is inherently safe design. Safeguarding against the remaining hazards follows: speed and separation monitoring with laser scanners, power and force limiting, a safety interlock on the cell door. The emergency stop button is a complementary protective measure. Finally, the instructions for use and the training describe the residual risks, for example that long hair or loose clothing may be caught. The designers document why the hazard could not be dealt with at a higher step. This is the machinery safety equivalent of the ALARP demonstration.</p>
+</div></div>
+</section>
+</section>
+<section id="sec-bizonytalansag" class="level2" data-number="3.5">
+<h2 data-number="3.5" class="anchored" data-anchor-id="sec-bizonytalansag"><span class="header-section-number">3.5</span> Dealing with uncertainty</h2>
+<p>Every risk estimate is uncertain. The frequencies refer to rare events for which there are few data; the consequence models simplify; the expert estimates are subjective. The design basis of Fukushima also rested on an uncertain estimate. It is worth distinguishing two kinds of uncertainty:</p>
+<ul>
+<li><strong>aleatory</strong> (random) uncertainty: the natural variability of the phenomenon (for example, how many times cooling is lost in a given year). This does not disappear even with more data; at best you can describe it more accurately;</li>
+<li><strong>epistemic</strong> (knowledge-related) uncertainty: the incompleteness of our knowledge (for example, what the frequency of loss of cooling or the failure rate of the valves really is). This can be reduced with more data and better models.</li>
+</ul>
+<p>A good risk assessment does not hide the uncertainty but makes it visible: through sensitivity analysis (which parameters influence the result most), interval estimates and probabilistic (Monte Carlo) uncertainty analysis. Chapters <a href="10-fault-tree.html" class="quarto-xref"><span>10</span></a> and <a href="13-sil.html" class="quarto-xref"><span>13</span></a> cover these methods in detail.</p>
+<div class="doboz doboz-pelda"><div class="doboz-cim">How much is an uncertain initiating frequency worth?</div><div class="doboz-tartalom">
+<p>In the ReactorGuard example the frequency of loss of cooling was estimated at <span class="math inline">\(0.1\)</span> per year, but there is little operating experience, and according to the experts the true value may lie between <span class="math inline">\(0.03\)</span> and <span class="math inline">\(0.3\)</span> per year. With the other data unchanged, the necessary risk reduction is as follows:</p>
+<div id="tbl-bizonytalansag" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bizonytalansag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3.4: Sensitivity of the necessary risk reduction to the initiating frequency
+</figcaption>
+<div aria-describedby="tbl-bizonytalansag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Frequency of loss of cooling [1/year]</th>
+<th style="text-align: right;">0.03</th>
+<th style="text-align: right;">0.1</th>
+<th style="text-align: right;">0.3</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">required RRF</td>
+<td style="text-align: right;">150</td>
+<td style="text-align: right;">500</td>
+<td style="text-align: right;">1500</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">required integrity level</td>
+<td style="text-align: right;">SIL 2</td>
+<td style="text-align: right;">SIL 2</td>
+<td style="text-align: right;">SIL 3</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>An uncertainty of one order of magnitude in the estimate can carry the requirement across the boundary between SIL 2 and SIL 3. This is not a theoretical nicety: SIL 3 means a considerably more expensive architecture, a stricter development process and more frequent testing. There are two ways forward in such a case. Either you calculate with the less favourable assumption, or you invest in reducing the uncertainty (for example, by collecting data on the outages of the cooling system) and decide only afterwards.</p>
+</div></div>
+<p>When the uncertainty is large and the possible consequence severe, decision makers often follow the precautionary principle: until the risk has been proved to be small, they calculate with the less favourable assumptions. This is not a principle of inaction but an allocation of the burden of proof, the same idea that Lord Justice Asquith formulated in 1949: the proof must come from whoever creates the risk.</p>
+<div class="doboz doboz-eszkoz"><div class="doboz-cim">Where can you try it?</div><div class="doboz-tartalom">
+<ul>
+<li><strong>Exercise and app:</strong> in the <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/apps/risk-matrix.html" target="_blank" rel="noopener">browser-based app</a> of <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/labs/02-risk-matrix.html">Exercise 2: Risk matrix</a> you can design your own matrix, place the scenarios on it, and see when the matrix gives a different ranking from the quantitative risk (Cox’s ranking error).</li>
+<li><strong>Notebook:</strong> the <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/blob/gh-pages/en/practice/notebooks/02_risk_irpa_fn.ipynb" target="_blank" rel="noopener">02_kockazat_irpa_fn</a> Colab notebook calculates individual risk and an F–N curve for a small facility.</li>
+<li><strong>Slide deck and quiz:</strong> <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/teaching/slides/03-risk-assessment.pdf">Slide deck 3 (PDF)</a> and <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/teaching/quizzes/03.html">Self-check quiz 3</a>.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-osszefoglalo"><div class="doboz-cim">Summary</div><div class="doboz-tartalom">
+<ul>
+<li>Risk assessment consists of risk analysis (hazard identification and risk estimation) and risk evaluation; the process is iterative, and the effort is matched to the magnitude of the risk (qualitative screening, semi-quantitative assessment, QRA).</li>
+<li>The ALARP principle (<em>as low as reasonably practicable</em>) originates in the Edwards judgment of 1949: in the tolerable region the risk must be reduced until the cost of further reduction would be in gross disproportion to the benefit. The burden of proof is on whoever creates the risk.</li>
+<li>The HSE’s guideline values for the individual risk of death are <span class="math inline">\(10^{-3}\)</span> for workers and <span class="math inline">\(10^{-4}\)</span> for the public (limit of intolerability), and <span class="math inline">\(10^{-6}\)</span> (limit of broad acceptability), per year. GAMAB and MEM answer different questions but lead to similar orders of magnitude.</li>
+<li>Societal risk is represented by the F–N curve; the curve must not rise above the criterion line anywhere, and risk-averse criteria restrict events with many victims more strictly.</li>
+<li>The risk matrix is a useful tool for screening and communication, but its resolution is poor and it can cause ranking errors, so its suitability for quantitative decisions is limited.</li>
+<li>From the tolerable frequency and the effect of the other protection layers we can determine the necessary risk reduction (RRF) that falls to the safety function, and the permitted PFD. Uncertainty in the input frequencies can shift the requirement by a whole integrity level.</li>
+<li>In the hierarchy of measures, inherently safe design comes first.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-onell"><div class="doboz-cim">Check yourself</div><div class="doboz-tartalom">
+<ol type="1">
+<li>What is the difference between risk analysis and risk assessment?</li>
+<li>The individual risk from a new technology for a member of the public is <span class="math inline">\(5\cdot 10^{-5}\)</span> per year. Which region does it fall into according to the HSE model, and what has to be done?</li>
+<li>Why can the risk matrix lead to a ranking error if frequency and severity are negatively correlated across an organisation’s scenarios?</li>
+<li>Every point of an F–N curve is below the criterion line except in the range of 100–200 victims, where it is slightly above. Is the societal risk acceptable?</li>
+<li>Without protection, the frequency of a hazardous event is <span class="math inline">\(0.2\)</span> per year. The tolerable frequency is <span class="math inline">\(10^{-4}\)</span> per year. A mechanical relief valve fails with probability <span class="math inline">\(PFD = 10^{-2}\)</span>. What PFD does the safety function have to achieve?</li>
+<li>Place the following in the hierarchy of measures: (a) limiting the robot’s speed to 250 mm/s by the manufacturer, (b) a yellow warning strip on the floor, (c) a light curtain that stops the robot when someone enters.</li>
+</ol>
+<details class="megoldas"><summary>Solution</summary>
+<ol type="1">
+<li>Risk analysis means identifying the hazards and estimating the risk (how great is the risk?). Risk assessment adds risk evaluation to this (is the risk tolerable?).</li>
+<li>It falls into the tolerable region between <span class="math inline">\(10^{-4}\)</span> and <span class="math inline">\(10^{-6}\)</span> that applies to the public. The risk may be taken only if an ALARP demonstration shows that every reasonably practicable reduction measure has been taken.</li>
+<li>Because the cells of the matrix approximate the risk only roughly. If the quantitative risk of the rare but severe events and that of the frequent but mild ones is almost the same, the position of the cell boundaries may cause the matrix to put one of them in “red” and the other in “yellow”. The order may even be reversed relative to the real risks, and resources end up in the wrong place.</li>
+<li>No.&nbsp;The F–N criterion must be met for every <span class="math inline">\(N\)</span>; exceeding it in the range of many victims concerns precisely the events that the risk-averse criterion restricts most strictly. The dominant scenario there has to be found, and its frequency or its consequence reduced by targeted measures.</li>
+<li><span class="math inline">\(RRF = 0.2 \cdot 10^{-2}/10^{-4} = 20\)</span>, so <span class="math inline">\(PFD_{\mathrm{SIF}} \le 0.05\)</span>. This falls into the SIL 1 range (<span class="math inline">\(10^{-2} \le PFD &lt; 10^{-1}\)</span>).</li>
+<li><ol type="a">
+<li>inherently safe design (it reduces the magnitude of the hazard), (c) safeguarding, (b) information. This order is also the order of effectiveness.</li>
+</ol></li>
+</ol>
+</details>
+</div></div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-abonyi2014" class="csl-entry" role="listitem">
+Abonyi, János, and Tímea Fülep. 2014. <em>Biztonságkritikus Rendszerek [Safety-Critical Systems]</em>. Pannon Egyetem.
+</div>
+<div id="ref-en50126" class="csl-entry" role="listitem">
+CENELEC. 2017. <em><span>EN</span> 50126-1: Railway Applications – the Specification and Demonstration of Reliability, Availability, Maintainability and Safety (<span>RAMS</span>) – Part 1: Generic <span>RAMS</span> Process</em>.
+</div>
+<div id="ref-edwards1949" class="csl-entry" role="listitem">
+Court of Appeal of England and Wales. 1949. <em>Edwards v National Coal Board</em>. [1949] 1 KB 704; [1949] 1 All ER 743 (CA).
+</div>
+<div id="ref-cox2008" class="csl-entry" role="listitem">
+Cox, Louis Anthony. 2008. <span>‘What’s Wrong with Risk Matrices?’</span> <em>Risk Analysis</em> 28 (2): 497–512. <a href="https://doi.org/10.1111/j.1539-6924.2008.01030.x">https://doi.org/10.1111/j.1539-6924.2008.01030.x</a>.
+</div>
+<div id="ref-goldberg1994" class="csl-entry" role="listitem">
+Goldberg, Bruce E., Kay Everhart, Rachel Stevens, Nelson Babbitt, Pat Clemens, and Leslie Stout. 1994. <em>System Engineering <span>‘Toolbox’</span> for Design-Oriented Engineers</em>. NASA Reference Publication No. 1358. NASA Marshall Space Flight Center.
+</div>
+<div id="ref-hse2001" class="csl-entry" role="listitem">
+Health and Safety Executive. 2001. <em>Reducing Risks, Protecting People: <span>HSE</span>’s Decision-Making Process</em>. HSE Books.
+</div>
+<div id="ref-hsealarp" class="csl-entry" role="listitem">
+Health and Safety Executive. 2026. <em><span>ALARP</span> <span>‘at a Glance’</span></em>. <a href="https://www.hse.gov.uk/enforce/expert/alarpglance.htm" class="uri">Https://www.hse.gov.uk/enforce/expert/alarpglance.htm</a>.
+</div>
+<div id="ref-iec31010" class="csl-entry" role="listitem">
+IEC. 2019. <em><span>IEC</span> 31010: Risk Management – Risk Assessment Techniques</em>. 2nd edn.
+</div>
+<div id="ref-iso12100" class="csl-entry" role="listitem">
+ISO. 2010. <em><span>ISO</span> 12100: Safety of Machinery – General Principles for Design – Risk Assessment and Risk Reduction</em>.
+</div>
+<div id="ref-iso31000" class="csl-entry" role="listitem">
+ISO. 2018. <em><span>ISO</span> 31000: Risk Management – Guidelines</em>. 2nd edn.
+</div>
+<div id="ref-kletz2010" class="csl-entry" role="listitem">
+Kletz, Trevor, and Paul Amyotte. 2010. <em>Process Plants: A Handbook for Inherently Safer Design</em>. 2nd edn. CRC Press.
+</div>
+<div id="ref-otvos2025" class="csl-entry" role="listitem">
+Ötvös, Viktória, and Gábor Pauer. 2025. <span>‘A Közúti Közlekedésbiztonsági Helyzet Alakulása Az <span>Európai Unióban</span> És <span>Magyarországon</span> [Trends in Road Safety in the <span>European Union</span> and <span>Hungary</span>]’</span>. <em>Közlekedéstudományi Szemle</em> 75 (5): 40–47.
+</div>
+<div id="ref-milstd882e" class="csl-entry" role="listitem">
+U.S. Department of Defense. 2012. <em><span>MIL-STD-882E</span>: Standard Practice – System Safety</em>.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/biztonsagkritikus-rendszerek\/en\/handbook\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/02-concepts.html" class="pagination-link" aria-label="Concepts: hazard, risk, safety, reliability">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Concepts: hazard, risk, safety, reliability</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/04-lifecycle.html" class="pagination-link" aria-label="The safety life cycle and the system of standards">
+        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">The safety life cycle and the system of standards</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 János Abonyi · University of Pannonia · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/">Practical guide</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

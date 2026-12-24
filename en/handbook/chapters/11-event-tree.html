@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Open-access handbook on the design and assurance of safety-critical systems: accident models, risk assessment, HAZOP, FMEA, STPA, fault trees, LOPA, Markov models, SIL verification, safe architectures, software, human factors, the safety case, SOTIF, machine learning and cybersecurity.">
+
+<title>11&nbsp; Event trees, layers of protection and the bow-tie model – Safety-Critical Systems</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/12-markov.html" rel="next">
+<link href="../chapters/10-fault-tree.html" rel="prev">
+<link href="../assets/logo/pe-favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-18038207a4bfd50187eff2b2f0526436.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-b782e8c9483d78fae688a1cc86c2872f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="11&nbsp; Event trees, layers of protection and the bow-tie model – Safety-Critical Systems">
+<meta property="og:description" content="Open-access handbook on the design and assurance of safety-critical systems: accident models, risk assessment, HAZOP, FMEA, STPA, fault trees, LOPA, Markov models, SIL verification, safe architectures, software, human factors, the safety case, SOTIF, machine learning and cybersecurity.">
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/handbook/abrak/gen/terkep-11.svg">
+<meta property="og:site_name" content="Safety-Critical Systems">
+<link rel="alternate" hreflang="hu" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/11-esemenyfa.html"><link rel="alternate" hreflang="en" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/handbook/chapters/11-event-tree.html"><link rel="alternate" hreflang="x-default" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/handbook/chapters/11-event-tree.html"></head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/">
+    <span class="navbar-title">Safety-Critical Systems</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Handbook</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/"> 
+<span class="menu-text">Practical guide</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/11-esemenyfa.html"> 
+<span class="menu-text">Magyar</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">All textbooks</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/tree/main/en/text/kezikonyv/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../safety-critical-systems.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Download PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../safety-critical-systems.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Download ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/08-reliability.html">Part III – Quantitative reliability and safety</a></li><li class="breadcrumb-item"><a href="../chapters/11-event-tree.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Event trees, layers of protection and the bow-tie model</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/" class="sidebar-logo-link">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I – Foundations</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-accidents.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Why do systems fail? Accidents and accident models</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-concepts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Concepts: hazard, risk, safety, reliability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-risk-assessment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Risk assessment and the acceptability of risk</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-lifecycle.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">The safety life cycle and the system of standards</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II – Hazard identification</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-hazard-identification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Hazard identification: from hazard lists to HAZOP</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-fmea.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">FMEA, FMECA and FMEDA</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-stpa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Systems-theoretic hazard analysis: STAMP and STPA</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III – Quantitative reliability and safety</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-reliability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Reliability theory and lifetime data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-rbd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">System reliability: block diagrams and k-out-of-n systems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-fault-tree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Fault tree analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-event-tree.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Event trees, layers of protection and the bow-tie model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-markov.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Markov models and availability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-sil.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Verifying safety integrity: PFD, PFH and SIL</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part IV – Designing for safety</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-architectures.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Safe architectures and design principles</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-software.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Software safety</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-human.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">People in safety-critical systems</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Part V – Assurance and artificial intelligence</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-safety-case.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Safety case, intended functionality and cybersecurity</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-artificial-intelligence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Artificial intelligence in safety-critical systems</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/a-probability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Summary of probability theory</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/b-case-studies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">The three case studies</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/c-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">English–Hungarian glossary</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/d-standards.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Standards and legislation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/e-abbreviations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Abbreviations</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-esemenyfa-alapok" id="toc-sec-esemenyfa-alapok" class="nav-link active" data-scroll-target="#sec-esemenyfa-alapok"><span class="header-section-number">11.1</span> The event tree</a>
+  <ul class="collapse">
+  <li><a href="#sec-esemenyfa-fuggoseg" id="toc-sec-esemenyfa-fuggoseg" class="nav-link" data-scroll-target="#sec-esemenyfa-fuggoseg"><span class="header-section-number">11.1.1</span> Dependencies between the branches</a></li>
+  </ul></li>
+  <li><a href="#sec-lopa" id="toc-sec-lopa" class="nav-link" data-scroll-target="#sec-lopa"><span class="header-section-number">11.2</span> Layer of protection analysis (LOPA)</a>
+  <ul class="collapse">
+  <li><a href="#sec-ipl" id="toc-sec-ipl" class="nav-link" data-scroll-target="#sec-ipl"><span class="header-section-number">11.2.1</span> Independent protection layers</a></li>
+  <li><a href="#sec-lopa-korlatai" id="toc-sec-lopa-korlatai" class="nav-link" data-scroll-target="#sec-lopa-korlatai"><span class="header-section-number">11.2.2</span> Strengths and limitations of LOPA</a></li>
+  </ul></li>
+  <li><a href="#sec-csokornyakkendo" id="toc-sec-csokornyakkendo" class="nav-link" data-scroll-target="#sec-csokornyakkendo"><span class="header-section-number">11.3</span> The bow-tie model</a></li>
+  <li><a href="#sec-modellek-kapcsolata" id="toc-sec-modellek-kapcsolata" class="nav-link" data-scroll-target="#sec-modellek-kapcsolata"><span class="header-section-number">11.4</span> How the models are related and which to choose</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/08-reliability.html">Part III – Quantitative reliability and safety</a></li><li class="breadcrumb-item"><a href="../chapters/11-event-tree.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Event trees, layers of protection and the bow-tie model</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-esemenyfa" class="quarto-section-identifier"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Event trees, layers of protection and the bow-tie model</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="../abrak/gen/terkep-11.svg" class="img-fluid" style="width:100.0%"></p>
+<div class="doboz doboz-nyito"><div class="doboz-cim">Bhopal: four protection layers, and not one of them worked (1984)</div><div class="doboz-tartalom">
+<p>On the night of 2–3 December 1984, at the pesticide plant of Union Carbide India Limited in Bhopal, India, water got into a tank storing methyl isocyanate (MIC). The MIC and the water reacted violently, giving off heat; pressure and temperature rose in the tank, the relief valve opened, and more than 40 tonnes of MIC escaped into the air <span class="citation" data-cites="nas2012mic">(<a href="../references.html#ref-nas2012mic" role="doc-biblioref">National Research Council 2012</a>)</span>. The toxic cloud settled on the densely populated districts around the plant. The disaster killed more than 3,800 people and damaged the health of several hundred thousand <span class="citation" data-cites="broughton2005">(<a href="../references.html#ref-broughton2005" role="doc-biblioref">Broughton 2005</a>)</span>.</p>
+<p>The plant had been designed with several protection layers for just this case. A refrigeration system kept the stored MIC cold, so that any reaction would be slow; a scrubber was to neutralise the escaping vapour; whatever got through that was to be burnt by a flare; and as a last barrier there was a water curtain to wash down the cloud. That night the refrigeration was not working, the scrubber was not in operation, the flare was out for maintenance while a corroded pipe was being repaired, and the water curtain did not reach as high as the release <span class="citation" data-cites="nas2012mic broughton2005">(<a href="../references.html#ref-nas2012mic" role="doc-biblioref">National Research Council 2012</a>; <a href="../references.html#ref-broughton2005" role="doc-biblioref">Broughton 2005</a>)</span>. According to the investigations, the plant was operating at a reduced level of safety, with protections switched off or incomplete <span class="citation" data-cites="nas2012mic">(<a href="../references.html#ref-nas2012mic" role="doc-biblioref">National Research Council 2012</a>)</span>.</p>
+</div></div>
+<div id="fig-bhopal-esemenyfa" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bhopal-esemenyfa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/bhopal-esemenyfa.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bhopal-esemenyfa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;11.1: The Bhopal release represented as an event tree. The upper branches mean the success of the protection layers, the lower ones their failure; the red line is the actual event sequence, in which all four layers failed. Each layer was one chance to stop the accident.
+</figcaption>
+</figure>
+</div>
+<p>Bhopal is the gravest failure of layered protection. If you draw the four layers on an event tree (Figure <a href="#fig-bhopal-esemenyfa" class="quarto-xref"><span>11.1</span></a>), you can see that the designers gave themselves four chances to stop the accident, and that all four were lost because the layers were not kept in operation. A protection with four layers on paper had zero layers in reality. This chapter is about how to describe the paths that lead to the consequences, how to calculate the effect of the layers, and how to decide which layer really counts.</p>
+<p>A fault tree breaks down the causes of a single undesired event. The other half of safety analysis concerns the <em>consequences</em>: once the undesired event has occurred, what outcomes can it lead to, and which protections prevent or mitigate them? This question is answered by the event tree, which starts from an initiating event and describes the possible event sequences by branching on the success or failure of the protections. In the process industries a simplified, semi-quantitative version of the event tree, layer of protection analysis (LOPA), has become the most widely used method for determining the integrity requirements of safety functions. The bow-tie model, in turn, brings the logic of the fault tree and the event tree together in a single, vivid picture. At the end of the chapter we also review how the models you have met so far are related to one another.</p>
+<div class="doboz doboz-cel"><div class="doboz-cim">Learning outcomes</div><div class="doboz-tartalom">
+<p>By the end of this chapter you will be able to</p>
+<ul>
+<li>construct an event tree for an initiating event and calculate the frequencies of the outcomes;</li>
+<li>recognise and handle dependencies between the branches of an event tree, and link the event tree to fault trees;</li>
+<li>carry out a LOPA: identify the independent protection layers and determine the required PFD and SIL of a safety function;</li>
+<li>draw a bow-tie diagram with preventive and mitigating barriers and escalation factors;</li>
+<li>choose the right model for an analysis question (block diagram, fault tree, event tree, bow tie, Markov model).</li>
+</ul>
+</div></div>
+<section id="sec-esemenyfa-alapok" class="level2" data-number="11.1">
+<h2 data-number="11.1" class="anchored" data-anchor-id="sec-esemenyfa-alapok"><span class="header-section-number">11.1</span> The event tree</h2>
+<p>Event tree analysis (ETA) is an <strong>inductive, forward-looking</strong> method: it starts from an <strong>initiating event</strong> and follows in chronological order what <strong>event sequences</strong> and <strong>outcomes</strong> result from the success or failure of the successive safety functions, barriers or conditions. The method became a pillar of probabilistic safety assessment in the nuclear industry’s 1975 reactor safety study (WASH-1400, an NRC report), in which the fault trees of the safety systems were attached to the branches of event trees starting from the initiating events <span class="citation" data-cites="nrc1975">(<a href="../references.html#ref-nrc1975" role="doc-biblioref">U.S. Nuclear Regulatory Commission 1975</a>)</span>. Its international standard is IEC 62502 <span class="citation" data-cites="iec62502">(<a href="../references.html#ref-iec62502" role="doc-biblioref">IEC 2010</a>)</span>.</p>
+<p>The steps in constructing an event tree are as follows <span class="citation" data-cites="iec62502 rausand2020">(<a href="../references.html#ref-iec62502" role="doc-biblioref">IEC 2010</a>; <a href="../references.html#ref-rausand2020" role="doc-biblioref">Rausand et al. 2020</a>)</span>:</p>
+<ol type="1">
+<li><strong>Defining the initiating event:</strong> an event that would lead to an undesired consequence if no protection intervened (for example loss of cooling, a pipe rupture, a person entering the workspace of a robot). The initiating events come from the hazard analysis (HAZOP, FMEA; Chapter <a href="05-hazard-identification.html" class="quarto-xref"><span>5</span></a>); their frequency is given in occurrences per year.</li>
+<li><strong>Identifying the safety functions and conditions:</strong> the barriers (automatic protections, operator intervention, passive devices) and conditions (for example the presence of an ignition source or of people) that influence the outcome. These form the <strong>headings</strong> of the event tree, <em>in chronological order</em>.</li>
+<li><strong>Constructing the tree:</strong> two branches at each heading (success and failure, or yes and no); by convention the upper branch is the favourable one. If, after the failure of a function, the remaining headings no longer influence the outcome, the branch does not split any further.</li>
+<li><strong>Describing and classifying the outcomes:</strong> one outcome at the end of each branch (for example safe shutdown, loss of production, release, fatal injury).</li>
+<li><strong>Quantification:</strong> the frequency of an event sequence is the product of the frequency of the initiating event and the <em>conditional</em> probabilities of the branches,</li>
+</ol>
+<p><span id="eq-esemenyfa"><span class="math display">\[
+f_{\text{seq}} = f_{\mathrm{IE}} \cdot \prod_{k} P(\text{branch}_k \mid \text{the preceding branches}) .
+\tag{11.1}\]</span></span></p>
+<ol start="6" type="1">
+<li><strong>Evaluation:</strong> comparing the frequencies of the outcomes with the risk criteria (Chapter <a href="03-risk-assessment.html" class="quarto-xref"><span>3</span></a>), summing the frequencies of identical outcomes, and identifying the dominant sequences.</li>
+</ol>
+<div class="doboz doboz-esetA"><div class="doboz-cim">ReactorGuard: the event tree for loss of cooling</div><div class="doboz-tartalom">
+<p>The initiating event is the loss of cooling water, with a frequency of <span class="math inline">\(0.1\)</span> per year (Figure <a href="#fig-esemenyfa-reaktorved" class="quarto-xref"><span>11.2</span></a>). The first heading is a <em>condition</em>: half of the time the reactor is not in the exothermic phase, and then the loss of cooling is not dangerous. The second heading is the high-temperature alarm and operator intervention (the operator stops the feed and starts the standby cooling water pump), which fails one time in ten. The third is the safety function, whose probability of failure on demand is <span class="math inline">\(1.37\cdot10^{-3}\)</span> according to Chapter <a href="13-sil.html" class="quarto-xref"><span>13</span></a>. In this version we take no credit for the rupture disc (RD-101) as a protection, because according to the HAZOP its sizing for two-phase flow has not been verified (Chapter <a href="05-hazard-identification.html" class="quarto-xref"><span>5</span></a>). If the safety function fails too, the reactor may rupture; the consequence depends on whether an operator is in the reactor hall (25% of the time), and if so, the injury is fatal in 90% of cases.</p>
+<div id="fig-esemenyfa-reaktorved" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-esemenyfa-reaktorved-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/esemenyfa-reaktorved.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-esemenyfa-reaktorved-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;11.2: Event tree of the ReactorGuard loss-of-cooling scenario. The upper branch is always the favourable outcome; the frequency of reactor rupture is the sum of the last three outcomes.
+</figcaption>
+</figure>
+</div>
+<p>The frequency of reactor rupture is <span class="math inline">\(0.1 \cdot 0.5 \cdot 0.1 \cdot 1.37\cdot10^{-3} = 6.8\cdot10^{-6}\)</span> per year, and that of a fatal injury is <span class="math inline">\(6.8\cdot10^{-6} \cdot 0.25 \cdot 0.9 = 1.5\cdot10^{-6}\)</span> per year. These are the values used in the individual risk calculation of Chapter <a href="03-risk-assessment.html" class="quarto-xref"><span>3</span></a> (Table <a href="03-risk-assessment.html#tbl-irpa-pelda" class="quarto-xref"><span>3.2</span></a>). The event tree also shows the outcomes that are more frequent but less severe: the frequency of automatic shutdown, <span class="math inline">\(5\cdot10^{-3}\)</span> per year, is needed for example to estimate production losses and the demand rate of the safety function.</p>
+</div></div>
+<section id="sec-esemenyfa-fuggoseg" class="level3" data-number="11.1.1">
+<h3 data-number="11.1.1" class="anchored" data-anchor-id="sec-esemenyfa-fuggoseg"><span class="header-section-number">11.1.1</span> Dependencies between the branches</h3>
+<p>The probabilities in Equation (<a href="#eq-esemenyfa" class="quarto-xref"><span>11.1</span></a>) are <em>conditional</em>. If the headings are independent of one another, the conditional probability is simply the function’s own probability of failure. In reality, however, the headings often rely on shared support systems (power supply, instrument air, cooling, a shared sensor or shared software), and then the independence assumption leads to a serious underestimate.</p>
+<p>The correct solution is to construct a fault tree for every heading and to calculate the probability of the event sequence from the minimal cut sets of the <em>linked</em> fault trees (Figure <a href="#fig-esemenyfa-hibafa-csatolas" class="quarto-xref"><span>11.3</span></a>). In nuclear practice this approach is known as “small event tree, large fault tree”: the event tree contains only the main functions, and the dependencies are carried by the common basic events of the fault trees <span class="citation" data-cites="nrc1975 rausand2020">(<a href="../references.html#ref-nrc1975" role="doc-biblioref">U.S. Nuclear Regulatory Commission 1975</a>; <a href="../references.html#ref-rausand2020" role="doc-biblioref">Rausand et al. 2020</a>)</span>. The alternative, “large event tree, small fault tree”, includes the support systems as separate headings and calculates the subsequent branches according to their state.</p>
+<div id="fig-esemenyfa-hibafa-csatolas" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-esemenyfa-hibafa-csatolas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/esemenyfa-hibafa-csatolas.svg" class="img-fluid figure-img" style="width:92.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-esemenyfa-hibafa-csatolas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;11.3: Fault trees linked to the headings of an event tree. If two headings rely on a shared support system, the probability of the event sequence has to be calculated from the linked fault trees; in this example the independence assumption underestimates the risk by a factor of five.
+</figcaption>
+</figure>
+</div>
+<p>This is the same phenomenon that we met in Chapter <a href="10-fault-tree.html" class="quarto-xref"><span>10</span></a> with the ReactorGuard power supplies: redundancy is worth only as much as the independence of the layers. That is why one of the most important requirements of layer of protection analysis is to demonstrate that the layers are independent.</p>
+<div class="doboz doboz-esetC"><div class="doboz-cim">CobotCell: an event tree with frequent demands</div><div class="doboz-tartalom">
+<p>In the collaborative robot cell the initiating event is that the assembly worker enters the shared workspace while the robot is moving fast. This can happen several times a shift, so the frequency of the initiating event may be several hundred or even several thousand a year. The first heading is speed and separation monitoring (the laser scanner detects the worker and the robot slows down); the second is power and force limiting (if there is a collision after all, the force stays below the biomechanical limit of ISO/TS 15066) <span class="citation" data-cites="isots15066">(<a href="../references.html#ref-isots15066" role="doc-biblioref">ISO 2016</a>)</span>. The outcomes are: no contact; contact with a permitted force; contact at high speed (injury).</p>
+<p>The logic of the event tree is the same as for ReactorGuard, but the nature of the numbers is different. If the initiating event occurs a thousand times a year, a protection with a probability of failure on demand of <span class="math inline">\(10^{-3}\)</span> would fail once a year. With demands this frequent, the protection operates in <strong>high demand</strong> or <strong>continuous mode</strong>, and the governing characteristic is the <em>frequency</em> of dangerous failure (PFH, per hour), not the probability of failure on demand (Chapter <a href="13-sil.html" class="quarto-xref"><span>13</span></a>). In machinery safety, the performance level (PL) and the SIL are therefore also specified by an hourly failure frequency <span class="citation" data-cites="iso13849 iec62061">(<a href="../references.html#ref-iso13849" role="doc-biblioref">ISO 2023</a>; <a href="../references.html#ref-iec62061" role="doc-biblioref">IEC 2021</a>)</span>.</p>
+</div></div>
+</section>
+</section>
+<section id="sec-lopa" class="level2" data-number="11.2">
+<h2 data-number="11.2" class="anchored" data-anchor-id="sec-lopa"><span class="header-section-number">11.2</span> Layer of protection analysis (LOPA)</h2>
+<p>The abbreviation LOPA stands for <em>layer of protection analysis</em>. It is one of the most important results of process safety thinking after Bhopal: a simple but strict set of rules on how much credit may be taken for which protection layer.</p>
+<p>In the process industries, hazardous scenarios are guarded against by several independent protection layers (Figure <a href="#fig-vedelmi-retegek" class="quarto-xref"><span>11.4</span></a>). The innermost layer is the process design itself (inherent safety), followed by the basic process control system (BPCS), alarms and operator intervention, the safety instrumented system (SIS), physical protection (relief valve, rupture disc), post-release protection (dikes, containment basins), and finally plant and community emergency response <span class="citation" data-cites="iec61511 ccps2001">(<a href="../references.html#ref-iec61511" role="doc-biblioref">IEC 2016</a>; <a href="../references.html#ref-ccps2001" role="doc-biblioref">Center for Chemical Process Safety 2001</a>)</span>. The layers fall into three groups, prevention, mitigation and emergency response, which is the engineering counterpart of the energy–barrier model (Section <a href="01-accidents.html#sec-energia-gat" class="quarto-xref"><span>1.4.2</span></a>) and of Reason’s Swiss cheese model (Chapter <a href="01-accidents.html" class="quarto-xref"><span>1</span></a>).</p>
+<div id="fig-vedelmi-retegek" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-vedelmi-retegek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/vedelmi-retegek.svg" class="img-fluid figure-img" style="width:92.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-vedelmi-retegek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;11.4: Typical protection layers of process plants (after IEC 61511 and the CCPS). LOPA takes credit only for layers that meet the criteria of an independent protection layer.
+</figcaption>
+</figure>
+</div>
+<p><strong>Layer of protection analysis</strong> (LOPA) became common practice with the 2001 handbook of the Center for Chemical Process Safety (CCPS) in the United States <span class="citation" data-cites="ccps2001">(<a href="../references.html#ref-ccps2001" role="doc-biblioref">Center for Chemical Process Safety 2001</a>)</span>, and Annex F of IEC 61511-3 describes it as one of the accepted methods of SIL determination <span class="citation" data-cites="iec61511">(<a href="../references.html#ref-iec61511" role="doc-biblioref">IEC 2016</a>)</span>. LOPA is essentially an event tree narrowed down to a single branch and working with order-of-magnitude estimates: it follows the scenario from one initiating event to one severe consequence, and asks only whether the independent protection layers together provide sufficient risk reduction. It is a semi-quantitative method: the numbers are accurate to an order of magnitude, but the conclusions can be checked and are consistent, which is a great advantage over risk matrices (Section <a href="03-risk-assessment.html#sec-kockazati-matrix" class="quarto-xref"><span>3.3</span></a>).</p>
+<p>The steps of LOPA are summarised in Figure <a href="#fig-lopa-lepesek" class="quarto-xref"><span>11.5</span></a>. The scenario usually comes from the HAZOP. The tolerable frequency is set by the company’s risk criteria according to the severity of the consequence. The frequency of the initiating event and the PFDs of the protection layers are taken from company or industry tables (Table <a href="#tbl-lopa-ertekek" class="quarto-xref"><span>11.1</span></a>). <strong>Enabling conditions</strong> give the probability that the system is in the hazardous state (for example, that the reactor is in the exothermic phase), while <strong>conditional modifiers</strong> give the conditions for the consequence to occur (probability of ignition, presence of people, probability of a fatal outcome) <span class="citation" data-cites="ccps2015">(<a href="../references.html#ref-ccps2015" role="doc-biblioref">Center for Chemical Process Safety 2015</a>)</span>.</p>
+<div id="fig-lopa-lepesek" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-lopa-lepesek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/lopa-lepesek.svg" class="img-fluid figure-img" style="width:88.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-lopa-lepesek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;11.5: Steps of LOPA. If the independent protection layers do not reduce the frequency of the scenario sufficiently, the missing risk reduction has to be provided by a safety function, and this gives the required SIL.
+</figcaption>
+</figure>
+</div>
+<section id="sec-ipl" class="level3" data-number="11.2.1">
+<h3 data-number="11.2.1" class="anchored" data-anchor-id="sec-ipl"><span class="header-section-number">11.2.1</span> Independent protection layers</h3>
+<p>The key concept of LOPA is the <strong>independent protection layer</strong> (IPL). A device, system or action counts as an IPL only if it meets four conditions <span class="citation" data-cites="ccps2001 ccps2015">(<a href="../references.html#ref-ccps2001" role="doc-biblioref">Center for Chemical Process Safety 2001</a>, <a href="../references.html#ref-ccps2015" role="doc-biblioref">2015</a>)</span>:</p>
+<ul>
+<li><strong>effective:</strong> it is capable by itself of preventing the consequence under study, and it acts fast enough to stop the process before the hazardous state is reached;</li>
+<li><strong>independent:</strong> its operation does not depend on the initiating event or on the other IPLs credited in the scenario (no shared sensor, logic, final element, power supply or source of human error);</li>
+<li><strong>reliable:</strong> the PFD credited can be justified on the basis of design, testing and experience;</li>
+<li><strong>auditable:</strong> it is regularly tested and maintained, and this is documented.</li>
+</ul>
+<p>Operator intervention is an IPL only if the alarm is independent of the initiating event, if the operator has enough time (typically at least ten minutes) to recognise the situation, decide and act, and if the response is laid down in a written instruction that is regularly practised <span class="citation" data-cites="ccps2015">(<a href="../references.html#ref-ccps2015" role="doc-biblioref">Center for Chemical Process Safety 2015</a>)</span>. IEC 61511 also stipulates that the risk reduction credited to the BPCS may be at most tenfold if the BPCS has not been designed to the functional safety standards <span class="citation" data-cites="iec61511">(<a href="../references.html#ref-iec61511" role="doc-biblioref">IEC 2016</a>)</span>. Procedures, training and supervision alone are not IPLs; they are important, but their effect cannot be quantified in the way that of a physical layer can.</p>
+<div id="tbl-lopa-ertekek" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-lopa-ertekek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;11.1: Typical LOPA values after the CCPS literature; companies use their own justified values <span class="citation" data-cites="ccps2001 ccps2015">(<a href="../references.html#ref-ccps2001" role="doc-biblioref">Center for Chemical Process Safety 2001</a>, <a href="../references.html#ref-ccps2015" role="doc-biblioref">2015</a>)</span>
+</figcaption>
+<div aria-describedby="tbl-lopa-ertekek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Initiating event</th>
+<th style="text-align: right;">Typical frequency [1/year]</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">failure of a BPCS control loop</td>
+<td style="text-align: right;"><span class="math inline">\(10^{-1}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">loss of cooling water</td>
+<td style="text-align: right;"><span class="math inline">\(10^{-1}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">pump seal failure</td>
+<td style="text-align: right;"><span class="math inline">\(10^{-1}\)</span>–<span class="math inline">\(10^{-2}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">operator error in a routine task (per opportunity)</td>
+<td style="text-align: right;"><span class="math inline">\(10^{-1}\)</span>–<span class="math inline">\(10^{-3}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">catastrophic failure of a pressure vessel</td>
+<td style="text-align: right;"><span class="math inline">\(10^{-5}\)</span>–<span class="math inline">\(10^{-7}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Independent protection layer</strong></td>
+<td style="text-align: right;"><strong>Typical PFD</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">BPCS control loop (if not part of the initiating event)</td>
+<td style="text-align: right;"><span class="math inline">\(10^{-1}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">alarm and operator intervention (at least 10 minutes)</td>
+<td style="text-align: right;"><span class="math inline">\(10^{-1}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">relief valve, rupture disc (adequately sized)</td>
+<td style="text-align: right;"><span class="math inline">\(10^{-2}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">dike, containment basin</td>
+<td style="text-align: right;"><span class="math inline">\(10^{-2}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">safety function (SIL 1 / SIL 2 / SIL 3)</td>
+<td style="text-align: right;"><span class="math inline">\(10^{-1}\)</span> / <span class="math inline">\(10^{-2}\)</span> / <span class="math inline">\(10^{-3}\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="doboz doboz-esetA"><div class="doboz-cim">ReactorGuard: LOPA and SIL allocation</div><div class="doboz-tartalom">
+<p>We now record the estimate of Chapter <a href="03-risk-assessment.html" class="quarto-xref"><span>3</span></a> in the form of a LOPA (Table <a href="#tbl-lopa-reaktorved" class="quarto-xref"><span>11.2</span></a>).</p>
+<div id="tbl-lopa-reaktorved" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-lopa-reaktorved-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;11.2: LOPA table of the ReactorGuard loss-of-cooling scenario
+</figcaption>
+<div aria-describedby="tbl-lopa-reaktorved-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">LOPA element</th>
+<th style="text-align: left;">Description</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">consequence</td>
+<td style="text-align: left;">runaway reaction, rupture of the reactor, possible fatality</td>
+<td style="text-align: right;">–</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">tolerable frequency</td>
+<td style="text-align: left;">company criterion for a scenario with a fatal outcome</td>
+<td style="text-align: right;"><span class="math inline">\(10^{-5}\)</span>/year</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">initiating event</td>
+<td style="text-align: left;">loss of cooling water (pump stoppage, power cut, stuck valve)</td>
+<td style="text-align: right;"><span class="math inline">\(0.1\)</span>/year</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">enabling condition</td>
+<td style="text-align: left;">the reactor is in the exothermic phase</td>
+<td style="text-align: right;"><span class="math inline">\(0.5\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">conditional modifiers</td>
+<td style="text-align: left;">not applied (company rule)</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">IPL 1</td>
+<td style="text-align: left;">TAH-103 alarm and operator intervention (the temperature rise takes at least 20 minutes)</td>
+<td style="text-align: right;"><span class="math inline">\(0.1\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">not an IPL</td>
+<td style="text-align: left;">TIC-103 temperature control: one of the causes of the initiating event</td>
+<td style="text-align: right;">–</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">not an IPL</td>
+<td style="text-align: left;">RD-101 rupture disc: two-phase sizing not verified</td>
+<td style="text-align: right;">–</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">mitigated frequency without SIF</td>
+<td style="text-align: left;"><span class="math inline">\(0.1 \cdot 0.5 \cdot 0.1\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\cdot10^{-3}\)</span>/year</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>required SIF</strong></td>
+<td style="text-align: left;"><span class="math inline">\(\text{PFD} \le 10^{-5}/(5\cdot10^{-3})\)</span>, <span class="math inline">\(\text{RRF} \ge 500\)</span></td>
+<td style="text-align: right;"><strong>SIL 2</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The TAH-103 alarm is part of the same BPCS as the TIC-103 control loop. It can be credited because the devices of the alarm (the TT-103 transmitter and the display) do not feature among the initiating events of the scenario; the team examines the failure of the BPCS controller as a separate scenario. This kind of deliberation is typical of LOPA: independence has to be demonstrated afresh for every scenario.</p>
+<p>The table is also the starting point of the safety requirements specification: the safety function has to operate at SIL 2, but in the stricter half of the range, with <span class="math inline">\(\text{PFD} \le 2\cdot10^{-3}\)</span>. Chapter <a href="13-sil.html" class="quarto-xref"><span>13</span></a> checks whether the planned architecture achieves this.</p>
+</div></div>
+<div class="doboz doboz-hiba"><div class="doboz-cim">Use conditional modifiers with care</div><div class="doboz-tartalom">
+<p>If we also took credit in the ReactorGuard scenario for operator presence (0.25) and for the probability of a fatal outcome (0.9), the mitigated frequency would be <span class="math inline">\(1.1\cdot10^{-3}\)</span>/year, and the safety function would only have to satisfy <span class="math inline">\(\text{PFD} \le 8.9\cdot10^{-3}\)</span>. The SIL would still be 2, but the requirement would be four and a half times weaker. Occupancy probabilities are hard to verify and change easily (during a start-up or maintenance, for example, there are far more people in the hall), so many companies do not allow conditional modifiers at all, or only under strict conditions <span class="citation" data-cites="ccps2015">(<a href="../references.html#ref-ccps2015" role="doc-biblioref">Center for Chemical Process Safety 2015</a>)</span>. It is equally forbidden to count the same effect twice: if the tolerable frequency already refers to a fatal outcome, the probability of a fatal outcome must not be applied again as a multiplier; if it refers to the scenario, the opposite holds.</p>
+</div></div>
+<div class="doboz doboz-kitekintes"><div class="doboz-cim">Buncefield through the eyes of LOPA</div><div class="doboz-tartalom">
+<p>In the 2005 Buncefield accident, presented in Chapter <a href="01-accidents.html" class="quarto-xref"><span>1</span></a>, two layers that were regarded as independent both failed to prevent the overfilling of a petrol tank. The automatic level gauge of the tank stuck during the night (according to the investigation this had happened several times before), and the independent high-level switch against overfilling did not work because the padlock that holds its test lever in the operating position had not been fitted; the manufacturer had not clearly communicated the need for it either to the installer and maintenance contractor or to the site operator <span class="citation" data-cites="buncefield2008">(<a href="../references.html#ref-buncefield2008" role="doc-biblioref">Buncefield Major Incident Investigation Board 2008</a>)</span>.</p>
+<p>Seen through LOPA, both faults were <em>hidden</em>, and both violated the requirement of auditability. The repeated sticking of the level gauge did not prompt anyone to find the cause of the fault, while the level switch was disabled precisely by insufficient knowledge of its test mechanism. The lesson is that a layer is worth what we credit it with only if its testing really reveals its hidden faults and its maintenance does not create a common source of error. Following the recommendations of the investigation board, overfill protection of storage tanks has to be designed and verified to the functional safety standards <span class="citation" data-cites="buncefield2008">(<a href="../references.html#ref-buncefield2008" role="doc-biblioref">Buncefield Major Incident Investigation Board 2008</a>)</span>.</p>
+</div></div>
+</section>
+<section id="sec-lopa-korlatai" class="level3" data-number="11.2.2">
+<h3 data-number="11.2.2" class="anchored" data-anchor-id="sec-lopa-korlatai"><span class="header-section-number">11.2.2</span> Strengths and limitations of LOPA</h3>
+<p>LOPA has become the most widely used method of SIL allocation in the process industries, and for good reasons:</p>
+<ul>
+<li>it is simple and quick, and it builds directly on the results of the HAZOP: the severe rows of the HAZOP worksheet turn straight into LOPA scenarios;</li>
+<li>it is more consistent than a risk graph or an uncalibrated risk matrix, because every step works with order-of-magnitude numbers;</li>
+<li>the criteria for independent protection layers force the team to examine every credited protection critically. Not one of the four layers at Bhopal would have met the criteria in the condition in which it was operating on the night of the accident.</li>
+</ul>
+<p>Its limitations stem from the fact that it is a simplification: it examines a single initiating event and a single consequence per scenario; the tabulated values are accurate only to an order of magnitude; it does not model the subtler dependencies between layers or common cause failures; and if the same protection appears in many scenarios, summing the total risk is a separate task. If LOPA gives a borderline result, or the scenario is complicated, a detailed event tree and fault tree analysis is needed <span class="citation" data-cites="ccps2001 ccps2015">(<a href="../references.html#ref-ccps2001" role="doc-biblioref">Center for Chemical Process Safety 2001</a>, <a href="../references.html#ref-ccps2015" role="doc-biblioref">2015</a>)</span>.</p>
+</section>
+</section>
+<section id="sec-csokornyakkendo" class="level2" data-number="11.3">
+<h2 data-number="11.3" class="anchored" data-anchor-id="sec-csokornyakkendo"><span class="header-section-number">11.3</span> The bow-tie model</h2>
+<p>A <strong>bow-tie diagram</strong> shows in a single figure the causes and consequences of an undesired event and the barriers placed between them (Figure <a href="#fig-csokornyakkendo-reaktorved" class="quarto-xref"><span>11.6</span></a>). The method appeared in the chemical industry at the end of the 1970s; from the 1990s it was adopted by the oil and gas industry, and then by aviation and healthcare <span class="citation" data-cites="ccps2018">(<a href="../references.html#ref-ccps2018" role="doc-biblioref">Center for Chemical Process Safety and Energy Institute 2018</a>)</span>. At the centre of the diagram is the <strong>top event</strong>: the moment when control over the hazard is lost (for example “runaway reaction”, “the vehicle leaves its lane”). Above it is the <strong>hazard</strong>, the source of harm (Chapter <a href="02-concepts.html" class="quarto-xref"><span>2</span></a>). On the left are the <strong>causes</strong> (threats), on the right the <strong>consequences</strong>. <strong>Preventive barriers</strong> are placed between the causes and the top event, <strong>mitigating barriers</strong> between the top event and the consequences. <strong>Escalation factors</strong> are circumstances that weaken a barrier or render it ineffective; further measures protect against these.</p>
+<div id="fig-csokornyakkendo-reaktorved" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-csokornyakkendo-reaktorved-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/csokornyakkendo-reaktorved.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-csokornyakkendo-reaktorved-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;11.6: Bow-tie diagram of the runaway reaction in ReactorGuard. The safety function is a barrier against three causes, so its common cause failure is particularly serious; the escalation factors show the possible reasons for the barriers weakening.
+</figcaption>
+</figure>
+</div>
+<p>Logically, the left side of the diagram is a fault tree with an OR gate below its top (any one cause is enough) and an AND gate below each cause (the cause and the failure of all its barriers are needed together). The right side is logically an event tree whose headings are the mitigating barriers. The bow tie is therefore not a new mathematical model but a vivid link between the two existing ones, made for <em>communication</em>. This is both its strength and its limitation: managers, operators and maintenance staff can understand it, and it shows which barrier protects against which hazard and what maintenance, training and inspection have to pay attention to. It yields a numerical risk, however, only if the two sides are turned into a real fault tree and a real event tree.</p>
+<p>Some rules for a good bow-tie diagram <span class="citation" data-cites="ccps2018">(<a href="../references.html#ref-ccps2018" role="doc-biblioref">Center for Chemical Process Safety and Energy Institute 2018</a>)</span>:</p>
+<ul>
+<li>A <strong>barrier</strong> is a complete protection that is effective on its own. An active barrier consists of three elements: it detects, decides and acts (for example transmitter, logic and valve); if any of these is missing, it is not a barrier but part of one.</li>
+<li><strong>Activities</strong> (training, maintenance, procedures) are not barriers; they serve to maintain the barriers, and they appear as controls on the escalation factors.</li>
+<li>Every cause should have at least one, and preferably several, independent barriers, and the barriers should be independent of the cause and of one another.</li>
+<li>If the same barrier protects against several causes (as the ReactorGuard safety function does against three), its failure opens up several paths; such barriers deserve special attention.</li>
+</ul>
+<p>The bow-tie diagram is also suitable for <strong>monitoring the condition of the barriers</strong>. If we assign a performance indicator to each barrier (test coverage, overdue maintenance, time spent bypassed), the diagram becomes a living map of the risk of the operating plant. The safety case (Chapter <a href="17-safety-case.html" class="quarto-xref"><span>17</span></a>) generalises this idea.</p>
+</section>
+<section id="sec-modellek-kapcsolata" class="level2" data-number="11.4">
+<h2 data-number="11.4" class="anchored" data-anchor-id="sec-modellek-kapcsolata"><span class="header-section-number">11.4</span> How the models are related and which to choose</h2>
+<p>The chapters so far have presented five logical models. They are not competitors but different views of the same system (Table <a href="#tbl-modellek" class="quarto-xref"><span>11.3</span></a>).</p>
+<div id="tbl-modellek" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-modellek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;11.3: Comparison of the analysis models
+</figcaption>
+<div aria-describedby="tbl-modellek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Model</th>
+<th style="text-align: left;">Direction</th>
+<th style="text-align: left;">Main question</th>
+<th style="text-align: left;">Strength</th>
+<th style="text-align: left;">Limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">reliability block diagram</td>
+<td style="text-align: left;">paths of operation</td>
+<td style="text-align: left;">when does the function work?</td>
+<td style="text-align: left;">vivid, quick</td>
+<td style="text-align: left;">independence, static</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">fault tree</td>
+<td style="text-align: left;">deductive, towards causes</td>
+<td style="text-align: left;">what causes the top event?</td>
+<td style="text-align: left;">combinations, common causes</td>
+<td style="text-align: left;">one top event, static</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">event tree</td>
+<td style="text-align: left;">inductive, towards consequences</td>
+<td style="text-align: left;">what follows the initiating event?</td>
+<td style="text-align: left;">chronology, outcomes</td>
+<td style="text-align: left;">dependencies between branches</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">bow tie</td>
+<td style="text-align: left;">causes and consequences</td>
+<td style="text-align: left;">which barriers protect us?</td>
+<td style="text-align: left;">communication, barrier management</td>
+<td style="text-align: left;">not quantitative by itself</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Markov model</td>
+<td style="text-align: left;">states and transitions</td>
+<td style="text-align: left;">how does the system change over time?</td>
+<td style="text-align: left;">repair, order, testing</td>
+<td style="text-align: left;">state explosion</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The models can be converted into one another. A series connection in the block diagram is an OR gate in the fault tree and a parallel connection is an AND gate (at the level of failures), while the minimal path sets of the fault tree are the paths of the block diagram (Section <a href="10-fault-tree.html#sec-sikerfa" class="quarto-xref"><span>10.8.1</span></a>). Every event sequence of an event tree can be written as the top event of a fault tree: the AND of the initiating event and the fault trees of the headings that failed. The left side of the bow tie is a fault tree, the right side an event tree. Order-dependent, repairable or time-varying behaviour begins where the static logical models end; it is described by the Markov models of Chapter <a href="12-markov.html" class="quarto-xref"><span>12</span></a>.</p>
+<p>The practical choice depends on the question. In the early phase of design, the block diagram is the quickest way to compare concepts. To uncover the causes of a severe top event in depth and to verify safety functions, the fault tree is the right one. To determine the outcomes of scenarios and their frequencies, use the event tree; for SIL allocation, LOPA; for communicating with managers and operators and for tracking the barriers during operation, the bow tie. Often the full picture emerges only when the models are used together.</p>
+<div class="doboz doboz-eszkoz"><div class="doboz-cim">Where can you try it?</div><div class="doboz-tartalom">
+<ul>
+<li><strong>Exercise and app:</strong> with the browser-based <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/apps/lopa.html" target="_blank" rel="noopener">event tree and LOPA app</a> of <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/labs/09-lopa.html">Exercise 9: LOPA</a> you can analyse the ReactorGuard scenarios: as you change the initiating event, the conditions and the independent protection layers, you immediately see the frequencies of the outcomes and the required SIL of the safety function; the app warns you if a protection cannot be credited because it violates the independence criteria.</li>
+<li><strong>Slide deck and quiz:</strong> <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/teaching/slides/11-event-tree.pdf">Slide deck 11 (PDF)</a> and <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/teaching/quizzes/11.html">Self-check quiz 11</a>.</li>
+<li><strong>Going further:</strong> the fundamental work on LOPA is the 2001 CCPS handbook <span class="citation" data-cites="ccps2001">(<a href="../references.html#ref-ccps2001" role="doc-biblioref">Center for Chemical Process Safety 2001</a>)</span>; tabulated values for initiating events and independent layers are given in the 2015 guidelines <span class="citation" data-cites="ccps2015">(<a href="../references.html#ref-ccps2015" role="doc-biblioref">Center for Chemical Process Safety 2015</a>)</span>, and bow-tie diagrams are covered in the joint book by the CCPS and the Energy Institute <span class="citation" data-cites="ccps2018">(<a href="../references.html#ref-ccps2018" role="doc-biblioref">Center for Chemical Process Safety and Energy Institute 2018</a>)</span>; the standard for event tree analysis is IEC 62502 <span class="citation" data-cites="iec62502">(<a href="../references.html#ref-iec62502" role="doc-biblioref">IEC 2010</a>)</span>, and that for SIL determination methods is IEC 61511-3 <span class="citation" data-cites="iec61511">(<a href="../references.html#ref-iec61511" role="doc-biblioref">IEC 2016</a>)</span>.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-osszefoglalo"><div class="doboz-cim">Summary</div><div class="doboz-tartalom">
+<ul>
+<li>The event tree is an inductive method: from an initiating event it follows the event sequences in chronological order, branching on the success and failure of the protections; the frequency of a sequence is the product of the frequency of the initiating event and the conditional probabilities.</li>
+<li>Dependencies between the branches (shared support systems) have to be handled with fault trees linked to the headings; the independence assumption can lead to underestimates of an order of magnitude.</li>
+<li>LOPA is an order-of-magnitude event tree narrowed down to a single branch; it compares the risk reduction of the independent protection layers (effective, independent, reliable, auditable) with the tolerable frequency, and from this gives the required SIL of the safety function.</li>
+<li>Conditional modifiers have to be used with care, and no effect may be counted twice.</li>
+<li>The bow-tie diagram shows the causes and consequences of an undesired event, its preventive and mitigating barriers, and the escalation factors; its left side is a fault tree, its right side an event tree.</li>
+<li>The block diagram, the fault tree, the event tree, the bow tie and the Markov model are different views of the same system and can be converted into one another.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-onell"><div class="doboz-cim">Check yourself</div><div class="doboz-tartalom">
+<ol type="1">
+<li>The frequency of a flammable liquid leak is <span class="math inline">\(10^{-2}\)</span> per year. The probability of immediate ignition is 0.1; that of delayed ignition (if there is no immediate ignition) is 0.3. Draw the event tree and calculate the frequencies of a jet fire (immediate ignition), a vapour cloud explosion (delayed ignition) and a release without ignition.</li>
+<li>Why can a BPCS control loop not be credited as an independent protection layer if the initiating event is the failure of that very loop?</li>
+<li>Suppose that the two-phase sizing of the ReactorGuard rupture disc has been verified, and the disc can be credited as an independent protection layer with <span class="math inline">\(\text{PFD} = 10^{-2}\)</span>. What PFD does the safety function then have to achieve? Is a SIL-rated function needed at all?</li>
+<li>What is the difference between a barrier and an activity on a bow-tie diagram? Where does “operator training” go?</li>
+<li>Two headings rely on a shared power supply. The probability of losing the power supply is <span class="math inline">\(10^{-3}\)</span>, and the probabilities of the headings failing for other reasons are <span class="math inline">\(10^{-2}\)</span> and <span class="math inline">\(10^{-2}\)</span>. What is the probability that both headings fail? What would it be under the independence assumption?</li>
+</ol>
+<details class="megoldas"><summary>Solution</summary>
+<ol type="1">
+<li>Jet fire: <span class="math inline">\(10^{-2}\cdot 0.1 = 10^{-3}\)</span>/year. Delayed ignition: <span class="math inline">\(10^{-2}\cdot 0.9 \cdot 0.3 = 2.7\cdot10^{-3}\)</span>/year. Release without ignition: <span class="math inline">\(10^{-2}\cdot 0.9 \cdot 0.7 = 6.3\cdot10^{-3}\)</span>/year. Check: the three add up to <span class="math inline">\(10^{-2}\)</span>.</li>
+<li>Because it is not independent of the initiating event: if the control loop has failed, the same loop cannot protect against the consequences of its own failure. Only another loop with an independent sensor, logic and final element can be an IPL.</li>
+<li>The mitigated frequency without the SIF is <span class="math inline">\(5\cdot10^{-3}\cdot 10^{-2} = 5\cdot10^{-5}\)</span>/year, so the requirement is <span class="math inline">\(\text{PFD} \le 10^{-5}/(5\cdot10^{-5}) = 0.2\)</span>, <span class="math inline">\(\text{RRF} \ge 5\)</span>. This is weaker even than the SIL 1 range (<span class="math inline">\(\text{PFD} &lt; 10^{-1}\)</span>), so a SIL-rated function is not strictly necessary; but the risk reduction then rests on the rupture disc and the blowdown system, whose sizing, maintenance and testing have to be managed rigorously. The decision also has to take into account that the rupture disc releases the toxic material into the blowdown system, so the consequence is different but not necessarily negligible.</li>
+<li>A barrier is a protection that is effective on its own (it detects, decides and acts); an activity serves to maintain the barrier but does not itself stop the event sequence. Operator training is an activity: it appears among the controls on the escalation factors (for example next to the operator barrier, as a control on the escalation factor “alarm flood”).</li>
+<li>With a shared supply: <span class="math inline">\(P \approx 10^{-3} + 10^{-2}\cdot10^{-2} = 1.1\cdot10^{-3}\)</span>. With independence: <span class="math inline">\((1.1\cdot10^{-2})^2 \approx 1.2\cdot10^{-4}\)</span>, which is almost an order of magnitude smaller.</li>
+</ol>
+</details>
+</div></div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-broughton2005" class="csl-entry" role="listitem">
+Broughton, Edward. 2005. <span>‘The <span>Bhopal</span> Disaster and Its Aftermath: A Review’</span>. <em>Environmental Health</em> 4: 6. <a href="https://doi.org/10.1186/1476-069X-4-6">https://doi.org/10.1186/1476-069X-4-6</a>.
+</div>
+<div id="ref-buncefield2008" class="csl-entry" role="listitem">
+Buncefield Major Incident Investigation Board. 2008. <em>The <span>Buncefield</span> Incident 11 December 2005: The Final Report of the Major Incident Investigation Board</em>. HSE Books.
+</div>
+<div id="ref-ccps2001" class="csl-entry" role="listitem">
+Center for Chemical Process Safety. 2001. <em>Layer of Protection Analysis: Simplified Process Risk Assessment</em>. American Institute of Chemical Engineers.
+</div>
+<div id="ref-ccps2015" class="csl-entry" role="listitem">
+Center for Chemical Process Safety. 2015. <em>Guidelines for Initiating Events and Independent Protection Layers in Layer of Protection Analysis</em>. American Institute of Chemical Engineers – Wiley.
+</div>
+<div id="ref-ccps2018" class="csl-entry" role="listitem">
+Center for Chemical Process Safety, and Energy Institute. 2018. <em>Bow Ties in Risk Management: A Concept Book for Process Safety</em>. American Institute of Chemical Engineers – Wiley.
+</div>
+<div id="ref-iec62502" class="csl-entry" role="listitem">
+IEC. 2010. <em><span>IEC</span> 62502: Analysis Techniques for Dependability – Event Tree Analysis (<span>ETA</span>)</em>.
+</div>
+<div id="ref-iec61511" class="csl-entry" role="listitem">
+IEC. 2016. <em><span>IEC</span> 61511-1: Functional Safety – Safety Instrumented Systems for the Process Industry Sector – Part 1: Framework, Definitions, System, Hardware and Application Programming Requirements</em>. 2nd edn.
+</div>
+<div id="ref-iec62061" class="csl-entry" role="listitem">
+IEC. 2021. <em><span>IEC</span> 62061: Safety of Machinery – Functional Safety of Safety-Related Control Systems</em>. 2nd edn.
+</div>
+<div id="ref-isots15066" class="csl-entry" role="listitem">
+ISO. 2016. <em><span>ISO/TS</span> 15066: Robots and Robotic Devices – Collaborative Robots</em>.
+</div>
+<div id="ref-iso13849" class="csl-entry" role="listitem">
+ISO. 2023. <em><span>ISO</span> 13849-1: Safety of Machinery – Safety-Related Parts of Control Systems – Part 1: General Principles for Design</em>. 4th edn.
+</div>
+<div id="ref-nas2012mic" class="csl-entry" role="listitem">
+National Research Council. 2012. <em>The Use and Storage of Methyl Isocyanate (<span>MIC</span>) at <span>Bayer CropScience</span></em>. The National Academies Press. <a href="https://doi.org/10.17226/13385">https://doi.org/10.17226/13385</a>.
+</div>
+<div id="ref-rausand2020" class="csl-entry" role="listitem">
+Rausand, Marvin, Anne Barros, and Arnljot Høyland. 2020. <em>System Reliability Theory: Models, Statistical Methods, and Applications</em>. 3rd edn. Wiley. <a href="https://doi.org/10.1002/9781119373940">https://doi.org/10.1002/9781119373940</a>.
+</div>
+<div id="ref-nrc1975" class="csl-entry" role="listitem">
+U.S. Nuclear Regulatory Commission. 1975. <em>Reactor Safety Study: An Assessment of Accident Risks in <span>U.S.</span> Commercial Nuclear Power Plants</em>. WASH-1400 (NUREG-75/014). U.S. Nuclear Regulatory Commission.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/biztonsagkritikus-rendszerek\/en\/handbook\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/10-fault-tree.html" class="pagination-link" aria-label="Fault tree analysis">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Fault tree analysis</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/12-markov.html" class="pagination-link" aria-label="Markov models and availability">
+        <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Markov models and availability</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 János Abonyi · University of Pannonia · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/">Practical guide</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

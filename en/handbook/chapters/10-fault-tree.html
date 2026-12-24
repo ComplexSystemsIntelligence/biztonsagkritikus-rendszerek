@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Open-access handbook on the design and assurance of safety-critical systems: accident models, risk assessment, HAZOP, FMEA, STPA, fault trees, LOPA, Markov models, SIL verification, safe architectures, software, human factors, the safety case, SOTIF, machine learning and cybersecurity.">
+
+<title>10&nbsp; Fault tree analysis – Safety-Critical Systems</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/11-event-tree.html" rel="next">
+<link href="../chapters/09-rbd.html" rel="prev">
+<link href="../assets/logo/pe-favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-18038207a4bfd50187eff2b2f0526436.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-b782e8c9483d78fae688a1cc86c2872f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="10&nbsp; Fault tree analysis – Safety-Critical Systems">
+<meta property="og:description" content="Open-access handbook on the design and assurance of safety-critical systems: accident models, risk assessment, HAZOP, FMEA, STPA, fault trees, LOPA, Markov models, SIL verification, safe architectures, software, human factors, the safety case, SOTIF, machine learning and cybersecurity.">
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/handbook/abrak/gen/terkep-10.svg">
+<meta property="og:site_name" content="Safety-Critical Systems">
+<link rel="alternate" hreflang="hu" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/10-hibafa.html"><link rel="alternate" hreflang="en" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/handbook/chapters/10-fault-tree.html"><link rel="alternate" hreflang="x-default" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/handbook/chapters/10-fault-tree.html"></head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/">
+    <span class="navbar-title">Safety-Critical Systems</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Handbook</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/"> 
+<span class="menu-text">Practical guide</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/10-hibafa.html"> 
+<span class="menu-text">Magyar</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">All textbooks</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/tree/main/en/text/kezikonyv/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../safety-critical-systems.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Download PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../safety-critical-systems.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Download ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/08-reliability.html">Part III – Quantitative reliability and safety</a></li><li class="breadcrumb-item"><a href="../chapters/10-fault-tree.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Fault tree analysis</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/" class="sidebar-logo-link">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I – Foundations</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-accidents.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Why do systems fail? Accidents and accident models</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-concepts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Concepts: hazard, risk, safety, reliability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-risk-assessment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Risk assessment and the acceptability of risk</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-lifecycle.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">The safety life cycle and the system of standards</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II – Hazard identification</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-hazard-identification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Hazard identification: from hazard lists to HAZOP</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-fmea.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">FMEA, FMECA and FMEDA</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-stpa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Systems-theoretic hazard analysis: STAMP and STPA</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III – Quantitative reliability and safety</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-reliability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Reliability theory and lifetime data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-rbd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">System reliability: block diagrams and k-out-of-n systems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-fault-tree.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Fault tree analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-event-tree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Event trees, layers of protection and the bow-tie model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-markov.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Markov models and availability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-sil.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Verifying safety integrity: PFD, PFH and SIL</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part IV – Designing for safety</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-architectures.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Safe architectures and design principles</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-software.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Software safety</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-human.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">People in safety-critical systems</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Part V – Assurance and artificial intelligence</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-safety-case.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Safety case, intended functionality and cybersecurity</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-artificial-intelligence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Artificial intelligence in safety-critical systems</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/a-probability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Summary of probability theory</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/b-case-studies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">The three case studies</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/c-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">English–Hungarian glossary</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/d-standards.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Standards and legislation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/e-abbreviations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Abbreviations</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-fta-lenyeg" id="toc-sec-fta-lenyeg" class="nav-link active" data-scroll-target="#sec-fta-lenyeg"><span class="header-section-number">10.1</span> What a fault tree is and where it fits in safety analysis</a></li>
+  <li><a href="#sec-fta-szerkesztes" id="toc-sec-fta-szerkesztes" class="nav-link" data-scroll-target="#sec-fta-szerkesztes"><span class="header-section-number">10.2</span> Symbols and construction rules</a>
+  <ul class="collapse">
+  <li><a href="#sec-fta-lepesek" id="toc-sec-fta-lepesek" class="nav-link" data-scroll-target="#sec-fta-lepesek"><span class="header-section-number">10.2.1</span> Steps of the analysis</a></li>
+  <li><a href="#sec-fta-szabalyok" id="toc-sec-fta-szabalyok" class="nav-link" data-scroll-target="#sec-fta-szabalyok"><span class="header-section-number">10.2.2</span> Construction rules</a></li>
+  </ul></li>
+  <li><a href="#sec-minimalis-vagatok" id="toc-sec-minimalis-vagatok" class="nav-link" data-scroll-target="#sec-minimalis-vagatok"><span class="header-section-number">10.3</span> Qualitative analysis: minimal cut sets</a>
+  <ul class="collapse">
+  <li><a href="#sec-mocus" id="toc-sec-mocus" class="nav-link" data-scroll-target="#sec-mocus"><span class="header-section-number">10.3.1</span> The MOCUS algorithm</a></li>
+  <li><a href="#sec-bdd" id="toc-sec-bdd" class="nav-link" data-scroll-target="#sec-bdd"><span class="header-section-number">10.3.2</span> Binary decision diagrams</a></li>
+  </ul></li>
+  <li><a href="#sec-fta-kvantitativ" id="toc-sec-fta-kvantitativ" class="nav-link" data-scroll-target="#sec-fta-kvantitativ"><span class="header-section-number">10.4</span> Quantitative analysis</a>
+  <ul class="collapse">
+  <li><a href="#sec-alapesemeny-modellek" id="toc-sec-alapesemeny-modellek" class="nav-link" data-scroll-target="#sec-alapesemeny-modellek"><span class="header-section-number">10.4.1</span> Probabilities of the basic events</a></li>
+  <li><a href="#sec-csucs-valoszinuseg" id="toc-sec-csucs-valoszinuseg" class="nav-link" data-scroll-target="#sec-csucs-valoszinuseg"><span class="header-section-number">10.4.2</span> Probabilities of the gates and of the top event</a></li>
+  </ul></li>
+  <li><a href="#sec-fontossagi-mertekek" id="toc-sec-fontossagi-mertekek" class="nav-link" data-scroll-target="#sec-fontossagi-mertekek"><span class="header-section-number">10.5</span> Importance measures</a></li>
+  <li><a href="#sec-ccf-hibafa" id="toc-sec-ccf-hibafa" class="nav-link" data-scroll-target="#sec-ccf-hibafa"><span class="header-section-number">10.6</span> Common cause failures in the fault tree</a></li>
+  <li><a href="#sec-fta-bizonytalansag" id="toc-sec-fta-bizonytalansag" class="nav-link" data-scroll-target="#sec-fta-bizonytalansag"><span class="header-section-number">10.7</span> Uncertainty and sensitivity</a></li>
+  <li><a href="#sec-hibafa-rokonai" id="toc-sec-hibafa-rokonai" class="nav-link" data-scroll-target="#sec-hibafa-rokonai"><span class="header-section-number">10.8</span> Relatives and extensions of the fault tree</a>
+  <ul class="collapse">
+  <li><a href="#sec-sikerfa" id="toc-sec-sikerfa" class="nav-link" data-scroll-target="#sec-sikerfa"><span class="header-section-number">10.8.1</span> Success trees and minimal path sets</a></li>
+  <li><a href="#sec-dinamikus-hibafa" id="toc-sec-dinamikus-hibafa" class="nav-link" data-scroll-target="#sec-dinamikus-hibafa"><span class="header-section-number">10.8.2</span> Dynamic fault trees</a></li>
+  </ul></li>
+  <li><a href="#sec-fta-korlatai" id="toc-sec-fta-korlatai" class="nav-link" data-scroll-target="#sec-fta-korlatai"><span class="header-section-number">10.9</span> Strengths and limitations</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/08-reliability.html">Part III – Quantitative reliability and safety</a></li><li class="breadcrumb-item"><a href="../chapters/10-fault-tree.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Fault tree analysis</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-hibafa" class="quarto-section-identifier"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Fault tree analysis</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="../abrak/gen/terkep-10.svg" class="img-fluid" style="width:100.0%"></p>
+<div class="doboz doboz-nyito"><div class="doboz-cim">Minuteman: how do you prove that a missile will not launch itself? (1961–1962)</div><div class="doboz-tartalom">
+<p>In the early 1960s the United States Air Force was preparing to deploy the Minuteman intercontinental ballistic missiles. The missiles stood in underground silos and had to be kept ready for launch from a control centre within a few minutes. The Air Force’s Ballistic Systems Division put a question to the engineers of Bell Telephone Laboratories: how can it be proved that the launch control system will not launch a single missile unintentionally, whether through component failures, human mistakes or some combination of the two <span class="citation" data-cites="ericson1999">(<a href="../references.html#ref-ericson1999" role="doc-biblioref">Ericson 1999</a>)</span>?</p>
+<p>The question could not be settled by experiment. You cannot try out an unintended launch, and the event in question is so rare that no series of tests would ever reveal it. H. A. Watson and his colleague A. Mearns therefore worked out a new line of reasoning. They started from the undesired event (the unintended launch) and used logic gates to break down, step by step, which combinations of failures and mistakes could lead to it, until they arrived at events whose probability could be estimated. The method was first described in the 1962 Bell Labs report <em>Launch Control Safety Study</em> <span class="citation" data-cites="bell1962">(<a href="../references.html#ref-bell1962" role="doc-biblioref">Bell Telephone Laboratories 1962</a>)</span>. Engineers at Boeing recognised its value and extended it to the entire Minuteman II system; it became more widely known at the 1965 system safety symposium in Seattle <span class="citation" data-cites="ericson1999">(<a href="../references.html#ref-ericson1999" role="doc-biblioref">Ericson 1999</a>)</span>.</p>
+</div></div>
+<p>The Minuteman question is the question of every safety-critical system: how do you show that a very rare but catastrophic event is sufficiently improbable when you cannot try it out? The answer is the <strong>fault tree</strong>: a logical model that traces the undesired event back to causes about which you already know something.</p>
+<p>A block diagram describes the paths to correct operation. In safety analysis the reverse question is often the more natural one: <em>which combinations of failures lead to a given undesired event?</em> Fault tree analysis (FTA) gives this question a systematic, graphical and mathematically exact answer. A fault tree starts from a selected top event and works down through logic gates, step by step, to the causes that can bring it about, together or individually. In this chapter you will meet the symbols and construction rules of fault trees, the determination of minimal cut sets, the calculation of the top event probability, importance measures, the modelling of common cause failures and the treatment of uncertainty. The ReactorGuard example will also show you how a fault tree leads directly to a better design decision.</p>
+<div class="doboz doboz-cel"><div class="doboz-cim">Learning outcomes</div><div class="doboz-tartalom">
+<p>By the end of this chapter you will be able to</p>
+<ul>
+<li>construct a fault tree for an undesired top event according to the rules;</li>
+<li>determine the minimal cut sets with the MOCUS algorithm and interpret single points of failure;</li>
+<li>assign probabilities to basic events using the model that suits the nature of the failure;</li>
+<li>calculate the top event probability with the rare event approximation, with an upper bound and with a binary decision diagram;</li>
+<li>calculate the Birnbaum, Fussell–Vesely, risk achievement and risk reduction measures and use them in design;</li>
+<li>build common cause failures into the fault tree with the β-factor model;</li>
+<li>estimate the uncertainty of the result by Monte Carlo simulation, and recognise the limitations of the fault tree.</li>
+</ul>
+</div></div>
+<section id="sec-fta-lenyeg" class="level2" data-number="10.1">
+<h2 data-number="10.1" class="anchored" data-anchor-id="sec-fta-lenyeg"><span class="header-section-number">10.1</span> What a fault tree is and where it fits in safety analysis</h2>
+<p>After the Minuteman study, Boeing developed the method further and carried it over into aircraft design, and the nuclear industry made it standard practice in the probabilistic safety assessments of the 1970s <span class="citation" data-cites="ericson1999">(<a href="../references.html#ref-ericson1999" role="doc-biblioref">Ericson 1999</a>)</span>. The 1981 <em>Fault Tree Handbook</em> (NUREG-0492) of the United States Nuclear Regulatory Commission (NRC) remains the fundamental work of the field <span class="citation" data-cites="vesely1981">(<a href="../references.html#ref-vesely1981" role="doc-biblioref">Vesely et al. 1981</a>)</span>; in 2002 NASA expanded it with aerospace applications <span class="citation" data-cites="stamatelatos2002">(<a href="../references.html#ref-stamatelatos2002" role="doc-biblioref">Stamatelatos et al. 2002</a>)</span>. The international standard for the method is IEC 61025 <span class="citation" data-cites="iec61025">(<a href="../references.html#ref-iec61025" role="doc-biblioref">IEC 2006</a>)</span>.</p>
+<p>A fault tree is a <strong>deductive, top-down</strong> method: it starts from a specific system-level event and moves towards its causes. In this it differs from FMEA, which is <strong>inductive</strong>: it starts from the failure modes of the individual components and follows their effects up to system level (Chapter <a href="06-fmea.html" class="quarto-xref"><span>6</span></a>). The two methods complement each other. FMEA is good at making sure that no failure mode is left out; the fault tree is good at uncovering <em>combinations</em>, multiple failures and common causes. This is why standards often call for both. ISO 26262, for example, highly recommends both inductive and deductive analysis for the safety analysis of the hardware design at ASIL C and D <span class="citation" data-cites="iso26262">(<a href="../references.html#ref-iso26262" role="doc-biblioref">ISO 2018</a>)</span>; in aviation, ARP4761A treats the fault tree as one of the basic tools of system safety assessment <span class="citation" data-cites="arp4761a">(<a href="../references.html#ref-arp4761a" role="doc-biblioref">SAE International 2023</a>)</span>; and in the process industries it is also used to verify the PFD of safety functions (Chapter <a href="13-sil.html" class="quarto-xref"><span>13</span></a>).</p>
+<p>A fault tree gives you three things at once:</p>
+<ol type="1">
+<li><strong>Understanding:</strong> while building the tree, the team thinks through how the system works and how it can fail. Many weak points come to light during construction, without any calculation.</li>
+<li><strong>A qualitative result:</strong> the minimal cut sets show which combinations of failures cause the top event, and which are the single points of failure.</li>
+<li><strong>A quantitative result:</strong> if the probabilities of the basic events are known, the top event probability and the contribution of each event can be calculated.</li>
+</ol>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">Fault tree</div><div class="doboz-tartalom">
+<p>A <strong>fault tree</strong> is a graphical model of the logical relationships between a selected undesired system state (the <strong>top event</strong>) and the events that bring it about. The events are connected by logic gates; the leaves of the tree are the <strong>basic events</strong>, which are not broken down any further and for which probability data are available.</p>
+</div></div>
+</section>
+<section id="sec-fta-szerkesztes" class="level2" data-number="10.2">
+<h2 data-number="10.2" class="anchored" data-anchor-id="sec-fta-szerkesztes"><span class="header-section-number">10.2</span> Symbols and construction rules</h2>
+<p>The notation of fault trees is standardised (Figure <a href="#fig-hibafa-szimbolumok" class="quarto-xref"><span>10.1</span></a>). The most common gates are <strong>AND</strong> (the output event occurs if all the inputs occur) and <strong>OR</strong> (a single input is enough). The <strong>k-out-of-n</strong> gate is a compact description of voting architectures. The <strong>INHIBIT</strong> gate makes propagation subject to a condition (for example, a leak leads to a fire only if there is also an ignition source). The <strong>PRIORITY AND</strong> gate denotes order-dependent behaviour and already belongs to dynamic fault trees (Section <a href="#sec-dinamikus-hibafa" class="quarto-xref"><span>10.8.2</span></a>). A <strong>house event</strong> is a condition that is certain to occur or certain not to occur; with its help a single tree can describe several operating states or design variants, by setting the appropriate house event to 0 or 1.</p>
+<div id="fig-hibafa-szimbolumok" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hibafa-szimbolumok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/hibafa-szimbolumok.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hibafa-szimbolumok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.1: Standard fault tree symbols (after IEC 61025). The AND and OR gates are the basis of the static fault tree; the priority AND is a tool of dynamic fault trees.
+</figcaption>
+</figure>
+</div>
+<section id="sec-fta-lepesek" class="level3" data-number="10.2.1">
+<h3 data-number="10.2.1" class="anchored" data-anchor-id="sec-fta-lepesek"><span class="header-section-number">10.2.1</span> Steps of the analysis</h3>
+<p>Fault tree analysis consists of six steps:</p>
+<ol type="1">
+<li><strong>Defining the system and its boundaries:</strong> what belongs to the system under study, which operating state and which external conditions (power supply, environment, operator intervention and so on) the analysis covers, and to what level of detail we break things down.</li>
+<li><strong>Stating the top event precisely:</strong> <em>what</em> happens, <em>where</em> and <em>when</em>. “The protection fails” is too broad; “on demand, the protection does not shut off the feed within 30 seconds” can be analysed. The top event is usually identified by the hazard analysis (Chapter <a href="05-hazard-identification.html" class="quarto-xref"><span>5</span></a>).</li>
+<li><strong>Constructing the tree:</strong> downwards from the top event, looking at every level for the <em>immediate, necessary and sufficient causes</em>.</li>
+<li><strong>Qualitative analysis:</strong> determining and interpreting the minimal cut sets.</li>
+<li><strong>Quantitative analysis:</strong> the top event probability, the importance measures and the uncertainty.</li>
+<li><strong>Interpretation and documentation:</strong> recording the conclusions, the assumptions and the recommended actions.</li>
+</ol>
+</section>
+<section id="sec-fta-szabalyok" class="level3" data-number="10.2.2">
+<h3 data-number="10.2.2" class="anchored" data-anchor-id="sec-fta-szabalyok"><span class="header-section-number">10.2.2</span> Construction rules</h3>
+<p>NUREG-0492 set out a few simple rules, and following them is the secret of good fault trees <span class="citation" data-cites="vesely1981">(<a href="../references.html#ref-vesely1981" role="doc-biblioref">Vesely et al. 1981</a>)</span>:</p>
+<ul>
+<li><strong>State the event as a fault:</strong> in every event box, write <em>what</em> the fault is and <em>when</em> it occurs (“the valve does not close on demand”, not “valve”).</li>
+<li><strong>Component fault or system fault?</strong> If the event can be caused by the failure of a single component, it is a <strong>state-of-component fault</strong>: as a rule an OR gate goes below it, with the three possible causes (<em>primary fault</em>: the component fails within its design limits; <em>secondary fault</em>: a stress beyond those limits, such as overvoltage or overheating, destroys it; <em>command fault</em>: the component is sound but receives a signal at the wrong time, or the wrong signal). If not, it is a <strong>state-of-system fault</strong>, which has to be broken down further into its immediate causes.</li>
+<li><strong>No miracles:</strong> if the normal functioning of a component propagates the fault, assume that it functions normally. We do not count on another fault “happening” to stop the process.</li>
+<li><strong>Complete the gate:</strong> define all the inputs of a gate before breaking any of them down further. The tree then grows level by level, and no branch gets lost.</li>
+<li><strong>No gate-to-gate connections:</strong> the inputs of gates are always named events, never other gates directly. The event box below the gate forces you to say what happens at that point.</li>
+</ul>
+<p>Practice adds some further advice: think in <em>small steps</em> (at every level look only for the immediate cause, and do not jump to the basic events); denote the same event by the same name and identifier everywhere, because only then can repeated events be recognised; and record the assumptions (for example, whether the power supply lies outside the boundary of the tree).</p>
+<div class="doboz doboz-esetA"><div class="doboz-cim">ReactorGuard: the fault tree of the safety function</div><div class="doboz-tartalom">
+<p>The top event of the ReactorGuard safety function is: <em>“on demand, the protection does not shut down the process”</em>. In the first version the two quick-closing shut-off valves are <strong>energise-to-trip</strong>: at rest they are open, and to close them the solenoid valve must receive current (Figure <a href="#fig-kioldas-elvek" class="quarto-xref"><span>10.2</span></a>, left). The valves and the logic are supplied by power supply E1, the two temperature transmitters by power supply E2.</p>
+<div id="fig-kioldas-elvek" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-kioldas-elvek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/kioldas-elvek.svg" class="img-fluid figure-img" style="width:88.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kioldas-elvek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.2: Behaviour of the energise-to-trip and the de-energise-to-trip final element on loss of power. The second version is fail-safe: loss of power takes the process to the safe state.
+</figcaption>
+</figure>
+</div>
+<p>Below the top of the fault tree (Figure <a href="#fig-reaktorved-hibafa" class="quarto-xref"><span>10.3</span></a>) there is an AND gate: the function is lost only if <em>both</em> valves fail to close (G1). A valve does not close if it has an internal fault, if it has no power, or if it receives no actuation signal from the logic (G2, G3; the G4 branch below G3 is marked by a transfer symbol, because it is the same as the one below G2). The actuation signal is missing if the logic is faulty, if there is no power, or if neither sensor signals (G5). A sensor does not signal if it has an internal fault or if power supply E2 is lost (G6, G7).</p>
+<div id="fig-reaktorved-hibafa" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-reaktorved-hibafa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/reaktorved-hibafa.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-reaktorved-hibafa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.3: Fault tree of the energise-to-trip safety function of ReactorGuard. The turquoise circles mark repeated basic events: the same power supply appears in several branches.
+</figcaption>
+</figure>
+</div>
+<p>At first sight the tree is reassuring: there is an AND gate below the top, and the sensors have been wired redundantly too. The repeated events, however, break this redundancy. BE3 (loss of power supply E1) disables both valves at once, and BE6 (loss of E2) disables both sensors at once. The next section will show this precisely.</p>
+</div></div>
+</section>
+</section>
+<section id="sec-minimalis-vagatok" class="level2" data-number="10.3">
+<h2 data-number="10.3" class="anchored" data-anchor-id="sec-minimalis-vagatok"><span class="header-section-number">10.3</span> Qualitative analysis: minimal cut sets</h2>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">Cut set and minimal cut set</div><div class="doboz-tartalom">
+<p>A <strong>cut set</strong> is a set of basic events whose joint occurrence brings about the top event. A <strong>minimal cut set</strong> is a cut set from which no event can be removed without it ceasing to be a cut set. The <strong>order</strong> of a minimal cut set is the number of its elements. The dual concept is the <strong>path set</strong>: a set of basic events such that, if none of them occurs, the top event is guaranteed not to occur either.</p>
+</div></div>
+<p>The minimal cut sets give the <strong>disjunctive normal form</strong> of the Boolean expression of the fault tree: the top event is the OR of the minimal cut sets, and each cut set is the AND of its elements,</p>
+<p><span id="eq-mcs"><span class="math display">\[
+\mathrm{TOP} = K_1 \cup K_2 \cup \dots \cup K_m, \qquad K_j = \bigcap_{i \in K_j} B_i .
+\tag{10.1}\]</span></span></p>
+<p>The list of minimal cut sets is the most important qualitative result of a fault tree. <strong>First-order</strong> cut sets are the <strong>single points of failure</strong>: one event is enough to cause the top event. In a safety system these are the most serious weak points. With higher-order cut sets, the question worth asking is whether their elements are <strong>exposed to a common cause</strong>: if the two elements of a second-order cut set are in the same room, use the same power supply, are maintained by the same team or come from the same production batch, then in reality the set may behave more like a first-order one (Section <a href="#sec-ccf-hibafa" class="quarto-xref"><span>10.6</span></a>).</p>
+<section id="sec-mocus" class="level3" data-number="10.3.1">
+<h3 data-number="10.3.1" class="anchored" data-anchor-id="sec-mocus"><span class="header-section-number">10.3.1</span> The MOCUS algorithm</h3>
+<p>For small trees the minimal cut sets can be obtained by Boolean manipulation, but larger trees need a systematic procedure. The classic one is <strong>MOCUS</strong> (<em>method for obtaining cut sets</em>), proposed by Fussell and Vesely in 1972 <span class="citation" data-cites="fussell1972 rausand2020">(<a href="../references.html#ref-fussell1972" role="doc-biblioref">Fussell and Vesely 1972</a>; <a href="../references.html#ref-rausand2020" role="doc-biblioref">Rausand et al. 2020</a>)</span>. The algorithm builds a matrix and replaces the gates by their inputs from the top down (Figure <a href="#fig-mocus-lepesek" class="quarto-xref"><span>10.4</span></a>):</p>
+<ol type="1">
+<li>Write the symbol of the gate below the top event in the first row of the matrix.</li>
+<li>Replace an <strong>AND gate</strong> by its inputs <em>in the same row</em>, side by side (the row gets longer).</li>
+<li>Replace an <strong>OR gate</strong> by copying the row as many times as the gate has inputs, with one input going into each copy (the matrix gains new rows).</li>
+<li>Continue until only basic events are left in the matrix. Each row is a cut set.</li>
+<li>Delete the repeated events from each row (<span class="math inline">\(A \cap A = A\)</span>), then delete the rows that contain another row (<span class="math inline">\(A \cup (A \cap B) = A\)</span>). The remaining rows are the minimal cut sets.</li>
+</ol>
+<div id="fig-mocus-lepesek" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mocus-lepesek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/mocus-lepesek.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mocus-lepesek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.4: Steps of the MOCUS algorithm on a small fault tree. An AND gate expands the matrix horizontally, an OR gate vertically; at the end the repetitions and the larger rows are deleted.
+</figcaption>
+</figure>
+</div>
+<p>The expression of the example tree is <span class="math inline">\(\mathrm{TOP} = (x_1 + x_2 x_3)(x_2 + x_4)\)</span>; the MOCUS algorithm gives four logical cut sets: <span class="math inline">\(\{1,2\}\)</span>, <span class="math inline">\(\{1,4\}\)</span>, <span class="math inline">\(\{2,3\}\)</span> and <span class="math inline">\(\{2,3,4\}\)</span>. The last one contains the cut set <span class="math inline">\(\{2,3\}\)</span>, so it is not minimal. The minimal cut sets are therefore <span class="math inline">\(\{1,2\}\)</span>, <span class="math inline">\(\{1,4\}\)</span> and <span class="math inline">\(\{2,3\}\)</span>. Notice that event 2 appears in two branches. If we failed to spot this and treated the two branches as independent, we would get a wrong result: because of the repeated events, a fault tree cannot be calculated correctly gate by gate from the bottom up.</p>
+<div class="doboz doboz-esetA"><div class="doboz-cim">ReactorGuard: the minimal cut sets</div><div class="doboz-tartalom">
+<p>For the fault tree of Figure <a href="#fig-reaktorved-hibafa" class="quarto-xref"><span>10.3</span></a> the MOCUS algorithm gives five minimal cut sets:</p>
+<ul>
+<li><strong>first-order (single-point) cut sets:</strong> <span class="math inline">\(\{\mathrm{BE3}\}\)</span> (loss of power supply E1), <span class="math inline">\(\{\mathrm{BE4}\}\)</span> (logic failure), <span class="math inline">\(\{\mathrm{BE6}\}\)</span> (loss of power supply E2);</li>
+<li><strong>second-order cut sets:</strong> <span class="math inline">\(\{\mathrm{BE1}, \mathrm{BE2}\}\)</span> (internal fault of both valves), <span class="math inline">\(\{\mathrm{BE5}, \mathrm{BE7}\}\)</span> (internal fault of both transmitters).</li>
+</ul>
+<p>So despite two-channel actuation and sensing there are three single points of failure. The logic is single-channel, and we accepted this deliberately (the internal diagnostics of the safety PLC are very good). The two power supplies, on the other hand, are <em>hidden</em> single points of failure: they did not even show up on the block diagram (Figure <a href="09-rbd.html#fig-reaktorved-rbd" class="quarto-xref"><span>9.3</span></a>), because it represented only the elements of the function and not the shared support systems. This is one of the greatest merits of the fault tree: constructing it all but forces you to consider common dependencies (power supply, compressed air, cooling, communication, software).</p>
+</div></div>
+</section>
+<section id="sec-bdd" class="level3" data-number="10.3.2">
+<h3 data-number="10.3.2" class="anchored" data-anchor-id="sec-bdd"><span class="header-section-number">10.3.2</span> Binary decision diagrams</h3>
+<p>In large trees the number of minimal cut sets can explode: the probabilistic safety assessment of a nuclear power plant may produce millions of them, so in practice only those above a probability threshold are kept. The modern tool for the exact solution is the <strong>binary decision diagram</strong> (BDD), introduced by Bryant for the verification of logic circuits <span class="citation" data-cites="bryant1986">(<a href="../references.html#ref-bryant1986" role="doc-biblioref">Bryant 1986</a>)</span> and first applied to fault tree analysis by Rauzy <span class="citation" data-cites="rauzy1993">(<a href="../references.html#ref-rauzy1993" role="doc-biblioref">Rauzy 1993</a>)</span>.</p>
+<p>A BDD is based on the <strong>Shannon expansion</strong> of the Boolean function: with respect to a chosen variable <span class="math inline">\(x\)</span>,</p>
+<p><span id="eq-shannon"><span class="math display">\[
+f = x \cdot f|_{x=1} + \bar{x} \cdot f|_{x=0} .
+\tag{10.2}\]</span></span></p>
+<p>If we expand the variables one after another in a fixed order and merge identical subfunctions, we obtain a directed acyclic graph in which every node is a variable and its two outgoing edges belong to the values 1 and 0 of that variable (Figure <a href="#fig-bdd-pelda" class="quarto-xref"><span>10.5</span></a>). The paths leading to leaf 1 of the graph describe <em>disjoint</em> events, so their probabilities can simply be added, and they give the <strong>exact</strong> probability of the top event, without approximation.</p>
+<div id="fig-bdd-pelda" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bdd-pelda-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/bdd-pelda.svg" class="img-fluid figure-img" style="width:88.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bdd-pelda-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.5: Binary decision diagram of the function <span class="math inline">\((x_1 + x_2x_3)(x_2 + x_4)\)</span> with the variable order <span class="math inline">\(x_1 &lt; x_2 &lt; x_3 &lt; x_4\)</span>. The paths leading to leaf 1 describe mutually exclusive events.
+</figcaption>
+</figure>
+</div>
+<p>The size of a BDD depends strongly on the order of the variables; with a good order most practical fault trees give a diagram of manageable size, while with a bad one the diagram can become exponentially large <span class="citation" data-cites="bryant1986 ruijters2015">(<a href="../references.html#ref-bryant1986" role="doc-biblioref">Bryant 1986</a>; <a href="../references.html#ref-ruijters2015" role="doc-biblioref">Ruijters and Stoelinga 2015</a>)</span>. Modern fault tree tools therefore use heuristics to choose the order. The minimal cut sets can also be derived from the BDD, so the two approaches complement each other well.</p>
+</section>
+</section>
+<section id="sec-fta-kvantitativ" class="level2" data-number="10.4">
+<h2 data-number="10.4" class="anchored" data-anchor-id="sec-fta-kvantitativ"><span class="header-section-number">10.4</span> Quantitative analysis</h2>
+<section id="sec-alapesemeny-modellek" class="level3" data-number="10.4.1">
+<h3 data-number="10.4.1" class="anchored" data-anchor-id="sec-alapesemeny-modellek"><span class="header-section-number">10.4.1</span> Probabilities of the basic events</h3>
+<p>To calculate the top event probability, a probability has to be assigned to every basic event. Which model is right depends on the nature of the failure and on the maintenance strategy (Table <a href="#tbl-alapesemeny-modellek" class="quarto-xref"><span>10.1</span></a>; the basic concepts of reliability were discussed in Chapter <a href="08-reliability.html" class="quarto-xref"><span>8</span></a>).</p>
+<div id="tbl-alapesemeny-modellek" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-alapesemeny-modellek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;10.1: Usual probability models of basic events
+</figcaption>
+<div aria-describedby="tbl-alapesemeny-modellek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Nature of the basic event</th>
+<th style="text-align: left;">Model</th>
+<th style="text-align: left;">Approximation for small values</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">failure on demand (e.g.&nbsp;a relay does not pull in)</td>
+<td style="text-align: left;">fixed <span class="math inline">\(q\)</span></td>
+<td style="text-align: left;">–</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">non-repairable component, after operating time <span class="math inline">\(t\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(q(t) = 1 - e^{-\lambda t}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\lambda t\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">immediately revealed, repairable failure</td>
+<td style="text-align: left;"><span class="math inline">\(Q = \dfrac{\lambda\,\text{MTTR}}{1 + \lambda\,\text{MTTR}}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\lambda\,\text{MTTR}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">hidden failure, tested at intervals of <span class="math inline">\(T_1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\bar{q} = 1 - \dfrac{1 - e^{-\lambda T_1}}{\lambda T_1}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\lambda T_1/2\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>In safety systems the last row is the most important one: a failure of a dormant protection stays hidden until a test or a real demand reveals it. The average probability of failure is then proportional to half the test interval. If the fault also has to be repaired after the test, the MTTR is added: <span class="math inline">\(\bar{q} \approx \lambda(T_1/2 + \text{MTTR})\)</span>.</p>
+<div class="doboz doboz-esetA"><div class="doboz-cim">ReactorGuard: data for the basic events</div><div class="doboz-tartalom">
+<p>The proof test interval is <span class="math inline">\(T_1 = 8760\)</span> hours (one test a year) and the repair time is <span class="math inline">\(\text{MTTR} = 8\)</span> hours. The valves have no diagnostics; their dangerous undetected failure rate is <span class="math inline">\(\lambda_{DU} = 2.5\cdot10^{-6}\,\text{h}^{-1}\)</span>, so <span class="math inline">\(q_{\mathrm{BE1}} = q_{\mathrm{BE2}} = 2.5\cdot10^{-6}\cdot(4380 + 8) = 1.097\cdot10^{-2}\)</span>. The logic trips on the diagnosed dangerous faults of the transmitters, so only the undetected part counts: <span class="math inline">\(q_{\mathrm{BE5}} = q_{\mathrm{BE7}} = 4\cdot10^{-7}\cdot 4380 = 1.752\cdot10^{-3}\)</span>. The average probability of failure of the logic is <span class="math inline">\(q_{\mathrm{BE4}} = 5\cdot10^{-5}\)</span>, and that of the power supplies on demand is <span class="math inline">\(q_{\mathrm{BE3}} = q_{\mathrm{BE6}} = 10^{-3}\)</span>.</p>
+</div></div>
+</section>
+<section id="sec-csucs-valoszinuseg" class="level3" data-number="10.4.2">
+<h3 data-number="10.4.2" class="anchored" data-anchor-id="sec-csucs-valoszinuseg"><span class="header-section-number">10.4.2</span> Probabilities of the gates and of the top event</h3>
+<p>For independent inputs, the output probability of an AND gate is the product of the input probabilities, and that of an OR gate is the complement of the product of the complements:</p>
+<p><span id="eq-kapuk"><span class="math display">\[
+Q_{\text{AND}} = \prod_{i=1}^{n} q_i , \qquad
+Q_{\text{OR}} = 1 - \prod_{i=1}^{n} (1 - q_i) \approx \sum_{i=1}^{n} q_i .
+\tag{10.3}\]</span></span></p>
+<p>These formulas can be applied gate by gate, from the bottom up, only if there are no repeated events in the tree. In the general case we calculate from the minimal cut sets. With independent basic events the probability of cut set <span class="math inline">\(K_j\)</span> is <span class="math inline">\(Q(K_j) = \prod_{i \in K_j} q_i\)</span>, and three approaches to the top event probability are in common use:</p>
+<p><span id="eq-ritkaesemeny"><span class="math display">\[
+Q_{\text{rare}} = \sum_{j=1}^{m} Q(K_j) \;\geq\; Q_{\text{MCUB}} = 1 - \prod_{j=1}^{m}\bigl(1 - Q(K_j)\bigr) \;\geq\; Q_{\text{exact}} .
+\tag{10.4}\]</span></span></p>
+<p>The <strong>rare event approximation</strong> simply adds up the probabilities of the cut sets; for a coherent tree it is always an upper bound, and it is very accurate for small probabilities. The <strong>minimal cut set upper bound</strong> (MCUB) calculates as if the cut sets were independent; this too is an upper bound, and a tighter one. The <strong>exact</strong> value is obtained from the inclusion–exclusion formula (the signed sum over all intersections of the cut sets) or from a binary decision diagram <span class="citation" data-cites="rausand2020">(<a href="../references.html#ref-rausand2020" role="doc-biblioref">Rausand et al. 2020</a>)</span>. In the MOCUS example (<span class="math inline">\(q_1 = 0.01\)</span>, <span class="math inline">\(q_2 = 0.02\)</span>, <span class="math inline">\(q_3 = 0.05\)</span>, <span class="math inline">\(q_4 = 0.1\)</span>) the three values are 0.00220, 0.00220 and 0.00217: the difference is less than 1.5%.</p>
+<div class="doboz doboz-hiba"><div class="doboz-cim">Do not mix frequencies and probabilities</div><div class="doboz-tartalom">
+<p>The basic events of a fault tree are <em>probabilities</em> (dimensionless numbers). If the top event is a frequency (for example “fires per year”), then at most one input can be a frequency, and the others must be conditional probabilities: <span class="math inline">\(f_{\mathrm{TOP}} = f_{\text{IE}} \cdot q_1 \cdot q_2 \cdots\)</span>. The product of two frequencies (1/year²) is meaningless. This mistake is surprisingly common in practice; separating the frequency of the initiating event from the conditional probabilities is the natural logic of the event tree (Chapter <a href="11-event-tree.html" class="quarto-xref"><span>11</span></a>).</p>
+</div></div>
+<div class="doboz doboz-esetA"><div class="doboz-cim">ReactorGuard: the top event probability</div><div class="doboz-tartalom">
+<p>The probabilities and contributions of the cut sets are shown in Table <a href="#tbl-reaktorved-mcs" class="quarto-xref"><span>10.2</span></a>.</p>
+<div id="tbl-reaktorved-mcs" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-reaktorved-mcs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;10.2: Minimal cut sets of the energise-to-trip version of ReactorGuard
+</figcaption>
+<div aria-describedby="tbl-reaktorved-mcs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Minimal cut set</th>
+<th style="text-align: right;">Probability</th>
+<th style="text-align: right;">Contribution</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\{\mathrm{BE3}\}\)</span> – loss of power supply E1</td>
+<td style="text-align: right;"><span class="math inline">\(1.000\cdot10^{-3}\)</span></td>
+<td style="text-align: right;">46.0%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\{\mathrm{BE6}\}\)</span> – loss of power supply E2</td>
+<td style="text-align: right;"><span class="math inline">\(1.000\cdot10^{-3}\)</span></td>
+<td style="text-align: right;">46.0%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\{\mathrm{BE1}, \mathrm{BE2}\}\)</span> – both valves</td>
+<td style="text-align: right;"><span class="math inline">\(1.203\cdot10^{-4}\)</span></td>
+<td style="text-align: right;">5.5%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\{\mathrm{BE4}\}\)</span> – the logic</td>
+<td style="text-align: right;"><span class="math inline">\(5.000\cdot10^{-5}\)</span></td>
+<td style="text-align: right;">2.3%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\{\mathrm{BE5}, \mathrm{BE7}\}\)</span> – both transmitters</td>
+<td style="text-align: right;"><span class="math inline">\(3.070\cdot10^{-6}\)</span></td>
+<td style="text-align: right;">0.1%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>top event (rare event approximation)</strong></td>
+<td style="text-align: right;"><span class="math inline">\(\mathbf{2.173\cdot10^{-3}}\)</span></td>
+<td style="text-align: right;">100%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The rare event approximation gives <span class="math inline">\(2.1734\cdot10^{-3}\)</span>; the upper bound and the exact value are both <span class="math inline">\(2.1721\cdot10^{-3}\)</span>. The result is unambiguous: 92% of the risk comes from the two power supplies, and the carefully designed redundancy of valves and transmitters hardly counts at all. The safety function therefore remains in the SIL 2 range (<span class="math inline">\(10^{-3} \le \text{PFD} &lt; 10^{-2}\)</span>) and does not meet the target of <span class="math inline">\(\text{PFD} \le 2\cdot10^{-3}\)</span> required by the LOPA (Section <a href="03-risk-assessment.html#sec-szukseges-csokkentes" class="quarto-xref"><span>3.4</span></a>).</p>
+</div></div>
+<div class="doboz doboz-kitekintes"><div class="doboz-cim">The product of averages is not the average of the product</div><div class="doboz-tartalom">
+<p>For redundant components with hidden failures that are tested together, the gate formulas give deceptive results. The joint failure probability of two valves tested at the same time starts from zero after the test and grows as <span class="math inline">\((\lambda t)^2\)</span>. Its time average is <span class="math inline">\(\lambda^2 T_1^2/3\)</span>, not the product of the individual averages, <span class="math inline">\((\lambda T_1/2)^2 = \lambda^2 T_1^2/4\)</span>. The difference is a factor of 4/3: for the ReactorGuard valves the correct value is <span class="math inline">\(1.60\cdot10^{-4}\)</span> instead of <span class="math inline">\(1.20\cdot10^{-4}\)</span>. Most fault tree tools assign average probabilities to the basic events, so this effect has to be handled separately. The formulas of IEC 61508-6 (Chapter <a href="13-sil.html" class="quarto-xref"><span>13</span></a>) and Markov models (Chapter <a href="12-markov.html" class="quarto-xref"><span>12</span></a>) take it into account correctly <span class="citation" data-cites="iec61508 rausand2014">(<a href="../references.html#ref-iec61508" role="doc-biblioref">IEC 2010</a>; <a href="../references.html#ref-rausand2014" role="doc-biblioref">Rausand 2014</a>)</span>.</p>
+</div></div>
+</section>
+</section>
+<section id="sec-fontossagi-mertekek" class="level2" data-number="10.5">
+<h2 data-number="10.5" class="anchored" data-anchor-id="sec-fontossagi-mertekek"><span class="header-section-number">10.5</span> Importance measures</h2>
+<p>The top event probability is a single number. What the designer needs to know, however, is <em>where</em> it is worth intervening. This is the purpose of <strong>importance measures</strong>, which quantify the role of the individual basic events <span class="citation" data-cites="borst2001 rausand2020">(<a href="../references.html#ref-borst2001" role="doc-biblioref">Borst and Schoonakker 2001</a>; <a href="../references.html#ref-rausand2020" role="doc-biblioref">Rausand et al. 2020</a>)</span>. Let <span class="math inline">\(Q\)</span> denote the top event probability, <span class="math inline">\(Q(q_i = 1)\)</span> its value when event <span class="math inline">\(i\)</span> is certain to occur, and <span class="math inline">\(Q(q_i = 0)\)</span> its value when that event is certain not to occur.</p>
+<ul>
+<li><strong>Birnbaum importance</strong> <span class="citation" data-cites="birnbaum1969">(<a href="../references.html#ref-birnbaum1969" role="doc-biblioref">Birnbaum 1969</a>)</span>: <span class="math inline">\(I^{B}_i = \partial Q / \partial q_i = Q(q_i = 1) - Q(q_i = 0)\)</span>. The probability that the system is in a state in which event <span class="math inline">\(i\)</span> is <em>critical</em>, that is, in which its occurrence decides the top event. It does not depend on the probability of the event itself.</li>
+<li><strong>Fussell–Vesely importance</strong> <span class="citation" data-cites="fussell1975">(<a href="../references.html#ref-fussell1975" role="doc-biblioref">Fussell 1975</a>)</span>: <span class="math inline">\(I^{FV}_i = Q(\text{cut sets containing } i) / Q\)</span>. The fraction of the top event probability to which event <span class="math inline">\(i\)</span> contributes. It answers the question “where does the risk flow?”.</li>
+<li><strong>Risk achievement worth</strong> (RAW): <span class="math inline">\(\text{RAW}_i = Q(q_i = 1)/Q\)</span>. The factor by which the risk increases if the component has definitely failed (for example, because it has been taken out of service for maintenance). A measure of the performance <em>to be maintained</em>.</li>
+<li><strong>Risk reduction worth</strong> (RRW): <span class="math inline">\(\text{RRW}_i = Q/Q(q_i = 0)\)</span>. The factor by which the risk would decrease if the component were perfect. An upper bound on the potential for <em>improvement</em>.</li>
+</ul>
+<div class="doboz doboz-esetA"><div class="doboz-cim">ReactorGuard: the importance measures</div><div class="doboz-tartalom">
+<p>Table <a href="#tbl-fontossag" class="quarto-xref"><span>10.3</span></a> and Figure <a href="#fig-fontossagi-mertekek" class="quarto-xref"><span>10.6</span></a> show the importance measures of the energise-to-trip version of ReactorGuard.</p>
+<div id="tbl-fontossag" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-fontossag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;10.3: Importance measures of the energise-to-trip version of ReactorGuard
+</figcaption>
+<div aria-describedby="tbl-fontossag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Event</th>
+<th style="text-align: right;">Birnbaum</th>
+<th style="text-align: right;">Fussell–Vesely</th>
+<th style="text-align: right;">RAW</th>
+<th style="text-align: right;">RRW</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">BE1, BE2 – internal valve fault</td>
+<td style="text-align: right;"><span class="math inline">\(1.10\cdot10^{-2}\)</span></td>
+<td style="text-align: right;">0.055</td>
+<td style="text-align: right;">6.0</td>
+<td style="text-align: right;">1.06</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">BE3, BE6 – loss of power supply</td>
+<td style="text-align: right;">0.999</td>
+<td style="text-align: right;">0.460</td>
+<td style="text-align: right;">460</td>
+<td style="text-align: right;">1.85</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">BE4 – logic</td>
+<td style="text-align: right;">0.998</td>
+<td style="text-align: right;">0.023</td>
+<td style="text-align: right;">460</td>
+<td style="text-align: right;">1.02</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">BE5, BE7 – internal transmitter fault</td>
+<td style="text-align: right;"><span class="math inline">\(1.75\cdot10^{-3}\)</span></td>
+<td style="text-align: right;">0.001</td>
+<td style="text-align: right;">1.8</td>
+<td style="text-align: right;">1.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div id="fig-fontossagi-mertekek" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-fontossagi-mertekek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/fontossagi-mertekek.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fontossagi-mertekek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.6: Fussell–Vesely importance (the fraction of the risk to which the event contributes) and risk achievement worth (on a logarithmic scale) in the energise-to-trip version of ReactorGuard.
+</figcaption>
+</figure>
+</div>
+<p>The numbers carry three lessons. First, the Fussell–Vesely importance of the power supplies is 0.46 and their RRW is 1.85, so making a single power supply perfect would cut the risk almost in half. Second, the RAW of the logic and of the power supplies is 460: if any of them is lost, the function is certain not to work, so they must not be taken out of service without substitute protection, not even during maintenance. Third, the Birnbaum importance of a valve is exactly the failure probability of the <em>other</em> valve, because a valve is critical only if the other one already fails to close. Improving the valves would therefore achieve hardly anything in this version.</p>
+</div></div>
+</section>
+<section id="sec-ccf-hibafa" class="level2" data-number="10.6">
+<h2 data-number="10.6" class="anchored" data-anchor-id="sec-ccf-hibafa"><span class="header-section-number">10.6</span> Common cause failures in the fault tree</h2>
+<p>Redundancy is effective only if the channels fail independently of each other. In reality, redundant components are often exposed to the same environmental stress, come from the same production batch, are maintained by the same team, and may contain the same design fault. A <strong>common cause failure</strong> (CCF) is the simultaneous or nearly simultaneous failure of several components due to a single shared cause <span class="citation" data-cites="mosleh1988">(<a href="../references.html#ref-mosleh1988" role="doc-biblioref">Mosleh et al. 1988</a>)</span>. The ReactorGuard power supplies were an <em>explicit</em> case of CCF: we represented the common dependency in the tree as a separate event. Hidden common causes that are not modelled individually are treated with parametric models.</p>
+<p>The simplest is the <strong>β-factor model</strong>: we split the failure rate of the component into an independent part and a common cause part,</p>
+<p><span id="eq-beta"><span class="math display">\[
+\lambda = \lambda_{\text{ind}} + \lambda_{\text{CCF}}, \qquad \lambda_{\text{CCF}} = \beta\lambda, \qquad \lambda_{\text{ind}} = (1-\beta)\lambda ,
+\tag{10.5}\]</span></span></p>
+<p>where the common cause part strikes <em>every</em> component of the group at once. To build this into the fault tree, we replace the event of each component by an OR gate, one input of which is the independent failure of the component and the other the common cause event of the group (Figure <a href="#fig-ccf-hibafa" class="quarto-xref"><span>10.7</span></a>). The common cause event thus appears in every affected branch as a repeated event, and turns up among the minimal cut sets as a first-order one.</p>
+<div id="fig-ccf-hibafa" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ccf-hibafa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/ccf-hibafa.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ccf-hibafa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.7: Building a common cause failure into the fault tree with the β-factor model. The common cause event appears as a repeated basic event and forms a first-order cut set.
+</figcaption>
+</figure>
+</div>
+<p>Annex D of IEC 61508-6 determines the value of β by a scoring procedure that assesses separation, diversity, design maturity, analyses, maintenance procedures, training and environmental conditions; the result is 0.5–5% for logic units and 1–10% for sensors and final elements <span class="citation" data-cites="iec61508">(<a href="../references.html#ref-iec61508" role="doc-biblioref">IEC 2010</a>)</span>. Finer models (the α-factor model or the <span class="math inline">\(C_{MooN}\)</span> factors of the PDS method) also distinguish common cause events of different orders, which matters for 2oo3 and higher redundancy <span class="citation" data-cites="mosleh1988 hauge2013">(<a href="../references.html#ref-mosleh1988" role="doc-biblioref">Mosleh et al. 1988</a>; <a href="../references.html#ref-hauge2013" role="doc-biblioref">Hauge et al. 2013</a>)</span>.</p>
+<div class="doboz doboz-esetA"><div class="doboz-cim">ReactorGuard: the fail-safe version</div><div class="doboz-tartalom">
+<p>On the basis of the importance measures the design team makes two changes. It replaces the valves with a <strong>de-energise-to-trip</strong> (fail-safe) design, held open by current during operation and closed by a spring on loss of power (Figure <a href="#fig-kioldas-elvek" class="quarto-xref"><span>10.2</span></a>, right). And it wires the transmitters as current loops with a “live zero”, so that a power or wiring fault causes a trip. The power supplies thereby drop out of the dangerous fault tree: their loss causes a spurious trip, and they appear in the fault tree of spurious trips.</p>
+<p>If we ignore common cause failures, the top event of the new fault tree is <span class="math inline">\(1.73\cdot10^{-4}\)</span>, the same as the result of the block diagram (Chapter <a href="09-rbd.html" class="quarto-xref"><span>9</span></a>). But this is too good to be true. Assuming <span class="math inline">\(\beta = 10\%\)</span> for the valves and <span class="math inline">\(\beta = 5\%\)</span> for the transmitters, the β-factor fault tree gives five minimal cut sets: the common cause failure of the valves (<span class="math inline">\(1.097\cdot10^{-3}\)</span>), the pair of independent valve failures (<span class="math inline">\(9.75\cdot10^{-5}\)</span>), the common cause failure of the transmitters (<span class="math inline">\(8.76\cdot10^{-5}\)</span>), the logic (<span class="math inline">\(5.0\cdot10^{-5}\)</span>) and the pair of independent transmitter failures (<span class="math inline">\(2.77\cdot10^{-6}\)</span>). The top event is <span class="math inline">\(1.335\cdot10^{-3}\)</span>.</p>
+<div id="fig-hibafa-valtozatok" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hibafa-valtozatok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/hibafa-valtozatok.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hibafa-valtozatok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.8: Comparison of the four fault tree versions of ReactorGuard. The fail-safe design eliminates the power supplies as single points of failure, but common cause valve failures then account for 82% of the risk.
+</figcaption>
+</figure>
+</div>
+<p>Figure <a href="#fig-hibafa-valtozatok" class="quarto-xref"><span>10.8</span></a> compares four versions. If common causes are taken into account in the original, energise-to-trip version as well, the top event is <span class="math inline">\(3.33\cdot10^{-3}\)</span>, so the fail-safe redesign actually brought a two-and-a-half-fold improvement, not a twelvefold one. The next step is no longer about the power supply: the risk is now dominated by the common cause failure of the valves. Chapter <a href="13-sil.html" class="quarto-xref"><span>13</span></a> reduces this by partial stroke testing. The result of the fault tree (<span class="math inline">\(1.335\cdot10^{-3}\)</span>) agrees well with the <span class="math inline">\(1.37\cdot10^{-3}\)</span> obtained from the formulas of IEC 61508-6; the small difference comes from the time averaging of the independent double failures (the factor of 4/3).</p>
+</div></div>
+</section>
+<section id="sec-fta-bizonytalansag" class="level2" data-number="10.7">
+<h2 data-number="10.7" class="anchored" data-anchor-id="sec-fta-bizonytalansag"><span class="header-section-number">10.7</span> Uncertainty and sensitivity</h2>
+<p>The top event probability is exactly as trustworthy as the data of the basic events. The sources of these data (manufacturers’ data, databases, operating experience, expert judgement) often carry an uncertainty of an order of magnitude or even more (Chapter <a href="08-reliability.html" class="quarto-xref"><span>8</span></a>). Fault tree analysis is therefore supplemented by three further examinations.</p>
+<p><strong>Sensitivity analysis:</strong> we vary a parameter (for example the proof test interval) and watch how the top event changes. In the energise-to-trip version of ReactorGuard, halving the test interval (<span class="math inline">\(T_1 = 4380\)</span> hours) reduces the top event only from <span class="math inline">\(2.173\cdot10^{-3}\)</span> to <span class="math inline">\(2.081\cdot10^{-3}\)</span>, barely 4%, because the test does nothing about the failures of the power supplies. In the fail-safe version with common causes included, the same step halves the top event, from <span class="math inline">\(1.335\cdot10^{-3}\)</span> to <span class="math inline">\(6.68\cdot10^{-4}\)</span>. The same measure is thus ineffective in one design and effective in the other; only the complete model shows this.</p>
+<p><strong>Uncertainty propagation:</strong> we describe the probabilities of the basic events by distributions and calculate the distribution of the top event by Monte Carlo simulation. Probabilistic safety assessments commonly use the <strong>lognormal distribution</strong>, specified by its median and its <strong>error factor</strong> (EF): <span class="math inline">\(\text{EF} = q_{95}/q_{50} = q_{50}/q_{05}\)</span>, so the 90% interval is <span class="math inline">\([q_{50}/\text{EF},\; q_{50}\cdot\text{EF}]\)</span> <span class="citation" data-cites="modarres2016">(<a href="../references.html#ref-modarres2016" role="doc-biblioref">Modarres et al. 2016</a>)</span>. If the expert gives only a range (for example “between 0.01 and 0.1”), then under a lognormal assumption the natural central value is the geometric mean (<span class="math inline">\(\sqrt{0.01\cdot0.1} = 0.0316\)</span>), not the arithmetic mean (0.055).</p>
+<p><strong>Model uncertainty:</strong> the hardest question is whether the tree is complete and its assumptions (independence, two-state components, the boundaries) are correct. There is no formula for this; independent review, experienced analysts and comparison with operating experience help.</p>
+<div class="doboz doboz-pelda"><div class="doboz-cim">Monte Carlo uncertainty analysis on the ReactorGuard fault tree</div><div class="doboz-tartalom">
+<p>Suppose that the probability of every basic event in the energise-to-trip version is lognormally distributed, with the point estimate as its median and an error factor of <span class="math inline">\(\text{EF} = 3\)</span> (that is, <span class="math inline">\(\sigma = \ln 3/1.645 = 0.668\)</span>). From two hundred thousand samples, the distribution of the top event is:</p>
+<ul>
+<li>median: <span class="math inline">\(2.47\cdot10^{-3}\)</span>, mean: <span class="math inline">\(2.75\cdot10^{-3}\)</span>;</li>
+<li>90% interval: between <span class="math inline">\(1.20\cdot10^{-3}\)</span> and <span class="math inline">\(5.28\cdot10^{-3}\)</span>.</li>
+</ul>
+<p>Two things are worth noting. The mean is larger than the point estimate (<span class="math inline">\(2.17\cdot10^{-3}\)</span>), because the lognormal distribution is skewed to the right: if the point estimates are interpreted as medians, the expected value of the top event is higher than the value calculated from the point estimates. Moreover, even the median exceeds the <span class="math inline">\(2\cdot10^{-3}\)</span> target required by the LOPA, and the 95th percentile is two and a half times that target. Taking uncertainty into account thus supports even more strongly the conclusion that this version is not acceptable.</p>
+</div></div>
+</section>
+<section id="sec-hibafa-rokonai" class="level2" data-number="10.8">
+<h2 data-number="10.8" class="anchored" data-anchor-id="sec-hibafa-rokonai"><span class="header-section-number">10.8</span> Relatives and extensions of the fault tree</h2>
+<p>The fault tree does not stand alone: the success tree and the block diagram describe the same logic from a different viewpoint, and where static logic is not enough, the dynamic fault tree takes over. In this section we look at how these models are related and when you need which.</p>
+<section id="sec-sikerfa" class="level3" data-number="10.8.1">
+<h3 data-number="10.8.1" class="anchored" data-anchor-id="sec-sikerfa"><span class="header-section-number">10.8.1</span> Success trees and minimal path sets</h3>
+<p>Every fault tree has a <strong>dual</strong>, the success tree, which describes the <em>non-occurrence</em> of the top event. You obtain the success tree by replacing every event by its complement, and AND gates by OR gates and vice versa (De Morgan’s laws). Figure <a href="#fig-harom-nezet" class="quarto-xref"><span>10.9</span></a> shows this for a two-channel redundant function: in the fault tree the function is lost if A <em>and</em> B are faulty; in the success tree the function works if A <em>or</em> B works; on the block diagram the same thing is two parallel branches.</p>
+<div id="fig-harom-nezet" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-harom-nezet-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/harom-nezet.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-harom-nezet-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.9: Three views of the same redundant function. a) The fault tree shows the logic of failure, b) the success tree the logic of operation, c) the block diagram the paths of operation. All three describe the same structure function; De Morgan’s laws translate them into one another.
+</figcaption>
+</figure>
+</div>
+<p>The minimal cut sets of the success tree are the <strong>minimal path sets</strong> of the fault tree: the sets of components whose fault-free operation guarantees the function. In the fail-safe version of ReactorGuard (without common causes) one minimal path set is, for example: {TT1 works, logic works, V1 closes}. The minimal path sets are exactly the paths of the reliability block diagram, so the fault tree, the success tree and the block diagram are three views of the same structure function (Section <a href="09-rbd.html#sec-strukturafuggveny" class="quarto-xref"><span>9.1.1</span></a>).</p>
+<p>Which one should you choose? If you want an overview of the elements of the function and its redundancy, the block diagram is the most vivid. If you want to uncover the causes of a specific undesired event, the fault tree is better, because it also represents the <em>causes</em> of failures (power supply, command faults, human mistakes, common causes, external events), not just the elements of the function. A fault tree can also include events that have no place in a block diagram, such as “the operator does not intervene after the alarm”.</p>
+</section>
+<section id="sec-dinamikus-hibafa" class="level3" data-number="10.8.2">
+<h3 data-number="10.8.2" class="anchored" data-anchor-id="sec-dinamikus-hibafa"><span class="header-section-number">10.8.2</span> Dynamic fault trees</h3>
+<p>The classic (static) fault tree cannot distinguish the order in which two events occur. In many systems, however, it is precisely the order that matters: a cold standby is switched on only once the main unit has failed; a changeover switch causes trouble only if it fails <em>before</em> the main unit; the loss of a shared network switch functionally takes down the components that depend on it. To handle such cases, Dugan and co-workers introduced the <strong>dynamic fault tree</strong> in 1992, with new gates <span class="citation" data-cites="dugan1992">(<a href="../references.html#ref-dugan1992" role="doc-biblioref">Dugan et al. 1992</a>)</span> (Figure <a href="#fig-dinamikus-kapuk" class="quarto-xref"><span>10.10</span></a>):</p>
+<ul>
+<li><strong>priority AND</strong> (PAND): the output occurs if the inputs occur in a specified order;</li>
+<li><strong>spare</strong> (SPARE): the spare component goes into operation only after the main component is lost, and it may be a cold, warm or hot spare depending on whether it also ages while waiting;</li>
+<li><strong>functional dependency</strong> (FDEP): a trigger event (for example the loss of the shared power supply) also disables the components that depend on it;</li>
+<li><strong>sequence enforcing</strong> (SEQ): the events can occur only in a specified order.</li>
+</ul>
+<div id="fig-dinamikus-kapuk" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-dinamikus-kapuk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/dinamikus-kapuk.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-dinamikus-kapuk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.10: The three most common gates of the dynamic fault tree. PAND expresses the order of failures, SPARE the switching-on of the spare, and FDEP functional dependency. None of them can be described by AND and OR gates alone.
+</figcaption>
+</figure>
+</div>
+<p>A dynamic fault tree can no longer be solved by Boolean algebra: the dynamic subtrees have to be reduced to a Markov chain (Chapter <a href="12-markov.html" class="quarto-xref"><span>12</span></a>), a stochastic Petri net or a simulation, while the static parts can still be calculated with binary decision diagrams <span class="citation" data-cites="ruijters2015">(<a href="../references.html#ref-ruijters2015" role="doc-biblioref">Ruijters and Stoelinga 2015</a>)</span>. In practice it is best to divide the tree into modules and to use dynamic gates only where the order really matters. In Chapter <a href="12-markov.html" class="quarto-xref"><span>12</span></a> you will see that the Markov model of a cold standby system consists of just three states, so there is often a simple calculation behind the dynamic gates.</p>
+<div class="doboz doboz-esetB"><div class="doboz-cim">AutoBrake: two top events, conflicting requirements</div><div class="doboz-tartalom">
+<p>The emergency braking assistant needs at least two fault trees (Chapter <a href="05-hazard-identification.html" class="quarto-xref"><span>5</span></a>). One top event is <strong>unintended hard braking</strong> (which may cause a rear-end collision), the other is <strong>failure to brake</strong> in a hazardous situation. The two trees pull in opposite directions. If sensing is built on two independent channels (radar and camera) and we brake when either channel signals (1oo2), the tree for failure to brake requires simultaneous faults in two independent channels, whereas the tree for unintended braking is triggered by a false signal from either one. If both channels have to agree (2oo2), the situation is reversed. Only the joint analysis of the two trees shows how the decision logic and the channel diagnostics can be reconciled. Under ISO 26262 these fault trees serve to analyse random hardware failures and system-level faults; if braking fails to occur because fog limits sensing and nothing has failed, that is a matter for the safety of the intended functionality (ISO 21448, Section <a href="17-safety-case.html#sec-sotif" class="quarto-xref"><span>17.5</span></a>).</p>
+</div></div>
+</section>
+</section>
+<section id="sec-fta-korlatai" class="level2" data-number="10.9">
+<h2 data-number="10.9" class="anchored" data-anchor-id="sec-fta-korlatai"><span class="header-section-number">10.9</span> Strengths and limitations</h2>
+<p>The fault tree is one of the safety engineer’s most powerful tools, but it is no panacea.</p>
+<p><strong>Strengths:</strong> a fault tree focuses on one specific, serious undesired event; it uncovers multiple failures, common dependencies and single points of failure; it combines hardware, software, human error and external events; it is easy to visualise, so it also helps communication between designers and decision makers; its quantitative result can be used to demonstrate that safety requirements are met; and the importance measures show directly where intervention is most effective.</p>
+<p><strong>Limitations:</strong> a fault tree contains only the causes the analysts thought of, so its completeness is never guaranteed; every top event needs its own tree; the static tree does not represent order or behaviour over time; the assumption of two-state components does not describe gradual degradation; violations of the independence assumption (common causes) have to be modelled separately; the quantitative result is sensitive to basic data that are often uncertain; and in large systems the size of the tree and the number of cut sets can become unmanageable. In complex, software-intensive systems, where accidents often arise from unintended interactions between fault-free components, it is worth supplementing the fault tree with systems-theoretic methods (STPA, Chapter <a href="07-stpa.html" class="quarto-xref"><span>7</span></a>).</p>
+<div class="doboz doboz-eszkoz"><div class="doboz-cim">Where can you try it?</div><div class="doboz-tartalom">
+<ul>
+<li><strong>Exercise and app:</strong> in the browser-based <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/apps/fault-tree.html" target="_blank" rel="noopener">fault tree editor</a> of <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/labs/08-fault-tree.html">Exercise 8: Fault tree</a> you can build the ReactorGuard fault tree; the app calculates the minimal cut sets, the top event probability and the importance measures, and the house events let you switch between the energise-to-trip and the de-energise-to-trip version.</li>
+<li><strong>Notebook:</strong> the <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/blob/gh-pages/en/practice/notebooks/08_fault_tree.ipynb" target="_blank" rel="noopener">08_hibafa</a> Colab notebook implements both the MOCUS algorithm and the binary decision diagram step by step, and carries out the uncertainty analysis by Monte Carlo simulation.</li>
+<li><strong>Slide deck and quiz:</strong> <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/teaching/slides/10-fault-tree.pdf">Slide deck 10 (PDF)</a> and <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/teaching/quizzes/10.html">Self-check quiz 10</a>.</li>
+<li><strong>Going further:</strong> the fundamental work on the construction rules and the classical theory is NUREG-0492 <span class="citation" data-cites="vesely1981">(<a href="../references.html#ref-vesely1981" role="doc-biblioref">Vesely et al. 1981</a>)</span>, and a modern practical handbook is NASA’s <em>Fault Tree Handbook</em> <span class="citation" data-cites="stamatelatos2002">(<a href="../references.html#ref-stamatelatos2002" role="doc-biblioref">Stamatelatos et al. 2002</a>)</span>; the theory of minimal cut sets and importance measures is covered by Rausand, Barros and Høyland <span class="citation" data-cites="rausand2020">(<a href="../references.html#ref-rausand2020" role="doc-biblioref">Rausand et al. 2020</a>)</span>, and the treatment of common cause failures by NUREG/CR-4780 <span class="citation" data-cites="mosleh1988">(<a href="../references.html#ref-mosleh1988" role="doc-biblioref">Mosleh et al. 1988</a>)</span>.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-osszefoglalo"><div class="doboz-cim">Summary</div><div class="doboz-tartalom">
+<ul>
+<li>The fault tree is a deductive method: it starts from a precisely stated top event and breaks down its causes through logic gates to the basic events.</li>
+<li>The rules of a good fault tree: events stated as faults, component and system faults kept apart, “no miracles”, complete gates, no gate-to-gate connections; and consistent labelling of repeated events.</li>
+<li>The minimal cut sets give the disjunctive normal form of the top event; first-order cut sets are the single points of failure. The MOCUS algorithm and the binary decision diagram are the two main solution methods.</li>
+<li>The model of a basic event depends on the nature of the failure; for hidden, periodically tested failures the average probability is <span class="math inline">\(\lambda T_1/2\)</span>.</li>
+<li>The top event probability can be calculated with the rare event approximation, with an upper bound or exactly (BDD); for a coherent tree both approximations are upper bounds.</li>
+<li>Among the importance measures, Fussell–Vesely shows how the risk is distributed, RAW the performance to be maintained and RRW the performance that can be improved.</li>
+<li>Common cause failures enter as first-order cut sets through the β-factor model; in redundant systems they often dominate the result.</li>
+<li>In the ReactorGuard example the fail-safe design eliminated the power supplies as single points of failure, after which the risk is dominated by the common cause failure of the valves.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-onell"><div class="doboz-cim">Check yourself</div><div class="doboz-tartalom">
+<ol type="1">
+<li>Why is “the cooling system fails” not a good top event? State it more precisely.</li>
+<li>Below the top of a fault tree there is an AND gate whose two inputs are <span class="math inline">\(A + B\)</span> and <span class="math inline">\(A + C\)</span>. What are the minimal cut sets? What is the top event probability if <span class="math inline">\(q_A = 10^{-3}\)</span> and <span class="math inline">\(q_B = q_C = 10^{-2}\)</span>, and what would it be if we ignored the repetition of <span class="math inline">\(A\)</span>?</li>
+<li>A basic event is a hidden failure with <span class="math inline">\(\lambda = 2\cdot10^{-6}\,\text{h}^{-1}\)</span> and a proof test interval of half a year. What is its average probability of failure? How does it change if the repair takes 24 hours on average?</li>
+<li>How can the Birnbaum importance of a basic event be large while its Fussell–Vesely importance is small? Give an example from the ReactorGuard fault tree.</li>
+<li>The probability of failure on demand of each of two redundant pumps is <span class="math inline">\(q = 0.02\)</span>, and <span class="math inline">\(\beta = 5\%\)</span>. Calculate the probability of joint failure with and without common causes.</li>
+<li>Why does safety hardly improve in the energise-to-trip version of ReactorGuard when the proof test interval is halved?</li>
+</ol>
+<details class="megoldas"><summary>Solution</summary>
+<ol type="1">
+<li>It does not say what the failure means, or where and when it occurs. More precisely: “during normal operation, heat removal from the reactor drops below 50% of the design value within 10 minutes”, or “on demand, the standby cooling does not start within 60 seconds”.</li>
+<li><span class="math inline">\(\mathrm{TOP} = (A + B)(A + C) = A + AC + AB + BC = A + BC\)</span>. The minimal cut sets are <span class="math inline">\(\{A\}\)</span> and <span class="math inline">\(\{B, C\}\)</span>. <span class="math inline">\(Q \approx 10^{-3} + 10^{-4} = 1.1\cdot10^{-3}\)</span>. If we ignored the repetition of <span class="math inline">\(A\)</span> and treated the two OR gates as independent, we would get <span class="math inline">\((1.1\cdot10^{-2})^2 \approx 1.21\cdot10^{-4}\)</span>, which would underestimate the risk by almost an order of magnitude.</li>
+<li><span class="math inline">\(\bar{q} \approx \lambda T_1/2 = 2\cdot10^{-6}\cdot 4380/2 = 4.38\cdot10^{-3}\)</span>. With repair, <span class="math inline">\(\bar{q} \approx \lambda(T_1/2 + \text{MTTR}) = 2\cdot10^{-6}\cdot(2190 + 24) = 4.43\cdot10^{-3}\)</span>; the effect is slight.</li>
+<li>The Birnbaum importance measures how critical the component is <em>if</em> it fails; it does not depend on the component’s own probability. The Fussell–Vesely importance measures the actual contribution, which includes the probability of the component. The Birnbaum importance of the logic (BE4) is 0.998 (its occurrence almost certainly causes the top event), but because the logic is very reliable (<span class="math inline">\(q = 5\cdot10^{-5}\)</span>), its Fussell–Vesely importance is only 0.023.</li>
+<li>Without common causes, <span class="math inline">\(q^2 = 4\cdot10^{-4}\)</span>. With the β-factor model, <span class="math inline">\([(1-\beta)q]^2 + \beta q = (0.019)^2 + 0.001 = 3.61\cdot10^{-4} + 10^{-3} = 1.36\cdot10^{-3}\)</span>, more than three times as much.</li>
+<li>Because 92% of the risk comes from the loss of the power supplies on demand, on which the test interval has no effect. The test reveals only the hidden faults of the valves and transmitters, and even together these account for only a small part of the risk. The dominant cut sets have to be eliminated first.</li>
+</ol>
+</details>
+</div></div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-bell1962" class="csl-entry" role="listitem">
+Bell Telephone Laboratories. 1962. <em>Launch Control Safety Study</em>. Bell Telephone Laboratories.
+</div>
+<div id="ref-birnbaum1969" class="csl-entry" role="listitem">
+Birnbaum, Zygmunt W. 1969. <span>‘On the Importance of Different Components in a Multicomponent System’</span>. In <em>Multivariate Analysis II</em>, edited by P. R. Krishnaiah. Academic Press.
+</div>
+<div id="ref-borst2001" class="csl-entry" role="listitem">
+Borst, M. van der, and H. Schoonakker. 2001. <span>‘An Overview of <span>PSA</span> Importance Measures’</span>. <em>Reliability Engineering &amp; System Safety</em> 72 (3): 241–45.
+</div>
+<div id="ref-bryant1986" class="csl-entry" role="listitem">
+Bryant, Randal E. 1986. <span>‘Graph-Based Algorithms for <span>B</span>oolean Function Manipulation’</span>. <em>IEEE Transactions on Computers</em> C-35 (8): 677–91. <a href="https://doi.org/10.1109/TC.1986.1676819">https://doi.org/10.1109/TC.1986.1676819</a>.
+</div>
+<div id="ref-dugan1992" class="csl-entry" role="listitem">
+Dugan, Joanne Bechta, Salvatore J. Bavuso, and Mark A. Boyd. 1992. <span>‘Dynamic Fault-Tree Models for Fault-Tolerant Computer Systems’</span>. <em>IEEE Transactions on Reliability</em> 41 (3): 363–77. <a href="https://doi.org/10.1109/24.159800">https://doi.org/10.1109/24.159800</a>.
+</div>
+<div id="ref-ericson1999" class="csl-entry" role="listitem">
+Ericson, Clifton A. 1999. <span>‘Fault Tree Analysis – a History’</span>. <em>Proceedings of the 17th International System Safety Conference</em> (Orlando, FL).
+</div>
+<div id="ref-fussell1975" class="csl-entry" role="listitem">
+Fussell, Jerry B. 1975. <span>‘How to Hand-Calculate System Reliability and Safety Characteristics’</span>. <em>IEEE Transactions on Reliability</em> R-24 (3): 169–74.
+</div>
+<div id="ref-fussell1972" class="csl-entry" role="listitem">
+Fussell, Jerry B., and William E. Vesely. 1972. <span>‘A New Methodology for Obtaining Cut Sets for Fault Trees’</span>. <em>Transactions of the American Nuclear Society</em> 15: 262–63.
+</div>
+<div id="ref-hauge2013" class="csl-entry" role="listitem">
+Hauge, Stein, Mary Ann Lundteigen, Per Hokstad, and Solfrid Håbrekke. 2013. <em>Reliability Prediction Method for Safety Instrumented Systems – <span>PDS</span> Method Handbook</em>. SINTEF A24442. SINTEF.
+</div>
+<div id="ref-iec61025" class="csl-entry" role="listitem">
+IEC. 2006. <em><span>IEC</span> 61025: Fault Tree Analysis (<span>FTA</span>)</em>. 2nd edn.
+</div>
+<div id="ref-iec61508" class="csl-entry" role="listitem">
+IEC. 2010. <em><span>IEC</span> 61508-1…7: Functional Safety of Electrical/Electronic/Programmable Electronic Safety-Related Systems</em>. 2nd edn. International Electrotechnical Commission.
+</div>
+<div id="ref-iso26262" class="csl-entry" role="listitem">
+ISO. 2018. <em><span>ISO</span> 26262-1…12: Road Vehicles – Functional Safety</em>. 2nd edn.
+</div>
+<div id="ref-modarres2016" class="csl-entry" role="listitem">
+Modarres, Mohammad, Mark P. Kaminskiy, and Vasiliy Krivtsov. 2016. <em>Reliability Engineering and Risk Analysis: A Practical Guide</em>. 3rd edn. CRC Press.
+</div>
+<div id="ref-mosleh1988" class="csl-entry" role="listitem">
+Mosleh, Ali, Karl N. Fleming, Gareth W. Parry, Henrique M. Paula, David H. Worledge, and Dale M. Rasmuson. 1988. <em>Procedures for Treating Common Cause Failures in Safety and Reliability Studies</em>. NUREG/CR-4780. U.S. Nuclear Regulatory Commission.
+</div>
+<div id="ref-rausand2014" class="csl-entry" role="listitem">
+Rausand, Marvin. 2014. <em>Reliability of Safety-Critical Systems: Theory and Applications</em>. Wiley. <a href="https://doi.org/10.1002/9781118776353">https://doi.org/10.1002/9781118776353</a>.
+</div>
+<div id="ref-rausand2020" class="csl-entry" role="listitem">
+Rausand, Marvin, Anne Barros, and Arnljot Høyland. 2020. <em>System Reliability Theory: Models, Statistical Methods, and Applications</em>. 3rd edn. Wiley. <a href="https://doi.org/10.1002/9781119373940">https://doi.org/10.1002/9781119373940</a>.
+</div>
+<div id="ref-rauzy1993" class="csl-entry" role="listitem">
+Rauzy, Antoine. 1993. <span>‘New Algorithms for Fault Trees Analysis’</span>. <em>Reliability Engineering &amp; System Safety</em> 40 (3): 203–11. <a href="https://doi.org/10.1016/0951-8320(93)90060-C">https://doi.org/10.1016/0951-8320(93)90060-C</a>.
+</div>
+<div id="ref-ruijters2015" class="csl-entry" role="listitem">
+Ruijters, Enno, and Mariëlle Stoelinga. 2015. <span>‘Fault Tree Analysis: A Survey of the State-of-the-Art in Modeling, Analysis and Tools’</span>. <em>Computer Science Review</em> 15–16: 29–62. <a href="https://doi.org/10.1016/j.cosrev.2015.03.001">https://doi.org/10.1016/j.cosrev.2015.03.001</a>.
+</div>
+<div id="ref-arp4761a" class="csl-entry" role="listitem">
+SAE International. 2023. <em><span>ARP4761A</span>: Guidelines for Conducting the Safety Assessment Process on Civil Aircraft, Systems, and Equipment</em>.
+</div>
+<div id="ref-stamatelatos2002" class="csl-entry" role="listitem">
+Stamatelatos, Michael, William Vesely, Joanne Dugan, Joseph Fragola, Joseph Minarick, and Jan Railsback. 2002. <em>Fault Tree Handbook with Aerospace Applications</em>. Version 1.1. NASA Office of Safety; Mission Assurance.
+</div>
+<div id="ref-vesely1981" class="csl-entry" role="listitem">
+Vesely, William E., Francine F. Goldberg, Norman H. Roberts, and David F. Haasl. 1981. <em>Fault Tree Handbook</em>. NUREG-0492. U.S. Nuclear Regulatory Commission.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/biztonsagkritikus-rendszerek\/en\/handbook\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/09-rbd.html" class="pagination-link" aria-label="System reliability: block diagrams and k-out-of-n systems">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">System reliability: block diagrams and k-out-of-n systems</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/11-event-tree.html" class="pagination-link" aria-label="Event trees, layers of protection and the bow-tie model">
+        <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Event trees, layers of protection and the bow-tie model</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 János Abonyi · University of Pannonia · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/">Practical guide</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

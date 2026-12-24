@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="János Abonyi">
+<meta name="dcterms.date" content="2026-01-01">
+<meta name="description" content="Open-access handbook on the design and assurance of safety-critical systems: accident models, risk assessment, HAZOP, FMEA, STPA, fault trees, LOPA, Markov models, SIL verification, safe architectures, software, human factors, the safety case, SOTIF, machine learning and cybersecurity.">
+
+<title>Safety-Critical Systems</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./chapters/01-accidents.html" rel="next">
+<link href="./assets/logo/pe-favicon.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-18038207a4bfd50187eff2b2f0526436.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-b782e8c9483d78fae688a1cc86c2872f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="Safety-Critical Systems">
+<meta property="og:description" content="Open-access handbook on the design and assurance of safety-critical systems: accident models, risk assessment, HAZOP, FMEA, STPA, fault trees, LOPA, Markov models, SIL verification, safe architectures, software, human factors, the safety case, SOTIF, machine learning and cybersecurity.">
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/handbook/abrak/gen/borito.png">
+<meta property="og:site_name" content="Safety-Critical Systems">
+<meta property="og:image:alt" content="Cover of the Safety-Critical Systems handbook">
+<meta property="og:image:height" content="1871">
+<meta property="og:image:width" content="1323">
+<link rel="alternate" hreflang="hu" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/"><link rel="alternate" hreflang="en" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/handbook/"><link rel="alternate" hreflang="x-default" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/handbook/"></head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/">
+    <span class="navbar-title">Safety-Critical Systems</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="./index.html" aria-current="page"> 
+<span class="menu-text">Handbook</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/"> 
+<span class="menu-text">Practical guide</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/"> 
+<span class="menu-text">Magyar</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">All textbooks</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/tree/main/en/text/kezikonyv/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="./safety-critical-systems.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Download PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="./safety-critical-systems.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Download ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./index.html">Preface</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/" class="sidebar-logo-link">
+      <img src="./assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="./assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I – Foundations</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/01-accidents.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Why do systems fail? Accidents and accident models</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/02-concepts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Concepts: hazard, risk, safety, reliability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/03-risk-assessment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Risk assessment and the acceptability of risk</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/04-lifecycle.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">The safety life cycle and the system of standards</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II – Hazard identification</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/05-hazard-identification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Hazard identification: from hazard lists to HAZOP</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/06-fmea.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">FMEA, FMECA and FMEDA</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/07-stpa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Systems-theoretic hazard analysis: STAMP and STPA</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III – Quantitative reliability and safety</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/08-reliability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Reliability theory and lifetime data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/09-rbd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">System reliability: block diagrams and k-out-of-n systems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/10-fault-tree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Fault tree analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/11-event-tree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Event trees, layers of protection and the bow-tie model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/12-markov.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Markov models and availability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/13-sil.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Verifying safety integrity: PFD, PFH and SIL</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part IV – Designing for safety</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/14-architectures.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Safe architectures and design principles</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/15-software.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Software safety</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/16-human.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">People in safety-critical systems</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Part V – Assurance and artificial intelligence</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/17-safety-case.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Safety case, intended functionality and cybersecurity</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapters/18-artificial-intelligence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Artificial intelligence in safety-critical systems</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/a-probability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Summary of probability theory</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/b-case-studies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">The three case studies</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/c-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">English–Hungarian glossary</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/d-standards.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Standards and legislation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./appendices/e-abbreviations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Abbreviations</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#preface" id="toc-preface" class="nav-link active" data-scroll-target="#preface">Preface</a>
+  <ul class="collapse">
+  <li><a href="#why-does-this-matter-to-everyone-today" id="toc-why-does-this-matter-to-everyone-today" class="nav-link" data-scroll-target="#why-does-this-matter-to-everyone-today">Why does this matter to everyone today?</a></li>
+  <li><a href="#who-is-this-book-for" id="toc-who-is-this-book-for" class="nav-link" data-scroll-target="#who-is-this-book-for">Who is this book for?</a></li>
+  <li><a href="#what-does-the-book-offer" id="toc-what-does-the-book-offer" class="nav-link" data-scroll-target="#what-does-the-book-offer">What does the book offer?</a></li>
+  <li><a href="#how-the-book-is-organised-and-why-these-topics" id="toc-how-the-book-is-organised-and-why-these-topics" class="nav-link" data-scroll-target="#how-the-book-is-organised-and-why-these-topics">How the book is organised, and why these topics</a></li>
+  <li><a href="#three-running-cases" id="toc-three-running-cases" class="nav-link" data-scroll-target="#three-running-cases">Three running cases</a></li>
+  <li><a href="#selected-reading-paths" id="toc-selected-reading-paths" class="nav-link" data-scroll-target="#selected-reading-paths">Selected reading paths</a></li>
+  <li><a href="#the-practical-guide-and-the-teaching-materials" id="toc-the-practical-guide-and-the-teaching-materials" class="nav-link" data-scroll-target="#the-practical-guide-and-the-teaching-materials">The practical guide and the teaching materials</a></li>
+  <li><a href="#notation-and-terminology" id="toc-notation-and-terminology" class="nav-link" data-scroll-target="#notation-and-terminology">Notation and terminology</a></li>
+  <li><a href="#background-and-acknowledgements" id="toc-background-and-acknowledgements" class="nav-link" data-scroll-target="#background-and-acknowledgements">Background and acknowledgements</a></li>
+  <li><a href="#corrections-and-feedback" id="toc-corrections-and-feedback" class="nav-link" data-scroll-target="#corrections-and-feedback">Corrections and feedback</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Safety-Critical Systems</h1>
+<p class="subtitle lead">Risk, reliability and functional safety, from hazard identification to the safety case</p>
+</div>
+
+<div>
+  <div class="description">
+    Open-access handbook on the design and assurance of safety-critical systems: accident models, risk assessment, HAZOP, FMEA, STPA, fault trees, LOPA, Markov models, SIL verification, safe architectures, software, human factors, the safety case, SOTIF, machine learning and cybersecurity.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>János Abonyi </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+
+<section id="preface" class="level1 unnumbered">
+<h1 class="unnumbered">Preface</h1><p><img src="abrak/gen/borito.png" title="Safety-Critical Systems" class="quarto-cover-image nolightbox img-fluid" alt="Cover of the Safety-Critical Systems handbook"></p>
+<p>The cooling of a chemical reactor stops. The radar of a car takes a tin can lying on the road for a pedestrian and slams on the brakes. The arm of a collaborative robot approaches the worker beside it faster than permitted. The three situations come from different industries, but they ask the same question: does the system still do its job when something goes wrong, or when its environment behaves differently from what the designers expected? This book is about how you can give a well-founded answer to that question, supported by numbers and arguments.</p>
+<section id="why-does-this-matter-to-everyone-today" class="level2">
+<h2 class="anchored" data-anchor-id="why-does-this-matter-to-everyone-today">Why does this matter to everyone today?</h2>
+<p>Safety is not the concern of a narrow specialism. Behind every engineering decision lies the question of what happens if things do not turn out as we planned. A badly sized valve, an ignored edge case in software or an overoptimistic assumption about an operator’s reaction time can cost lives just as easily as skipped maintenance. The investigation reports of major accidents (Texas City, Buncefield, the two crashes of the Boeing 737 MAX) show the same thing again and again: a catastrophe is rarely the consequence of a single error, and there were almost always warning signs that somebody could have seen.</p>
+<p>Two things follow. One is that safety cannot be “bolted on” to a finished system afterwards: it has to be designed, calculated and verified, from the concept through operation to decommissioning. The other is that this requires a common language and a common way of thinking. The safety engineer, the process engineer, the software developer, the quality specialist and the manager can make a good decision together only if they all understand what risk means, what a protection layer is worth, and when we can say that a risk is acceptable.</p>
+<p>A <strong>safety-critical system</strong> is a system whose malfunction can endanger human life, health, the natural environment or significant material assets. Examples are the protection systems of the process industry, the braking and steering systems of vehicles, railway signalling and interlocking equipment, the flight controls of aircraft, medical devices and industrial robot cells. The list keeps growing, because software, network connections and machine learning are taking over more and more of the decisions that people used to make. Knowing how to design and develop safety-critical systems is therefore no longer only for those who build nuclear power stations or aircraft.</p>
+</section>
+<section id="who-is-this-book-for" class="level2">
+<h2 class="anchored" data-anchor-id="who-is-this-book-for">Who is this book for?</h2>
+<p><strong>Undergraduate engineering students</strong> who are just getting to know the concepts of risk, reliability and functional safety. The book assumes no prior knowledge of safety engineering: the chapters start with real cases, introduce every concept with a figure and an example, and the necessary foundations of probability theory are summarised in Appendix <a href="appendices/a-probability.html" class="quarto-xref"><span>Appendix A — Summary of probability theory</span></a>.</p>
+<p><strong>Students on master’s and postgraduate programmes</strong> who need to apply the methods in greater depth and with numbers: fault trees, Markov models, calculating the probability of failure on demand (PFD) and the frequency of dangerous failure (PFH) of safety functions, and building a safety case.</p>
+<p><strong>Practising engineers</strong> who design, develop, operate, assess or license safety-critical systems. Mechanical, chemical, electrical, mechatronics and software engineers and quality specialists all rely on the same methods, only in the different words of different standards. The book therefore teaches the common theoretical core and always shows how the same idea appears in the process industry (IEC 61511), road vehicles (ISO 26262, ISO 21448), machinery (ISO 13849, IEC 62061), railways (EN 50126 series), aviation (ARP4754B, ARP4761A, DO-178C) and medical devices (ISO 14971, IEC 62304). The toolset of the practical guide is also meant for them: the browser apps, the Python notebooks and the sample prompts for risk analysis.</p>
+<p><strong>Everyone who does not work in this field</strong> but whose decisions have safety consequences: project managers, buyers, software developers, developers of artificial intelligence (AI) systems, and executives. For them the best way in is the first part of the book and, among the selected reading paths, the quick introduction. If all you take away is the habit of asking “what can go wrong, and what happens then?” at every decision, the book has already achieved its aim.</p>
+</section>
+<section id="what-does-the-book-offer" class="level2">
+<h2 class="anchored" data-anchor-id="what-does-the-book-offer">What does the book offer?</h2>
+<p>The book develops three abilities that build on one another (Figure <a href="#fig-koncepcio" class="quarto-xref"><span>1</span></a>).</p>
+<ol type="1">
+<li><strong>Seeing the hazard.</strong> Once you know the patterns of accidents and the methods of hazard identification (the hazard and operability study, HAZOP; failure mode and effects analysis, FMEA; system-theoretic process analysis, STPA), you can explore methodically what can go wrong and with what consequences.</li>
+<li><strong>Calculating the risk.</strong> Reliability theory, block diagrams, fault trees, event trees, Markov models and the calculation of the integrity of safety functions show how large the residual risk is and where it is worth reducing.</li>
+<li><strong>Arguing for safety.</strong> Safety architectures, requirements for software and for people, and the tools of the safety case help you to demonstrate the safety of the system in a way that is transparent to the customer, the authority and the independent assessor as well.</li>
+</ol>
+<div id="fig-koncepcio" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-koncepcio-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="abrak/gen/konyv-koncepcio.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-koncepcio-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The concept of the book. Three abilities follow from the central question; the five parts of the book build them up, the running cases link them, and the tools of the practical guide let you try them out. Notice that the arrows point in one direction: calculation builds on seeing, and argument builds on calculation.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="how-the-book-is-organised-and-why-these-topics" class="level2">
+<h2 class="anchored" data-anchor-id="how-the-book-is-organised-and-why-these-topics">How the book is organised, and why these topics</h2>
+<p>The book follows the safety life cycle (Figure <a href="#fig-szerkezet" class="quarto-xref"><span>2</span></a>): from the lessons of accidents and the basic concepts, through uncovering hazards and quantifying risk, to design and the demonstration of safety. We chose each topic because it supports a decision that is indispensable at some step of the life cycle in practice.</p>
+<div id="fig-szerkezet" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-szerkezet-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="abrak/gen/konyv-szerkezet.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-szerkezet-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: The structure of the book along the safety life cycle. The coloured bands show which phases of the life cycle each part covers; it is easy to see that the quantitative methods (Part III) work in the middle of the life cycle, between the requirements and the architecture.
+</figcaption>
+</figure>
+</div>
+<p><strong>Part I – Foundations (Chapters 1–4).</strong> We begin with accidents because every rule of safety engineering was born of a catastrophe that actually happened, and because accident models determine how we think about causes. We then clarify the concepts (hazard, risk, fault, failure), because without them the numbers that come later cannot be interpreted. The question of the acceptability of risk belongs here because it sets the goal of every further method: how far the risk has to be reduced. Finally, the standards and the safety life cycle show the framework in which all this takes place in practice.</p>
+<p><strong>Part II – Hazard identification (Chapters 5–7).</strong> What we have not identified, we cannot manage. HAZOP approaches the problem from the side of processes, FMEA from components and functions, and STPA from control interactions; together the three methods cover the most important sources of hazards.</p>
+<p><strong>Part III – Quantitative reliability and safety (Chapters 8–13).</strong> This is the methodological backbone of the book. We proceed from lifetime data and block diagrams, through the fault tree, the event tree and layer of protection analysis, to Markov models and the verification of the integrity of safety functions. It is so detailed because most safety decisions come down to a number in the end: whether the probability of dangerous failure is small enough.</p>
+<p><strong>Part IV – Design for safety (Chapters 14–16).</strong> The numbers are changed by design. This part is about fault-tolerant architectures, the safety of software, and people, because a significant share of today’s accidents originate at the level of software and the human–machine relationship.</p>
+<p><strong>Part V – Assurance and artificial intelligence (Chapters 17–18).</strong> Safety also has to be demonstrated. Chapter 17 presents the safety case, which ties together the earlier results and extends them to two sources of hazard for which failure-based methods have no answer: insufficiency of the intended functionality (SOTIF) and deliberate attack (cybersecurity). Chapter 18 is what is new in this book: how a system containing learning components can be safe, and how functional safety fits in with the artificial intelligence management system (ISO/IEC 42001) and the EU AI Act.</p>
+<p>Every chapter starts with a real case that carries the lesson of the chapter within it. This is followed by a small life cycle map and the learning outcomes, and at the end you will find a summary, self-check questions with solutions, and the related exercise.</p>
+</section>
+<section id="three-running-cases" class="level2">
+<h2 class="anchored" data-anchor-id="three-running-cases">Three running cases</h2>
+<p>The methods are linked by three case studies that run through the book. All three are fictitious but model real engineering problems, and the numerical values are of the orders of magnitude usual in the literature. They are described in detail in Appendix <a href="appendices/b-case-studies.html" class="quarto-xref"><span>Appendix B — The three case studies</span></a>.</p>
+<div class="doboz doboz-esetA"><div class="doboz-cim">A – ReactorGuard: protection system of an exothermic reactor</div><div class="doboz-tartalom">
+<p>A semi-batch stirred reactor in which an exothermic reaction takes place. If the cooling fails, the temperature can run away and the pressure can rise above what the vessel can withstand. In this case we follow the HAZOP, the layer of protection analysis (LOPA), the allocation of the safety integrity level (SIL), the fault tree, and the PFD calculation of the safety function (PFD: probability of failure on demand).</p>
+</div></div>
+<div class="doboz doboz-esetB"><div class="doboz-cim">B – AutoBrake: automatic emergency braking assistant</div><div class="doboz-tartalom">
+<p>The radar- and camera-based emergency braking assistant (AEB, autonomous emergency braking) of a passenger car, with an electrohydraulic brake actuator. We use this case to present hazard analysis and risk assessment (HARA), ASIL classification (automotive safety integrity level), FMEA and its diagnostic variant, FMEDA (failure modes, effects and diagnostic analysis), fault-tolerant architectures, the safety of the intended functionality and the safety questions of machine learning.</p>
+</div></div>
+<div class="doboz doboz-esetC"><div class="doboz-cim">C – CobotCell: collaborative robot cell</div><div class="doboz-tartalom">
+<p>An assembly cell in which a person and a collaborative robot work in a shared workspace. We use this case to present machinery risk assessment (ISO 12100), the determination of the required performance level (PL), system-theoretic hazard analysis (STPA) and the role of human factors. CobotCell also appears in another volume of the series, <em>Systems Engineering: Concepts and Methods</em>; here we explore its safety aspects.</p>
+</div></div>
+</section>
+<section id="selected-reading-paths" class="level2">
+<h2 class="anchored" data-anchor-id="selected-reading-paths">Selected reading paths</h2>
+<p>The chapters can also be read on their own. If you are not reading from beginning to end, choose a path that suits your goals (Figure <a href="#fig-utvonalak" class="quarto-xref"><span>3</span></a>). Each path starts with the concepts and leads to the key method of its own field.</p>
+<div id="fig-utvonalak" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-utvonalak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="abrak/gen/olvasasi-utvonalak.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-utvonalak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Selected reading paths, drawn as metro lines. Each line represents a reader’s goal and the stops are the recommended chapters; where several lines run through one stop (for example Chapters 2 and 3), that is the common foundation nobody should miss.
+</figcaption>
+</figure>
+</div>
+<div id="tbl-utvonalak" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-utvonalak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Suggested reading paths
+</figcaption>
+<div aria-describedby="tbl-utvonalak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Path</th>
+<th style="text-align: left;">Recommended for</th>
+<th style="text-align: left;">Recommended chapters</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Quick introduction</td>
+<td style="text-align: left;">those working outside the field or just starting out</td>
+<td style="text-align: left;">1, 2, 3, 4, 5, 17</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Process safety (IEC 61511)</td>
+<td style="text-align: left;">process engineers, plant operators</td>
+<td style="text-align: left;">2, 3, 5, 10, 11, 13, 14</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Road vehicles (ISO 26262, ISO 21448)</td>
+<td style="text-align: left;">automotive developers</td>
+<td style="text-align: left;">2, 4, 5, 6, 14, 15, 17, 18</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Machinery safety and robotics</td>
+<td style="text-align: left;">mechanical and automation engineers</td>
+<td style="text-align: left;">3, 4, 7, 9, 13, 16</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Reliability modelling</td>
+<td style="text-align: left;">reliability engineers, data analysts</td>
+<td style="text-align: left;">8, 9, 10, 11, 12, Appendix A</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Software and AI-based systems</td>
+<td style="text-align: left;">software and AI developers</td>
+<td style="text-align: left;">7, 15, 17, 18</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="the-practical-guide-and-the-teaching-materials" class="level2">
+<h2 class="anchored" data-anchor-id="the-practical-guide-and-the-teaching-materials">The practical guide and the teaching materials</h2>
+<p>The handbook has a companion volume, the <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/"><em>Practical guide</em></a>. Every exercise is built up in the same way: a specific problem presented with a figure, the task, and then the model solution, which shows what a good result looks like and how to interpret it. The exercises come with interactive apps that run in the browser and Python notebooks that can be run in Google Colab. For the analysis of lifetime data you can also use <a href="https://complexsystemsintelligence.github.io/survml"><em>survml</em></a>, a Python package from our research group.</p>
+<p>For teaching, every chapter also has a slide deck and a self-check quiz; these are available on the <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/teaching/">teaching materials</a> page. In the text of the handbook, the <strong>Where can you try it?</strong> boxes show which exercise, app, notebook or slide deck belongs to the method in question.</p>
+</section>
+<section id="notation-and-terminology" class="level2">
+<h2 class="anchored" data-anchor-id="notation-and-terminology">Notation and terminology</h2>
+<p>The book uses the English technical terms of the standards and the literature. Every abbreviation is spelt out where it first occurs; if an abbreviation stands in a heading, the first sentence after the heading explains it. All abbreviations are listed in Appendix <a href="appendices/e-abbreviations.html" class="quarto-xref"><span>Appendix E — Abbreviations</span></a>, and the English–Hungarian glossary is in Appendix <a href="appendices/c-glossary.html" class="quarto-xref"><span>Appendix C — English–Hungarian glossary</span></a>. The meaning of the highlighted boxes:</p>
+<ul>
+<li><strong>A real case to start with:</strong> an event that actually happened and that raises the question of the chapter.</li>
+<li><strong>Learning outcomes:</strong> what you will know by the end of the chapter.</li>
+<li><strong>Key concept:</strong> a precise definition, in the wording of a standard where possible.</li>
+<li><strong>Running case (A, B, C):</strong> the current step of the three case studies.</li>
+<li><strong>Worked example:</strong> a problem calculated step by step.</li>
+<li><strong>Common pitfall:</strong> a typical mistake often seen in practice.</li>
+<li><strong>Case study of an accident:</strong> the lesson of a real accident, based on the investigation reports.</li>
+<li><strong>Looking further:</strong> an advanced or neighbouring topic.</li>
+<li><strong>Where can you try it?:</strong> the related exercise, app, notebook and slide deck.</li>
+<li><strong>Check yourself:</strong> questions with solutions that can be opened.</li>
+</ul>
+<p>We write probabilities and frequencies in scientific notation (<span class="math inline">\(10^{-4}\)</span>) and give failure rates per hour (<span class="math inline">\(\text{h}^{-1}\)</span>) or in FIT (failures in time, 1 FIT <span class="math inline">\(=10^{-9}\,\text{h}^{-1}\)</span>).</p>
+</section>
+<section id="background-and-acknowledgements" class="level2">
+<h2 class="anchored" data-anchor-id="background-and-acknowledgements">Background and acknowledgements</h2>
+<p>The story of this book begins with the story of a university course. I developed the course <em>Safety-Critical Systems</em> for the master’s programme of the University of Pannonia, and the lecture notes that accompanied it, published in 2014 <span class="citation" data-cites="abonyi2014">(<a href="references.html#ref-abonyi2014" role="doc-biblioref">Abonyi and Fülep 2014</a>)</span>, were the predecessor of this book. The idea of the course was born on the Continental specialisation: that was where it became clear that the automotive engineers of the future must acquire the knowledge of functional safety, risk analysis and reliability not as an optional extra but as basic professional preparation. The driver assistance, braking and steering systems of a modern vehicle are now just as much safety-critical software systems as the protection of a chemical reactor.</p>
+<p>I therefore owe special thanks to Continental, now Aumovio, and to the engineers there. Our joint work, the conversations with the students of the specialisation and the questions of practising engineers did much to shape what is worth teaching from this field, and how.</p>
+<p>The methodological core of the chapters on risk analysis and reliability in the lecture notes has been kept, but every chapter has been rewritten. The background in standards follows today’s editions, and incorrect or outdated definitions have been corrected. New chapters have been written on accident models, HAZOP, STPA, layers of protection, Markov models, the verification of safety functions, human reliability and the safety case, as well as on SOTIF, artificial intelligence and cybersecurity. Every figure is new, our own vector artwork.</p>
+<p>I am grateful to Tímea Fülep, former co-author of the lecture notes, whose chapters on automotive safety strategies and brake system architectures were the starting point for some of the examples in Chapter 14. I thank the students of the University of Pannonia for the feedback they gave during the years in which the notes were in use.</p>
+<p>I hope that everyone will find in this book what is important and useful for their own work.</p>
+</section>
+<section id="corrections-and-feedback" class="level2">
+<h2 class="anchored" data-anchor-id="corrections-and-feedback">Corrections and feedback</h2>
+<p>The book is an open publication under continuous improvement. You can report an error or inaccuracy, or make a suggestion, with the “Report an error or suggestion” link on the pages of the web edition. Every release has its own DOI and can therefore be cited exactly; the common identifier of the releases is <a href="https://doi.org/10.5281/zenodo.24413011" target="_blank" rel="noopener">10.5281/zenodo.24413011</a>, which always points to the latest version.</p>
+<div class="doboz doboz-kitekintes"><div class="doboz-cim">About the standards</div><div class="doboz-tartalom">
+<p>The book refers to many standards but replaces none of them. The exact requirements of a standard must always be taken from the original text of the valid edition. The book follows the editions valid at the end of 2026; where a new edition is in preparation (for example the third editions of IEC 61508 and ISO 26262), we say so.</p>
+</div></div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-abonyi2014" class="csl-entry" role="listitem">
+Abonyi, János, and Tímea Fülep. 2014. <em>Biztonságkritikus Rendszerek [Safety-Critical Systems]</em>. Pannon Egyetem.
+</div>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/biztonsagkritikus-rendszerek\/en\/handbook\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./chapters/01-accidents.html" class="pagination-link" aria-label="Why do systems fail? Accidents and accident models">
+        <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Why do systems fail? Accidents and accident models</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 János Abonyi · University of Pannonia · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/">Practical guide</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

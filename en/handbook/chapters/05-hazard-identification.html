@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Open-access handbook on the design and assurance of safety-critical systems: accident models, risk assessment, HAZOP, FMEA, STPA, fault trees, LOPA, Markov models, SIL verification, safe architectures, software, human factors, the safety case, SOTIF, machine learning and cybersecurity.">
+
+<title>5&nbsp; Hazard identification: from hazard lists to HAZOP – Safety-Critical Systems</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/06-fmea.html" rel="next">
+<link href="../chapters/04-lifecycle.html" rel="prev">
+<link href="../assets/logo/pe-favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-18038207a4bfd50187eff2b2f0526436.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-b782e8c9483d78fae688a1cc86c2872f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+
+
+<meta property="og:title" content="5&nbsp; Hazard identification: from hazard lists to HAZOP – Safety-Critical Systems">
+<meta property="og:description" content="Open-access handbook on the design and assurance of safety-critical systems: accident models, risk assessment, HAZOP, FMEA, STPA, fault trees, LOPA, Markov models, SIL verification, safe architectures, software, human factors, the safety case, SOTIF, machine learning and cybersecurity.">
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/handbook/abrak/gen/terkep-05.svg">
+<meta property="og:site_name" content="Safety-Critical Systems">
+<link rel="alternate" hreflang="hu" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/05-veszelyazonositas.html"><link rel="alternate" hreflang="en" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/handbook/chapters/05-hazard-identification.html"><link rel="alternate" hreflang="x-default" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/handbook/chapters/05-hazard-identification.html"></head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/">
+    <span class="navbar-title">Safety-Critical Systems</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Handbook</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/"> 
+<span class="menu-text">Practical guide</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/05-veszelyazonositas.html"> 
+<span class="menu-text">Magyar</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">All textbooks</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/tree/main/en/text/kezikonyv/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../safety-critical-systems.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Download PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../safety-critical-systems.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Download ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/05-hazard-identification.html">Part II – Hazard identification</a></li><li class="breadcrumb-item"><a href="../chapters/05-hazard-identification.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Hazard identification: from hazard lists to HAZOP</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/" class="sidebar-logo-link">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I – Foundations</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-accidents.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Why do systems fail? Accidents and accident models</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-concepts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Concepts: hazard, risk, safety, reliability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-risk-assessment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Risk assessment and the acceptability of risk</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-lifecycle.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">The safety life cycle and the system of standards</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II – Hazard identification</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-hazard-identification.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Hazard identification: from hazard lists to HAZOP</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-fmea.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">FMEA, FMECA and FMEDA</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-stpa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Systems-theoretic hazard analysis: STAMP and STPA</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III – Quantitative reliability and safety</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-reliability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Reliability theory and lifetime data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-rbd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">System reliability: block diagrams and k-out-of-n systems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-fault-tree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Fault tree analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-event-tree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Event trees, layers of protection and the bow-tie model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-markov.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Markov models and availability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-sil.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Verifying safety integrity: PFD, PFH and SIL</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part IV – Designing for safety</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-architectures.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Safe architectures and design principles</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-software.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Software safety</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-human.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">People in safety-critical systems</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Part V – Assurance and artificial intelligence</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-safety-case.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Safety case, intended functionality and cybersecurity</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-artificial-intelligence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Artificial intelligence in safety-critical systems</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/a-probability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Summary of probability theory</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/b-case-studies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">The three case studies</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/c-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">English–Hungarian glossary</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/d-standards.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Standards and legislation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/e-abbreviations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Abbreviations</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-veszelyazonositas-elvek" id="toc-sec-veszelyazonositas-elvek" class="nav-link active" data-scroll-target="#sec-veszelyazonositas-elvek"><span class="header-section-number">5.1</span> Principles of hazard identification</a></li>
+  <li><a href="#sec-elozetes-modszerek" id="toc-sec-elozetes-modszerek" class="nav-link" data-scroll-target="#sec-elozetes-modszerek"><span class="header-section-number">5.2</span> Preliminary methods</a>
+  <ul class="collapse">
+  <li><a href="#sec-veszelylistak" id="toc-sec-veszelylistak" class="nav-link" data-scroll-target="#sec-veszelylistak"><span class="header-section-number">5.2.1</span> Hazard lists and thinking in energy sources</a></li>
+  <li><a href="#sec-pha" id="toc-sec-pha" class="nav-link" data-scroll-target="#sec-pha"><span class="header-section-number">5.2.2</span> Preliminary hazard analysis (PHA)</a></li>
+  <li><a href="#sec-what-if" id="toc-sec-what-if" class="nav-link" data-scroll-target="#sec-what-if"><span class="header-section-number">5.2.3</span> What-if analysis</a></li>
+  </ul></li>
+  <li><a href="#sec-hazop" id="toc-sec-hazop" class="nav-link" data-scroll-target="#sec-hazop"><span class="header-section-number">5.3</span> HAZOP: hazard and operability study</a>
+  <ul class="collapse">
+  <li><a href="#sec-hazop-alapgondolat" id="toc-sec-hazop-alapgondolat" class="nav-link" data-scroll-target="#sec-hazop-alapgondolat"><span class="header-section-number">5.3.1</span> The basic idea</a></li>
+  <li><a href="#sec-hazop-menet" id="toc-sec-hazop-menet" class="nav-link" data-scroll-target="#sec-hazop-menet"><span class="header-section-number">5.3.2</span> How the study proceeds</a></li>
+  <li><a href="#sec-hazop-reaktorved" id="toc-sec-hazop-reaktorved" class="nav-link" data-scroll-target="#sec-hazop-reaktorved"><span class="header-section-number">5.3.3</span> A worked HAZOP for the ReactorGuard case</a></li>
+  <li><a href="#sec-hazop-valtozatok" id="toc-sec-hazop-valtozatok" class="nav-link" data-scroll-target="#sec-hazop-valtozatok"><span class="header-section-number">5.3.4</span> Variants of HAZOP</a></li>
+  <li><a href="#sec-hazop-korlatai" id="toc-sec-hazop-korlatai" class="nav-link" data-scroll-target="#sec-hazop-korlatai"><span class="header-section-number">5.3.5</span> Strengths and limitations of HAZOP</a></li>
+  </ul></li>
+  <li><a href="#sec-funkcioalapu" id="toc-sec-funkcioalapu" class="nav-link" data-scroll-target="#sec-funkcioalapu"><span class="header-section-number">5.4</span> Function-based hazard analysis</a>
+  <ul class="collapse">
+  <li><a href="#sec-fha" id="toc-sec-fha" class="nav-link" data-scroll-target="#sec-fha"><span class="header-section-number">5.4.1</span> Functional hazard assessment (FHA)</a></li>
+  <li><a href="#sec-hara" id="toc-sec-hara" class="nav-link" data-scroll-target="#sec-hara"><span class="header-section-number">5.4.2</span> Hazard analysis and risk assessment (HARA)</a></li>
+  </ul></li>
+  <li><a href="#sec-modszervalasztas" id="toc-sec-modszervalasztas" class="nav-link" data-scroll-target="#sec-modszervalasztas"><span class="header-section-number">5.5</span> Choosing a method</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/05-hazard-identification.html">Part II – Hazard identification</a></li><li class="breadcrumb-item"><a href="../chapters/05-hazard-identification.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Hazard identification: from hazard lists to HAZOP</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-veszelyazonositas" class="quarto-section-identifier"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Hazard identification: from hazard lists to HAZOP</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><em>HAZOP: hazard and operability study.</em></p>
+<p><img src="../abrak/gen/terkep-05.svg" class="img-fluid" style="width:100.0%"></p>
+<div class="doboz doboz-nyito"><div class="doboz-cim">Seveso: a deviation nobody had thought of (1976)</div><div class="doboz-tartalom">
+<p>On Saturday, 10 July 1976, at the ICMESA chemical plant in the small Italian town of Meda, next door to Seveso, a batch was interrupted in a reactor producing 2,4,5-trichlorophenol because the plant was shutting down for the weekend. The reactor was heated by exhaust steam from the turbine of the plant’s own power station. The lower the load on the turbine, the hotter its exhaust steam, and that day, with other parts of the plant already shut down, the heating steam was much hotter than it needed to be <span class="citation" data-cites="ichemeseveso">(<a href="../references.html#ref-ichemeseveso" role="doc-biblioref">Marsh 2023</a>)</span>.</p>
+<p>The batch was stopped before the distillation step had been completed: the steam was shut off and the agitator was stopped, although the plant’s own rules prohibited stopping at this stage <span class="citation" data-cites="ichemeseveso">(<a href="../references.html#ref-ichemeseveso" role="doc-biblioref">Marsh 2023</a>)</span>. The reaction mixture was left in the reactor without agitation or cooling <span class="citation" data-cites="hseseveso">(<a href="../references.html#ref-hseseveso" role="doc-biblioref">Health and Safety Executive 2026</a>)</span>. The company knew the hazard of the main exothermic reaction, but the hotter heating and the long standing time set off a weaker exothermic reaction to which little attention had been paid, and over several hours it ran away. At 12:37 the reactor’s rupture disc burst, and for about twenty minutes a dense white cloud poured out, carrying a small amount of the extremely toxic 2,3,7,8-tetrachlorodibenzo-p-dioxin (TCDD). The rupture disc, set at 3.5 bar, had been sized for the overpressure of transferring the reactant with compressed air, not for a runaway reaction <span class="citation" data-cites="hseseveso">(<a href="../references.html#ref-hseseveso" role="doc-biblioref">Health and Safety Executive 2026</a>)</span>.</p>
+<p>No deaths were attributed to the dioxin, but about two hundred people developed a skin condition (chloracne), and many others showed further symptoms <span class="citation" data-cites="ichemeseveso">(<a href="../references.html#ref-ichemeseveso" role="doc-biblioref">Marsh 2023</a>)</span>. Thousands of animals died in the contaminated area, and many thousands more had to be slaughtered <span class="citation" data-cites="hseseveso">(<a href="../references.html#ref-hseseveso" role="doc-biblioref">Health and Safety Executive 2026</a>)</span>. The accident led the European Community to adopt, in 1982, its first directive on the prevention of major industrial accidents, known ever since as the Seveso Directive <span class="citation" data-cites="ichemeseveso">(<a href="../references.html#ref-ichemeseveso" role="doc-biblioref">Marsh 2023</a>)</span>.</p>
+</div></div>
+<p>The lesson of Seveso is that the accident began with <strong>deviations</strong>: the heating steam was hotter than usual because another part of the plant had shut down, the batch was interrupted at a prohibited point, and the reactor’s last line of defence had been sized for a different scenario. The first deviation came from a remote interaction within the system, the second from a procedural step, the third from incomplete hazard identification. None of them needed a failed component. HAZOP, the central method of this chapter, exists to search for exactly these deviations in a systematic way.</p>
+<p>A risk assessment can only be as good as the hazard identification behind it is complete. A hazard that has not been found appears in no risk calculation, and no protection is built against it. Hazard identification is therefore the most critical step of the safety life cycle, and also the one that lends itself least to an algorithm: it takes method, teamwork and professional experience. This chapter starts with the general principles of hazard identification, then presents the preliminary methods (hazard lists, preliminary hazard analysis, what-if analysis), discusses in detail HAZOP, the basic method of the process industries, and ends with the function-based methods (FHA, HARA). FMEA and STPA have chapters of their own.</p>
+<div class="doboz doboz-cel"><div class="doboz-cim">Learning outcomes</div><div class="doboz-tartalom">
+<p>By the end of this chapter you will be able to</p>
+<ul>
+<li>explain why the completeness of hazard identification cannot be proved, and what improves it;</li>
+<li>carry out a preliminary hazard analysis based on checklists and on thinking in energy sources;</li>
+<li>plan and lead a HAZOP session: nodes, design intent, guide words, deviations, causes, consequences, safeguards, recommendations;</li>
+<li>carry out a functional hazard assessment (FHA) and an ISO 26262 HARA for a simple vehicle function;</li>
+<li>choose a method that suits the life cycle phase and the nature of the system.</li>
+</ul>
+</div></div>
+<section id="sec-veszelyazonositas-elvek" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="sec-veszelyazonositas-elvek"><span class="header-section-number">5.1</span> Principles of hazard identification</h2>
+<p>The aim of hazard identification is to find every reasonably foreseeable hazard, hazardous situation and hazardous event of the system: in normal operation, during start-up and shutdown, during maintenance, after failures, and in the case of foreseeable misuse as well. Some basic principles:</p>
+<ul>
+<li><strong>Completeness cannot be proved, only made more likely.</strong> No method guarantees that you have found every hazard. What raises the likelihood of completeness is the combined use of several methods with different viewpoints: a component-oriented method (FMEA), a process-oriented one (HAZOP) and a function- or control-oriented one (FHA, STPA) will each find different hazards.</li>
+<li><strong>Teamwork.</strong> Hazard identification is a multidisciplinary activity. The designer knows the intent, the operator knows how the plant really runs, the maintainer knows the typical failures, and the safety specialist knows the method. An analyst working alone reproduces their own blind spots. At Seveso, a power station engineer might have known that the turbine delivers hotter steam at low load.</li>
+<li><strong>Structured creativity.</strong> A good method provides a framework (we examine every node and every parameter) and at the same time encourages “what if” thinking.</li>
+<li><strong>Documentation.</strong> The result of hazard identification is the <strong>hazard log</strong>: a living record of the hazards found, their causes and consequences, the safeguards and the recommendations, to be maintained throughout the life cycle.</li>
+<li><strong>Timing.</strong> Hazard identification must start as early as possible, while the design is still cheap to change, and must be repeated with increasingly detailed methods as the design progresses.</li>
+</ul>
+</section>
+<section id="sec-elozetes-modszerek" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="sec-elozetes-modszerek"><span class="header-section-number">5.2</span> Preliminary methods</h2>
+<section id="sec-veszelylistak" class="level3" data-number="5.2.1">
+<h3 data-number="5.2.1" class="anchored" data-anchor-id="sec-veszelylistak"><span class="header-section-number">5.2.1</span> Hazard lists and thinking in energy sources</h3>
+<p>The simplest tool, and still an indispensable one, is the <strong>checklist</strong>: a list of possible types of hazard that sums up past experience. Annex B of ISO 12100, for example, lists the typical hazards of machinery (mechanical, electrical, thermal, noise, vibration, radiation, materials, ergonomics, environment) <span class="citation" data-cites="iso12100">(<a href="../references.html#ref-iso12100" role="doc-biblioref">ISO 2010</a>)</span>. According to Haddon’s energy–barrier view (Section <a href="01-accidents.html#sec-energia-gat" class="quarto-xref"><span>1.4.2</span></a>), there is some source of energy behind every hazard. A good starting point is therefore to take stock of the energies stored or converted in the system: potential, kinetic, pressure, thermal, chemical, electrical and radiation energy.</p>
+<p>The strength of a checklist is that it is quick and that past experience is not lost. Its weakness is that it finds only what is on the list: it is blind to new technology and to unusual interactions.</p>
+</section>
+<section id="sec-pha" class="level3" data-number="5.2.2">
+<h3 data-number="5.2.2" class="anchored" data-anchor-id="sec-pha"><span class="header-section-number">5.2.2</span> Preliminary hazard analysis (PHA)</h3>
+<p>The abbreviation in the heading stands for preliminary hazard analysis (PHA). This is the method for the concept phase, when only the main elements of the design are known. The system safety standard MIL-STD-882E <span class="citation" data-cites="milstd882e">(<a href="../references.html#ref-milstd882e" role="doc-biblioref">U.S. Department of Defense 2012</a>)</span> begins by compiling a preliminary hazard list (PHL); then, for each hazard, it determines the possible causes, the consequences, a preliminary risk classification (usually with a risk matrix), and the measures or further analyses required. The result of the PHA shows where detailed analysis (HAZOP, FMEA, fault tree) will be needed later. So the PHA does not replace the detailed methods. It gives them direction, by telling you where the team’s expensive time is best spent. The preliminary classification uses the risk matrix introduced in Section <a href="02-concepts.html#sec-kockazat-abrazolas" class="quarto-xref"><span>2.2.1</span></a>, and it may change after the detailed analyses.</p>
+<div class="doboz doboz-esetC"><div class="doboz-cim">CobotCell: preliminary hazard analysis (extract)</div><div class="doboz-tartalom">
+<div id="tbl-pha-kobocella" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-pha-kobocella-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5.1: Extract from the preliminary hazard analysis of CobotCell
+</figcaption>
+<div aria-describedby="tbl-pha-kobocella-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Hazard</th>
+<th style="text-align: left;">Hazardous situation</th>
+<th style="text-align: left;">Possible consequence</th>
+<th style="text-align: left;">Preliminary risk</th>
+<th style="text-align: left;">Measure, further analysis</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">kinetic energy of the robot arm</td>
+<td style="text-align: left;">the assembler is in the shared workspace</td>
+<td style="text-align: left;">collision, head injury</td>
+<td style="text-align: left;">intolerable</td>
+<td style="text-align: left;">speed and separation monitoring (determine PL<sub>r</sub>), STPA</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">clamping force at the gripper</td>
+<td style="text-align: left;">hand close to the gripper</td>
+<td style="text-align: left;">trapped finger</td>
+<td style="text-align: left;">intolerable</td>
+<td style="text-align: left;">power and force limiting, ISO/TS 15066 limit values</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">falling workpiece</td>
+<td style="text-align: left;">the robot moves loads above the assembler</td>
+<td style="text-align: left;">impact, bruising</td>
+<td style="text-align: left;">tolerable if ALARP</td>
+<td style="text-align: left;">path planning constraints, gripper monitoring</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">compressed air</td>
+<td style="text-align: left;">hose rupture</td>
+<td style="text-align: left;">eye and skin injury</td>
+<td style="text-align: left;">tolerable if ALARP</td>
+<td style="text-align: left;">hose restraint, pressure reduction</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">software update</td>
+<td style="text-align: left;">the robot behaves differently after the update</td>
+<td style="text-align: left;">unexpected movement</td>
+<td style="text-align: left;">intolerable</td>
+<td style="text-align: left;">change management, validation after update</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">repetitive movements</td>
+<td style="text-align: left;">the assembler follows the robot’s pace</td>
+<td style="text-align: left;">musculoskeletal complaints</td>
+<td style="text-align: left;">tolerable if ALARP</td>
+<td style="text-align: left;">ergonomic study, pacing</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The last but one row of the table shows clearly that hazard identification is not only about hardware: software changes, organisational processes and human–machine collaboration are sources of hazard too.</p>
+</div></div>
+</section>
+<section id="sec-what-if" class="level3" data-number="5.2.3">
+<h3 data-number="5.2.3" class="anchored" data-anchor-id="sec-what-if"><span class="header-section-number">5.2.3</span> What-if analysis</h3>
+<p>What-if analysis is structured brainstorming: the team asks “What if…?” questions about particular parts or operations of the system (“What if the cooling water pump stops?”, “What if the operator charges the wrong amount?”) and examines the consequences and the existing safeguards. A more structured version is SWIFT (structured what-if technique), which works with predefined categories of question (human error, equipment failure, loss of utilities, external influences, timing and so on). The method is flexible and fast, so it is well suited to a preliminary look at the effect of changes (management of change, MoC), but its thoroughness depends heavily on the experience of the team. At Flixborough (Chapter <a href="04-lifecycle.html" class="quarto-xref"><span>4</span></a>), a half-hour what-if session could have raised the question: what if the pressure acting on the bypass pipe exerts a lateral force on the bellows?</p>
+<p>Table <a href="#tbl-what-if" class="quarto-xref"><span>5.2</span></a> gives examples for the SWIFT question categories from the ReactorGuard case.</p>
+<div id="tbl-what-if" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-what-if-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5.2: What-if questions by SWIFT category for the ReactorGuard example
+</figcaption>
+<div aria-describedby="tbl-what-if-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Category</th>
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Possible consequence</th>
+<th style="text-align: left;">Existing safeguard</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">utilities</td>
+<td style="text-align: left;">What if cooling water and electric power are lost at the same time?</td>
+<td style="text-align: left;">runaway reaction with no cooling and no shutdown</td>
+<td style="text-align: left;">the quick-closing shut-off valves close when de-energised</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">human error</td>
+<td style="text-align: left;">What if the operator starts feeding before switching on the cooling?</td>
+<td style="text-align: left;">the reaction starts without cooling</td>
+<td style="text-align: left;">the temperature alarm only</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">timing</td>
+<td style="text-align: left;">What if a batch has to be interrupted at the end of a shift?</td>
+<td style="text-align: left;">a half-reacted mixture standing in the reactor</td>
+<td style="text-align: left;">no procedure</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">external influence</td>
+<td style="text-align: left;">What if the shutdown of another part of the plant changes the characteristics of a utility?</td>
+<td style="text-align: left;">a Seveso-type deviation</td>
+<td style="text-align: left;">no measurement</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The last two rows of the table deliberately bring back the lesson of Seveso. Such questions do not need a complicated method, only somebody to ask them.</p>
+</section>
+</section>
+<section id="sec-hazop" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="sec-hazop"><span class="header-section-number">5.3</span> HAZOP: hazard and operability study</h2>
+<p>The abbreviation HAZOP comes from <em>hazard and operability study</em>. The method was developed in the 1960s at the British chemical company Imperial Chemical Industries (ICI), and it has become the most widely used hazard identification method in the process industries. Its application guide is IEC 61882 <span class="citation" data-cites="iec61882">(<a href="../references.html#ref-iec61882" role="doc-biblioref">IEC 2016</a>)</span>, and its classic practical introduction is the book by Trevor Kletz <span class="citation" data-cites="kletz1999hazop">(<a href="../references.html#ref-kletz1999hazop" role="doc-biblioref">Kletz 1999</a>)</span>. The name reflects the method’s double purpose: besides safety hazards, it also uncovers operability problems, which are not dangerous but reduce efficiency or quality.</p>
+<section id="sec-hazop-alapgondolat" class="level3" data-number="5.3.1">
+<h3 data-number="5.3.1" class="anchored" data-anchor-id="sec-hazop-alapgondolat"><span class="header-section-number">5.3.1</span> The basic idea</h3>
+<p>The basic idea of HAZOP is that hazards arise from <strong>deviations from the design intent</strong>. The designer has a certain operation in mind for every piece of equipment: this much liquid should flow in this direction, at this temperature, with this composition. As long as reality follows the intent, there is no trouble. The hazard begins where reality departs from it, and the aim of the method is to search for these departures systematically and creatively.</p>
+<p>HAZOP therefore goes through every part (<strong>node</strong>) of the design, records the <strong>design intent</strong>, and then applies <strong>guide words</strong> to the <strong>parameters</strong> that describe the intent (flow, pressure, temperature, level, composition, agitation, time, sequence). The combination of a guide word and a parameter is a deviation: “NO + flow” = no flow; “MORE + temperature” = temperature too high; “REVERSE + flow” = backflow. Figure <a href="#fig-hazop-elteresek" class="quarto-xref"><span>5.1</span></a> shows how the set of guide words “explodes” the intent of a single parameter, flow, into eight different deviations. For every meaningful deviation the team looks for the possible causes and the consequences, records the existing safeguards and, if necessary, makes a recommendation.</p>
+<div id="fig-hazop-elteresek" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hazop-elteresek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/hazop-elteresek.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hazop-elteresek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.1: One node, one parameter: the flow of cooling water and the deviations generated from it with the guide words. Every box is a question the team has to examine; the example causes are only starting points.
+</figcaption>
+</figure>
+</div>
+<p>The set of guide words is laid down in IEC 61882 (Table <a href="#tbl-vezerszavak" class="quarto-xref"><span>5.3</span></a>). Their strength is that they do not let the team think only of the “usual” faults. The guide words OTHER THAN and AS WELL AS, for example, force it to consider deviations such as contamination or the wrong material getting in, which are easily overlooked in simple brainstorming.</p>
+<div id="tbl-vezerszavak" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-vezerszavak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5.3: The guide words of IEC 61882 and their meaning for two parameters
+</figcaption>
+<div aria-describedby="tbl-vezerszavak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Guide word</th>
+<th style="text-align: left;">Meaning</th>
+<th style="text-align: left;">Example for flow</th>
+<th style="text-align: left;">Example for temperature</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">NO (NOT)</td>
+<td style="text-align: left;">complete absence of the intent</td>
+<td style="text-align: left;">no flow</td>
+<td style="text-align: left;">– (not meaningful for temperature)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">MORE</td>
+<td style="text-align: left;">quantitative increase</td>
+<td style="text-align: left;">flow too high</td>
+<td style="text-align: left;">temperature too high (the heating steam at Seveso)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">LESS</td>
+<td style="text-align: left;">quantitative decrease</td>
+<td style="text-align: left;">flow too low</td>
+<td style="text-align: left;">temperature too low</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">AS WELL AS</td>
+<td style="text-align: left;">qualitative increase: something else happens besides the intent</td>
+<td style="text-align: left;">contamination flows along with the cooling water</td>
+<td style="text-align: left;">local overheating at the wall</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">PART OF</td>
+<td style="text-align: left;">qualitative decrease: the intent is only partly achieved</td>
+<td style="text-align: left;">part of the jacket gets no water</td>
+<td style="text-align: left;">uneven temperature distribution</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">REVERSE</td>
+<td style="text-align: left;">logical opposite of the intent</td>
+<td style="text-align: left;">backflow</td>
+<td style="text-align: left;">–</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">OTHER THAN</td>
+<td style="text-align: left;">complete substitution</td>
+<td style="text-align: left;">product instead of water in the jacket</td>
+<td style="text-align: left;">–</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">EARLY, LATE</td>
+<td style="text-align: left;">deviation in timing</td>
+<td style="text-align: left;">cooling starts too late</td>
+<td style="text-align: left;">–</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">BEFORE, AFTER</td>
+<td style="text-align: left;">deviation in sequence</td>
+<td style="text-align: left;">feeding starts before cooling</td>
+<td style="text-align: left;">–</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Not every combination makes sense, and a good HAZOP leader knows this: “REVERSE temperature” is meaningless, so the team moves on. The meaningful combinations, however, are all examined without exception, and that is what makes HAZOP systematic.</p>
+</section>
+<section id="sec-hazop-menet" class="level3" data-number="5.3.2">
+<h3 data-number="5.3.2" class="anchored" data-anchor-id="sec-hazop-menet"><span class="header-section-number">5.3.2</span> How the study proceeds</h3>
+<p>The steps of a HAZOP study are shown in Figure <a href="#fig-hazop" class="quarto-xref"><span>5.2</span></a>. In essence the method consists of three nested loops, and every row of the worksheet belongs to one node–parameter–guide word triple.</p>
+<div id="fig-hazop" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hazop-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/hazop-folyamat.svg" class="img-fluid figure-img" style="width:92.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hazop-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.2: The course of a HAZOP study and the standard guide words. The flowchart contains three nested loops: the inner one runs through the guide words, the middle one through the parameters, the outer one through the nodes. A node can therefore be considered closed only when every parameter has been examined with every meaningful guide word.
+</figcaption>
+</figure>
+</div>
+<ol type="1">
+<li><strong>Preparation.</strong> Defining the scope and objectives of the study, assembling the team, collecting the documentation (piping and instrumentation diagram, or P&amp;ID, process description, operating instructions, safety data sheets), selecting the nodes.</li>
+<li><strong>Examination node by node.</strong> For every node (for example a section of pipe, or a vessel with its associated equipment), recording the design intent, then working through the parameters and the guide words.</li>
+<li><strong>Causes and consequences.</strong> Listing the causes of every meaningful deviation (equipment failure, human error, external influence), then examining the consequences <em>disregarding the safeguards</em>. This matters: the consequence must first be assessed as if the safeguards did not work, because only then can we see how much the safeguards have to deliver.</li>
+<li><strong>Safeguards and risk.</strong> Recording the existing safeguards (control, alarm, safety function, relief valve) and, in many companies, a preliminary risk classification (with a risk matrix).</li>
+<li><strong>Recommendations.</strong> If the risk is intolerable or uncertain, a recommendation for a further safeguard, a design change or a more detailed analysis (such as LOPA), with a person responsible and a deadline.</li>
+</ol>
+<p>The <strong>team</strong> typically has 5–8 members: an independent leader experienced in the method, a scribe, a process engineer, a control engineer, an operations specialist (preferably an experienced operator), a maintenance specialist and, as needed, a chemist, a mechanical engineer or a safety specialist. The leader’s task is to make sure that the team applies the method consistently without losing its creativity, and that the discussion does not slide into a design debate. HAZOP is for <em>identifying</em> problems; the solutions are worked out afterwards by the people named in the recommendations.</p>
+</section>
+<section id="sec-hazop-reaktorved" class="level3" data-number="5.3.3">
+<h3 data-number="5.3.3" class="anchored" data-anchor-id="sec-hazop-reaktorved"><span class="header-section-number">5.3.3</span> A worked HAZOP for the ReactorGuard case</h3>
+<p>Now see how all this works in practice. The simplified process diagram of ReactorGuard is shown in Figure <a href="#fig-reaktorved" class="quarto-xref"><span>5.3</span></a>. Pump P-101 feeds reactant B into the reactor through two quick-closing shut-off valves in series (XV-101, XV-102). The heat of reaction is removed by cooling water flowing in the jacket; controller TIC-103 holds the temperature at its set point by adjusting valve TV-103. The independent safety system monitors the reactor with two temperature transmitters (TT-101, TT-102) and closes both quick-closing shut-off valves if either of them exceeds its limit. The reactor also has a rupture disc (RD-101).</p>
+<div id="fig-reaktorved" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-reaktorved-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/reaktorved-folyamatabra.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-reaktorved-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.3: Simplified piping and instrumentation diagram (P&amp;ID) of ReactorGuard. The blue elements belong to the basic process control system (BPCS), the green ones to the independent safety instrumented system (SIS); the rupture disc is the last, mechanical safeguard.
+</figcaption>
+</figure>
+</div>
+<p>Table <a href="#tbl-hazop-reaktorved" class="quarto-xref"><span>5.4</span></a> is an extract from the HAZOP worksheet of the node “reactor cooling circuit”. The design intent: cooling water flows through the jacket at an inlet temperature of 15–25 °C and a flow rate of at least 12 m³/h, and keeps the reactor temperature at 70 ± 3 °C during the exothermic phase.</p>
+<div id="tbl-hazop-reaktorved" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-hazop-reaktorved-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5.4: Extract from the HAZOP worksheet of ReactorGuard: the reactor cooling circuit
+</figcaption>
+<div aria-describedby="tbl-hazop-reaktorved-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Deviation</th>
+<th style="text-align: left;">Possible causes</th>
+<th style="text-align: left;">Consequences (without safeguards)</th>
+<th style="text-align: left;">Existing safeguards</th>
+<th style="text-align: left;">Recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">NO cooling water flow</td>
+<td style="text-align: left;">cooling water pump stops; power failure; TV-103 stuck closed; manual valve shut</td>
+<td style="text-align: left;">the temperature runs away, the pressure rises above the design value, the reactor may rupture, toxic release, fatal injury</td>
+<td style="text-align: left;">alarm TAH-103 and operator intervention; SIS: TT-101/102, XV-101/102; RD-101</td>
+<td style="text-align: left;">LOPA for the scenario (SIL determination); check the sizing of the rupture disc for two-phase flow</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">LESS cooling water flow</td>
+<td style="text-align: left;">fouled heat transfer surface; partly closed valve; pump wear</td>
+<td style="text-align: left;">slower temperature rise, the above consequence with a delay</td>
+<td style="text-align: left;">TIC-103 control; TAH-103</td>
+<td style="text-align: left;">review the cleaning frequency of the jacket; flow measurement in the cooling circuit</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">MORE cooling water flow</td>
+<td style="text-align: left;">TV-103 stuck open</td>
+<td style="text-align: left;">the reaction slows down, the reactant accumulates; later the reaction starts suddenly</td>
+<td style="text-align: left;">low temperature alarm TAL</td>
+<td style="text-align: left;"><strong>interlock: inhibit feeding if the temperature is below 60 °C</strong> (to prevent accumulation)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">HIGHER inlet temperature</td>
+<td style="text-align: left;">cooling tower overloaded, summer peak</td>
+<td style="text-align: left;">reduced cooling capacity, temperature rise</td>
+<td style="text-align: left;">TIC-103; TAH-103</td>
+<td style="text-align: left;">verify the cooling capacity for an inlet temperature of 30 °C</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">REVERSE flow</td>
+<td style="text-align: left;">incorrect connection after pipe replacement</td>
+<td style="text-align: left;">the jacket does not cool, see NO flow</td>
+<td style="text-align: left;">commissioning check</td>
+<td style="text-align: left;">extend the commissioning checklist</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">OTHER THAN water in the jacket</td>
+<td style="text-align: left;">product leaks into the jacket (crack)</td>
+<td style="text-align: left;">the reaction mixture gets into the cooling water, environmental pollution</td>
+<td style="text-align: left;">–</td>
+<td style="text-align: left;">conductivity measurement in the cooling water return</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The worksheet holds two important lessons. The first row is the severe scenario for which the safety function is designed; according to the recommendation, the required integrity must be determined with LOPA (Chapter <a href="11-event-tree.html" class="quarto-xref"><span>11</span></a>). The third row is less obvious, but it points to a classic hazard of the chemical industry: if overcooling prevents the reaction from starting, the continuously fed reactant accumulates and may later react all at once, releasing an enormous amount of heat. The guide-word discipline of HAZOP is particularly strong at uncovering “hidden” hazards of this kind.</p>
+<p>Had a worksheet like this been prepared for the Seveso reactor, the “MORE + temperature” row of the “heating steam” node would have asked: what can make the steam hotter than usual, and what happens to the reactor then? The answer (a drop in the turbine load) requires knowledge of another part of the plant, which is why a specialist who knows the utilities belongs in the HAZOP team. The recommendations in such a row could have been to measure the steam temperature and alarm on it, and to review the sizing of the rupture disc for the runaway reaction scenario.</p>
+<div class="doboz doboz-hiba"><div class="doboz-cim">Estimating the consequence with the safeguards taken into account</div><div class="doboz-tartalom">
+<p>A common mistake is for the HAZOP team to enter in the consequence column what happens when the safeguards <em>work</em> (“the SIS stops the feed, no consequence”). The severity of the consequence is then invisible, and nobody can tell how much the safeguards have to deliver. The correct procedure is to assess the consequence without the safeguards, to record the safeguards in a separate column, and to evaluate the risk by considering the two together.</p>
+</div></div>
+</section>
+<section id="sec-hazop-valtozatok" class="level3" data-number="5.3.4">
+<h3 data-number="5.3.4" class="anchored" data-anchor-id="sec-hazop-valtozatok"><span class="header-section-number">5.3.4</span> Variants of HAZOP</h3>
+<p>The idea of HAZOP, the systematic generation of deviations from the intent by means of guide words, can be applied beyond the process industries:</p>
+<ul>
+<li><strong>Procedural HAZOP:</strong> examination of the steps of operating procedures (start-up, shutdown, cleaning, interrupting a batch). Here the parameters are the operations, and the guide words are, for example, OMITTED, EARLY, LATE, OUT OF SEQUENCE. At Seveso, a procedural HAZOP of the step “interrupt the batch before the weekend shutdown” could have raised the question of what happens to a hot mixture abandoned halfway, without agitation or cooling.</li>
+<li><strong>CHAZOP</strong> (computer HAZOP) and <strong>software HAZOP:</strong> examination of control systems and software. The parameters are data flows, signals and states, and the guide words are, for example, NO, MORE, LESS, EARLY, LATE, WRONG VALUE.</li>
+<li><strong>Human–machine HAZOP:</strong> examination of the exchanges of information and the interventions between the operator and the system.</li>
+</ul>
+</section>
+<section id="sec-hazop-korlatai" class="level3" data-number="5.3.5">
+<h3 data-number="5.3.5" class="anchored" data-anchor-id="sec-hazop-korlatai"><span class="header-section-number">5.3.5</span> Strengths and limitations of HAZOP</h3>
+<p>It pays to be realistic about HAZOP: it is an excellent method, but it does not work miracles.</p>
+<p><strong>Strengths:</strong> it is systematic, and working through all nodes and guide words leaves few hazards hidden; the multidisciplinary team brings many kinds of knowledge into play; it also uncovers operability problems; it is easy to document and links directly to LOPA.</p>
+<p><strong>Limitations:</strong> it is time-consuming (the HAZOP of a medium-sized plant can take several weeks); it depends strongly on the experience of the leader and the team; it concentrates mainly on single deviations and their direct effects, and is less good at uncovering combinations of several simultaneous faults and remote interactions between nodes; for complex control and software interactions it is weaker than STPA. A HAZOP can be carried out meaningfully only once the P&amp;IDs are ready, so it is not yet applicable in the concept phase. The cause of the Seveso deviation lay in <em>another</em> node (the power station); HAZOP finds such remote causes only if the team deliberately asks about the behaviour of the utilities and the connected systems.</p>
+</section>
+</section>
+<section id="sec-funkcioalapu" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="sec-funkcioalapu"><span class="header-section-number">5.4</span> Function-based hazard analysis</h2>
+<section id="sec-fha" class="level3" data-number="5.4.1">
+<h3 data-number="5.4.1" class="anchored" data-anchor-id="sec-fha"><span class="header-section-number">5.4.1</span> Functional hazard assessment (FHA)</h3>
+<p>Functional hazard assessment (FHA) is a method that originated in aviation, where it is the first step of the safety assessment process of ARP4761A <span class="citation" data-cites="arp4761a">(<a href="../references.html#ref-arp4761a" role="doc-biblioref">SAE International 2023</a>)</span>. Its starting point is the <strong>list of functions</strong>, not the physical design, so it can be carried out as early as the concept phase. For every function it examines the possible <strong>failure conditions</strong>: loss of the function, erroneous or unintended operation, partial or delayed operation. Each is classified by its effect (catastrophic, hazardous, major, minor, no effect), and the allowable probability and the development assurance level are determined.</p>
+<div class="doboz doboz-esetB"><div class="doboz-cim">AutoBrake: functional hazard assessment</div><div class="doboz-tartalom">
+<div id="tbl-fha-veszfek" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-fha-veszfek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5.5: Extract from the functional hazard assessment of AutoBrake
+</figcaption>
+<div aria-describedby="tbl-fha-veszfek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">Failure condition</th>
+<th style="text-align: left;">Operational situation</th>
+<th style="text-align: left;">Effect</th>
+<th style="text-align: left;">Classification</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">obstacle detection and emergency braking</td>
+<td style="text-align: left;">no braking although there is a real obstacle</td>
+<td style="text-align: left;">urban traffic, pedestrian on the road</td>
+<td style="text-align: left;">the pedestrian is hit if the driver does not react either</td>
+<td style="text-align: left;">hazardous (the driver is responsible, the function is supplementary)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">obstacle detection and emergency braking</td>
+<td style="text-align: left;">unintended full braking</td>
+<td style="text-align: left;">motorway, vehicle following behind</td>
+<td style="text-align: left;">rear-end collision at a high speed difference</td>
+<td style="text-align: left;">catastrophic</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">obstacle detection and emergency braking</td>
+<td style="text-align: left;">braking starts late</td>
+<td style="text-align: left;">any</td>
+<td style="text-align: left;">reduced collision mitigation</td>
+<td style="text-align: left;">major</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">driver warning</td>
+<td style="text-align: left;">false warning</td>
+<td style="text-align: left;">any</td>
+<td style="text-align: left;">the driver is distracted, loses trust and switches the function off</td>
+<td style="text-align: left;">minor to major</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The most important lesson of the analysis is that two opposite failure conditions of the same function (missing and unintended operation) differ in severity. The design therefore has to handle them with different tools: against unintended braking, the tools of functional safety (redundant sensing, plausibility checks) help; against missing braking, better performance and the SOTIF approach (Section <a href="17-safety-case.html#sec-sotif" class="quarto-xref"><span>17.5</span></a>).</p>
+</div></div>
+</section>
+<section id="sec-hara" class="level3" data-number="5.4.2">
+<h3 data-number="5.4.2" class="anchored" data-anchor-id="sec-hara"><span class="header-section-number">5.4.2</span> Hazard analysis and risk assessment (HARA)</h3>
+<p>The abbreviation in the heading stands for hazard analysis and risk assessment (HARA). HARA as defined in ISO 26262 works at the level of the vehicle’s functions (the <em>item</em>) <span class="citation" data-cites="iso26262">(<a href="../references.html#ref-iso26262" role="doc-biblioref">ISO 2018</a>)</span>. Its steps:</p>
+<ol type="1">
+<li><strong>Item definition:</strong> the function, its boundaries, its interfaces and the assumed operating environment.</li>
+<li><strong>Analysis of operational situations:</strong> a catalogue of the relevant traffic situations, operating modes and environmental conditions (motorway, city, parking, slippery road, night and so on).</li>
+<li><strong>Hazard identification:</strong> the combinations of the malfunctioning behaviours of the function (loss, unintended operation, incorrect operation) with the operational situations give the hazardous events. FHA, HAZOP-style guide words and lists drawn from experience can be used to identify them.</li>
+<li><strong>Classification:</strong> S, E and C classes and the ASIL for every hazardous event (Section <a href="04-lifecycle.html#sec-iso26262" class="quarto-xref"><span>4.4.2</span></a>).</li>
+<li><strong>Safety goals:</strong> formulating safety goals for hazardous events that have the same ASIL or are related.</li>
+</ol>
+<p>In a HARA, special attention is due to failures that affect several functions at once or can cause many kinds of hazardous situation (common cause and cascading failures, such as a power supply fault). The individual hazardous events must be assessed independently of each other; a single classification of the “worst case” can hide the differences.</p>
+</section>
+</section>
+<section id="sec-modszervalasztas" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="sec-modszervalasztas"><span class="header-section-number">5.5</span> Choosing a method</h2>
+<p>Table <a href="#tbl-modszervalasztas" class="quarto-xref"><span>5.6</span></a> summarises the characteristics of the hazard identification methods and where they are typically applied in the life cycle.</p>
+<div id="tbl-modszervalasztas" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-modszervalasztas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5.6: Comparison of hazard identification methods
+</figcaption>
+<div aria-describedby="tbl-modszervalasztas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Method</th>
+<th style="text-align: left;">Life cycle phase</th>
+<th style="text-align: left;">Viewpoint</th>
+<th style="text-align: left;">Main strength</th>
+<th style="text-align: left;">Main limitation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">checklist</td>
+<td style="text-align: left;">every phase</td>
+<td style="text-align: left;">experience</td>
+<td style="text-align: left;">quick, knowledge is not lost</td>
+<td style="text-align: left;">finds only known hazards</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">PHA</td>
+<td style="text-align: left;">concept</td>
+<td style="text-align: left;">hazard source</td>
+<td style="text-align: left;">early, gives direction</td>
+<td style="text-align: left;">coarse resolution</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">what-if, SWIFT</td>
+<td style="text-align: left;">concept, changes</td>
+<td style="text-align: left;">brainstorming</td>
+<td style="text-align: left;">flexible, quick</td>
+<td style="text-align: left;">depends strongly on the team</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">HAZOP</td>
+<td style="text-align: left;">detailed design (P&amp;ID)</td>
+<td style="text-align: left;">process deviation</td>
+<td style="text-align: left;">systematic, comprehensive</td>
+<td style="text-align: left;">time-consuming, single-fault view</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">FMEA, FMECA</td>
+<td style="text-align: left;">detailed design</td>
+<td style="text-align: left;">component failure</td>
+<td style="text-align: left;">complete from the bottom up</td>
+<td style="text-align: left;">weak on interactions and combinations</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">FHA, HARA</td>
+<td style="text-align: left;">concept</td>
+<td style="text-align: left;">function</td>
+<td style="text-align: left;">early, independent of the implementation</td>
+<td style="text-align: left;">does not see the details of the implementation</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">STPA</td>
+<td style="text-align: left;">from concept onwards</td>
+<td style="text-align: left;">control, interaction</td>
+<td style="text-align: left;">specification and human–automation errors</td>
+<td style="text-align: left;">new, less standardised</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>In practice the methods build on each other. The PHA or FHA of the concept phase marks out the critical areas, where HAZOP and FMEA follow during detailed design; complex control interactions are uncovered by STPA; and the severe scenarios are quantified with the methods of Part III.</p>
+<div class="doboz doboz-prompt"><div class="doboz-cim">A large language model as a HAZOP assistant</div><div class="doboz-tartalom">
+<p>Large language models can be useful for supplementing guide-word brainstorming, but they do not replace the team of experts, and their statements must always be checked. A possible prompt:</p>
+<p><em>“We are carrying out a HAZOP study of the cooling circuit of a semi-batch stirred reactor. The design intent: cooling water at 15–25 °C, at least 12 m³/h, holds an exothermic reaction in the reactor at 70 ± 3 °C. From the guide words of IEC 61882, take NO, MORE, LESS, REVERSE and OTHER THAN in turn and apply them to the parameters flow and temperature. For every deviation, list possible causes (equipment, human, utility, external influence) and consequences, disregarding the safeguards. Mark which of your statements are uncertain or need checking, and do not invent specific figures.”</em></p>
+<p>The team compares the model’s answer with its own worksheet: the model often raises causes the team had not thought of, but it also makes wrong or irrelevant suggestions.</p>
+</div></div>
+<div class="doboz doboz-eszkoz"><div class="doboz-cim">Where can you try it?</div><div class="doboz-tartalom">
+<ul>
+<li><strong>Exercise:</strong> <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/labs/03-hazop.html">Exercise 3: HAZOP</a> guides you through preparing a HAZOP worksheet for the feed circuit of ReactorGuard, with a sample solution; you take the severe scenarios further in the LOPA application of <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/labs/09-lopa.html">Exercise 9</a>.</li>
+<li><strong>Sample prompts:</strong> the exercise extends the prompt above to the full set of guide words and shows how to compare the model’s suggestions with the team’s worksheet.</li>
+<li><strong>Slide deck and quiz:</strong> <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/teaching/slides/05-hazard-identification.pdf">Slide deck 5 (PDF)</a> and <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/teaching/quizzes/05.html">self-check quiz 5</a>.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-osszefoglalo"><div class="doboz-cim">Summary</div><div class="doboz-tartalom">
+<ul>
+<li>The completeness of hazard identification cannot be proved; methods with different viewpoints, a multidisciplinary team and early, repeated analysis make it more likely.</li>
+<li>Checklists and thinking in energy sources give a quick starting point; PHA is the method of the concept phase.</li>
+<li>HAZOP generates deviations from the design intent by combining guide words and parameters, node by node, in three nested loops; the consequences must be assessed without the safeguards. Remote causes (utilities, connected systems) have to be asked about deliberately, as Seveso shows.</li>
+<li>FHA and HARA are function-based methods, so they can be applied in the concept phase too; missing and unintended operation of the same function may differ in severity.</li>
+<li>The methods complement each other; their result is the hazard log, maintained throughout the life cycle.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-onell"><div class="doboz-cim">Check yourself</div><div class="doboz-tartalom">
+<ol type="1">
+<li>Why must the consequences in a HAZOP be assessed disregarding the safeguards?</li>
+<li>Generate deviations with the guide words “LATE” and “OUT OF SEQUENCE” for a procedural step that reads “the operator starts feeding after switching on the cooling”. Which one is dangerous?</li>
+<li>Why can FHA be applied in the concept phase, and HAZOP not?</li>
+<li>In the HAZOP of ReactorGuard, the deviation MORE cooling water flow can also have a dangerous consequence. What is it, and what safeguard did the team recommend?</li>
+<li>Which combination of node, parameter and guide word would have uncovered the initial deviation of the Seveso accident?</li>
+</ol>
+<details class="megoldas"><summary>Solution</summary>
+<ol type="1">
+<li>Because only then do we see the true severity of the scenario and how much risk reduction the safeguards have to deliver. If we estimate the consequence with the safeguards working, there is no sound basis for determining their integrity, and a faulty safeguard stays hidden.</li>
+<li>LATE: the operator starts feeding late; at most this is a loss of production. OUT OF SEQUENCE: the operator starts feeding <em>before</em> switching on the cooling; this is dangerous, because the reaction may start without cooling. Recommendation: an interlock that permits feeding only when cooling water flow is confirmed.</li>
+<li>FHA starts from the list of functions, which is already known at the concept stage. HAZOP works from the detailed design (P&amp;ID, nodes, design parameters), which becomes available only during detailed design.</li>
+<li>Because of overcooling the reaction does not start, the continuously fed reactant accumulates, and it may later react all at once, releasing a great deal of heat. The recommended safeguard is an interlock that inhibits feeding if the reactor temperature is below a lower limit (60 °C).</li>
+<li>The heating steam node, the parameter temperature and the guide word MORE: “the heating steam is hotter than usual”. The cause lies in another part of the plant (the turbine load), so the team must include a specialist who knows the utilities. A procedural HAZOP of the step “interrupt the batch” (guide words LATER, and OMITTED applied to agitation) would also have led to the hazard.</li>
+</ol>
+</details>
+</div></div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-hseseveso" class="csl-entry" role="listitem">
+Health and Safety Executive. 2026. <em>Icmesa Chemical Company, <span>Seveso</span>, <span>Italy</span>. 10th July 1976</em>. <a href="https://www.hse.gov.uk/comah/sragtech/caseseveso76.htm" class="uri">Https://www.hse.gov.uk/comah/sragtech/caseseveso76.htm</a>.
+</div>
+<div id="ref-iec61882" class="csl-entry" role="listitem">
+IEC. 2016. <em><span>IEC</span> 61882: Hazard and Operability Studies (<span>HAZOP</span> Studies) – Application Guide</em>. 2nd edn.
+</div>
+<div id="ref-iso12100" class="csl-entry" role="listitem">
+ISO. 2010. <em><span>ISO</span> 12100: Safety of Machinery – General Principles for Design – Risk Assessment and Risk Reduction</em>.
+</div>
+<div id="ref-iso26262" class="csl-entry" role="listitem">
+ISO. 2018. <em><span>ISO</span> 26262-1…12: Road Vehicles – Functional Safety</em>. 2nd edn.
+</div>
+<div id="ref-kletz1999hazop" class="csl-entry" role="listitem">
+Kletz, Trevor A. 1999. <em><span>HAZOP</span> and <span>HAZAN</span>: Identifying and Assessing Process Industry Hazards</em>. 4th edn. Institution of Chemical Engineers.
+</div>
+<div id="ref-ichemeseveso" class="csl-entry" role="listitem">
+Marsh, Peter. 2023. <em>Batch Reactor Toxic Material Release, <span>Seveso</span>, 10th July 1976: Individual Incident Summary Report</em>. IChemE Safety Centre, Lessons Learned Database.
+</div>
+<div id="ref-arp4761a" class="csl-entry" role="listitem">
+SAE International. 2023. <em><span>ARP4761A</span>: Guidelines for Conducting the Safety Assessment Process on Civil Aircraft, Systems, and Equipment</em>.
+</div>
+<div id="ref-milstd882e" class="csl-entry" role="listitem">
+U.S. Department of Defense. 2012. <em><span>MIL-STD-882E</span>: Standard Practice – System Safety</em>.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/biztonsagkritikus-rendszerek\/en\/handbook\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/04-lifecycle.html" class="pagination-link" aria-label="The safety life cycle and the system of standards">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">The safety life cycle and the system of standards</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/06-fmea.html" class="pagination-link" aria-label="FMEA, FMECA and FMEDA">
+        <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">FMEA, FMECA and FMEDA</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 János Abonyi · University of Pannonia · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/">Practical guide</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

@@ -1,0 +1,1004 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Safety-Critical Systems – Practical Guide",
+    "section": "",
+    "text": "Introduction\nThis practical guide is the companion to the Safety-Critical Systems handbook. The handbook explains the theory behind the methods and why they work; the guide has you apply them yourself to examples of realistic scale. Its twelve exercises follow the chapters of the handbook and use the same three running cases: ReactorGuard, the protection system of an exothermic reactor; AutoBrake, an emergency braking assistant; and CobotCell, a collaborative robot cell.",
+    "crumbs": [
+      "Practical guide",
+      "Introduction"
+    ]
+  },
+  {
+    "objectID": "index.html#what-does-the-guide-offer",
+    "href": "index.html#what-does-the-guide-offer",
+    "title": "Safety-Critical Systems – Practical Guide",
+    "section": "What does the guide offer?",
+    "text": "What does the guide offer?\nBrowser apps. Nine exercises come with a self-contained app that needs no installation (risk matrix, FMEA worksheet, STPA worksheet, lifetime distributions, block diagram, fault tree analyser, LOPA and event tree, Markov editor, PFD and SIL calculator). You can use the apps embedded in the pages of the guide or open them in a separate tab. They also work offline and keep your work in the browser’s local storage, if the browser allows it. Results can be downloaded as CSV or Markdown files.\nColab notebooks. Seven exercises have a Python notebook that opens in Google Colab with one click and reproduces the numerical examples of the handbook, from reliability estimation through fault tree analysis and Markov models to the Monte Carlo uncertainty of SIL verification. You are free to modify the code; the task cells help you take the ideas further.\nSample prompts. Every exercise provides sample prompts for using large language models responsibly: as a critical reader, as a brainstorming partner or as a checker of your own calculations. The prompts always ask the model to flag its uncertainties and not to invent data or references.",
+    "crumbs": [
+      "Practical guide",
+      "Introduction"
+    ]
+  },
+  {
+    "objectID": "index.html#learning-outcomes",
+    "href": "index.html#learning-outcomes",
+    "title": "Safety-Critical Systems – Practical Guide",
+    "section": "Learning outcomes",
+    "text": "Learning outcomes\nOnce you have worked through the whole guide, you will be able to\n\nanalyse an accident investigation report from the viewpoint of linear, layer-based and systems-theoretic accident models, and turn the lessons into design requirements;\nidentify hazards with HAZOP, FMEA and STPA, and compare the results of the methods;\ndesign a calibrated risk matrix, recognise its limitations, and calculate individual and societal risk;\nestimate reliability characteristics from lifetime data and quantify the uncertainty of the estimate;\nbuild and evaluate block diagrams, fault trees, event trees and Markov models, and know which model suits which question;\nuse LOPA to determine the integrity requirement of a safety function, and verify with PFD calculation, architectural constraints and sensitivity analysis that the planned function meets it;\ncarry out the complete safety analysis of a system of your choice and organise the results into a safety case;\nuse large language models responsibly to support safety analysis, checking what they produce.\n\n\n\n\nTable 1: Overview of the exercises\n\n\n\n\n\n\n\n\n\n\n\n\nExercise\nHandbook\nApp\nNotebook\nMain competence\n\n\n\n\n1. accident analysis\nChapters 1, 7\n–\n–\nsystem-level analysis of accident causes\n\n\n2. risk matrix, IRPA, F–N\nChapter 3\nyes\nyes\nrisk assessment and acceptability\n\n\n3. HAZOP\nChapter 5\n–\n–\nsystematic hazard identification\n\n\n4. FMEA, FMEDA\nChapter 6\nyes\nyes\nfailure modes and diagnostics\n\n\n5. STPA\nChapter 7\nyes\n–\nuncovering flaws in control\n\n\n6. lifetime distributions\nChapter 8\nyes\nyes\nreliability estimation from data\n\n\n7. block diagrams\nChapter 9\nyes\nyes\nsystem reliability\n\n\n8. fault tree\nChapter 10\nyes\nyes\ndeductive analysis, importance\n\n\n9. LOPA, event tree\nChapter 11\nyes\n–\ndetermining integrity requirements\n\n\n10. Markov models\nChapter 12\nyes\nyes\nrepairable and tested systems\n\n\n11. PFD and SIL\nChapter 13\nyes\nyes\nverification of safety integrity\n\n\n12. project\nChapters 14–18\n–\n–\ncomplete analysis and safety case",
+    "crumbs": [
+      "Practical guide",
+      "Introduction"
+    ]
+  },
+  {
+    "objectID": "index.html#how-should-you-work-with-large-language-models",
+    "href": "index.html#how-should-you-work-with-large-language-models",
+    "title": "Safety-Critical Systems – Practical Guide",
+    "section": "How should you work with large language models?",
+    "text": "How should you work with large language models?\nLarge language models can be useful helpers in safety analysis: they suggest ideas for hazard identification, summarise long reports, explain things, and write and check code. However, Chapter 18 of the handbook also warns that some of their suggestions are wrong or irrelevant, and that confident wording easily leads to automation bias. A few principles are worth following in every exercise:\n\nThink first. Draft your own analysis, and only then ask the model for its opinion. That way the model adds to your thinking instead of replacing it.\nGive context and ask for uncertainty to be flagged. Describe the system, the assumptions and the goal; ask the model to mark its uncertain statements and not to make up numbers or references.\nCheck everything. Above all, check numbers, clauses of standards, legal statements and references. Model output may enter the analysis only after an expert has checked it.\nDocument the model’s role. Record in the minutes or in the safety case what you used the model for and who checked its output.\nTake care with confidential data. Share real design data only with a tool that complies with your employer’s data protection rules.\n\nGeneral framing prompt\n“You are helping with the analysis of safety-critical systems. The task: [short description of the task]. The system: [description of the system, its boundaries and operating states]. My analysis so far: [your own result]. Please (1) point out gaps and wrong assumptions, (2) suggest additions, (3) state for each claim how certain you are, (4) do not invent figures, clauses of standards or references; if you don’t know something, say so.”",
+    "crumbs": [
+      "Practical guide",
+      "Introduction"
+    ]
+  },
+  {
+    "objectID": "index.html#technical-information",
+    "href": "index.html#technical-information",
+    "title": "Safety-Critical Systems – Practical Guide",
+    "section": "Technical information",
+    "text": "Technical information\nThe apps run in modern browsers (Chrome, Firefox, Edge, Safari). You need a Google account to open the notebooks; the free version of Colab is sufficient for every calculation. The notebooks also run in a local Jupyter environment (NumPy, SciPy, Matplotlib and pandas are required). The source of the guide, the apps and the notebooks is available in the book’s GitHub repository. The text is licensed under CC BY-NC-SA 4.0 and the code under the MIT licence.",
+    "crumbs": [
+      "Practical guide",
+      "Introduction"
+    ]
+  },
+  {
+    "objectID": "labs/01-accident-analysis.html",
+    "href": "labs/01-accident-analysis.html",
+    "title": "1  Accident analysis through three lenses",
+    "section": "",
+    "text": "1.1 The problem\nBackground: Chapter 1 of the handbook (accident models) and Chapter 7 (STAMP and STPA).\nIn this exercise you analyse a real accident at system level. You can do the task with any of the reports listed below; the model solution covers the 2005 explosion at the Buncefield oil storage depot, because technical, maintenance and organisational failures can be separated particularly clearly in that accident (Figure 1.1). Tank 912 was being filled from a pipeline at night. It had two level protections: the alarms of the automatic tank gauge (ATG), on which the operators relied to supervise the filling, and an independent high-level switch (IHLS), which should have stopped the feed in the event of overfilling. Neither worked, the tank overflowed, and the vapour cloud that formed from the escaping petrol exploded (Buncefield Major Incident Investigation Board 2008; COMAH Competent Authority 2011).\nSo the question is not what went wrong (the report tells us that) but why two hidden faults could persist for months in a system whose safety depended on precisely these two protections.",
+    "crumbs": [
+      "Practical guide",
+      "Hazard identification and risk",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Accident analysis through three lenses</span>"
+    ]
+  },
+  {
+    "objectID": "labs/01-accident-analysis.html#the-problem",
+    "href": "labs/01-accident-analysis.html#the-problem",
+    "title": "1  Accident analysis through three lenses",
+    "section": "",
+    "text": "Figure 1.1: Tank 912 at Buncefield and its protections. The tank had two level protections intended to be independent of each other; both were operating with a hidden fault, and the operators did not know it.",
+    "crumbs": [
+      "Practical guide",
+      "Hazard identification and risk",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Accident analysis through three lenses</span>"
+    ]
+  },
+  {
+    "objectID": "labs/01-accident-analysis.html#reports-to-choose-from",
+    "href": "labs/01-accident-analysis.html#reports-to-choose-from",
+    "title": "1  Accident analysis through three lenses",
+    "section": "1.2 Reports to choose from",
+    "text": "1.2 Reports to choose from\nChoose one of the following publicly available investigation reports (or another of similar length, agreed with your instructor):\n\nthe CSB report on the 2005 explosion at the Texas City refinery (U.S. Chemical Safety and Hazard Investigation Board 2007);\nthe final report of the investigation board on the 2005 explosion at the Buncefield oil storage depot (Buncefield Major Incident Investigation Board 2008);\nthe BEA final report on the 2009 loss of Air France flight 447 (Bureau d’Enquêtes et d’Analyses pour la sécurité de l’aviation civile 2012);\nthe NTSB report on the 2018 accident involving Uber’s automated test vehicle in Tempe (National Transportation Safety Board 2019);\nthe inquiry board’s report on Ariane 5 flight 501 (Lions 1996).",
+    "crumbs": [
+      "Practical guide",
+      "Hazard identification and risk",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Accident analysis through three lenses</span>"
+    ]
+  },
+  {
+    "objectID": "labs/01-accident-analysis.html#tasks",
+    "href": "labs/01-accident-analysis.html#tasks",
+    "title": "1  Accident analysis through three lenses",
+    "section": "1.3 Tasks",
+    "text": "1.3 Tasks\n\nSequence of events. Draw up a chronological table of what immediately preceded the accident (at least ten events): time, event, actor, source (page number in the report).\nSwiss cheese model. Collect the active failures at the front line and the latent conditions (design, maintenance, organisational, regulatory). Arrange them in layers and mark how long each “hole” had existed.\nControl structure. Draw the relevant control structure with at least four levels (for example operator, shift supervisor, plant management, corporate management, regulator). Give the control actions and the feedback at every level.\nUnsafe control. Identify one unsafe control action at each of at least three levels, and explain why the decision maker’s process model was wrong (what information was missing, distorted or late).\nComparison. Compare the two explanations in a short paragraph: what does STAMP make visible that the Swiss cheese model does not, and vice versa?\nRequirements. Formulate at least five lessons as verifiable requirements (“The … shall …, as verified by …”). Include at least one organisational, one human factors and one technical requirement.\n\nThe model as a critical reader\n“I am analysing an accident investigation report: [title of the report]. My own summary of the sequence of events is pasted below. Please (1) mark which of my statements do not follow clearly from the report, (2) ask where a source is missing, (3) suggest further latent conditions, but for each one say which part of the report you infer it from; if you can’t, write that it is an assumption. Do not invent quotations or page numbers.”\n“I have drawn the following control structure for the accident: […]. What feedback is missing from it? At which level do you see a control action that has no adequate feedback?”",
+    "crumbs": [
+      "Practical guide",
+      "Hazard identification and risk",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Accident analysis through three lenses</span>"
+    ]
+  },
+  {
+    "objectID": "labs/01-accident-analysis.html#model-solution-buncefield",
+    "href": "labs/01-accident-analysis.html#model-solution-buncefield",
+    "title": "1  Accident analysis through three lenses",
+    "section": "1.4 Model solution: Buncefield",
+    "text": "1.4 Model solution: Buncefield\nThe solution below shows what a good analysis looks like and what line of reasoning is worth following. The facts are taken from the reports of the investigation board and the competent authorities (Buncefield Major Incident Investigation Board 2008; COMAH Competent Authority 2011; Institution of Chemical Engineers, n.d.); in your own solution, note the relevant paragraph of the report next to every statement.\n1. Sequence of events (extract). The table shows the format; a complete solution needs at least ten events.\n\n\n\nTable 1.1: Format of the sequence of events, using the Buncefield accident\n\n\n\n\n\n\n\n\n\n\nTime\nEvent\nActor\n\n\n\n\nAugust 2005\nmaintenance of tank 912; afterwards the ATG level gauge sticks several times\nmaintenance contractor\n\n\n10 December, evening\nfilling of the tank from the pipeline begins\ncontrol room\n\n\n11 December, early hours\nthe ATG level reading sticks, the measured value does not change, filling continues\nATG\n\n\nearly hours\nthe alarms based on the level gauge do not sound, because the measured level is not rising\nATG, operators\n\n\nearly hours\nthe level reaches the independent switch, which does not trip\nIHLS\n\n\nearly hours\npetrol spills out through the vents in the roof and a vapour cloud forms\n–\n\n\nmorning\nthe vapour cloud ignites and explodes; the fire spreads to 23 tanks\n–\n\n\n\n\n\n\n2. Swiss cheese model. Instead of active failures at the front line, what you mainly find here are latent conditions, and this is the most important insight:\n\ntechnical layer: the ATG had stuck repeatedly since the maintenance; the operator interface showed little information at a time for supervising the filling (Institution of Chemical Engineers, n.d.);\nmaintenance layer: the lever used for testing the IHLS should have been secured in its operating position with a padlock after the test; nobody understood the significance of this, so the switch was left inoperative (COMAH Competent Authority 2011);\nsupplier layer: the supplier of the switch did not communicate the critical role of the padlock to the installer, the maintainer or the operating company (COMAH Competent Authority 2011);\norganisational layer: neither the site management nor the maintenance contractors responded effectively to the obvious unreliability of the level gauge; the management of change (the replacement of the switch) was deficient (COMAH Competent Authority 2011; Institution of Chemical Engineers, n.d.).\n\nSome of the “holes” had existed for months (the fault of the level gauge since August, that of the switch since an earlier test). This is the essence of Reason’s model: the accident was not caused by the events of that night, but by holes that had been open for months and let those events through.\n3–4. Control structure and unsafe control. A four-level structure: the authority assesses the operating company’s safety report; corporate management provides the site with resources and procedures; the site management and the maintenance contractor are responsible for the condition of the equipment; the operators control the filling on the basis of feedback from the level gauge. Three unsafe control actions with their context:\n\noperator level: continuing to fill while the actual level in the tank was unknown; the process model was wrong because the feedback (the level reading) had stuck and nothing indicated this;\nmaintenance level: returning the switch to service with its lever unsecured; the process model lacked the fact that the position of the lever is a condition of operation, because this information had never arrived from the supplier;\nmanagement level: accepting the recurring faults of the level gauge without taking exceptional measures; the feedback (fault reports) was there, but the decision maker did not interpret it as a safety risk.\n\n5. Comparison. The Swiss cheese model shows which protection had a hole and for how long. STAMP shows why the holes were not closed: which controller decided without which feedback, and where the flow of information between supplier, maintainer and operating company broke down. Conversely, the Swiss cheese model shows more vividly that the two protections were independent on paper, while in practice the same organisational weakness affected both.\n6. Requirements (sample).\n\nTechnical: the level gauge shall detect and raise an alarm if the measured level does not change within a set time during filling; this shall be verified in the test by simulating a stuck gauge.\nMaintenance: after testing the independent level switch, the maintainer shall secure the lever in its operating position and document this with a photograph; this shall be verified by the test record and the signature of a second person.\nSupplier: for every safety device the supplier shall provide a safety manual that includes the critical steps of testing and resetting; this shall be verified by the acceptance inspection at procurement.\nHuman factors: to supervise the filling, the operator shall be able to see the tank level, the filling rate and the expected time to full at the same time; this shall be verified by an ergonomic review of the operator interface.\nOrganisational: management shall investigate all recurring faults of safety functions (two within three months) and track the outcome among the indicators of the safety case; this shall be verified by the minutes of the quarterly management review.\n\nQuestions for discussion. To what extent were the two protections truly independent? What does this mean for the LOPA in Exercise 9? How would requirement 2 appear in the PFD calculation of Chapter 13 of the handbook?",
+    "crumbs": [
+      "Practical guide",
+      "Hazard identification and risk",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Accident analysis through three lenses</span>"
+    ]
+  },
+  {
+    "objectID": "labs/01-accident-analysis.html#what-to-check",
+    "href": "labs/01-accident-analysis.html#what-to-check",
+    "title": "1  Accident analysis through three lenses",
+    "section": "1.5 What to check",
+    "text": "1.5 What to check\nIn a good solution, every item in the sequence of events can be traced to a source; the latent conditions reach beyond the front line; the control structure includes feedback; the unsafe control actions are stated with their context; and the requirements are verifiable rather than general good intentions (“safety culture should be better”).\n\n\n\n\nBuncefield Major Incident Investigation Board. 2008. The Buncefield Incident 11 December 2005: The Final Report of the Major Incident Investigation Board. HSE Books.\n\n\nBureau d’Enquêtes et d’Analyses pour la sécurité de l’aviation civile. 2012. Final Report on the Accident on 1st June 2009 to the Airbus A330-203 Registered F-GZCP Operated by Air France, Flight AF 447 Rio de Janeiro – Paris. BEA.\n\n\nCOMAH Competent Authority. 2011. Buncefield: Why Did It Happen? The Underlying Causes of the Explosion and Fire at the Buncefield Oil Storage Depot, Hemel Hempstead, Hertfordshire on 11 December 2005. Health; Safety Executive, Environment Agency, Scottish Environment Protection Agency.\n\n\nInstitution of Chemical Engineers. n.d. Buncefield Incident Summary, 11 December 2005. Case summary. https://www.icheme.org/media/14090/buncefield-incident-summary-11-dec-05.pdf.\n\n\nLions, Jacques-Louis. 1996. ARIANE 5 Flight 501 Failure: Report by the Inquiry Board. European Space Agency.\n\n\nNational Transportation Safety Board. 2019. Collision Between Vehicle Controlled by Developmental Automated Driving System and Pedestrian, Tempe, Arizona, March 18, 2018. NTSB/HAR-19/03. NTSB.\n\n\nU.S. Chemical Safety and Hazard Investigation Board. 2007. Investigation Report: Refinery Explosion and Fire, BP Texas City, Texas, March 23, 2005. 2005-04-I-TX. CSB.",
+    "crumbs": [
+      "Practical guide",
+      "Hazard identification and risk",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Accident analysis through three lenses</span>"
+    ]
+  },
+  {
+    "objectID": "labs/02-risk-matrix.html",
+    "href": "labs/02-risk-matrix.html",
+    "title": "2  Risk matrix, individual and societal risk",
+    "section": "",
+    "text": "2.1 The problem\nBackground: Chapter 3 of the handbook.\nThe management of the ReactorGuard plant (Figure 2.1) would like to rank the plant’s hazardous scenarios with a risk matrix: rupture of the reactor with and without the safety function, a small leak of a toxic gas, a fire at the charging port and an operator slipping on the ramp. The question is whether the colours of the matrix give the same order as the product of frequency and consequence, and where the matrix may be wrong.",
+    "crumbs": [
+      "Practical guide",
+      "Hazard identification and risk",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Risk matrix, individual and societal risk</span>"
+    ]
+  },
+  {
+    "objectID": "labs/02-risk-matrix.html#the-problem",
+    "href": "labs/02-risk-matrix.html#the-problem",
+    "title": "2  Risk matrix, individual and societal risk",
+    "section": "",
+    "text": "Figure 2.1: Simplified process flow diagram of the ReactorGuard semi-batch reactor. The scenarios of this exercise take place in this plant.",
+    "crumbs": [
+      "Practical guide",
+      "Hazard identification and risk",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Risk matrix, individual and societal risk</span>"
+    ]
+  },
+  {
+    "objectID": "labs/02-risk-matrix.html#app-risk-matrix-designer",
+    "href": "labs/02-risk-matrix.html#app-risk-matrix-designer",
+    "title": "2  Risk matrix, individual and societal risk",
+    "section": "2.2 App: risk matrix designer",
+    "text": "2.2 App: risk matrix designer\n\nOpen the app in a new tab",
+    "crumbs": [
+      "Practical guide",
+      "Hazard identification and risk",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Risk matrix, individual and societal risk</span>"
+    ]
+  },
+  {
+    "objectID": "labs/02-risk-matrix.html#tasks-with-the-app",
+    "href": "labs/02-risk-matrix.html#tasks-with-the-app",
+    "title": "2  Risk matrix, individual and societal risk",
+    "section": "2.3 Tasks with the app",
+    "text": "2.3 Tasks with the app\n\nCalibration. Load the ReactorGuard example. See which cell the reactor rupture falls into with and without the safety function. How much does the quantitative risk change, and how much does the colour in the matrix?\nRanking error. Load the “Cox’s ranking error” example. Explain why scenario A gets a higher colour than B, whose risk is eight times greater. Look for a colouring rule that removes this error; does it cause a new contradiction elsewhere?\nRange compression. Find two scenarios of your own that fall into the same cell although their risks differ by a factor of at least one hundred. What does this mean for decision making?\nDesign. Propose a 5×5 matrix for the ReactorGuard plant, in line with the company criteria (the tolerable frequency of a fatal scenario is \\(10^{-5}\\)/year). Justify the category boundaries.",
+    "crumbs": [
+      "Practical guide",
+      "Hazard identification and risk",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Risk matrix, individual and societal risk</span>"
+    ]
+  },
+  {
+    "objectID": "labs/02-risk-matrix.html#notebook-individual-risk-and-fn-curve",
+    "href": "labs/02-risk-matrix.html#notebook-individual-risk-and-fn-curve",
+    "title": "2  Risk matrix, individual and societal risk",
+    "section": "2.4 Notebook: individual risk and F–N curve",
+    "text": "2.4 Notebook: individual risk and F–N curve\nOpen in Google Colab · download the notebook\nThe notebook reproduces the IRPA example of the handbook (the individual risk of an operator is \\(4.3\\cdot10^{-6}\\)/year) and compares the F–N curve of a small facility with a risk-averse criterion line. Solve the three tasks in the notebook.\nSample prompts\n“I have designed a 5×5 risk matrix with the following category boundaries: […]. Show me where the matrix may cause a ranking error, and suggest a pair of scenarios that illustrates it. Calculate with the product of frequency and consequence, and check your numbers.”\n“Explain to a manager in plain language why the colours of a risk matrix must not be added up or averaged over several scenarios. Five sentences at most.”",
+    "crumbs": [
+      "Practical guide",
+      "Hazard identification and risk",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Risk matrix, individual and societal risk</span>"
+    ]
+  },
+  {
+    "objectID": "labs/02-risk-matrix.html#model-solution",
+    "href": "labs/02-risk-matrix.html#model-solution",
+    "title": "2  Risk matrix, individual and societal risk",
+    "section": "2.5 Model solution",
+    "text": "2.5 Model solution\nWith the default settings of the app (frequency and severity categories by powers of ten, a threshold of 8 for the high level and 6 for the medium level), the ReactorGuard example gives the following picture:\n\n\n\nTable 2.1: The ReactorGuard scenarios in the risk matrix (with the app’s default settings)\n\n\n\n\n\n\n\n\n\n\n\nScenario\nCell (F/S)\nMatrix\nRisk (f·c)\n\n\n\n\nreactor rupture without SIF\n3/4\nM\n\\(4.5\\cdot10^{-3}\\)\n\n\noperator slips on the ramp\n5/2\nM\n\\(3.0\\cdot10^{-4}\\)\n\n\nfire at the charging port\n2/4\nM\n\\(1.0\\cdot10^{-5}\\)\n\n\nreactor rupture with SIF\n1/4\nL\n\\(6.1\\cdot10^{-6}\\)\n\n\nsmall leak of toxic gas\n4/1\nL\n\\(1.0\\cdot10^{-6}\\)\n\n\n\n\n\n\n1. Calibration. The safety function cuts the frequency of rupture from \\(5\\cdot10^{-3}\\) to \\(6.8\\cdot10^{-6}\\)/year, and the quantitative risk by a factor of more than seven hundred; in the matrix all this amounts to a single change of colour (from M to L). At the same time, rupture without the SIF gets the same medium level as the fire at the charging port, even though its risk is 450 times greater.\n2. Ranking error. In the Cox example scenario A gets a high level (\\(1.2\\cdot10^{-3}\\)) and B only a medium one, although its risk is eight times greater (\\(9.8\\cdot10^{-3}\\)). The reason is that A is one category more severe but its frequency lies at the lower edge of its category, whereas B lies at the upper edge of its category on both axes. A colouring based on the risk at the upper corner of each cell removes this contradiction but overestimates elsewhere: scenarios at the bottom of a category are also treated as the worst case. The resolution of the matrix limits how accurate it can be.\n3. Range compression. Scenario C of the Cox example falls into the same cell as B, but its risk is 80 times smaller. For decision making this means that an allocation of resources ranked by colour would give the two scenarios the same attention.\n4. Design (outline of a good solution). Let the boundaries of the frequency categories be powers of ten from \\(10^{-6}\\) to \\(10^{-1}\\)/year, and tie the severity categories to consequences (first aid, lost-time injury, permanent injury, one fatality, several fatalities). In the “one fatality” column, the boundary of the intolerable zone should lie at the company criterion of \\(10^{-5}\\)/year, and from there it should move one category at a time downwards and to the left (iso-risk diagonal); in the column for several fatalities it is one category stricter because of risk aversion. The boundaries must be justified in writing.\nNotebook. The operator’s individual risk is \\(4.3\\cdot10^{-6}\\)/year. Between the British limits for workers, this falls within the ALARP region: it is not intolerable, but it is not negligible either, so it must be shown that reducing it further would be grossly disproportionate (Chapter 3 of the handbook). In the notebook you should see the F–N curve below the criterion line everywhere; where it comes close, the scenario is worth examining in more detail in the LOPA.\nQuestions for discussion. What is the matrix good for after all, if it has so many limitations? (Quick screening and communication, provided the categories are calibrated.) When is it essential to switch to quantitative analysis?",
+    "crumbs": [
+      "Practical guide",
+      "Hazard identification and risk",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Risk matrix, individual and societal risk</span>"
+    ]
+  },
+  {
+    "objectID": "labs/02-risk-matrix.html#what-to-check",
+    "href": "labs/02-risk-matrix.html#what-to-check",
+    "title": "2  Risk matrix, individual and societal risk",
+    "section": "2.6 What to check",
+    "text": "2.6 What to check\nA good solution uses numerical category boundaries, demonstrates the ranking errors with actual numbers, and distinguishes the role of the matrix (quick screening, communication) from quantitative decision support.",
+    "crumbs": [
+      "Practical guide",
+      "Hazard identification and risk",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Risk matrix, individual and societal risk</span>"
+    ]
+  },
+  {
+    "objectID": "labs/03-hazop.html",
+    "href": "labs/03-hazop.html",
+    "title": "3  HAZOP of the ReactorGuard feed line",
+    "section": "",
+    "text": "3.1 The problem: node 2\nBackground: Chapter 5 of the handbook (the flow diagram of ReactorGuard and the HAZOP extract for the cooling circuit).\nNode 2: feeding reactant B from the storage tank through pump P-101 and two quick-closing shut-off valves in series (XV-101, XV-102) to the reactor, with flow controller FIC-102. Design intent: reactant B shall enter the reactor at a flow rate of 0.8–1.0 m³/h and a temperature of 20–30 °C, after the reaction temperature (70 ± 3 °C) has been reached, up to at most the total quantity specified in the recipe.\nFor this exercise we assume two elements in addition to the simplified flow diagram in the handbook: flow controller FIC-102 (flow transmitter FT-102, control valve FV-102) keeps the feed at its set point, and high-flow alarm FAH-102 warns the operator. There is no check valve in the line.",
+    "crumbs": [
+      "Practical guide",
+      "Hazard identification and risk",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>HAZOP of the ReactorGuard feed line</span>"
+    ]
+  },
+  {
+    "objectID": "labs/03-hazop.html#the-problem-node-2",
+    "href": "labs/03-hazop.html#the-problem-node-2",
+    "title": "3  HAZOP of the ReactorGuard feed line",
+    "section": "",
+    "text": "Figure 3.1: The node for the HAZOP exercise: feeding reactant B from the storage tank to the reactor. The dashed frame is the boundary of the node; the green elements belong to the safety function.",
+    "crumbs": [
+      "Practical guide",
+      "Hazard identification and risk",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>HAZOP of the ReactorGuard feed line</span>"
+    ]
+  },
+  {
+    "objectID": "labs/03-hazop.html#tasks",
+    "href": "labs/03-hazop.html#tasks",
+    "title": "3  HAZOP of the ReactorGuard feed line",
+    "section": "3.2 Tasks",
+    "text": "3.2 Tasks\n\nPrepare a HAZOP record for the node with the following columns: guide word and parameter, deviation, causes, consequences (ignoring the safeguards), existing safeguards, recommendation, person responsible. Examine at least the following combinations: NO / MORE / LESS / REVERSE flow; MORE / LESS temperature; OTHER THAN composition; EARLY / LATE (timing of the feed); MORE quantity.\nMark the scenarios that can lead to a severe consequence (runaway reaction, toxic release). These go into the LOPA of Exercise 9.\nExamine which of the existing safeguards is independent of the initiating event. For example, does controller FIC-102 protect against its own failure?\nFormulate at least three recommendations, at least one of which should be an inherently safer solution (Chapter 14 of the handbook).\n\n\n\n\nTable 3.1: Example of one row of the record\n\n\n\n\n\n\n\n\n\n\n\n\n\nGuide word + parameter\nDeviation\nCauses\nConsequences\nSafeguards\nRecommendation\n\n\n\n\nMORE flow\nB is fed faster than intended\nfailure of FIC-102; control valve stuck open; operator setting error\nB accumulates, heat generation exceeds the cooling capacity, runaway reaction\nFAH-102 alarm; SIF (TT-101/102 → XV-101/102)\nphysical limitation of the feed with a restriction orifice; LOPA\n\n\n\n\n\n\nSample prompt for collecting ideas with guide words\n“We are carrying out a HAZOP of the feed line for reactant B of a semi-batch reactor. The design intent: [see above]. The elements: storage tank, pump P-101, flow controller FIC-102 (FT-102, FV-102), alarm FAH-102, quick-closing shut-off valves XV-101 and XV-102; there is no check valve. Go through the guide words EARLY, LATE and REVERSE for the feed. For every deviation, list causes (equipment, people, utilities, external effects) and consequences, ignoring the safeguards. Flag any statement you are unsure of, and do not give specific numerical values.”\n\nCheck yourself\nCheck your record: does it contain the following four scenarios, which are often missed?\nSolution\n\nEARLY: feeding starts before the reaction temperature is reached; B does not react, accumulates, and then reacts all at once (a “hidden” hazard similar to the third row of the cooling circuit HAZOP in the handbook). (2) REVERSE flow: when the pump stops, the reactor contents may flow back into the B storage tank, where an unwanted reaction can start; a check valve or interlock is needed. (3) OTHER THAN composition: the wrong material or contaminated B enters the reactor (labelling, sampling, charging procedure). (4) MORE quantity: the total quantity fed exceeds the recipe because the quantity measurement is faulty or the batch is started twice; monitoring of the quantity fed and a batch interlock are needed.",
+    "crumbs": [
+      "Practical guide",
+      "Hazard identification and risk",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>HAZOP of the ReactorGuard feed line</span>"
+    ]
+  },
+  {
+    "objectID": "labs/03-hazop.html#model-solution",
+    "href": "labs/03-hazop.html#model-solution",
+    "title": "3  HAZOP of the ReactorGuard feed line",
+    "section": "3.3 Model solution",
+    "text": "3.3 Model solution\nThe most important rows of the record, one for each combination examined. The consequences are to be understood without taking the safeguards into account.\n\n\n\nTable 3.2: Key rows of the HAZOP record for node 2 (model solution)\n\n\n\n\n\n\n\n\n\n\n\n\nGuide word + parameter\nCauses\nConsequences\nExisting safeguards\nRecommendation\n\n\n\n\nNO flow\nP-101 stops; XV-101/102 stuck closed; storage tank empty\nthe reaction does not run to completion, product quality\nFT-102 reading\nno safety consequence; a quality issue\n\n\nMORE flow\nFIC-102 failure; FV-102 stuck open; operator set point error\nB accumulates, heat generation exceeds cooling: runaway reaction\nFAH-102; SIF\nrestriction orifice in the feed line (inherent); LOPA\n\n\nLESS flow\npartly closed valve, pump wear\nlonger batch, quality\nFT-102\nno safety consequence\n\n\nREVERSE flow\nP-101 stops, reactor pressure pushes back\nreactor contents enter the B storage tank, unwanted reaction there\nnone\ncheck valve or interlock on pump stop\n\n\nMORE temperature\nthe B storage tank is exposed to sunshine or heating\nfaster initial reaction\nnone\ntemperature measurement on the storage tank, feed inhibited above 30 °C\n\n\nLESS temperature\ncold storage tank in winter\nslower reaction, accumulation\nnone\nfeed only when the reactor temperature is above 67 °C\n\n\nOTHER THAN composition\nwrong material, contaminated B\nunknown reaction, gas generation\ncharging procedure\nsampling and identification before charging\n\n\nEARLY (feed)\noperator error, recipe step skipped\nB accumulates cold, then reacts all at once\nnone\ninterlock: feeding may start only after the reaction temperature has been reached\n\n\nMORE quantity\nfaulty quantity measurement; batch started twice\novercharging, runaway reaction\nnone\ntotaliser for the quantity fed and an interlock for each batch\n\n\n\n\n\n\nSevere scenarios for the LOPA. MORE flow, EARLY feed and MORE quantity can lead to a runaway reaction; these go into the analysis of Exercise 9. REVERSE flow can cause trouble in the storage tank; it is a separate scenario in the node of the storage tank.\nIndependence of the safeguards. FIC-102 does not protect against its own failure: if the controller is the cause of the initiating event, it cannot also be a protection layer. Alarm FAH-102 relies on the same transmitter, FT-102, as the controller, so it is not independent in the scenario caused by a transmitter fault; in the one caused by a stuck valve, however, it may be. The safety function (TT-101/102 → XV-101/102) is independent of the BPCS because it has its own sensors, logic and final elements; that is why the LOPA in Chapter 11 of the handbook can take credit for it.\nInherently safer recommendations. The restriction orifice physically limits the maximum flow, so the severity of the MORE flow scenario decreases; a smaller feed tank filled for each batch eliminates the MORE quantity scenario, because no more B can reach the reactor than the tank contains.\nQuestion for discussion. Which scenario is the hardest to notice, and why? (EARLY feed: in the short term nothing happens, and the hazard appears with a delay.)",
+    "crumbs": [
+      "Practical guide",
+      "Hazard identification and risk",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>HAZOP of the ReactorGuard feed line</span>"
+    ]
+  },
+  {
+    "objectID": "labs/03-hazop.html#what-to-check",
+    "href": "labs/03-hazop.html#what-to-check",
+    "title": "3  HAZOP of the ReactorGuard feed line",
+    "section": "3.4 What to check",
+    "text": "3.4 What to check\nIn a good record the design intent is numerical, the causes are linked to specific equipment or activities, the consequences are stated without the safeguards, the independence of the safeguards is also considered, and the recommendations include inherently safer solutions.",
+    "crumbs": [
+      "Practical guide",
+      "Hazard identification and risk",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>HAZOP of the ReactorGuard feed line</span>"
+    ]
+  },
+  {
+    "objectID": "labs/04-fmea.html",
+    "href": "labs/04-fmea.html",
+    "title": "4  FMEA and FMEDA",
+    "section": "",
+    "text": "4.1 The problem\nBackground: Chapter 6 of the handbook.\nThe radar sensor of the AutoBrake emergency braking assistant (Figure 4.1) measures the distance and speed of obstacles ahead and sends an object list to the controller that decides on emergency braking. The design FMEA examines how each part of the sensor can fail, with what effect, and how great the risk is. A radar failure can cause two kinds of hazard: missing braking and unintended hard braking. The exercise also shows why the traditional risk priority number (RPN) can be misleading.",
+    "crumbs": [
+      "Practical guide",
+      "Hazard identification and risk",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>FMEA and FMEDA</span>"
+    ]
+  },
+  {
+    "objectID": "labs/04-fmea.html#the-problem",
+    "href": "labs/04-fmea.html#the-problem",
+    "title": "4  FMEA and FMEDA",
+    "section": "",
+    "text": "Figure 4.1: The AutoBrake radar sensor and its environment. The red boxes mark typical failure modes; their effect reaches the braking through the controller.",
+    "crumbs": [
+      "Practical guide",
+      "Hazard identification and risk",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>FMEA and FMEDA</span>"
+    ]
+  },
+  {
+    "objectID": "labs/04-fmea.html#app-fmea-worksheet",
+    "href": "labs/04-fmea.html#app-fmea-worksheet",
+    "title": "4  FMEA and FMEDA",
+    "section": "4.2 App: FMEA worksheet",
+    "text": "4.2 App: FMEA worksheet\n\nOpen the app in a new tab",
+    "crumbs": [
+      "Practical guide",
+      "Hazard identification and risk",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>FMEA and FMEDA</span>"
+    ]
+  },
+  {
+    "objectID": "labs/04-fmea.html#tasks-with-the-app",
+    "href": "labs/04-fmea.html#tasks-with-the-app",
+    "title": "4  FMEA and FMEDA",
+    "section": "4.3 Tasks with the app",
+    "text": "4.3 Tasks with the app\n\nLoad the AutoBrake radar sensor example. Find the pairs of rows where the order by RPN contradicts the order by action priority, and explain why.\nPrepare your own FMEA for the camera of AutoBrake or the laser scanner of CobotCell with at least eight failure modes. Give the prevention and the detection control for each mode.\nSelect two high-priority rows and propose actions to reduce first the severity, then the occurrence and finally the detection rating. How do the RPN and the priority change?\nLook at the distribution of the RPN values at the bottom of the app: why is a threshold such as “RPN &gt; 100” misleading?",
+    "crumbs": [
+      "Practical guide",
+      "Hazard identification and risk",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>FMEA and FMEDA</span>"
+    ]
+  },
+  {
+    "objectID": "labs/04-fmea.html#notebook-fmeda",
+    "href": "labs/04-fmea.html#notebook-fmeda",
+    "title": "4  FMEA and FMEDA",
+    "section": "4.4 Notebook: FMEDA",
+    "text": "4.4 Notebook: FMEDA\nOpen in Google Colab · download the notebook\nThe notebook works through the FMEDA of transmitter TT-101 (DC = 60%, SFF = 73.3%) and then shows the effect of monitoring the deviation between the two transmitters and of a better A/D check.\nSample prompts\n“I am preparing a design FMEA for an automotive radar sensor. I have identified the following failure modes: […]. What important failure modes might be missing from my list (environmental effects, ageing, software, interfaces)? For each one, say what makes you think so, and flag it if you are unsure.”\n“Explain why a failure mode with a low RPN but a severity of 10 can matter more than one with an RPN of 300 and a severity of 4. Refer to the principles of the AIAG–VDA method, but do not quote specific table values from memory.”",
+    "crumbs": [
+      "Practical guide",
+      "Hazard identification and risk",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>FMEA and FMEDA</span>"
+    ]
+  },
+  {
+    "objectID": "labs/04-fmea.html#model-solution",
+    "href": "labs/04-fmea.html#model-solution",
+    "title": "4  FMEA and FMEDA",
+    "section": "4.5 Model solution",
+    "text": "4.5 Model solution\n1. RPN and action priority. The values in the app’s radar example are:\n\n\n\nTable 4.1: RPN and AP values of the radar example\n\n\n\n\n\n\n\n\n\n\n\n\n\nFailure mode\nS\nO\nD\nRPN\nAP\n\n\n\n\nfalse (ghost) target\n10\n4\n6\n240\nH\n\n\nhousing heater fails\n3\n7\n8\n168\nL\n\n\nobstacle not detected\n8\n4\n4\n128\nM\n\n\nmeasured distance drifts\n7\n3\n3\n63\nM\n\n\nbracket breaks\n9\n2\n3\n54\nM\n\n\ndata arrive late\n7\n2\n2\n28\nM\n\n\n\n\n\n\nThere are two contradictions worth finding. By RPN, the failure of the housing heater is the second most important (168); by AP it is the least important (L), because its effect is only an inconvenience (S = 3), and the large product comes from a frequent cause and poor detection. The broken bracket, by contrast, is near the bottom of the list with an RPN of 54, although its effect is severe (S = 9); the AP assigns it medium priority. The AP table puts severity first, whereas the RPN gives equal weight to the three factors.\n2. Your own FMEA (outline for the camera). A good solution contains at least eight modes, for example: the lens becomes dirty or fogged; the camera is blinded by low sun; pixel defects in the image sensor; misclassification by the object recognition; loss of calibration (the camera is turned out of position); an image frame is delayed or missing; the camera loses its power supply; the behaviour of the recognition changes after a software update. Each needs a prevention control (such as a heated window or a calibration check in production) and a detection control (such as blindness diagnostics or a comparison of the radar and camera results).\n3. Order of the actions. For the false target, severity can be reduced only by a design change: if hard braking also requires confirmation by the camera, the effect (S) becomes milder, because an error of a single sensor causes a warning at most. Occurrence can be reduced with signal processing that counters multipath reflection, and the detection rating by extending the simulation tests. The order is S first, then O, and finally D, because better detection only tells you that the fault is there; it does not remove it.\n4. The RPN threshold. Out of a thousand possible combinations the RPN can take only 120 different values, and its distribution is strongly skewed; a threshold of “RPN &gt; 100” therefore lets severe but rare failures through (the broken bracket) while flagging harmless ones (the heater failure).\nNotebook. According to the FMEDA of transmitter TT-101, DC = 60% and SFF = 73.3% (Chapter 6 of the handbook). Monitoring the deviation between the two transmitters turns some of the undetected dangerous failures into detected ones, so DC and SFF increase; this will matter in the PFD calculation of Exercise 11.\nQuestion for discussion. When might using the RPN still be justified? (For example, for internal ranking among failures of the same severity, if the team knows that the product gives only an order, not a risk.)",
+    "crumbs": [
+      "Practical guide",
+      "Hazard identification and risk",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>FMEA and FMEDA</span>"
+    ]
+  },
+  {
+    "objectID": "labs/04-fmea.html#what-to-check",
+    "href": "labs/04-fmea.html#what-to-check",
+    "title": "4  FMEA and FMEDA",
+    "section": "4.6 What to check",
+    "text": "4.6 What to check\nIn a good FMEA the effect and the cause are clearly separated; severity belongs to the effect, occurrence to the cause and detection to the control; severity comes first in setting priorities; and in the FMEDA every dangerous mode has a specific diagnostic and a coverage assigned to it.",
+    "crumbs": [
+      "Practical guide",
+      "Hazard identification and risk",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>FMEA and FMEDA</span>"
+    ]
+  },
+  {
+    "objectID": "labs/05-stpa.html",
+    "href": "labs/05-stpa.html",
+    "title": "5  STPA worksheet",
+    "section": "",
+    "text": "5.1 The problem\nBackground: Chapter 7 of the handbook.\nIn CobotCell, a collaborative robot cell (Figure 5.1), the assembler and the robot work in a shared workspace. The safety controller limits the speed of the robot on the basis of the laser scanner’s signals and, if necessary, brings it to a safe stop; the worker confirms the next step on the operator panel and restarts the cell. Most of the hazards arise not from component failures but from flawed process models of the controllers (the safety controller and the worker). This is why we analyse the system with STPA.",
+    "crumbs": [
+      "Practical guide",
+      "Hazard identification and risk",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>STPA worksheet</span>"
+    ]
+  },
+  {
+    "objectID": "labs/05-stpa.html#the-problem",
+    "href": "labs/05-stpa.html#the-problem",
+    "title": "5  STPA worksheet",
+    "section": "",
+    "text": "Figure 5.1: The control structure of CobotCell. Control actions point downwards and feedback upwards; the green elements belong to the safety function, the purple ones to the assembler.",
+    "crumbs": [
+      "Practical guide",
+      "Hazard identification and risk",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>STPA worksheet</span>"
+    ]
+  },
+  {
+    "objectID": "labs/05-stpa.html#app-stpa-worksheet",
+    "href": "labs/05-stpa.html#app-stpa-worksheet",
+    "title": "5  STPA worksheet",
+    "section": "5.2 App: STPA worksheet",
+    "text": "5.2 App: STPA worksheet\n\nOpen the app in a new tab",
+    "crumbs": [
+      "Practical guide",
+      "Hazard identification and risk",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>STPA worksheet</span>"
+    ]
+  },
+  {
+    "objectID": "labs/05-stpa.html#tasks",
+    "href": "labs/05-stpa.html#tasks",
+    "title": "5  STPA worksheet",
+    "section": "5.3 Tasks",
+    "text": "5.3 Tasks\nChoose the AutoBrake or the CobotCell case (the examples can be loaded) and extend the analysis:\n\nAt least two losses and three system-level hazards, with the related losses given for each hazard.\nThe control structure with at least two levels (for example, include the driver or the assembler as a controller).\nExamination of all four UCA types for every control action; where a type is not applicable, explain why.\nFor every UCA at least two causal scenarios (S1, S2…) from the four typical groups (flawed process model, missing or late feedback, control action not executed, external disturbance) and at least one requirement (R1…).\nThe “Check” section of the app points out what is missing; at the end, download the worksheet as a Markdown file.\n\nSample prompts\n“I am carrying out an STPA of a collaborative robot cell. The control structure: […]. The control actions: speed reduction, safe stop, restart. Suggest cases for all four UCA types, with their context. Then ask me about the feedback that is missing from my structure but would be needed to prevent the UCAs you suggest.”\n“I have written two causal scenarios for the following UCA: […]. Which of the four typical groups of scenarios is missing? Suggest one from that group, and formulate a verifiable requirement for it.”",
+    "crumbs": [
+      "Practical guide",
+      "Hazard identification and risk",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>STPA worksheet</span>"
+    ]
+  },
+  {
+    "objectID": "labs/05-stpa.html#model-solution",
+    "href": "labs/05-stpa.html#model-solution",
+    "title": "5  STPA worksheet",
+    "section": "5.4 Model solution",
+    "text": "5.4 Model solution\nChapter 7 of the handbook discusses in detail the UCA analysis of the speed limitation and the confirmation, together with four scenarios; in this exercise it is worth adding a third action, the restart, because most students leave it out.\nLosses and hazards. L1: injury to the assembler; L2: damage to the equipment or the workpiece; L3: loss of production. H1: the robot arm moves near the worker at a speed above the safe limit [L1]; H2: the robot exerts a force on the worker’s body above the biomechanical limit [L1]; H3: the gripper releases the workpiece in an uncontrolled way [L1, L2]; H4: the cell stops without good reason or cannot be restarted [L3].\nUCAs of the restart.\n\n\n\nTable 5.1: UCA analysis of the restart (model solution)\n\n\n\n\n\n\n\n\n\n\n\n\nAction\nNot provided\nProvided\nWrong timing or order\nWrong duration\n\n\n\n\nassembler or operator: restart\n(not hazardous; the cell is at a standstill) [H4]\nUCA-7: restarts while someone is still in the monitored zone [H1]\nUCA-8: restarts from a bypassed state before the safety controller sees the zone as clear [H1]\nnot applicable (instantaneous action)\n\n\n\n\n\n\nCausal scenarios and requirements.\n\nS-5 (missing feedback): the operator panel is outside the cell, in a place from which the whole workspace cannot be seen; the operator does not see the maintenance technician working on the far side of the cell. → R-5: the entire hazardous area shall be visible from the position of the restart button, or the restart shall require a separate acknowledgement in every zone.\nS-6 (flawed process model): after maintenance one zone of the scanner was left temporarily bypassed, and the operator believes that the cell is starting with full protection. → R-6: with a bypassed zone, restart shall be possible only in maintenance mode at reduced speed, and the panel shall indicate the bypass continuously.\nS-7 (the control action has no effect): because of a software fault, the robot controller starts after the restart with the previous, unrestricted speed profile. → R-7: the safety controller shall monitor the first movement after a restart with an independent speed measurement.\n\nWhat a good solution shows. The hazards are system states (H1: “the robot is moving fast while the worker is close”), not failures; every UCA has its context next to it; the scenarios include some that originate in maintenance and in software; and the requirements follow directly from the scenarios.\nQuestion for discussion. Which scenario would an FMEA find? (Part of S-7, if the software fault is included as a failure mode; S-5 and S-6 are not component failures, so it would not find them.)",
+    "crumbs": [
+      "Practical guide",
+      "Hazard identification and risk",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>STPA worksheet</span>"
+    ]
+  },
+  {
+    "objectID": "labs/05-stpa.html#what-to-check",
+    "href": "labs/05-stpa.html#what-to-check",
+    "title": "5  STPA worksheet",
+    "section": "5.5 What to check",
+    "text": "5.5 What to check\nIn a good analysis the hazards are system states (not failures), the UCAs are given with their context, the scenarios also examine flaws in the controller’s process model, and the requirements can be derived from the scenarios rather than being general.",
+    "crumbs": [
+      "Practical guide",
+      "Hazard identification and risk",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>STPA worksheet</span>"
+    ]
+  },
+  {
+    "objectID": "labs/06-reliability.html",
+    "href": "labs/06-reliability.html",
+    "title": "6  Lifetime distributions and reliability estimation",
+    "section": "",
+    "text": "6.1 The problem\nBackground: Chapter 8 of the handbook and Appendix A.\nWe want to answer two questions from field data. The first: what is the failure rate of the ReactorGuard temperature transmitters, if several years of operating experience with a large population is available and only a few failures have occurred? The second: what distribution describes the bearings of the CobotCell robot, some of which have already failed while the rest are still working? In both cases we work with censored data: we do not know the lifetime of every item, only that it worked up to a given time (Figure 6.1).",
+    "crumbs": [
+      "Practical guide",
+      "Quantitative methods",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Lifetime distributions and reliability estimation</span>"
+    ]
+  },
+  {
+    "objectID": "labs/06-reliability.html#the-problem",
+    "href": "labs/06-reliability.html#the-problem",
+    "title": "6  Lifetime distributions and reliability estimation",
+    "section": "",
+    "text": "Figure 6.1: Censored lifetime data. Filled circles are failures, empty circles are items still working at the end of the observation; all we know about the latter is that their lifetime is longer than the time observed.",
+    "crumbs": [
+      "Practical guide",
+      "Quantitative methods",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Lifetime distributions and reliability estimation</span>"
+    ]
+  },
+  {
+    "objectID": "labs/06-reliability.html#app-lifetime-distributions",
+    "href": "labs/06-reliability.html#app-lifetime-distributions",
+    "title": "6  Lifetime distributions and reliability estimation",
+    "section": "6.2 App: lifetime distributions",
+    "text": "6.2 App: lifetime distributions\n\nOpen the app in a new tab",
+    "crumbs": [
+      "Practical guide",
+      "Quantitative methods",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Lifetime distributions and reliability estimation</span>"
+    ]
+  },
+  {
+    "objectID": "labs/06-reliability.html#tasks-with-the-app",
+    "href": "labs/06-reliability.html#tasks-with-the-app",
+    "title": "6  Lifetime distributions and reliability estimation",
+    "section": "6.3 Tasks with the app",
+    "text": "6.3 Tasks with the app\n\nSet the shape parameter of the Weibull distribution to 0.5, 1 and 3.5. How do the failure rate and the B10 life change? In which case does preventive replacement make sense?\nFor the exponential distribution, check that \\(R(\\text{MTTF}) = e^{-1} \\approx 0.368\\) for any \\(\\lambda\\). What does this mean in practice?\nIn the bathtub curve view, change the parameters of the early phase (β₁, η₁). How long does it take for the overall rate to fall to the level of the useful life? From this, estimate how long it is worth burning in the devices, and what speaks against burn-in (cost, consumption of lifetime).",
+    "crumbs": [
+      "Practical guide",
+      "Quantitative methods",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Lifetime distributions and reliability estimation</span>"
+    ]
+  },
+  {
+    "objectID": "labs/06-reliability.html#notebook-estimation-from-field-data-and-weibull-analysis",
+    "href": "labs/06-reliability.html#notebook-estimation-from-field-data-and-weibull-analysis",
+    "title": "6  Lifetime distributions and reliability estimation",
+    "section": "6.4 Notebook: estimation from field data and Weibull analysis",
+    "text": "6.4 Notebook: estimation from field data and Weibull analysis\nOpen in Google Colab · download the notebook\nThe notebook works through two cases from the handbook: from the field data of the transmitters, \\(\\hat\\lambda = 3.42\\cdot10^{-7}\\)/h with a 70% upper limit of \\(5.44\\cdot10^{-7}\\)/h; for the CobotCell bearings, \\(\\hat\\beta = 2.73\\), \\(\\hat\\eta = 10{,}170\\) h (with rank regression, \\(3.19\\) and \\(9460\\) h). It then gives a bootstrap interval: the 90% interval of \\(\\beta\\) is 1.83–4.87.\nSample prompt\n“I have carried out a Weibull analysis of data on 12 bearings, three of which are censored. The ML estimate is β = 2.73, η = 10,170 h; rank regression gives β = 3.19, η = 9460 h. Explain why the results of the two methods may differ, and which should be preferred when. Cite a reliable source if you can, and flag it if you are unsure.”",
+    "crumbs": [
+      "Practical guide",
+      "Quantitative methods",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Lifetime distributions and reliability estimation</span>"
+    ]
+  },
+  {
+    "objectID": "labs/06-reliability.html#model-solution",
+    "href": "labs/06-reliability.html#model-solution",
+    "title": "6  Lifetime distributions and reliability estimation",
+    "section": "6.5 Model solution",
+    "text": "6.5 Model solution\n1. Weibull shape parameter. The B10 life (when 10% of the items have failed) is \\(B_{10} = \\eta\\,(-\\ln 0.9)^{1/\\beta} = \\eta \\cdot 0.105^{1/\\beta}\\). For \\(\\beta = 0.5\\), \\(B_{10} \\approx 0.011\\,\\eta\\) and the rate is decreasing (early failures); for \\(\\beta = 1\\), \\(B_{10} \\approx 0.105\\,\\eta\\) and the rate is constant; for \\(\\beta = 3.5\\), \\(B_{10} \\approx 0.53\\,\\eta\\) and the rate is strongly increasing (wear-out). Preventive replacement makes sense only for \\(\\beta &gt; 1\\), because only then is an old item riskier than a new one.\n2. The exponential distribution. \\(R(\\text{MTTF}) = e^{-\\lambda/\\lambda} = e^{-1} \\approx 0.368\\) for every \\(\\lambda\\): about 63% of the items fail before the MTTF. So the MTTF is not a “guaranteed lifetime” but an average that most items do not reach.\n3. Bathtub curve and burn-in. With the parameters of the handbook’s frequency converter example (\\(\\beta_1 = 0.5\\), \\(\\eta_1 = 6.25\\cdot10^{7}\\) hours, \\(\\lambda_0 = 2\\cdot10^{-6}\\,\\text{h}^{-1}\\)), the rate of early failures equals that of random failures at 1000 hours; at ten thousand hours it is only a third of it. A 500-hour burn-in screens out in the factory the 0.28% of units that fail through the early mechanism (Chapter 8 of the handbook). Against burn-in are its cost, the lead time, and the fact that it also uses up a little of the lifetime of the good units.\nNotebook. The point estimate for the transmitters is \\(\\hat\\lambda = 3.42\\cdot10^{-7}\\,\\text{h}^{-1}\\) and the 70% upper confidence limit is \\(5.44\\cdot10^{-7}\\,\\text{h}^{-1}\\), about 1.6 times the point estimate. SIL verification (Route 2H of IEC 61508) must use the upper limit, because with few failures the point estimate is very uncertain. For the bearings \\(\\hat\\beta = 2.73\\) and \\(\\hat\\eta = 10{,}170\\) hours; \\(\\beta &gt; 1\\) indicates wear-out, so preventive replacement is justified. With these parameters the B10 life is \\(10{,}170 \\cdot 0.105^{1/2.73} \\approx 4460\\) hours. The bootstrap interval (\\(\\beta\\): 1.83–4.87) shows that the shape parameter is uncertain but that the whole of the 90% interval lies above 1: the finding of wear-out is firm, the exact replacement interval less so. The difference between rank regression (\\(\\beta = 3.19\\), \\(\\eta = 9460\\) hours) and the maximum likelihood estimate is another reminder of the small sample.\nQuestion for discussion. What does the uncertainty of \\(\\beta\\) mean for choosing the replacement interval? (It is worth calculating with several scenarios, choosing the interval on the cautious side of the uncertainty, and continuing to collect field data.)",
+    "crumbs": [
+      "Practical guide",
+      "Quantitative methods",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Lifetime distributions and reliability estimation</span>"
+    ]
+  },
+  {
+    "objectID": "labs/06-reliability.html#what-to-check",
+    "href": "labs/06-reliability.html#what-to-check",
+    "title": "6  Lifetime distributions and reliability estimation",
+    "section": "6.6 What to check",
+    "text": "6.6 What to check\nA good solution distinguishes the point estimate from the confidence limit, treats censored data correctly, and bases the maintenance conclusion (replace or not) on the shape parameter and its uncertainty.",
+    "crumbs": [
+      "Practical guide",
+      "Quantitative methods",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Lifetime distributions and reliability estimation</span>"
+    ]
+  },
+  {
+    "objectID": "labs/07-rbd.html",
+    "href": "labs/07-rbd.html",
+    "title": "7  Reliability block diagrams",
+    "section": "",
+    "text": "7.1 The problem\nBackground: Chapter 9 of the handbook.\nWe examine two systems with block diagrams. The first is a five-element bridge structure (Figure 7.1), which cannot be broken down into series and parallel parts, so the usual formulas do not work for it. The second is the safety function of ReactorGuard (Figure 7.2): two transmitters, a safety PLC and two quick-closing shut-off valves in series. In both cases the question is how reliable the system is and which element is most worth improving.",
+    "crumbs": [
+      "Practical guide",
+      "Quantitative methods",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Reliability block diagrams</span>"
+    ]
+  },
+  {
+    "objectID": "labs/07-rbd.html#the-problem",
+    "href": "labs/07-rbd.html#the-problem",
+    "title": "7  Reliability block diagrams",
+    "section": "",
+    "text": "Figure 7.1: Five-element bridge structure. Element E appears in two paths, so the system cannot be written as a series–parallel expression.\n\n\n\n\n\n\n\n\n\nFigure 7.2: Block diagram of the ReactorGuard safety function: 1oo2 sensing, 1oo1 logic and 1oo2 final elements.",
+    "crumbs": [
+      "Practical guide",
+      "Quantitative methods",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Reliability block diagrams</span>"
+    ]
+  },
+  {
+    "objectID": "labs/07-rbd.html#app-block-diagram",
+    "href": "labs/07-rbd.html#app-block-diagram",
+    "title": "7  Reliability block diagrams",
+    "section": "7.2 App: block diagram",
+    "text": "7.2 App: block diagram\n\nOpen the app in a new tab",
+    "crumbs": [
+      "Practical guide",
+      "Quantitative methods",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Reliability block diagrams</span>"
+    ]
+  },
+  {
+    "objectID": "labs/07-rbd.html#tasks-with-the-app",
+    "href": "labs/07-rbd.html#tasks-with-the-app",
+    "title": "7  Reliability block diagrams",
+    "section": "7.3 Tasks with the app",
+    "text": "7.3 Tasks with the app\n\nCompare the reliability of the 1oo2, 2oo3 and 1oo1 structures as a function of time with identical elements. Check that the MTTF of the 2oo3 is \\(5/(6\\lambda)\\), that is, smaller than that of a single element.\nLoad the bridge structure and check that at \\(t_0 = 1053.6\\) hours (where the reliability of one element is 0.9) that of the system is 0.97848. Which element has the highest Birnbaum importance, and why?\nTry to describe the bridge structure with an expression in which element E appears twice. Why is the result wrong? (The app gives a warning.)\nIn the ReactorGuard example, which subsystem’s improvement increases the reliability of the system most?",
+    "crumbs": [
+      "Practical guide",
+      "Quantitative methods",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Reliability block diagrams</span>"
+    ]
+  },
+  {
+    "objectID": "labs/07-rbd.html#notebook-bridge-structure-monte-carlo-common-cause",
+    "href": "labs/07-rbd.html#notebook-bridge-structure-monte-carlo-common-cause",
+    "title": "7  Reliability block diagrams",
+    "section": "7.4 Notebook: bridge structure, Monte Carlo, common cause",
+    "text": "7.4 Notebook: bridge structure, Monte Carlo, common cause\nOpen in Google Colab · download the notebook\nSample prompt\n“I have calculated the reliability of a sensor system with 2oo3 voting using the binomial formula: […]. Check the derivation, and explain why 2oo3 can be worse in the long run than a single sensor. Do not give the final result; point out the errors in the reasoning.”",
+    "crumbs": [
+      "Practical guide",
+      "Quantitative methods",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Reliability block diagrams</span>"
+    ]
+  },
+  {
+    "objectID": "labs/07-rbd.html#model-solution",
+    "href": "labs/07-rbd.html#model-solution",
+    "title": "7  Reliability block diagrams",
+    "section": "7.5 Model solution",
+    "text": "7.5 Model solution\n1. k-out-of-n structures. With identical elements of rate \\(\\lambda\\), \\(\\text{MTTF}_{1\\text{oo}1} = 1/\\lambda\\), \\(\\text{MTTF}_{1\\text{oo}2} = 1.5/\\lambda\\) and \\(\\text{MTTF}_{2\\text{oo}3} = 5/(6\\lambda) \\approx 0.83/\\lambda\\). The MTTF of the 2oo3 is therefore smaller than that of a single element, because in the long run two out of three elements fail sooner than a single one does. The advantage of 2oo3 shows over short periods (for example between two proof tests): as long as the reliability of one element is above 0.5, 2oo3 is better than a single channel, and it also tolerates spurious operation.\n2. Bridge structure. At \\(t_0 = 1053.6\\) hours the reliability of every element is 0.9. Conditioning on the state of element E:\n\\[\nR = p_E\\,\\bigl[1-(1-p_A)(1-p_B)\\bigr]\\bigl[1-(1-p_C)(1-p_D)\\bigr] + (1-p_E)\\bigl[1-(1-p_A p_C)(1-p_B p_D)\\bigr] = 0.9\\cdot0.9801 + 0.1\\cdot0.9639 = 0.97848 .\n\\]\nThe Birnbaum importance is \\(I^B_i = R(p_i = 1) - R(p_i = 0)\\): 0.106 for each of the four outer elements and only 0.016 for element E. The outer elements matter most because each of them is part of two paths; E counts only when one element in each of the two branches is failed at the same time.\n3. An element that appears twice. If element E appears in two parts of the expression, the formula treats it as if there were two independent elements and counts its reliability twice. The result is therefore too optimistic. The correct treatment is conditioning (as in the formula above) or the use of minimal path sets and cut sets.\n4. ReactorGuard. According to the naive calculation without common cause (\\(T_1 = 1\\) year), the 1oo2 contribution of the transmitters is \\((4\\cdot10^{-7}\\cdot4380)^2 \\approx 3.1\\cdot10^{-6}\\), that of the logic \\(5\\cdot10^{-5}\\) and that of the valves \\((2.5\\cdot10^{-6}\\cdot4380)^2 \\approx 1.2\\cdot10^{-4}\\), giving \\(1.7\\cdot10^{-4}\\) in total. Improving the valves pays off most. But beware: the block diagram does not handle common cause failure, so the true PFD is almost an order of magnitude higher (Chapter 13 of the handbook).\nNotebook. The Monte Carlo simulation reproduces the analytical result for the bridge structure within sampling error; once common cause failures are included, the advantage of the redundant branches shrinks visibly.\nQuestion for discussion. Why does the block diagram give an optimistic result for a safety function? (Because it assumes that the elements are independent and does not handle time averaging between tests.)",
+    "crumbs": [
+      "Practical guide",
+      "Quantitative methods",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Reliability block diagrams</span>"
+    ]
+  },
+  {
+    "objectID": "labs/07-rbd.html#what-to-check",
+    "href": "labs/07-rbd.html#what-to-check",
+    "title": "7  Reliability block diagrams",
+    "section": "7.6 What to check",
+    "text": "7.6 What to check\nA good solution treats the assumption of independence consciously, handles elements that occur more than once with minimal path sets or decomposition, and judges the value of redundancy with common cause failure taken into account.",
+    "crumbs": [
+      "Practical guide",
+      "Quantitative methods",
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Reliability block diagrams</span>"
+    ]
+  },
+  {
+    "objectID": "labs/08-fault-tree.html",
+    "href": "labs/08-fault-tree.html",
+    "title": "8  Fault tree analysis",
+    "section": "",
+    "text": "8.1 The problem\nBackground: Chapter 10 of the handbook.\nThe top event for the ReactorGuard safety function is: the function fails to shut off the feed of reactant B on demand (Figure 8.1). The fault tree breaks down the failures of the power supply, the logic, the valves and the transmitters. The questions are: what are the minimal cut sets and the single points of failure, what is the probability of the top event, and how does all this change if the design is made fail-safe, or if common cause failure is also taken into account?",
+    "crumbs": [
+      "Practical guide",
+      "Quantitative methods",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Fault tree analysis</span>"
+    ]
+  },
+  {
+    "objectID": "labs/08-fault-tree.html#the-problem",
+    "href": "labs/08-fault-tree.html#the-problem",
+    "title": "8  Fault tree analysis",
+    "section": "",
+    "text": "Figure 8.1: Fault tree of the ReactorGuard safety function. In the energise-to-trip variant, loss of a power supply unit is a single point of failure.",
+    "crumbs": [
+      "Practical guide",
+      "Quantitative methods",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Fault tree analysis</span>"
+    ]
+  },
+  {
+    "objectID": "labs/08-fault-tree.html#app-fault-tree-analyser",
+    "href": "labs/08-fault-tree.html#app-fault-tree-analyser",
+    "title": "8  Fault tree analysis",
+    "section": "8.2 App: fault tree analyser",
+    "text": "8.2 App: fault tree analyser\n\nOpen the app in a new tab",
+    "crumbs": [
+      "Practical guide",
+      "Quantitative methods",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Fault tree analysis</span>"
+    ]
+  },
+  {
+    "objectID": "labs/08-fault-tree.html#tasks-with-the-app",
+    "href": "labs/08-fault-tree.html#tasks-with-the-app",
+    "title": "8  Fault tree analysis",
+    "section": "8.3 Tasks with the app",
+    "text": "8.3 Tasks with the app\n\nLoad the energise-to-trip variant of ReactorGuard. Check the minimal cut sets and the probability of the top event (\\(2.17\\cdot10^{-3}\\)). What are the single points of failure?\nSwitch off the house event HEN (de-energise-to-trip, fail-safe design). How do the cut sets and the probability (\\(1.73\\cdot10^{-4}\\)) change?\nLoad the variant that also includes common cause failure. Check the value of \\(1.335\\cdot10^{-3}\\), and interpret the Fussell–Vesely importances. What is the next most important design step?\nEnter the MOCUS example from the handbook, and check the cut sets and the exact value (0.00217) by hand.\nBuild your own fault tree for the AutoBrake top event “unintended hard braking” with at least six basic events.",
+    "crumbs": [
+      "Practical guide",
+      "Quantitative methods",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Fault tree analysis</span>"
+    ]
+  },
+  {
+    "objectID": "labs/08-fault-tree.html#notebook-mocus-bdd-importance-monte-carlo",
+    "href": "labs/08-fault-tree.html#notebook-mocus-bdd-importance-monte-carlo",
+    "title": "8  Fault tree analysis",
+    "section": "8.4 Notebook: MOCUS, BDD, importance, Monte Carlo",
+    "text": "8.4 Notebook: MOCUS, BDD, importance, Monte Carlo\nOpen in Google Colab · download the notebook\nSample prompts\n“I have drawn up the following fault tree for the event ‘[top event]’: […]. Check it against the construction rules of NUREG-0492 (events stated as faults, complete gates, no gate-to-gate connections). List the violations of the rules, but do not rewrite the tree for me.”\n“The importance measures of the energise-to-trip variant are: […]. Explain to a plant manager in plain language what a risk achievement worth of 460 means for the power supply units, and what operating rule follows from it.”",
+    "crumbs": [
+      "Practical guide",
+      "Quantitative methods",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Fault tree analysis</span>"
+    ]
+  },
+  {
+    "objectID": "labs/08-fault-tree.html#model-solution",
+    "href": "labs/08-fault-tree.html#model-solution",
+    "title": "8  Fault tree analysis",
+    "section": "8.5 Model solution",
+    "text": "8.5 Model solution\n1. The energise-to-trip variant. The minimal cut sets are: first order, loss of either power supply unit ({BE3}, {BE6}) and failure of the logic ({BE4}); second order, joint failure of the two valves ({BE1, BE2}) and of the two transmitters ({BE5, BE7}). The probability of the top event is \\(2.17\\cdot10^{-3}\\) (rare event approximation \\(2.1734\\cdot10^{-3}\\), exact value \\(2.1721\\cdot10^{-3}\\)); the power supply units account for 92% of it. The function thus falls within the SIL 2 range but does not meet the LOPA requirement (\\(\\text{PFD} \\le 2\\cdot10^{-3}\\)).\n2. Fail-safe design. If the valves close on loss of power, failure of a power supply unit is not dangerous but causes a shutdown (spurious trip); switching off the house event HEN removes the two first-order cut sets of the power supply. The probability falls to \\(1.73\\cdot10^{-4}\\), dominated by the double failure of the valves (about 70%) and the logic (\\(5\\cdot10^{-5}\\)).\n3. Common cause failure. With the beta-factor model the probability is \\(1.335\\cdot10^{-3}\\), almost eight times that of the independent case. According to the Fussell–Vesely importance, common cause failure of the valves contributes the overwhelming part of the risk, so the next design step is to reduce the common cause factor of the valves (diversity, separation, staggered maintenance) or to introduce partial stroke testing (Chapter 13 of the handbook).\n4. MOCUS by hand. The expression for the example tree in the handbook is \\(\\mathrm{TOP} = (x_1 + x_2 x_3)(x_2 + x_4)\\). OR gates add new rows and AND gates new columns; of the four Boolean cut sets (\\(\\{1,2\\}\\), \\(\\{1,4\\}\\), \\(\\{2,3\\}\\), \\(\\{2,3,4\\}\\)), three minimal cut sets remain once the non-minimal one is deleted. With \\(q_1 = 0.01\\), \\(q_2 = 0.02\\), \\(q_3 = 0.05\\), \\(q_4 = 0.1\\), the rare event approximation and the minimal cut set upper bound are both 0.00220, and the exact value is 0.00217; event 2 appears in two branches, so a gate-by-gate calculation would be wrong here.\n5. Your own fault tree (outline). The AutoBrake top event “unintended hard braking” is an OR gate over three branches: (a) a fault in the decision chain (a software fault in the AEB controller; the brake request signal is corrupted and the communication protection does not detect it); (b) a false obstacle not filtered out by the confirmation: an AND gate between the ghost target of the radar and the false confirmation by the camera; (c) a fault in the brake actuator (the brake valve sticks open). This is at least six basic events. The most important insight is that in branch (b) the AND gate depends on the independence of the two sensors: a common trigger (such as a metal plate on a bridge that deceives both sensors) appears as a common cause event, and it is the SOTIF analysis that has to examine it.\nQuestion for discussion. Among the importance measures, why is it worth looking at the Fussell–Vesely and RAW values together? (One shows where the risk comes from, the other how important it is to maintain the performance of an element.)",
+    "crumbs": [
+      "Practical guide",
+      "Quantitative methods",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Fault tree analysis</span>"
+    ]
+  },
+  {
+    "objectID": "labs/08-fault-tree.html#what-to-check",
+    "href": "labs/08-fault-tree.html#what-to-check",
+    "title": "8  Fault tree analysis",
+    "section": "8.6 What to check",
+    "text": "8.6 What to check\nIn a good solution the top event is stated precisely, repeated events carry the same name throughout, the cut sets are minimal, the importance measures are interpreted alongside the probability, and the design recommendation targets the dominant cut sets.",
+    "crumbs": [
+      "Practical guide",
+      "Quantitative methods",
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Fault tree analysis</span>"
+    ]
+  },
+  {
+    "objectID": "labs/09-lopa.html",
+    "href": "labs/09-lopa.html",
+    "title": "9  LOPA and event tree",
+    "section": "",
+    "text": "9.1 The problem\nBackground: Chapter 11 of the handbook; the scenarios come from the HAZOP record of Exercise 3.\nOne of the severe HAZOP scenarios of ReactorGuard is loss of cooling water in the exothermic phase (Figure 9.1): if the cooling stops, the reaction may run away, the reactor may rupture, and an operator nearby may be fatally injured. According to the company criterion, the tolerable frequency of such an outcome is \\(10^{-5}\\)/year. The question is which existing safeguards can be credited as independent protection layers, and how much risk reduction the safety function must provide. The second example in the exercise is the overfilling of a petrol tank, modelled on the Buncefield accident (Exercise 1).",
+    "crumbs": [
+      "Practical guide",
+      "Quantitative methods",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>LOPA and event tree</span>"
+    ]
+  },
+  {
+    "objectID": "labs/09-lopa.html#the-problem",
+    "href": "labs/09-lopa.html#the-problem",
+    "title": "9  LOPA and event tree",
+    "section": "",
+    "text": "Figure 9.1: Event tree of the ReactorGuard loss-of-cooling scenario. LOPA is a simplified, order-of-magnitude version of this event tree.",
+    "crumbs": [
+      "Practical guide",
+      "Quantitative methods",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>LOPA and event tree</span>"
+    ]
+  },
+  {
+    "objectID": "labs/09-lopa.html#app-lopa-and-event-tree",
+    "href": "labs/09-lopa.html#app-lopa-and-event-tree",
+    "title": "9  LOPA and event tree",
+    "section": "9.2 App: LOPA and event tree",
+    "text": "9.2 App: LOPA and event tree\n\nOpen the app in a new tab",
+    "crumbs": [
+      "Practical guide",
+      "Quantitative methods",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>LOPA and event tree</span>"
+    ]
+  },
+  {
+    "objectID": "labs/09-lopa.html#tasks-with-the-app",
+    "href": "labs/09-lopa.html#tasks-with-the-app",
+    "title": "9  LOPA and event tree",
+    "section": "9.3 Tasks with the app",
+    "text": "9.3 Tasks with the app\n\nLoad the ReactorGuard example and check the result (RRF ≥ 500, SIL 2). Why can TIC-103 and RD-101 not be credited?\nSuppose that the sizing of the rupture disc for two-phase flow has been verified. Tick all four criteria: how does the SIL requirement change? What new questions does this decision raise?\nSwitch on the conditional modifiers. How much is the requirement relaxed? Why do many companies prohibit this?\nLoad the petrol tank example. Which layer violates the requirement of independence, which that of auditability and which that of effectiveness? Relate this to the Buncefield analysis in the handbook: the failure of which layer played a role there?\nCarry out the LOPA for two severe scenarios from your own HAZOP record.\n\nSample prompts\n“I am carrying out a LOPA for the following scenario: […]. The safeguards credited as independent protection layers are: […]. Examine each of them against the four IPL criteria (effective, independent, dependable, auditable), and ask about any information that is missing for the decision. Mention typical values from the CCPS literature only for orientation, and flag it if you are unsure.”",
+    "crumbs": [
+      "Practical guide",
+      "Quantitative methods",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>LOPA and event tree</span>"
+    ]
+  },
+  {
+    "objectID": "labs/09-lopa.html#model-solution",
+    "href": "labs/09-lopa.html#model-solution",
+    "title": "9  LOPA and event tree",
+    "section": "9.4 Model solution",
+    "text": "9.4 Model solution\n1. ReactorGuard. The frequency of the initiating event is 0.1/year and the probability of the enabling condition (exothermic phase) is 0.5, so the hazardous situation arises with a frequency of 0.05 per year. The only independent protection layer that can be credited is alarm TAH-103 with the operator intervention (\\(\\text{PFD} = 0.1\\)), which leaves a frequency of \\(5\\cdot10^{-3}\\)/year. To reach the tolerable \\(10^{-5}\\)/year, the safety function must achieve \\(\\text{PFD} \\le 2\\cdot10^{-3}\\), that is, \\(\\text{RRF} \\ge 500\\): this is SIL 2. The TIC-103 control loop cannot be credited because it is one of the causes of the initiating event (not independent); nor can rupture disc RD-101, because its sizing for two-phase discharge has not been verified (not demonstrably effective and not dependable).\n2. If the rupture disc can be credited. With verified two-phase sizing the disc can be credited with \\(\\text{PFD} = 0.01\\); the remaining frequency is \\(5\\cdot10^{-5}\\)/year and the required risk reduction is RRF = 5, so no safety function with a SIL requirement would be needed. This decision raises new questions, however: where does the discharged toxic reaction mixture go (catch tank, scrubber), what are the consequences of the discharge itself, and who verifies the condition of the disc in operation? The risk does not disappear; it moves into another scenario.\n3. Conditional modifiers. The presence of the operator (0.25) and the fatal outcome of the injury (0.9) together give a multiplier of 0.225; the required RRF is relaxed from 500 to about 113, which is still SIL 2. Many companies nevertheless prohibit the use of modifiers because their uncertainty is large, they are easily counted twice (both in setting the tolerable frequency and in the LOPA), and they do not reduce the consequence, only estimate its probability differently.\n4. Petrol tank. The initiating event is 0.1/year and filling takes place for 30% of the year, which gives 0.03/year. None of the existing layers can be credited: the level alarm is not independent, because it relies on the same level gauge whose failure is the initiating event; the independent level switch is not auditable, because its testing and resetting are not checked (exactly what happened at Buncefield); the bund is not effective, because it does not prevent a vapour cloud from forming. The required RRF is therefore 3000, which is SIL 3; with the ignition probability (0.3) taken into account it is 900, SIL 2. The lesson: of three layers on paper, not one works in reality if we take the criteria seriously.\nQuestion for discussion. What happens to the result of the LOPA if the operating company changes the alarm setting years later? (Whether the IPL criteria continue to be met in operation has to be tracked by the safety case; Chapter 17 of the handbook.)",
+    "crumbs": [
+      "Practical guide",
+      "Quantitative methods",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>LOPA and event tree</span>"
+    ]
+  },
+  {
+    "objectID": "labs/09-lopa.html#what-to-check",
+    "href": "labs/09-lopa.html#what-to-check",
+    "title": "9  LOPA and event tree",
+    "section": "9.5 What to check",
+    "text": "9.5 What to check\nIn a good LOPA the frequency of the initiating event and the PFDs of the layers are tied to sources, the independence of every credited layer is justified, the use of conditional modifiers is consistent with the company rule, and alongside the required SIL a decision is also made about what happens to the safeguards that were not credited.",
+    "crumbs": [
+      "Practical guide",
+      "Quantitative methods",
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>LOPA and event tree</span>"
+    ]
+  },
+  {
+    "objectID": "labs/10-markov.html",
+    "href": "labs/10-markov.html",
+    "title": "10  Markov models and availability",
+    "section": "",
+    "text": "10.1 The problem\nBackground: Chapter 12 of the handbook.\nTwo cooling water pumps operate in parallel (1oo2); the failure rate of each is \\(\\lambda = 10^{-4}\\,\\text{h}^{-1}\\), the mean repair time is 8 hours, and there is one repair crew (Figure 10.1). Common cause failure of the pumps is described by the beta-factor model (\\(\\beta = 5\\%\\)). The questions are: what are the steady-state unavailability and the mean time to failure of the system, how much is repair worth, how much harm does the common cause do, and when is a cold standby better than a hot one?",
+    "crumbs": [
+      "Practical guide",
+      "Quantitative methods",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Markov models and availability</span>"
+    ]
+  },
+  {
+    "objectID": "labs/10-markov.html#the-problem",
+    "href": "labs/10-markov.html#the-problem",
+    "title": "10  Markov models and availability",
+    "section": "",
+    "text": "Figure 10.1: Markov model of the repairable 1oo2 system with common cause failure. The states show the number of failed units; the turquoise arrow is the common cause transition.",
+    "crumbs": [
+      "Practical guide",
+      "Quantitative methods",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Markov models and availability</span>"
+    ]
+  },
+  {
+    "objectID": "labs/10-markov.html#app-markov-editor",
+    "href": "labs/10-markov.html#app-markov-editor",
+    "title": "10  Markov models and availability",
+    "section": "10.2 App: Markov editor",
+    "text": "10.2 App: Markov editor\n\nOpen the app in a new tab",
+    "crumbs": [
+      "Practical guide",
+      "Quantitative methods",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Markov models and availability</span>"
+    ]
+  },
+  {
+    "objectID": "labs/10-markov.html#tasks-with-the-app",
+    "href": "labs/10-markov.html#tasks-with-the-app",
+    "title": "10  Markov models and availability",
+    "section": "10.3 Tasks with the app",
+    "text": "10.3 Tasks with the app\n\nLoad the illustrative version of the repairable item, and watch how the availability approaches its steady-state value. What does the time constant depend on?\nIn the 1oo2 example, check the values given in the handbook (\\(U = 4.1\\cdot10^{-5}\\), MTTF \\(= 1.94\\cdot10^5\\) h). Set the common cause transition to zero: how much does the MTTF increase?\nModel two repair crews: set the rate of the transition “system failure → one good” to \\(2\\mu = 0.25\\)/h. What changes and what does not? Why does this modification have much less effect than reducing the common cause transition?\nIn the cold standby example, the rate \\(\\lambda = 10^{-4}\\)/h of element A is split between two transitions: successful switchover \\((1-p)\\lambda\\) and failure to start \\(p\\lambda\\) (in the example \\(p = 0.02\\)). Vary \\(p\\), and find the probability of failure to start at which the MTTF of the cold standby becomes smaller than that of the hot standby (\\(1.5/\\lambda\\)). How does a hidden failure of the standby (the state “B hidden failure”) alter the result?",
+    "crumbs": [
+      "Practical guide",
+      "Quantitative methods",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Markov models and availability</span>"
+    ]
+  },
+  {
+    "objectID": "labs/10-markov.html#notebook-markov-models-and-multiphase-pfd",
+    "href": "labs/10-markov.html#notebook-markov-models-and-multiphase-pfd",
+    "title": "10  Markov models and availability",
+    "section": "10.4 Notebook: Markov models and multiphase PFD",
+    "text": "10.4 Notebook: Markov models and multiphase PFD\nOpen in Google Colab · download the notebook\nSample prompt\n“I have written the Markov model of a repairable system with 2oo3 voting: [states and transitions]. Check that the row sums of the transition rate matrix are zero, that I have included every physically possible transition, and that I have modelled common cause failure correctly. Do not calculate the solution.”",
+    "crumbs": [
+      "Practical guide",
+      "Quantitative methods",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Markov models and availability</span>"
+    ]
+  },
+  {
+    "objectID": "labs/10-markov.html#model-solution",
+    "href": "labs/10-markov.html#model-solution",
+    "title": "10  Markov models and availability",
+    "section": "10.5 Model solution",
+    "text": "10.5 Model solution\n1. A single repairable item. The availability settles at its steady-state value with a time constant of \\(1/(\\lambda + \\mu)\\); since repair is much faster than failure, the time constant is close to the MTTR. With the pump data the time constant is about 8 hours and the steady-state availability is 0.99920.\n2. The 1oo2 system. The values in the handbook: for \\(\\beta = 5\\%\\), \\(U = 4.1\\cdot10^{-5}\\) and \\(\\text{MTTF} = 1.94\\cdot10^{5}\\) hours. With the common cause transition set to zero, \\(U = 1.28\\cdot10^{-6}\\) and \\(\\text{MTTF} = 6.27\\cdot10^{6}\\) hours: the MTTF increases by a factor of 32. Without repair the MTTF would be only \\(1.5/\\lambda = 15{,}000\\) hours. The power of redundancy therefore lies in fast repair, and the common cause takes away most of it.\n3. Two repair crews. The rate of \\(2\\mu\\) for the transition “system failure → one good” cuts the steady-state unavailability almost in half, but it does not change the MTTF, because the MTTF lasts until the first system failure and the second crew works only after a system failure. Reducing the common cause transition, by contrast, improves both measures, because it narrows precisely the most frequent route to system failure.\n4. Cold standby. With failure to start (\\(p\\)) and a hidden failure of the standby (\\(\\lambda_d = r\\lambda\\)), the MTTF of the cold standby is\n\\[\n\\text{MTTF} = \\frac{2 - p + r}{\\lambda\\,(1 + r)} .\n\\]\nWithout hidden failure (\\(r = 0\\)), \\(\\text{MTTF} = (2 - p)/\\lambda\\), which falls below the hot standby’s \\(1.5/\\lambda\\) when \\(p &gt; 0.5\\). Hidden failure lowers this limit: with \\(r = 0.2\\), \\(p &gt; 0.4\\) is already enough. In practice much smaller probabilities of failure to start also matter, because the advantage of cold over hot standby melts away quickly: with \\(p = 0.05\\) and \\(r = 0.2\\) the MTTF is \\(1.79/\\lambda\\) (Chapter 12 of the handbook).\nNotebook. The multiphase model gives the sawtooth curve of the PFD of the quick-closing shut-off valves: with a perfect annual test the time average is \\(1.22\\cdot10^{-3}\\), while the formula of IEC 61508-6 gives \\(1.23\\cdot10^{-3}\\). With an imperfect test (90% coverage, overhaul every ten years) the baseline of the sawtooth rises from year to year.\nQuestion for discussion. When is it worth using a Markov model instead of the formulas? (When the assumptions of the formulas are violated: staggered tests, imperfect testing, state-dependent repair, limited repair resources.)",
+    "crumbs": [
+      "Practical guide",
+      "Quantitative methods",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Markov models and availability</span>"
+    ]
+  },
+  {
+    "objectID": "labs/10-markov.html#what-to-check",
+    "href": "labs/10-markov.html#what-to-check",
+    "title": "10  Markov models and availability",
+    "section": "10.6 What to check",
+    "text": "10.6 What to check\nIn a good model the physical meaning of every state is clear, the transition rates are tied to sources, the type of question (transient, steady-state, with absorbing states) is chosen correctly, and the interpretation of the result also considers the limits of the model’s assumptions (exponential sojourn times).",
+    "crumbs": [
+      "Practical guide",
+      "Quantitative methods",
+      "<span class='chapter-number'>10</span>  <span class='chapter-title'>Markov models and availability</span>"
+    ]
+  },
+  {
+    "objectID": "labs/11-sil.html",
+    "href": "labs/11-sil.html",
+    "title": "11  PFD and SIL verification",
+    "section": "",
+    "text": "11.1 The problem\nBackground: Chapter 13 of the handbook.\nThe ReactorGuard safety function (Figure 11.1) measures the temperature of the reactor with two transmitters (1oo2), decides with a certified safety PLC, and shuts off the feed of reactant B with two quick-closing shut-off valves in series (1oo2). According to the LOPA the function must achieve \\(\\text{PFD} \\le 2\\cdot10^{-3}\\) (RRF ≥ 500, SIL 2). The questions are: is the requirement met, how sensitive is the result to the quality and frequency of the tests, and what does safety cost in terms of spurious trips?",
+    "crumbs": [
+      "Practical guide",
+      "Quantitative methods",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>PFD and SIL verification</span>"
+    ]
+  },
+  {
+    "objectID": "labs/11-sil.html#the-problem",
+    "href": "labs/11-sil.html#the-problem",
+    "title": "11  PFD and SIL verification",
+    "section": "",
+    "text": "Figure 11.1: The basic process control system (BPCS) and the safety instrumented system (SIS) in the ReactorGuard plant. The safety function has its own sensors, logic and final elements.",
+    "crumbs": [
+      "Practical guide",
+      "Quantitative methods",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>PFD and SIL verification</span>"
+    ]
+  },
+  {
+    "objectID": "labs/11-sil.html#app-pfd-and-sil-calculator",
+    "href": "labs/11-sil.html#app-pfd-and-sil-calculator",
+    "title": "11  PFD and SIL verification",
+    "section": "11.2 App: PFD and SIL calculator",
+    "text": "11.2 App: PFD and SIL calculator\n\nOpen the app in a new tab",
+    "crumbs": [
+      "Practical guide",
+      "Quantitative methods",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>PFD and SIL verification</span>"
+    ]
+  },
+  {
+    "objectID": "labs/11-sil.html#tasks-with-the-app",
+    "href": "labs/11-sil.html#tasks-with-the-app",
+    "title": "11  PFD and SIL verification",
+    "section": "11.3 Tasks with the app",
+    "text": "11.3 Tasks with the app\n\nLoad the ReactorGuard example, and check the values given in the handbook (PFD = \\(1.37\\cdot10^{-3}\\), RRF = 731, STR = 0.133/year).\nSet the test coverage of the valves to 0.9. Is the requirement met? Then add monthly partial stroke testing with a coverage of 0.6 (PST interval 730 h, DCPST 0.6, PTC 1). How large is the margin?\nChange the architecture of the transmitters to 2oo3. How do the PFD and the spurious trip rate change?\nWith a redundant power supply, a spurious trip requires the simultaneous loss of two power supply units: the other spurious trip rate is \\(2\\cdot(2\\lambda_{PSU}^2\\,\\text{MTTR}) = 8\\cdot10^{-10}\\)/h (\\(\\lambda_{PSU} = 5\\cdot10^{-6}\\)/h, MTTR = 8 h). Enter this value, check that the MTTFS becomes about 22 years, as in the handbook, and see which subsystem has become dominant.\nOn the basis of the tornado diagram, state which operational assumptions have to be tracked with an indicator in the safety case.",
+    "crumbs": [
+      "Practical guide",
+      "Quantitative methods",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>PFD and SIL verification</span>"
+    ]
+  },
+  {
+    "objectID": "labs/11-sil.html#notebook-sil-verification-and-uncertainty",
+    "href": "labs/11-sil.html#notebook-sil-verification-and-uncertainty",
+    "title": "11  PFD and SIL verification",
+    "section": "11.4 Notebook: SIL verification and uncertainty",
+    "text": "11.4 Notebook: SIL verification and uncertainty\nOpen in Google Colab · download the notebook\nThe notebook reproduces the formulas, draws a tornado diagram and uses Monte Carlo simulation to show the probability of exceeding the requirement once uncertainty is taken into account.\nSample prompt\n“I have carried out the PFD calculation of a safety function: [data, architectures, result]. List the assumptions on which the calculation rests (for example test coverage, repair time, common cause factors, sources of the data), and for each one suggest an indicator that can be measured in operation. Refer to a clause of a standard only if you are certain of it.”",
+    "crumbs": [
+      "Practical guide",
+      "Quantitative methods",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>PFD and SIL verification</span>"
+    ]
+  },
+  {
+    "objectID": "labs/11-sil.html#model-solution",
+    "href": "labs/11-sil.html#model-solution",
+    "title": "11  PFD and SIL verification",
+    "section": "11.5 Model solution",
+    "text": "11.5 Model solution\n1. Base case. The PFD of the transmitters is \\(9.17\\cdot10^{-5}\\), that of the logic \\(5\\cdot10^{-5}\\) and that of the valves \\(1.227\\cdot10^{-3}\\) (of which the common cause term is \\(1.097\\cdot10^{-3}\\)); for the function as a whole it is \\(1.369\\cdot10^{-3}\\), RRF = 731. The requirement is met, but 90% of the PFD comes from the valves, and within that from common cause failure. With single power supply units the spurious trip rate is 0.133/year (MTTFS = 7.5 years).\n2. Quality of the test. With 90% test coverage and an overhaul every ten years, the PFD of the valves rises to \\(2.55\\cdot10^{-3}\\) and that of the function to \\(2.69\\cdot10^{-3}\\) (RRF = 371): the requirement is not met. With monthly partial stroke testing (60% coverage) the PFD of the function is \\(6.63\\cdot10^{-4}\\), RRF = 1508: a threefold margin (Figure 11.2). A “minor” detail such as the way the test is done can therefore decide whether the verification is valid.\n\n\n\n\n\n\nFigure 11.2: Contributions to the PFD of the ReactorGuard safety function under three testing strategies. The imperfect test takes the PFD above the requirement; partial stroke testing gives a threefold margin.\n\n\n\n3. 2oo3 transmitters. The PFD hardly changes (\\(9.94\\cdot10^{-5}\\) instead of the \\(9.17\\cdot10^{-5}\\) of 1oo2), because the PFD of the transmitters is already dominated by the common cause term in 1oo2. Spurious trips, on the other hand, fall considerably: with a redundant power supply, from 0.046/year to 0.026/year (MTTFS from 21.9 years to 38 years). So 2oo3 improves availability, not safety.\n4. Redundant power supply. With an other spurious trip rate of \\(8\\cdot10^{-10}\\)/h, the spurious trip rate is 0.046/year and MTTFS = 21.9 years; the dominant terms are then the safe failures of the valves, the transmitters and the logic themselves.\n5. Assumptions to track. According to the tornado diagram, the test interval, the failure rate and common cause factor of the valves, and the test coverage can each take the PFD above the requirement on its own. In the safety case, an indicator therefore has to be assigned to (1) completion of the proof tests on schedule, (2) the number and nature of the valve failures found in the tests, (3) events pointing to common cause failure (for example failures of two valves in the same month), (4) the actual coverage of the test procedure and (5) the duration of bypasses.\nQuestion for discussion. Why is it not enough for the SIL calculation to return “pass”? (Because the assumptions of the calculation become requirements for operation; if they are not met, the verification is no longer valid.)",
+    "crumbs": [
+      "Practical guide",
+      "Quantitative methods",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>PFD and SIL verification</span>"
+    ]
+  },
+  {
+    "objectID": "labs/11-sil.html#what-to-check",
+    "href": "labs/11-sil.html#what-to-check",
+    "title": "11  PFD and SIL verification",
+    "section": "11.6 What to check",
+    "text": "11.6 What to check\nA good verification addresses all three pillars (PFD, architectural constraints, systematic capability), records the source of every item of data, derives operational requirements from the sensitivity analysis, and also evaluates spurious trips.",
+    "crumbs": [
+      "Practical guide",
+      "Quantitative methods",
+      "<span class='chapter-number'>11</span>  <span class='chapter-title'>PFD and SIL verification</span>"
+    ]
+  },
+  {
+    "objectID": "labs/12-project.html",
+    "href": "labs/12-project.html",
+    "title": "12  Project: complete safety analysis of a system",
+    "section": "",
+    "text": "12.1 The problem\nBackground: the whole handbook, especially Chapters 14, 15, 16, 17 and 18.\nThe project takes a single system through a complete safety life cycle, from defining the system boundaries to the safety case. What the systems on offer have in common is that each has a clearly delimited hazard (a space shared by people and machines, overdose, trains meeting road traffic, overpressure), one or more safety functions, and an aspect (software, people, cybersecurity, machine learning) that failure-based methods do not cover on their own. The model solution deals with the first system, an automated warehouse transport vehicle.",
+    "crumbs": [
+      "Practical guide",
+      "Bringing it together",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Project: complete safety analysis of a system</span>"
+    ]
+  },
+  {
+    "objectID": "labs/12-project.html#systems-to-choose-from",
+    "href": "labs/12-project.html#systems-to-choose-from",
+    "title": "12  Project: complete safety analysis of a system",
+    "section": "12.2 Systems to choose from",
+    "text": "12.2 Systems to choose from\n\nan automated warehouse transport vehicle (AMR) in a space shared with people;\na medical infusion pump;\nthe control of a railway level crossing barrier;\nthe overpressure protection of a hydrogen refuelling station;\na system of your own from work or research (agreed with your instructor).",
+    "crumbs": [
+      "Practical guide",
+      "Bringing it together",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Project: complete safety analysis of a system</span>"
+    ]
+  },
+  {
+    "objectID": "labs/12-project.html#how-the-work-proceeds",
+    "href": "labs/12-project.html#how-the-work-proceeds",
+    "title": "12  Project: complete safety analysis of a system",
+    "section": "12.3 How the work proceeds",
+    "text": "12.3 How the work proceeds\nThe project consists of seven steps (Figure 12.1). The steps build on one another but, as is the nature of design, they are iterative: if the quantitative verification fails, you have to return to the architecture.\n\n\n\n\n\n\nFigure 12.1: The steps of the project. Iteration takes place between the architecture and the verification until every requirement is met.\n\n\n\n\n\n\nTable 12.1: Steps and expected results of the project\n\n\n\n\n\n\n\n\n\n\nStep\nExpected result\nHandbook\n\n\n\n\n1. system and boundaries\ndescription of the functions, operating states, environment and boundaries; assumptions\nChapters 2, 4\n\n\n2. hazard identification\nPHA, and HAZOP, FHA/HARA or STPA as appropriate to the system\nChapters 5–7\n\n\n3. risk and integrity\nrisk assessment; integrity requirement of the safety functions based on LOPA, HARA or PLr\nChapters 3, 4, 11\n\n\n4. architecture\nfailure behaviour strategy, redundancy, diagnostics, measures against common causes\nChapter 14\n\n\n5. quantitative verification\nfault tree or block diagram, Markov model if necessary; PFD or PFH, sensitivity\nChapters 8–13\n\n\n6. software, people, cybersecurity, AI\nanalysis of the relevant aspects and the measures taken\nChapters 15–18\n\n\n7. safety case\nGSN outline with the main claims, evidence and assumptions; the operational indicators\nChapter 17",
+    "crumbs": [
+      "Practical guide",
+      "Bringing it together",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Project: complete safety analysis of a system</span>"
+    ]
+  },
+  {
+    "objectID": "labs/12-project.html#sample-prompts-for-the-steps",
+    "href": "labs/12-project.html#sample-prompts-for-the-steps",
+    "title": "12  Project: complete safety analysis of a system",
+    "section": "12.4 Sample prompts for the steps",
+    "text": "12.4 Sample prompts for the steps\nSteps 1–2: system description and hazard identification\n“I am starting the safety analysis of a [system]. My system description: […]. Ask me about the boundaries, operating states and external conditions that I have not given and that are needed for hazard identification. Then suggest a preliminary hazard list, but for each hazard state whether it follows from my description or is general experience.”\n\nSteps 3–5: integrity requirement and verification\n“I have determined a [SIL/PL] requirement for the following safety function, with this justification: […]. Check the reasoning: does it contain double counting, a safeguard that is not independent, or an unjustified assumption? Do not recalculate the PFD/PFH value I obtained for my architecture; examine my assumptions.”\n\nStep 6: software, people, cybersecurity, AI\n“My system also has a [software / human / network / machine learning] element: […]. List the sources of hazard that a traditional failure-based analysis does not reveal (for example limitations of the intended functionality, the ironies of automation, attack paths), and suggest a design measure for each of them.”\n\nStep 7: safety case\n“I have prepared the following GSN outline for my safety case: […]. Look for hidden assumptions, gaps between the evidence and the claim, and claims that cannot be verified. Suggest a more precise wording for each one.”",
+    "crumbs": [
+      "Practical guide",
+      "Bringing it together",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Project: complete safety analysis of a system</span>"
+    ]
+  },
+  {
+    "objectID": "labs/12-project.html#model-solution-automated-warehouse-transport-vehicle-outline",
+    "href": "labs/12-project.html#model-solution-automated-warehouse-transport-vehicle-outline",
+    "title": "12  Project: complete safety analysis of a system",
+    "section": "12.5 Model solution: automated warehouse transport vehicle (outline)",
+    "text": "12.5 Model solution: automated warehouse transport vehicle (outline)\nThe outline shows the depth and structure of the result we expect in each step. The numbers are illustrative: in your own project you must justify every one of them from a source or a calculation.\n\nSystem and boundaries. An autonomous mobile robot (AMR) carries pallets in a warehouse where workers on foot and forklift trucks also move about. Functions: navigation, obstacle detection, speed control, emergency stop. Operating states: transport, docking, charging, manual movement. Assumptions: the warehouse floor is level, the pedestrians are trained, visitors keep to the designated route.\nHazard identification. With a preliminary hazard analysis (PHA) and STPA. Main hazards: H1: the vehicle travels near a pedestrian at a speed above the safe limit; H2: the vehicle hits a pedestrian at a narrow intersection; H3: the load falls off. A typical UCA: the vehicle does not slow down when a pedestrian steps out from behind a load (occlusion in the field of view of the laser scanner).\nRisk and integrity. Under the rules for machinery, an illustrative classification with the risk graph (severe injury, frequent presence, avoidance possible under certain conditions) gives PLr = d for the person detection and speed limitation function.\nArchitecture. Two-channel safety laser scanner and safety controller (Category 3), independent measurement of speed at the wheels, fail-safe brakes (applied on loss of power). Against common causes: two channels with separate power supplies, and logged, password-protected changes to the zone configuration of the scanner.\nQuantitative verification. The PFH of the safety function can be calculated from the MTTFD of each channel, the diagnostic coverage and the score for measures against common cause failure; the limit of PL d is \\(10^{-6}\\,\\text{h}^{-1}\\). The sensitivity analysis should show whether the PFH is dominated by common cause failure or by weak diagnostics.\nSoftware, people, cybersecurity, AI. The navigation software is not part of the safety function (the safety envelope is independent of it); the behaviour of pedestrians is included in the scenarios; the wireless link of the fleet management system must not be able to issue a command that weakens the safety function (zones and conduits). If the vehicle also uses camera-based person detection with machine learning, this may only improve productivity within the certified safety envelope.\nSafety case. The top-level claim: the vehicle is acceptably safe within the defined operational domain of the warehouse. Branches: failures (PL d verification), functional insufficiencies (occlusion, reflective surfaces, triggering conditions), attacks (wireless link), assumptions about operation. Indicators: completion of scanner cleaning and testing, the number of emergency stops and near misses, changes to the zone configuration.\n\nQuestion for discussion. In which step was the uncertainty greatest, and how does this appear among the assumptions of the safety case?",
+    "crumbs": [
+      "Practical guide",
+      "Bringing it together",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Project: complete safety analysis of a system</span>"
+    ]
+  },
+  {
+    "objectID": "labs/12-project.html#what-to-check",
+    "href": "labs/12-project.html#what-to-check",
+    "title": "12  Project: complete safety analysis of a system",
+    "section": "12.6 What to check",
+    "text": "12.6 What to check\nThe project is good if the steps build consistently on one another (hazards lead to requirements, requirements to architecture, and architecture to verification); the choice of methods is justified; every number and assumption is tied to a source; the quantitative result is accompanied by sensitivity and uncertainty; the safety case honestly shows its weak points too; and you have documented what you used large language models for and how.",
+    "crumbs": [
+      "Practical guide",
+      "Bringing it together",
+      "<span class='chapter-number'>12</span>  <span class='chapter-title'>Project: complete safety analysis of a system</span>"
+    ]
+  },
+  {
+    "objectID": "references.html",
+    "href": "references.html",
+    "title": "References",
+    "section": "",
+    "text": "Buncefield Major Incident Investigation Board. 2008. The\nBuncefield Incident 11 December 2005: The Final Report of\nthe Major Incident Investigation Board. HSE Books.\n\n\nBureau d’Enquêtes et d’Analyses pour la sécurité de l’aviation civile.\n2012. Final Report on the Accident on 1st June 2009 to the\nAirbus A330-203 Registered F-GZCP Operated by\nAir France, Flight AF 447 Rio de Janeiro – Paris. BEA.\n\n\nCOMAH Competent Authority. 2011. Buncefield: Why Did It Happen? The\nUnderlying Causes of the Explosion and Fire at the\nBuncefield Oil Storage Depot, Hemel Hempstead,\nHertfordshire on 11 December 2005. Health; Safety\nExecutive, Environment Agency, Scottish Environment Protection Agency.\n\n\nInstitution of Chemical Engineers. n.d. Buncefield Incident Summary,\n11 December 2005. Case summary. https://www.icheme.org/media/14090/buncefield-incident-summary-11-dec-05.pdf.\n\n\nLions, Jacques-Louis. 1996. ARIANE 5 Flight 501\nFailure: Report by the Inquiry Board. European Space Agency.\n\n\nNational Transportation Safety Board. 2019. Collision Between\nVehicle Controlled by Developmental Automated Driving System and\nPedestrian, Tempe, Arizona, March 18,\n2018. NTSB/HAR-19/03. NTSB.\n\n\nU.S. Chemical Safety and Hazard Investigation Board. 2007.\nInvestigation Report: Refinery Explosion and Fire, BP\nTexas City, Texas, March 23, 2005.\n2005-04-I-TX. CSB.",
+    "crumbs": [
+      "Practical guide",
+      "References"
+    ]
+  }
+]

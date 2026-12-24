@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="hu" xml:lang="hu"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Nyílt hozzáférésű kézikönyv a biztonságkritikus rendszerek tervezéséről és igazolásáról: balesetmodellek, kockázatértékelés, HAZOP, FMEA, STPA, hibafa, LOPA, Markov-modellek, SIL-igazolás, biztonságos architektúrák, szoftver, emberi tényezők, biztonsági érvelés, SOTIF, gépi tanulás és kiberbiztonság.">
+
+<title>2&nbsp; Fogalmak: veszély, kockázat, biztonság, megbízhatóság – Biztonságkritikus rendszerek</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../fejezetek/03-kockazatertekeles.html" rel="next">
+<link href="../fejezetek/01-balesetek.html" rel="prev">
+<link href="../assets/logo/pe-favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-18038207a4bfd50187eff2b2f0526436.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-b782e8c9483d78fae688a1cc86c2872f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nincs találat",
+    "search-matching-documents-text": "találat",
+    "search-copy-link-title": "Keresési hivatkozás másolása",
+    "search-hide-matches-text": "További találatok elrejtése",
+    "search-more-match-text": "további találat ebben a fejezetben",
+    "search-more-matches-text": "további találat ebben a fejezetben",
+    "search-clear-button-title": "Törlés",
+    "search-text-placeholder": "Keresés a könyvben",
+    "search-detached-cancel-button-title": "Mégse",
+    "search-submit-button-title": "Keresés",
+    "search-label": "Keresés"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="2&nbsp; Fogalmak: veszély, kockázat, biztonság, megbízhatóság – Biztonságkritikus rendszerek">
+<meta property="og:description" content="Nyílt hozzáférésű kézikönyv a biztonságkritikus rendszerek tervezéséről és igazolásáról: balesetmodellek, kockázatértékelés, HAZOP, FMEA, STPA, hibafa, LOPA, Markov-modellek, SIL-igazolás, biztonságos architektúrák, szoftver, emberi tényezők, biztonsági érvelés, SOTIF, gépi tanulás és kiberbiztonság.">
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/abrak/gen/terkep-02.svg">
+<meta property="og:site_name" content="Biztonságkritikus rendszerek">
+<link rel="alternate" hreflang="hu" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/02-fogalmak.html"><link rel="alternate" hreflang="en" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/handbook/chapters/02-concepts.html"><link rel="alternate" hreflang="x-default" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/handbook/chapters/02-concepts.html"></head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/">
+    <span class="navbar-title">Biztonságkritikus rendszerek</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Navigáció ki/be" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Kézikönyv</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/"> 
+<span class="menu-text">Gyakorlati útmutató</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/handbook/chapters/02-concepts.html"> 
+<span class="menu-text">English</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">Összes tankönyv</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/tree/main/kezikonyv/" title="Forráskód" class="quarto-navigation-tool px-1" aria-label="Forráskód"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Letöltés" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Letöltés"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../biztonsagkritikus-rendszerek.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Letöltés PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../biztonsagkritikus-rendszerek.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Letöltés ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+            <div id="quarto-search" class="" title="Keresés"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Oldalsáv ki/be" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../fejezetek/01-balesetek.html">I. rész – Alapok</a></li><li class="breadcrumb-item"><a href="../fejezetek/02-fogalmak.html"><span class="chapter-number">2.</span>&nbsp; <span class="chapter-title">Fogalmak: veszély, kockázat, biztonság, megbízhatóság</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/" class="sidebar-logo-link">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="Pannon Egyetem" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="Pannon Egyetem" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Előszó</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">I. rész – Alapok</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/01-balesetek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1.</span>&nbsp; <span class="chapter-title">Miért hibáznak a rendszerek? Balesetek és balesetmodellek</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/02-fogalmak.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">2.</span>&nbsp; <span class="chapter-title">Fogalmak: veszély, kockázat, biztonság, megbízhatóság</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/03-kockazatertekeles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3.</span>&nbsp; <span class="chapter-title">Kockázatértékelés és a kockázat elfogadhatósága</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/04-eletciklus.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4.</span>&nbsp; <span class="chapter-title">A biztonsági életciklus és a szabványok rendszere</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">II. rész – Veszélyazonosítás</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/05-veszelyazonositas.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5.</span>&nbsp; <span class="chapter-title">Veszélyazonosítás: a veszélylistáktól a HAZOP-ig</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/06-fmea.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6.</span>&nbsp; <span class="chapter-title">FMEA, FMECA és FMEDA</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/07-stpa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7.</span>&nbsp; <span class="chapter-title">Rendszerelméleti veszélyelemzés: STAMP és STPA</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">III. rész – Kvantitatív megbízhatóság és biztonság</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/08-megbizhatosag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8.</span>&nbsp; <span class="chapter-title">Megbízhatóság-elmélet és élettartam-adatok</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/09-rbd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9.</span>&nbsp; <span class="chapter-title">Rendszermegbízhatóság: blokkdiagramok és k-ból-n rendszerek</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/10-hibafa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10.</span>&nbsp; <span class="chapter-title">Hibafa-elemzés</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/11-esemenyfa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11.</span>&nbsp; <span class="chapter-title">Eseményfa, rétegzett védelem és csokornyakkendő-modell</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/12-markov.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12.</span>&nbsp; <span class="chapter-title">Markov-modellek és rendelkezésre állás</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/13-sil.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13.</span>&nbsp; <span class="chapter-title">A biztonsági integritás igazolása: PFD, PFH és SIL</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">IV. rész – Tervezés biztonságra</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/14-architekturak.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14.</span>&nbsp; <span class="chapter-title">Biztonságos architektúrák és tervezési elvek</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/15-szoftver.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15.</span>&nbsp; <span class="chapter-title">A szoftver biztonsága</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/16-ember.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16.</span>&nbsp; <span class="chapter-title">Az ember a biztonságkritikus rendszerben</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">V. rész – Bizonyítás és mesterséges intelligencia</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/17-biztonsagi-erveles.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17.</span>&nbsp; <span class="chapter-title">Biztonsági érvelés, rendeltetésszerű funkció és kiberbiztonság</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fejezetek/18-uj-kihivasok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18.</span>&nbsp; <span class="chapter-title">Mesterséges intelligencia a biztonságkritikus rendszerekben</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../irodalom.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Irodalom</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Függelékek</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/a-valoszinuseg.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A.</span>&nbsp; <span class="chapter-title">Valószínűségszámítási összefoglaló</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/b-esettanulmanyok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B.</span>&nbsp; <span class="chapter-title">A három esettanulmány</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/c-szoszedet.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C.</span>&nbsp; <span class="chapter-title">Magyar–angol szószedet</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/d-szabvanyok.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D.</span>&nbsp; <span class="chapter-title">Szabványok és jogszabályok</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../fuggelek/e-roviditesek.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E.</span>&nbsp; <span class="chapter-title">Rövidítések</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Ezen az oldalon</h2>
+   
+  <ul>
+  <li><a href="#sec-veszely-kar" id="toc-sec-veszely-kar" class="nav-link active" data-scroll-target="#sec-veszely-kar"><span class="header-section-number">2.1.</span> A veszélytől a kárig</a></li>
+  <li><a href="#sec-kockazat-fogalom" id="toc-sec-kockazat-fogalom" class="nav-link" data-scroll-target="#sec-kockazat-fogalom"><span class="header-section-number">2.2.</span> Kockázat</a>
+  <ul class="collapse">
+  <li><a href="#sec-kockazat-abrazolas" id="toc-sec-kockazat-abrazolas" class="nav-link" data-scroll-target="#sec-kockazat-abrazolas"><span class="header-section-number">2.2.1.</span> A kockázat ábrázolása: kockázati térkép és kockázati mátrix</a></li>
+  <li><a href="#sec-egyeni-tarsadalmi" id="toc-sec-egyeni-tarsadalmi" class="nav-link" data-scroll-target="#sec-egyeni-tarsadalmi"><span class="header-section-number">2.2.2.</span> Egyéni és társadalmi kockázat</a></li>
+  </ul></li>
+  <li><a href="#sec-biztonsag-fogalom" id="toc-sec-biztonsag-fogalom" class="nav-link" data-scroll-target="#sec-biztonsag-fogalom"><span class="header-section-number">2.3.</span> Biztonság és funkcionális biztonság</a>
+  <ul class="collapse">
+  <li><a href="#sec-funkcionalis-biztonsag" id="toc-sec-funkcionalis-biztonsag" class="nav-link" data-scroll-target="#sec-funkcionalis-biztonsag"><span class="header-section-number">2.3.1.</span> Funkcionális biztonság</a></li>
+  <li><a href="#sec-bpcs-sis" id="toc-sec-bpcs-sis" class="nav-link" data-scroll-target="#sec-bpcs-sis"><span class="header-section-number">2.3.2.</span> Az alapfolyamat-irányítás és a védelmi rendszer</a></li>
+  </ul></li>
+  <li><a href="#sec-uzembiztonsag" id="toc-sec-uzembiztonsag" class="nav-link" data-scroll-target="#sec-uzembiztonsag"><span class="header-section-number">2.4.</span> Az üzembiztonság fogalomrendszere</a>
+  <ul class="collapse">
+  <li><a href="#sec-ido-felosztas" id="toc-sec-ido-felosztas" class="nav-link" data-scroll-target="#sec-ido-felosztas"><span class="header-section-number">2.4.1.</span> Hogyan oszlik meg az idő? MTTF, MTTR és MTBF</a></li>
+  </ul></li>
+  <li><a href="#sec-hibalanc" id="toc-sec-hibalanc" class="nav-link" data-scroll-target="#sec-hibalanc"><span class="header-section-number">2.5.</span> Hibaok, hiba, meghibásodás</a></li>
+  <li><a href="#sec-meghibasodas-osztalyok" id="toc-sec-meghibasodas-osztalyok" class="nav-link" data-scroll-target="#sec-meghibasodas-osztalyok"><span class="header-section-number">2.6.</span> A meghibásodások osztályozása</a>
+  <ul class="collapse">
+  <li><a href="#sec-veletlen-szisztematikus" id="toc-sec-veletlen-szisztematikus" class="nav-link" data-scroll-target="#sec-veletlen-szisztematikus"><span class="header-section-number">2.6.1.</span> Véletlenszerű és szisztematikus meghibásodások</a></li>
+  <li><a href="#sec-biztonsagos-veszelyes" id="toc-sec-biztonsagos-veszelyes" class="nav-link" data-scroll-target="#sec-biztonsagos-veszelyes"><span class="header-section-number">2.6.2.</span> Biztonságos és veszélyes, észlelt és rejtett meghibásodások</a></li>
+  <li><a href="#sec-kozos-ok" id="toc-sec-kozos-ok" class="nav-link" data-scroll-target="#sec-kozos-ok"><span class="header-section-number">2.6.3.</span> Független, közös okú és kaszkád meghibásodások</a></li>
+  <li><a href="#sec-ido-mertek" id="toc-sec-ido-mertek" class="nav-link" data-scroll-target="#sec-ido-mertek"><span class="header-section-number">2.6.4.</span> Időbeli lefolyás és mérték szerint</a></li>
+  </ul></li>
+  <li><a href="#sec-hibakezeles" id="toc-sec-hibakezeles" class="nav-link" data-scroll-target="#sec-hibakezeles"><span class="header-section-number">2.7.</span> A hibák kezelésének négy eszköze</a></li>
+  <li><a href="#sec-fogalmak-esetek" id="toc-sec-fogalmak-esetek" class="nav-link" data-scroll-target="#sec-fogalmak-esetek"><span class="header-section-number">2.8.</span> A futó esetek fogalmi térképe</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/edit/main/kezikonyv/fejezetek/02-fogalmak.qmd" class="toc-action"><i class="bi bi-github"></i>Oldal szerkesztése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/issues/new" class="toc-action"><i class="bi empty"></i>Hiba vagy javaslat bejelentése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/blob/main/kezikonyv/fejezetek/02-fogalmak.qmd" class="toc-action"><i class="bi empty"></i>Forrás megtekintése</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../fejezetek/01-balesetek.html">I. rész – Alapok</a></li><li class="breadcrumb-item"><a href="../fejezetek/02-fogalmak.html"><span class="chapter-number">2.</span>&nbsp; <span class="chapter-title">Fogalmak: veszély, kockázat, biztonság, megbízhatóság</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-fogalmak" class="quarto-section-identifier"><span class="chapter-number">2.</span>&nbsp; <span class="chapter-title">Fogalmak: veszély, kockázat, biztonság, megbízhatóság</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="../abrak/gen/terkep-02.svg" class="img-fluid" style="width:100.0%"></p>
+<div class="doboz doboz-nyito"><div class="doboz-cim">Fukushima Daiichi: a leállás sikerült, a hűtés nem (2011)</div><div class="doboz-tartalom">
+<p>2011. március 11-én délután a japán Tóhoku partjainál 9-es erősségű földrengés történt. A Fukushima Daiichi atomerőmű három működő reaktora pontosan úgy reagált, ahogyan tervezték: a szabályozórudak beestek, a láncreakció leállt. Az erőmű elveszítette a külső villamos hálózatot, de a tartalék dízelgenerátorok elindultak, és ellátták a hűtőrendszereket <span class="citation" data-cites="iaea2011">(<a href="../irodalom.html#ref-iaea2011" role="doc-biblioref">International Atomic Energy Agency 2011</a>)</span>.</p>
+<p>A rengés után mintegy háromnegyed órával megérkezett a cunami. A hullámok magassága az erőmű területén meghaladta a 14 métert, miközben a tervezés során legfeljebb 5,7 méteres cunamival számoltak <span class="citation" data-cites="iaea2011 iaea2015">(<a href="../irodalom.html#ref-iaea2011" role="doc-biblioref">International Atomic Energy Agency 2011</a>, <a href="../irodalom.html#ref-iaea2015" role="doc-biblioref">2015</a>)</span>. A víz elárasztotta a turbinaépületek alagsorát, ahol a dízelgenerátorok, a kapcsolóberendezések és az akkumulátorok többsége állt. A tizenhárom tartalék generátorból egy maradt üzemképes, az is az 5–6. blokkot látta el. Az 1–3. blokk elveszítette a villamos energiát, a műszereit és a hűtését. A leállított reaktorokban azonban a hasadási termékek bomlása továbbra is hőt termelt, és ezt a maradványhőt nem volt ami elvigye. Napokon belül mindhárom reaktorzóna nagyrészt megolvadt, és hidrogénrobbanások rongálták meg a reaktorépületeket <span class="citation" data-cites="iaea2015">(<a href="../irodalom.html#ref-iaea2015" role="doc-biblioref">International Atomic Energy Agency 2015</a>)</span>.</p>
+<p>A biztonsági funkció, a reaktor leállítása, hibátlanul működött. A veszély mégis megmaradt, mert a leállítás csak a láncreakciót szüntette meg, a maradványhőt nem. A sokszoros redundancia (tizenhárom generátor) sem segített, mert egyetlen közös ok, a víz, egy kivételével mindegyiket elérte. A cunamiveszélyt ismerték, a kockázatát viszont alábecsülték.</p>
+</div></div>
+<p>A Fukushima-baleset azért áll ennek a fejezetnek az elején, mert szinte minden fogalmat megmutat, amelyről szó lesz: a <strong>veszélyt</strong> (a maradványhő), a <strong>veszélyes eseményt</strong> (a hűtés elvesztése), a <strong>kárt</strong>, a <strong>kockázatot</strong> (a cunami gyakorisága és következménye), a <strong>biztonsági funkciót</strong> (a leállítás és a hűtés), a <strong>megbízhatóság</strong> és a <strong>biztonság</strong> különbségét, és a <strong>közös okú meghibásodást</strong>. Ha ezeket a fogalmakat pontosan használod, egy ilyen történetet szét tudsz szedni elemeire, és meg tudod mondani, hol lehetett volna beavatkozni.</p>
+<p>A biztonságtechnikában a pontos szóhasználat nem formalitás. Ha a tervező „veszélyről” beszél, a menedzser „kockázatról”, a szabvány pedig „veszélyes eseményről”, és mindhárman mást értenek rajta, akkor a kockázatértékelés eredménye értelmezhetetlen lesz. Ebben a fejezetben a könyv fogalmi alapjait rakjuk le a nemzetközi szabványok (ISO/IEC Guide 51, IEC 61508-4, IEC 60050-192) <span class="citation" data-cites="isoguide51 iec61508 iec60050">(<a href="../irodalom.html#ref-isoguide51" role="doc-biblioref">ISO/IEC 2014</a>; <a href="../irodalom.html#ref-iec61508" role="doc-biblioref">IEC 2010</a>, <a href="../irodalom.html#ref-iec60050" role="doc-biblioref">2015</a>)</span> és az üzembiztonság-kutatás alapművének számító taxonómia <span class="citation" data-cites="avizienis2004">(<a href="../irodalom.html#ref-avizienis2004" role="doc-biblioref">Avižienis és mtsai. 2004</a>)</span> szerint. Először a veszélytől a kárig vezető utat írjuk le, aztán a kockázat és a biztonság fogalmát, a megbízhatóságot és a rendelkezésre állást, végül a meghibásodások osztályozását, amelyre a III. rész kvantitatív módszerei épülnek.</p>
+<div class="doboz doboz-cel"><div class="doboz-cim">Tanulási eredmények</div><div class="doboz-tartalom">
+<p>A fejezet végére képes leszel</p>
+<ul>
+<li>pontosan definiálni és megkülönböztetni a veszély, a veszélyes helyzet, a veszélyes esemény, a kár és a kockázat fogalmát;</li>
+<li>a kockázatot kockázati térképen és kockázati mátrixon ábrázolni, és megmutatni rajta az elfogadható, a tolerálható és a nem tolerálható tartományt;</li>
+<li>elmagyarázni, mit jelent a biztonság, a funkcionális biztonság és a biztonsági funkció;</li>
+<li>az idő felosztásával értelmezni az MTTF, az MTTR és az MTBF fogalmát, és megkülönböztetni a megbízhatóságot a rendelkezésre állástól;</li>
+<li>a hibaok–hiba–meghibásodás láncot több rendszerszinten alkalmazni;</li>
+<li>osztályozni a meghibásodásokat (véletlenszerű és szisztematikus, biztonságos és veszélyes, észlelt és rejtett, közös okú), és megmondani, melyik osztály hogyan jelenik meg a későbbi modellekben.</li>
+</ul>
+</div></div>
+<section id="sec-veszely-kar" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="sec-veszely-kar"><span class="header-section-number">2.1.</span> A veszélytől a kárig</h2>
+<p>A biztonsági szabványok fogalomrendszerének közös alapja az ISO/IEC Guide 51:2014 <span class="citation" data-cites="isoguide51">(<a href="../irodalom.html#ref-isoguide51" role="doc-biblioref">ISO/IEC 2014</a>)</span>, amely a szabványírók számára rögzíti a biztonsággal kapcsolatos alapfogalmakat. A definíciók egy láncot alkotnak, amely a kár forrásától a kárig vezet (<a href="#fig-veszely-kar" class="quarto-xref"><span>2.1</span></a>. ábra).</p>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">Kár, veszély, veszélyes helyzet, veszélyes esemény</div><div class="doboz-tartalom">
+<ul>
+<li><strong>Kár</strong> (<em>harm</em>): sérülés vagy az emberi egészség károsodása, illetve vagyontárgyak vagy a környezet károsodása.</li>
+<li><strong>Veszély</strong> (<em>hazard</em>): a kár lehetséges forrása.</li>
+<li><strong>Veszélyes helyzet</strong> (<em>hazardous situation</em>): olyan körülmény, amelyben ember, vagyontárgy vagy a környezet egy vagy több veszélynek ki van téve.</li>
+<li><strong>Veszélyes esemény</strong> (<em>hazardous event</em>): olyan esemény, amely kárt okozhat.</li>
+</ul>
+</div></div>
+<div id="fig-veszely-kar" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-veszely-kar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/veszely-kar-lanc.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-veszely-kar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">2.1. ábra.</span> A veszélytől a kárig vezető út és a három beavatkozási pont. A zöld sávok azt mutatják, hol lehet megszakítani a láncot: a veszély elkerülésével, a veszélyes esemény megelőzésével és a következmények csökkentésével. A felső kapcsok jelzik, hogy a kockázat a lánc két végét köti össze: a bekövetkezés gyakoriságát és a kár súlyosságát.
+</figcaption>
+</figure>
+</div>
+<p>A veszély a rendszer tulajdonsága: a reaktorban tárolt reakcióhő, a jármű mozgási energiája, a robotkar tömege és sebessége, egy leállított atomreaktor maradványhője. A veszély önmagában nem okoz kárt. Ehhez az kell, hogy valaki vagy valami ki legyen téve neki (veszélyes helyzet), és bekövetkezzen egy esemény, amely a veszélyt kárrá alakítja. Az <a href="01-balesetek.html#sec-energia-gat" class="quarto-xref"><span>1.4.2</span></a>. szakaszban megismert energia–gát modell nyelvén: a veszély az energiaforrás, a veszélyes helyzet az, hogy a védendő érték az energia útjában van, a veszélyes esemény pedig az, hogy az energia átjut a gátakon.</p>
+<p>Fukushimában a veszély a reaktorzóna maradványhője volt, a veszélyes helyzet az, hogy ezt a hőt csak villamos energiával működő szivattyúk tudták elvinni, a veszélyes esemény a hűtés elvesztése, a kár pedig a zóna megolvadása, a radioaktív kibocsátás és a környező lakosság kitelepítése.</p>
+<p>A lánc három pontján lehet beavatkozni. A leghatékonyabb a <strong>veszély elkerülése vagy csökkentése</strong>: kevesebb veszélyes anyag, kisebb nyomás, kisebb sebesség. Ha a veszély nem szüntethető meg, a <strong>veszélyes esemény megelőzése</strong> következik, például egy védelmi funkcióval, amely leállítja a folyamatot, mielőtt a veszély kárrá alakulna. Végül a <strong>következmények csökkentése</strong>: kármentő, védőburkolat, légzsák, vészhelyzeti terv. Ez a sorrend a kockázatcsökkentés hierarchiájának alapja, amelyre a <a href="03-kockazatertekeles.html" class="quarto-xref"><span>3</span></a>. fejezetben visszatérünk, és amely Haddon ellenstratégiáinak sorrendjével is egybevág.</p>
+<p>A veszélyeket eredetük szerint is csoportosíthatod (<a href="#tbl-veszelykategoriak" class="quarto-xref"><span>2.1</span></a>. táblázat). A könyv elsősorban a műszaki rendszerek belső veszélyeivel foglalkozik, de a természeti és a szándékos (biztonsági, <em>security</em>) veszélyek a kockázatértékelésnél külső hatásként jelennek meg. Fukushima megmutatta, mennyire fontosak: a belső veszélyt egy külső, természeti esemény tette kárrá.</p>
+<div id="tbl-veszelykategoriak" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-veszelykategoriak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">2.1. táblázat.</span> A veszélyek csoportosítása eredetük szerint
+</figcaption>
+<div aria-describedby="tbl-veszelykategoriak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Eredet</th>
+<th style="text-align: left;">Példa veszélyre</th>
+<th style="text-align: left;">Tipikus veszélyes esemény</th>
+<th style="text-align: left;">Lehetséges kár</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Mechanikai</td>
+<td style="text-align: left;">mozgó géprész, nyomás alatti tartály</td>
+<td style="text-align: left;">ütközés, becsípődés, tartályhasadás</td>
+<td style="text-align: left;">sérülés, halál, anyagi kár</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Termikus, vegyi</td>
+<td style="text-align: left;">exoterm reakció, gyúlékony gőz</td>
+<td style="text-align: left;">megfutó reakció, robbanás, kibocsátás</td>
+<td style="text-align: left;">égés, mérgezés, környezetszennyezés</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Villamos</td>
+<td style="text-align: left;">feszültség alatt álló rész</td>
+<td style="text-align: left;">áramütés, ív, tűz</td>
+<td style="text-align: left;">sérülés, halál</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Sugárzás</td>
+<td style="text-align: left;">ionizáló sugárzás, lézer</td>
+<td style="text-align: left;">túladagolás, besugárzás</td>
+<td style="text-align: left;">egészségkárosodás</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Természeti</td>
+<td style="text-align: left;">árvíz, földrengés, villám</td>
+<td style="text-align: left;">infrastruktúra-kiesés, tartályfelúszás</td>
+<td style="text-align: left;">közvetett műszaki baleset</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Szándékos</td>
+<td style="text-align: left;">kibertámadás, szabotázs</td>
+<td style="text-align: left;">jogosulatlan beavatkozás a vezérlésbe</td>
+<td style="text-align: left;">bármelyik fenti</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-kockazat-fogalom" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="sec-kockazat-fogalom"><span class="header-section-number">2.2.</span> Kockázat</h2>
+<p>A kockázat a könyv egyik leggyakrabban használt szava, ezért érdemes nagyon pontosan meghatározni. A kiindulópont mindig egy <strong>nemkívánatos esemény</strong>, a fenti fogalmak szerint egy veszélyes esemény és az általa okozott kár. Két kérdést teszel fel róla: milyen gyakran következik be, és mekkora kárt okoz, ha bekövetkezik?</p>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">Kockázat</div><div class="doboz-tartalom">
+<p><strong>Kockázat</strong> (<em>risk</em>): a kár bekövetkezése valószínűségének és a kár súlyosságának együttese <span class="citation" data-cites="isoguide51">(<a href="../irodalom.html#ref-isoguide51" role="doc-biblioref">ISO/IEC 2014</a>)</span>. Egy adott nemkívánatos eseményre vonatkoztatva két összetevője:</p>
+<ul>
+<li>a <strong>gyakoriság</strong> <span class="math inline">\(F\)</span> (vagy egy adott időszakra vonatkozó valószínűség): hányszor következik be az esemény egy év alatt;</li>
+<li>a <strong>súlyosság</strong> <span class="math inline">\(C\)</span> (<em>consequence</em>): mekkora kárt okoz, ha bekövetkezik (sérültek, halálesetek száma, környezeti vagy anyagi kár).</li>
+</ul>
+</div></div>
+<p>A definíció szándékosan nem mondja meg, hogyan kell a két összetevőt „összekombinálni”. A legegyszerűbb, a mérnöki gyakorlatban gyakran használt forma a szorzat, a várható kár:</p>
+<p><span id="eq-kockazat"><span class="math display">\[
+R = F \cdot C,
+\tag{2.1}\]</span></span></p>
+<p>ahol <span class="math inline">\(F\)</span> a veszélyes esemény gyakorisága (például 1/év), <span class="math inline">\(C\)</span> a következmény súlyossága (például halálesetek száma vagy pénzben kifejezett kár). Ha a rendszerben több, egymást kizáró veszélyes forgatókönyv lehetséges, a teljes kockázat ezek összege:</p>
+<p><span id="eq-kockazat-osszeg"><span class="math display">\[
+R = \sum_{i=1}^{n} F_i \, C_i .
+\tag{2.2}\]</span></span></p>
+<p>Fontos, hogy a gyakoriság mindig egy időtartamhoz tartozik. Az „évi <span class="math inline">\(10^{-2}\)</span>” és az „élettartam alatt <span class="math inline">\(10^{-2}\)</span>” teljesen más kockázatot jelent. Egy ötvenéves üzemidejű erőműben az évi <span class="math inline">\(10^{-2}\)</span> gyakoriságú esemény az élettartam alatt nagyjából 40% valószínűséggel bekövetkezik.</p>
+<div class="doboz doboz-pelda"><div class="doboz-cim">Várható kár két forgatókönyvből</div><div class="doboz-tartalom">
+<p>Egy tárolótelepen két veszélyes forgatókönyvet azonosítottak. A kisebb tömítetlenség becsült gyakorisága <span class="math inline">\(F_1 = 0{,}1/\text{év}\)</span>, kára <span class="math inline">\(C_1 = 2\)</span> millió Ft; a tartály katasztrofális meghibásodásáé <span class="math inline">\(F_2 = 10^{-4}/\text{év}\)</span>, kára <span class="math inline">\(C_2 = 5\)</span> milliárd Ft. A várható éves kár</p>
+<p><span class="math display">\[
+R = 0{,}1 \cdot 2 \cdot 10^6 + 10^{-4} \cdot 5 \cdot 10^9 = 2 \cdot 10^5 + 5 \cdot 10^5 = 7 \cdot 10^5~\text{Ft/év}.
+\]</span></p>
+<p>A két forgatókönyv várható kára azonos nagyságrendű, mégsem egyenértékűek: a második ritka, de katasztrofális esemény, amely a vállalat létét is veszélyeztetheti, és emberéleteket követelhet. Az ilyen esetekben a várható érték önmagában nem elég a döntéshez. Ezért ábrázoljuk a kockázatot a gyakoriság és a súlyosság kétdimenziós terében, ahogy a következő szakasz mutatja.</p>
+</div></div>
+<section id="sec-kockazat-abrazolas" class="level3" data-number="2.2.1">
+<h3 data-number="2.2.1" class="anchored" data-anchor-id="sec-kockazat-abrazolas"><span class="header-section-number">2.2.1.</span> A kockázat ábrázolása: kockázati térkép és kockázati mátrix</h3>
+<p>Ha a vízszintes tengelyre a súlyosságot, a függőlegesre a gyakoriságot teszed (mindkettőt logaritmikus skálán, mert sok nagyságrendet fognak át), minden nemkívánatos esemény egy pont lesz ezen a síkon. Ez a <strong>kockázati térkép</strong> (<a href="#fig-iso-matrix" class="quarto-xref"><span>2.2</span></a>. ábra, a rész). Az azonos kockázatú pontok görbéken, az úgynevezett <strong>izokockázati görbéken</strong> helyezkednek el. Az <a href="#eq-kockazat" class="quarto-xref"><span>2.1</span></a>. egyenlet szerinti szorzatnál ezek log-log skálán egyenesek; ha a társadalom a nagy következményű eseményeket a várható értéküknél súlyosabban ítéli meg (ezt hívják kockázatkerülésnek), a görbék meredekebbek.</p>
+<p>Két izokockázati görbe három tartományra osztja a síkot:</p>
+<ul>
+<li>a <strong>nem tolerálható</strong> tartomány (piros): az itt lévő kockázatot csökkenteni kell, bármibe kerüljön, vagy le kell mondani a tevékenységről;</li>
+<li>a <strong>tolerálható</strong> tartomány (sárga): az itt lévő kockázat vállalható, de csak akkor, ha további csökkentése aránytalanul nagy áldozatba kerülne; ezt hívják ALARP-elvnek (<em>as low as reasonably practicable</em>), amelyet a <a href="03-kockazatertekeles.html#sec-alarp" class="quarto-xref"><span>3.2.1</span></a>. szakasz tárgyal részletesen;</li>
+<li>az <strong>elfogadható</strong> (általánosan elfogadott) tartomány (zöld): az itt lévő kockázat olyan kicsi, hogy nem igényel további csökkentést, csak figyelemmel kísérést.</li>
+</ul>
+<div id="fig-iso-matrix" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-iso-matrix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/iso-kockazat-matrix.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-iso-matrix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">2.2. ábra.</span> A kockázat ábrázolása. (a) A kockázati térkép: két izokockázati görbe határolja az elfogadható, a tolerálható (ALARP) és a nem tolerálható tartományt. (b) A kockázati mátrix: a folytonos térképet kategóriákra bontjuk, és minden cella a tartományának színét kapja. A mátrix olvasásakor mindig gondolj arra, hogy a cellák csak közelítik a görbéket.
+</figcaption>
+</figure>
+</div>
+<p>A gyakorlatban a gyakoriság és a súlyosság ritkán ismert pontosan. Ezért a térképet kategóriákra bontják: a gyakoriságot például öt szintre (valószínűtlen, távoli, alkalmi, valószínű, gyakori), a súlyosságot szintén ötre (elhanyagolható, csekély, jelentős, súlyos, katasztrofális). Így jön létre a <strong>kockázati mátrix</strong> (<a href="#fig-iso-matrix" class="quarto-xref"><span>2.2</span></a>. ábra, b rész). Minden nemkívánatos esemény egy cellába kerül, és a cella színe megmutatja, melyik tartományba esik a kockázata. A mátrix gyors és jól kommunikálható, ezért szinte minden iparágban használják. Ugyanakkor a cellák csak közelítik a görbéket, és két egészen különböző kockázatú esemény is kerülhet ugyanabba a cellába. A mátrix szerkesztésének szabályait, kalibrálását és korlátait a <a href="03-kockazatertekeles.html#sec-kockazati-matrix" class="quarto-xref"><span>3.3</span></a>. szakasz tárgyalja.</p>
+<p>Fukushima esetében a tervezők a cunamit egy olyan cellába sorolták, amely a nagyobb hullámokat gyakorlatilag kizárta: a régió nagyobb, történelmi cunamijaira utaló adatokat az 5,7 méteres tervezési alap felülvizsgálatakor nem vették megfelelően figyelembe <span class="citation" data-cites="iaea2015">(<a href="../irodalom.html#ref-iaea2015" role="doc-biblioref">International Atomic Energy Agency 2015</a>)</span>. A valóságos esemény egy másik cellába tartozott: ritka, de katasztrofális.</p>
+</section>
+<section id="sec-egyeni-tarsadalmi" class="level3" data-number="2.2.2">
+<h3 data-number="2.2.2" class="anchored" data-anchor-id="sec-egyeni-tarsadalmi"><span class="header-section-number">2.2.2.</span> Egyéni és társadalmi kockázat</h3>
+<p>A kockázat fogalmát árnyalja, hogy kit érint. Az <strong>egyéni kockázat</strong> (<em>individual risk</em>) annak a valószínűsége, hogy egy meghatározott személy egy év alatt meghal (vagy megsérül) a vizsgált tevékenység miatt. A <strong>társadalmi kockázat</strong> (<em>societal risk</em>) azt fejezi ki, milyen gyakorisággal következnek be adott számú áldozatot követelő balesetek. A kettő különbözik: egy ritkán lakott környezetben álló üzem egyéni kockázata nagy lehet a kerítés mellett, a társadalmi kockázata mégis kicsi, és fordítva. Egy sűrűn lakott város mellett álló üzem egyéni kockázata kicsi lehet, mert senki sem tölt sok időt a kerítés mellett, a társadalmi kockázata viszont nagy, mert egy baleset sok embert érinthet. Mindkettő mérőszámaival és elfogadhatósági kritériumaival a <a href="03-kockazatertekeles.html" class="quarto-xref"><span>3</span></a>. fejezet foglalkozik.</p>
+<div class="doboz doboz-hiba"><div class="doboz-cim">Veszély vagy kockázat?</div><div class="doboz-tartalom">
+<p>A két szó a köznyelvben összemosódik, de a biztonságtechnikában nem cserélhető fel. A <strong>veszély</strong> a kár forrása, a <strong>kockázat</strong> a kár valószínűségének és súlyosságának együttese. „Ennek a gépnek nagy a veszélye” helyett pontosabb így: „a gép mozgó részei veszélyt jelentenek; a kezelő becsípődésének kockázata nem elfogadható”. Egy nagy veszély (például egy atomreaktor maghője) kis kockázattal is társulhat, ha a védelmi rendszerek miatt a kár bekövetkezése rendkívül valószínűtlen. Fukushima éppen azt mutatta meg, mi történik, ha ez a feltevés egy közös ok miatt összeomlik.</p>
+</div></div>
+</section>
+</section>
+<section id="sec-biztonsag-fogalom" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="sec-biztonsag-fogalom"><span class="header-section-number">2.3.</span> Biztonság és funkcionális biztonság</h2>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">Biztonság, tolerálható kockázat</div><div class="doboz-tartalom">
+<ul>
+<li><strong>Biztonság</strong> (<em>safety</em>): nem tolerálható kockázattól való mentesség <span class="citation" data-cites="isoguide51">(<a href="../irodalom.html#ref-isoguide51" role="doc-biblioref">ISO/IEC 2014</a>)</span>.</li>
+<li><strong>Tolerálható kockázat</strong> (<em>tolerable risk</em>): az a kockázatszint, amelyet adott körülmények között, a társadalom aktuális értékrendje alapján elfogadnak.</li>
+</ul>
+</div></div>
+<p>A definíció két fontos dolgot mond ki. Először, a biztonság nem a kockázat teljes hiánya. Kockázatmentes rendszer nem létezik, ezért a biztonság mindig egy elfogadott maradó kockázathoz viszonyítva értelmezhető. Ha valaki azt mondja, hogy egy rendszer „biztonságos”, mindig érdemes megkérdezni: milyen kockázati szinthez képest, és ki fogadta el ezt a szintet? Másodszor, a „tolerálható” szint nem a mérnök egyéni döntése, hanem társadalmi, jogi és szervezeti megállapodás eredménye. Az, hogy mi számít elfogadhatónak, iparáganként, országonként és koronként változik.</p>
+<p>A tervezés során a kockázat három szintjét érdemes megkülönböztetni:</p>
+<ul>
+<li>az <strong>eredeti kockázat</strong> az, amelyet a rendszer védelmi intézkedések nélkül jelentene;</li>
+<li>a <strong>tolerálható kockázat</strong> a cél;</li>
+<li>a <strong>maradó kockázat</strong> (<em>residual risk</em>) az, amely a kockázatcsökkentő intézkedések után megmarad; sikeres kockázatkezelés esetén ez nem nagyobb a tolerálható kockázatnál.</li>
+</ul>
+<p>A kockázati térképen ez egy út: az eredeti kockázat pontja a piros tartományban van, a kockázatcsökkentő intézkedések lefelé (kisebb gyakoriság) vagy balra (kisebb súlyosság) tolják, amíg a sárga vagy a zöld tartományba nem ér. A nem azonosított kockázat külön figyelmet érdemel: az a kockázat, amelyet egyik elemzés sem tárt fel, így a térképen sem szerepel. Ezt nem lehet közvetlenül csökkenteni, csak a veszélyazonosítás alaposságával és a módszerek sokféleségével szűkíteni.</p>
+<section id="sec-funkcionalis-biztonsag" class="level3" data-number="2.3.1">
+<h3 data-number="2.3.1" class="anchored" data-anchor-id="sec-funkcionalis-biztonsag"><span class="header-section-number">2.3.1.</span> Funkcionális biztonság</h3>
+<p>A modern műszaki rendszerekben a kockázatcsökkentés jelentős részét villamos, elektronikus és programozható elektronikus (E/E/PE, <em>electrical/electronic/programmable electronic</em>) rendszerek végzik: a reaktor hőmérséklet-védelme, a jármű blokkolásgátlója, a robot sebességfelügyelete, egy atomerőmű leállító rendszere. Az IEC 61508 <span class="citation" data-cites="iec61508">(<a href="../irodalom.html#ref-iec61508" role="doc-biblioref">IEC 2010</a>)</span> ezért vezette be a funkcionális biztonság fogalmát.</p>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">Funkcionális biztonság, biztonsági funkció, biztonsági rendszer</div><div class="doboz-tartalom">
+<ul>
+<li><strong>Funkcionális biztonság</strong> (<em>functional safety</em>): a teljes biztonság azon része, amely az irányított berendezéssel és annak irányítórendszerével kapcsolatos, és amely az E/E/PE biztonsági rendszerek és más kockázatcsökkentő intézkedések helyes működésétől függ.</li>
+<li><strong>Irányított berendezés</strong> (EUC, <em>equipment under control</em>): az a gép, berendezés vagy üzem, amelynek veszélyeit a biztonsági funkciók kezelik.</li>
+<li><strong>Biztonsági funkció</strong> (<em>safety function</em>): az a funkció, amelyet egy biztonsági rendszer valósít meg, hogy egy meghatározott veszélyes eseményre vonatkozóan az irányított berendezés biztonságos állapotát elérje vagy fenntartsa.</li>
+<li><strong>Biztonsági rendszer</strong> (<em>safety-related system</em>): az a rendszer, amely a szükséges biztonsági funkciókat megvalósítja, és ehhez elegendő biztonsági integritással rendelkezik.</li>
+</ul>
+</div></div>
+<p>A funkcionális biztonság tehát nem a teljes biztonságot jelenti. A tartály falvastagsága, a robbanásbiztos kialakítás vagy a védőkorlát a biztonság része, de nem a funkcionális biztonságé, mert nem egy irányítórendszer helyes működésén múlik. Ugyanakkor a funkcionális biztonság szemlélete (meghatározott funkció, meghatározott integritás, igazolt teljesítés) a mechanikai és az emberi védelmi rétegekre is jól alkalmazható.</p>
+<p>A biztonsági funkció meghatározásában a „biztonságos állapot” kulcsszó. Egy vegyipari reaktornál a biztonságos állapot általában a leállított, lehűtött állapot. Fukushima megmutatta, hogy a leállított reaktor még nem biztonságos állapot, ha a maradványhőt el kell vinni: a biztonságos állapot fenntartásához is szükség volt egy működő funkcióra. Az ilyen rendszereket, amelyeknek a biztonságos állapota is aktív működést igényel, különösen gondosan kell tervezni.</p>
+<p>A <strong>biztonsági integritás</strong> (<em>safety integrity</em>) annak valószínűsége, hogy a biztonsági rendszer a megkövetelt biztonsági funkciókat meghatározott körülmények között, meghatározott időtartam alatt kielégítően végrehajtja. Ennek diszkrét lépcsői a biztonsági integritási szintek (SIL, <em>safety integrity level</em>), amelyekkel a <a href="04-eletciklus.html" class="quarto-xref"><span>4</span></a>. és a <a href="13-sil.html" class="quarto-xref"><span>13</span></a>. fejezet foglalkozik.</p>
+</section>
+<section id="sec-bpcs-sis" class="level3" data-number="2.3.2">
+<h3 data-number="2.3.2" class="anchored" data-anchor-id="sec-bpcs-sis"><span class="header-section-number">2.3.2.</span> Az alapfolyamat-irányítás és a védelmi rendszer</h3>
+<p>A folyamatiparban az irányított berendezést két, egymástól független rendszer felügyeli (<a href="#fig-bpcs-sis" class="quarto-xref"><span>2.3</span></a>. ábra). Az <strong>alapfolyamat-irányító rendszer</strong> (BPCS, <em>basic process control system</em>) a normál üzemet valósítja meg: szabályozza a hőmérsékletet, a nyomást és a szintet. A <strong>biztonsági műszeres rendszer</strong> (SIS, <em>safety instrumented system</em>) csak akkor lép működésbe, ha a folyamat a biztonságos tartományból kilép, és ilyenkor biztonságos állapotba viszi (például leállítja az adagolást).</p>
+<div id="fig-bpcs-sis" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bpcs-sis-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/bpcs-sis.svg" class="img-fluid figure-img" style="width:88.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bpcs-sis-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">2.3. ábra.</span> Az alapfolyamat-irányítás és a független biztonsági rendszer. A bal oldali hurok folyamatosan dolgozik, a jobb oldali csak igény esetén lép működésbe; mindkettőnek saját érzékelője, logikája és beavatkozó szerve van, és a két rendszer viselkedése és jellemző hibái alapvetően különböznek.
+</figcaption>
+</figure>
+</div>
+<p>A két rendszer hibáinak jellege eltérő (<a href="#tbl-bpcs-sis-hibak" class="quarto-xref"><span>2.2</span></a>. táblázat). Az alapirányítás folyamatosan aktív, ezért a hibái hamar kiderülnek: a kezelő látja, ha a szabályozott jellemző eltér az alapjeltől, és beavatkozik. A védelmi rendszer passzív: hónapokig vagy évekig nem kap igényt, és ha közben egy eleme meghibásodik, az rejtve maradhat egészen a következő igényig. Ezért kell a védelmi rendszert rendszeresen, a valós működést utánzó <strong>ismétlődő funkcionális vizsgálattal</strong> (<em>proof test</em>) ellenőrizni, amely feltárja a rejtett hibákat, és a rendszert a lehető legjobban az „újszerű” állapotába hozza vissza.</p>
+<div id="tbl-bpcs-sis-hibak" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bpcs-sis-hibak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">2.2. táblázat.</span> Az alapirányítás és a védelmi rendszer jellemző meghibásodási módjai
+</figcaption>
+<div aria-describedby="tbl-bpcs-sis-hibak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Alapfolyamat-irányítás (BPCS)</th>
+<th style="text-align: left;">Védelmi rendszer (SIS)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">A beavatkozó szerv véghelyzetbe szorul vagy beragad</td>
+<td style="text-align: left;">Igénykor nem működik (veszélyes meghibásodás)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A szabályozó kimenete túl nagy vagy túl kicsi</td>
+<td style="text-align: left;">Késve működik (veszélyes meghibásodás)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">A távadó jele vagy a beavatkozó mozgása akadozik</td>
+<td style="text-align: left;">Igény nélkül működik, téves leállítás (biztonságos meghibásodás)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A hiba üzem közben kiderül</td>
+<td style="text-align: left;">A veszélyes hiba rejtve maradhat a következő igényig vagy vizsgálatig</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>A két rendszer függetlenségét a szabványok kezdettől fogva megkövetelik. Az 1990-es évek közepéig a fizikai szétválasztás volt az egyetlen elfogadott megoldás. Ma, amikor mindkét funkciót programozható eszközök valósítják meg, a szabványok (IEC 61511) a funkcionális függetlenséget követelik: külön érzékelőket, külön logikai egységet és külön beavatkozó szerveket, vagy ezek igazoltan független részeit. Az adatkommunikáció közös hálózaton is történhet, ha nem befolyásolhatja a védelmi funkció működését. A függetlenség hiánya, ahogyan Buncefield példáján láttad, a rétegzett védelem egyik leggyakoribb gyengesége. Fukushimában a függetlenség térbeli hiánya volt a döntő: a függetlennek szánt tartalék generátorok többsége ugyanabban a mélyen fekvő épületrészben állt.</p>
+</section>
+</section>
+<section id="sec-uzembiztonsag" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="sec-uzembiztonsag"><span class="header-section-number">2.4.</span> Az üzembiztonság fogalomrendszere</h2>
+<p>A biztonság csak az egyik tulajdonsága annak, amit az angol szakirodalom <em>dependability</em> néven foglal össze, és amelyet ebben a könyvben <strong>üzembiztonságnak</strong> nevezünk: a rendszer azon képessége, hogy olyan szolgáltatást nyújtson, amelyben jogosan meg lehet bízni. Avižienis, Laprie, Randell és Landwehr 2004-es tanulmánya ennek egységes taxonómiáját adta meg <span class="citation" data-cites="avizienis2004">(<a href="../irodalom.html#ref-avizienis2004" role="doc-biblioref">Avižienis és mtsai. 2004</a>)</span>. Ezt a <a href="#fig-uzembiztonsag" class="quarto-xref"><span>2.4</span></a>. ábra foglalja össze három ágban: a tulajdonságok azt mondják meg, mit várunk a rendszertől, a fenyegetések azt, mi akadályozza ezt, az eszközök pedig azt, mit tehetünk ellene.</p>
+<div id="fig-uzembiztonsag" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-uzembiztonsag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/uzembiztonsag-fa.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-uzembiztonsag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">2.4. ábra.</span> Az üzembiztonság fogalomrendszere Avižienis és munkatársai nyomán. A tulajdonságok (balra) a rendszertől elvárt jellemzők, a fenyegetések (középen) a hibaok–hiba–meghibásodás lánc elemei, az eszközök (jobbra) a hibák elleni védekezés négy módja.
+</figcaption>
+</figure>
+</div>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">Az üzembiztonság tulajdonságai</div><div class="doboz-tartalom">
+<ul>
+<li><strong>Rendelkezésre állás</strong> (<em>availability</em>): a rendszer adott időpontban kész a helyes működésre.</li>
+<li><strong>Megbízhatóság</strong> (<em>reliability</em>): a rendszer adott időtartamon át folyamatosan helyesen működik.</li>
+<li><strong>Biztonság</strong> (<em>safety</em>): a rendszer működése nem okoz katasztrofális következményt a felhasználókra és a környezetre.</li>
+<li><strong>Integritás</strong> (<em>integrity</em>): a rendszer nem változik meg nem megengedett módon.</li>
+<li><strong>Karbantarthatóság</strong> (<em>maintainability</em>): a rendszer javítható és módosítható.</li>
+</ul>
+</div></div>
+<p>A magyar szakirodalomban a <em>reliability</em> fordítására a megbízhatóság és a hibamentesség szó egyaránt használatos. Ebben a könyvben a <strong>megbízhatóság</strong> szót a szűkebb, matematikailag pontos értelemben használjuk: annak valószínűsége, hogy a rendszer egy adott időtartamon át hibamentesen működik. Ezt az <span class="math inline">\(R(t)\)</span> megbízhatósági függvény írja le (<a href="08-megbizhatosag.html" class="quarto-xref"><span>8</span></a>. fejezet).</p>
+<section id="sec-ido-felosztas" class="level3" data-number="2.4.1">
+<h3 data-number="2.4.1" class="anchored" data-anchor-id="sec-ido-felosztas"><span class="header-section-number">2.4.1.</span> Hogyan oszlik meg az idő? MTTF, MTTR és MTBF</h3>
+<p>A szakasz három rövidítése: MTTF, az átlagos meghibásodásig eltelt idő (<em>mean time to failure</em>); MTTR, az átlagos javítási vagy helyreállítási idő (<em>mean time to restoration</em>); MTBF, a két meghibásodás közötti átlagos idő (<em>mean time between failures</em>). A megbízhatóság és a rendelkezésre állás különbségét a legkönnyebben úgy érted meg, ha megnézed, hogyan oszlik meg egy elem élete működésre és kiesésre (<a href="#fig-ido-felosztas" class="quarto-xref"><span>2.5</span></a>. ábra).</p>
+<div id="fig-ido-felosztas" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ido-felosztas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/ido-felosztas.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ido-felosztas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">2.5. ábra.</span> Az idő felosztása működésre és kiesésre. (a) Egy nem javítható elem az első meghibásodásig működik; ennek az időnek a várható értéke az MTTF. (b) Egy javítható elem élete működési (<span class="math inline">\(U_i\)</span>) és kiesési (<span class="math inline">\(D_i\)</span>) szakaszok váltakozása. A működési szakaszok átlaga az MTTF, a kiesésieké az MTTR, két egymást követő meghibásodás között átlagosan MTBF = MTTF + MTTR idő telik el.
+</figcaption>
+</figure>
+</div>
+<p>Egy <strong>nem javítható</strong> elem (egy izzó, egy szilárdtest-relé, egy űrszonda alkatrésze) az első meghibásodásig működik, utána kiesik. Ennek az élettartamnak a várható értéke az <strong>átlagos meghibásodásig eltelt idő</strong> (MTTF, <em>mean time to failure</em>). A megbízhatóság itt egyszerű: <span class="math inline">\(R(t)\)</span> annak a valószínűsége, hogy az élettartam nagyobb, mint <span class="math inline">\(t\)</span>.</p>
+<p>Egy <strong>javítható</strong> elem (egy szivattyú, egy szabályozószelep, egy szerver) élete működési és kiesési szakaszok váltakozása. A működési szakaszok hossza <span class="math inline">\(U_1, U_2, \ldots\)</span>, átlaguk ismét az MTTF. A kiesési szakaszok hossza <span class="math inline">\(D_1, D_2, \ldots\)</span> magában foglalja a hiba észlelését, a javítást és az újraindítást; átlaguk az <strong>átlagos helyreállítási idő</strong> (MTTR, <em>mean time to restoration</em>). Két egymást követő meghibásodás között egy kiesési és egy működési szakasz telik el, ezért a <strong>meghibásodások közötti átlagos idő</strong> (MTBF, <em>mean time between failures</em>) a kettő összege:</p>
+<p><span id="eq-mtbf"><span class="math display">\[
+\text{MTBF} = \text{MTTF} + \text{MTTR}.
+\tag{2.3}\]</span></span></p>
+<p>A gyakorlatban az MTTR rendszerint sokkal kisebb az MTTF-nél, ezért a két mennyiséget sokszor felcserélik. A különbség mégis fontos, mert más kérdésre felelnek: az MTTF arra, hogy mennyi ideig működik a rendszer a következő hibáig, az MTBF arra, hogy milyen sűrűn hibásodik meg.</p>
+<p>A <strong>megbízhatóság</strong> a <span class="math inline">\([0,t]\)</span> intervallum egészére vonatkozik: az első meghibásodásig eltelt időről szól. A <strong>rendelkezésre állás</strong> egy adott pillanatra vonatkozik: lehet, hogy a rendszer közben többször meghibásodott, de a vizsgált pillanatban, a javítás után, éppen működik. Javítható rendszereknél a rendelkezésre állás tartósan magas lehet akkor is, ha a megbízhatóság hosszú időre nézve közel nullára csökken. A <a href="#fig-ido-felosztas" class="quarto-xref"><span>2.5</span></a>. ábra b részéről leolvasható, hogy hosszú távon az idő <span class="math inline">\(\text{MTTF}/(\text{MTTF}+\text{MTTR})\)</span> hányadában működik a rendszer, ezért a tartós rendelkezésre állás</p>
+<p><span id="eq-rendelkezesre-allas-elozetes"><span class="math display">\[
+A = \frac{\text{MTTF}}{\text{MTTF}+\text{MTTR}} = \frac{\text{MTTF}}{\text{MTBF}}.
+\tag{2.4}\]</span></span></p>
+<p>Ezt az összefüggést a <a href="12-markov.html" class="quarto-xref"><span>12</span></a>. fejezetben Markov-modellből is levezetjük, ott azt is megmutatjuk, hogyan közelít a pillanatnyi rendelkezésre állás ehhez a tartós értékhez.</p>
+<p>A biztonság és a megbízhatóság között sajátos feszültség is lehet. Egy olyan védelmi rendszer, amely minden kétes helyzetben leállítja a folyamatot, biztonságos, de a gyakori téves leállítások rontják a rendelkezésre állást, és arra csábítják a kezelőket, hogy áthidalják a védelmet. Egy jól tervezett rendszer mindkét szempontot egyensúlyban tartja; ezt a <a href="13-sil.html" class="quarto-xref"><span>13</span></a>. fejezetben a téves leállítások gyakoriságának (<em>spurious trip rate</em>) elemzésével is megvizsgáljuk.</p>
+</section>
+</section>
+<section id="sec-hibalanc" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="sec-hibalanc"><span class="header-section-number">2.5.</span> Hibaok, hiba, meghibásodás</h2>
+<p>A magyar „hiba” szó három különböző angol fogalmat takar, és a pontos elemzéshez ezeket szét kell választani.</p>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">A hibaok–hiba–meghibásodás lánc</div><div class="doboz-tartalom">
+<ul>
+<li><strong>Meghibásodás</strong> (<em>failure</em>): az az esemény, amikor a rendszer által nyújtott szolgáltatás eltér a helyes szolgáltatástól. Más megfogalmazásban: a rendszer elveszíti azt a képességét, hogy a megkövetelt funkciót ellássa.</li>
+<li><strong>Hiba</strong> (<em>error</em>): a rendszer állapotának az a része, amely a meghibásodáshoz vezethet; hibás belső állapot.</li>
+<li><strong>Hibaok</strong> (<em>fault</em>): a hiba megállapított vagy feltételezett oka.</li>
+</ul>
+</div></div>
+<p>A lánc működését a <a href="#fig-hibaok-lanc" class="quarto-xref"><span>2.6</span></a>. ábra mutatja. Egy hibaok (például egy forrasztási repedés vagy egy szoftverben elírt határérték) sokáig <strong>szunnyadhat</strong> (<em>dormant fault</em>), amíg egy bemenet vagy egy környezeti feltétel <strong>aktiválja</strong>, és hibás belső állapotot hoz létre. A forrasztási repedést a rezgés aktiválja: a jel szakadozni kezd, a mért érték alacsonyabb lesz a valóságosnál. Ha a hibás állapot eléri a rendszer kimenetét, és a szolgáltatás eltér a helyestől, meghibásodás következik be: a távadó nem jelzi a túlhőmérsékletet.</p>
+<div id="fig-hibaok-lanc" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hibaok-lanc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/hibaok-hiba-meghibasodas.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hibaok-lanc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">2.6. ábra.</span> A hibaok–hiba–meghibásodás lánc egy hőmérséklet-távadó példáján. A hibaok aktiválódva hibás belső állapotot hoz létre, amely továbbterjedve meghibásodáshoz vezet. A zöld ág a hibatűrést mutatja: ha a diagnosztika a hibás állapotot észleli, a meghibásodás elkerülhető. A kék nyíl jelzi, hogy a meghibásodás a következő rendszerszinten már hibaokként jelenik meg.
+</figcaption>
+</figure>
+</div>
+<p>A középső elem, a hiba azért fontos, mert ott lehet beavatkozni, mielőtt a szolgáltatás romlana. A hibás belső állapot gyakran észlelhető: egy távadó jele kilép a fizikailag lehetséges tartományból, két redundáns mérés eltér egymástól, egy ellenőrző összeg nem stimmel. Ha a diagnosztika ezt felismeri, a rendszer még a meghibásodás előtt biztonságos állapotba állhat. Ez a <strong>hibatűrés</strong> lényege, amelyre a <a href="14-architekturak.html" class="quarto-xref"><span>14</span></a>. fejezetben visszatérünk.</p>
+<p>A lánc <strong>rekurzív</strong> (<a href="#fig-hibalanc" class="quarto-xref"><span>2.7</span></a>. ábra): az alacsonyabb rendszerszint meghibásodása a magasabb szint szempontjából hibaok. Az érzékelő meghibásodása a biztonsági funkció hibaoka, a biztonsági funkció meghibásodása a reaktor szintjén hibaok, amely egy igény (a hűtés kiesése) esetén balesethez vezet. Az ISO 26262 fogalomhasználatában a veszélyt az <em>item</em>, vagyis egy járműszintű funkciót megvalósító rendszer hibás működése okozza, és a jármű szintjén kell megfogalmazni; egy komponens meghibásodása az item szintjén hibaokként jelenik meg.</p>
+<div id="fig-hibalanc" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hibalanc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/hibalanc-szintek.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hibalanc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">2.7. ábra.</span> A hibaok–hiba–meghibásodás lánc rekurzív terjedése a rendszerszintek között a ReaktorVéd példáján. Minden sor egy rendszerszint; a kék nyilak mutatják, ahogy az alsóbb szint meghibásodása a felsőbb szint hibaokává válik, a legfelső szinten pedig egy igény (a hűtés kiesése) teszi balesetté.
+</figcaption>
+</figure>
+</div>
+<p>Ez a rekurzió a hibafa-elemzés lényege: a csúcseseménytől lefelé haladva minden szinten megkeressük azokat a hibaokokat, amelyek az adott szint meghibásodásához vezetnek (<a href="10-hibafa.html" class="quarto-xref"><span>10</span></a>. fejezet). Az FMEA a lánc másik irányát követi: egy alkatrész meghibásodásából kiindulva felfelé keresi a hatásokat (<a href="06-fmea.html" class="quarto-xref"><span>6</span></a>. fejezet). A két módszer tehát ugyanazt a láncot járja be, csak ellentétes irányban.</p>
+</section>
+<section id="sec-meghibasodas-osztalyok" class="level2" data-number="2.6">
+<h2 data-number="2.6" class="anchored" data-anchor-id="sec-meghibasodas-osztalyok"><span class="header-section-number">2.6.</span> A meghibásodások osztályozása</h2>
+<p>A meghibásodásokat több szempont szerint osztályozzuk, és mindegyik szempont egy-egy későbbi módszer bemenete lesz. A véletlenszerű és a szisztematikus meghibásodás megkülönböztetése azt dönti el, valószínűségi modellel vagy folyamatkövetelménnyel kezeljük-e. A biztonságos és veszélyes, észlelt és rejtett felosztás a biztonsági funkciók integritásának számítását alapozza meg. A közös okú meghibásodás a redundancia határait jelöli ki, az időbeli lefolyás pedig a diagnosztika és a tesztelés tervezéséhez kell. A védelmi rendszerek nézőpontjából Rausand könyve ad részletes áttekintést <span class="citation" data-cites="rausand2014">(<a href="../irodalom.html#ref-rausand2014" role="doc-biblioref">Rausand 2014</a>)</span>.</p>
+<section id="sec-veletlen-szisztematikus" class="level3" data-number="2.6.1">
+<h3 data-number="2.6.1" class="anchored" data-anchor-id="sec-veletlen-szisztematikus"><span class="header-section-number">2.6.1.</span> Véletlenszerű és szisztematikus meghibásodások</h3>
+<p>Az IEC 61508 két alapvetően különböző meghibásodásfajtát különböztet meg, és ez a megkülönböztetés a funkcionális biztonság egész módszertanát meghatározza.</p>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">Véletlenszerű hardvermeghibásodás és szisztematikus meghibásodás</div><div class="doboz-tartalom">
+<ul>
+<li><strong>Véletlenszerű hardvermeghibásodás</strong> (<em>random hardware failure</em>): véletlen időpontban bekövetkező meghibásodás, amely a hardver egy vagy több lehetséges degradációs mechanizmusából ered (öregedés, kopás, korrózió, félvezető-meghibásodás).</li>
+<li><strong>Szisztematikus meghibásodás</strong> (<em>systematic failure</em>): olyan meghibásodás, amely determinisztikusan egy meghatározott okra vezethető vissza, és csak a terv, a gyártási folyamat, az üzemeltetési eljárás, a dokumentáció vagy más tényező módosításával szüntethető meg.</li>
+</ul>
+</div></div>
+<p>A véletlenszerű meghibásodások egy alkatrész-populációban statisztikailag jól leírhatók: a meghibásodási ráta mérhető, adatbázisokban gyűjthető, és valószínűségi modellekkel számolható. Egy adott szelep meghibásodásának pillanatát nem tudod megjósolni, de azt igen, hogy ezer azonos szelepből egy év alatt nagyjából hány hibásodik meg.</p>
+<p>A szisztematikus meghibásodások ezzel szemben nem „ritkák” vagy „gyakoriak”, hanem vagy jelen vannak a rendszerben, vagy nincsenek. Egy specifikációs hiba minden példányban ott van, és mindig ugyanazon feltételek mellett aktiválódik. Az Ariane 5 mindkét inerciális egysége azért hibásodott meg egyszerre, mert ugyanaz a szisztematikus hiba volt bennük. Fukushima tervezési alapja is szisztematikus hiba volt: a túl alacsony cunamifeltevés egyszerre tette sebezhetővé a generátorokat.</p>
+<p>A <strong>szoftverhibák kivétel nélkül szisztematikusak</strong>: a szoftver nem kopik, nem öregszik, nem romlik el véletlenszerűen. Ezért a szoftver biztonsági integritását nem lehet meghibásodási rátával igazolni. Helyette a fejlesztési folyamat szigorúságát (módszerek, verifikáció, független értékelés) kell a megkövetelt integritáshoz igazítani (<a href="15-szoftver.html" class="quarto-xref"><span>15</span></a>. fejezet). Ugyanez igaz a hardver tervezési hibáira is.</p>
+</section>
+<section id="sec-biztonsagos-veszelyes" class="level3" data-number="2.6.2">
+<h3 data-number="2.6.2" class="anchored" data-anchor-id="sec-biztonsagos-veszelyes"><span class="header-section-number">2.6.2.</span> Biztonságos és veszélyes, észlelt és rejtett meghibásodások</h3>
+<p>A védelmi rendszerek elemzésében a meghibásodásokat két szempont szerint osztályozzuk (<a href="#fig-meghibasodas-osztalyok" class="quarto-xref"><span>2.8</span></a>. ábra). Az első szempont a hatás: mit tesz a meghibásodás a biztonsági funkcióval?</p>
+<ul>
+<li><strong>Biztonságos meghibásodás</strong> (<em>safe failure</em>): nem akadályozza a biztonsági funkciót, sőt gyakran kiváltja. Tipikus példa a téves leállítás: a távadó vezetéke elszakad, a jel a leállítási küszöb fölé ugrik, és a rendszer leállítja a folyamatot, holott nincs veszély.</li>
+<li><strong>Veszélyes meghibásodás</strong> (<em>dangerous failure</em>): megakadályozza, hogy a biztonsági funkció igény esetén működjön. Például a gyorszáró szelep beragad nyitott állásban, és igénykor nem zár.</li>
+</ul>
+<p>A második szempont az észlelhetőség: kiderül-e a meghibásodás, mielőtt baj lenne?</p>
+<ul>
+<li><strong>Észlelt meghibásodás</strong> (<em>detected</em>): a beépített diagnosztika (önteszt, tartományfigyelés, két mérés összevetése, figyelőáramkör) felfedi, és jelzést ad.</li>
+<li><strong>Rejtett meghibásodás</strong> (<em>undetected</em>): csak igénykor vagy az ismétlődő funkcionális vizsgálat során derül ki.</li>
+</ul>
+<div id="fig-meghibasodas-osztalyok" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-meghibasodas-osztalyok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/meghibasodas-osztalyok.svg" class="img-fluid figure-img" style="width:88.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-meghibasodas-osztalyok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">2.8. ábra.</span> A meghibásodási ráta felosztása biztonságos/veszélyes és észlelt/rejtett részekre. A négy cella négy részrátát ad, amelyek összege a teljes meghibásodási ráta. A jobb alsó cella, a veszélyes és rejtett meghibásodás (<span class="math inline">\(\lambda_{DU}\)</span>) a biztonsági funkció integritásának fő meghatározója.
+</figcaption>
+</figure>
+</div>
+<p>A két szempont együtt négy osztályt ad, és mindegyikhez más következmény tartozik (<a href="#tbl-negy-osztaly" class="quarto-xref"><span>2.3</span></a>. táblázat). A teljes meghibásodási ráta e négy részráta összege: <span class="math inline">\(\lambda = \lambda_{SD} + \lambda_{SU} + \lambda_{DD} + \lambda_{DU}\)</span>.</p>
+<div id="tbl-negy-osztaly" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-negy-osztaly-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">2.3. táblázat.</span> A négy meghibásodási osztály és következményei
+</figcaption>
+<div aria-describedby="tbl-negy-osztaly-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Osztály</th>
+<th style="text-align: left;">Példa a ReaktorVéd hőmérséklet-távadóján</th>
+<th style="text-align: left;">Mi történik?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">biztonságos, észlelt (<span class="math inline">\(\lambda_{SD}\)</span>)</td>
+<td style="text-align: left;">a jel a mérési tartomány fölé ugrik, a diagnosztika jelzi</td>
+<td style="text-align: left;">riasztás vagy téves leállítás, a hiba kiderül, javítják</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">biztonságos, rejtett (<span class="math inline">\(\lambda_{SU}\)</span>)</td>
+<td style="text-align: left;">a jel fokozatosan felfelé kúszik, és átlépi a küszöböt</td>
+<td style="text-align: left;">téves leállítás, utána derül ki az ok</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">veszélyes, észlelt (<span class="math inline">\(\lambda_{DD}\)</span>)</td>
+<td style="text-align: left;">a jel lefelé esik a tartományon kívülre, a diagnosztika jelzi</td>
+<td style="text-align: left;">riasztás; a kezelő vagy a logika a javításig biztonságos állapotba viszi a folyamatot</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">veszélyes, rejtett (<span class="math inline">\(\lambda_{DU}\)</span>)</td>
+<td style="text-align: left;">a jel a tartományon belül „befagy” egy alacsony értéken</td>
+<td style="text-align: left;">semmi; a funkció igénykor nem működik, és ezt csak a vizsgálat vagy a baleset tárja fel</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>A négy részráta közül a <strong>veszélyes, rejtett</strong> (<span class="math inline">\(\lambda_{DU}\)</span>) a legkritikusabb. Ez az a meghibásodás, amely csendben megfosztja a rendszert a védelemtől: a kezelő azt hiszi, a védelem működik, pedig nem. A <strong>diagnosztikai lefedettség</strong> (DC, <em>diagnostic coverage</em>) azt fejezi ki, hogy a veszélyes meghibásodások mekkora hányadát fedi fel a diagnosztika:</p>
+<p><span id="eq-dc"><span class="math display">\[
+DC = \frac{\lambda_{DD}}{\lambda_{DD} + \lambda_{DU}} .
+\tag{2.5}\]</span></span></p>
+<p>Hogy miért éppen ez a felosztás a fontos, azt akkor látod igazán, ha az osztályokat a rendszer <strong>állapotaiként</strong> gondolod végig (<a href="#fig-allapotok-elozetes" class="quarto-xref"><span>2.9</span></a>. ábra). A rendszer legtöbbször működőképes. Egy veszélyes, észlelt meghibásodás után egy olyan állapotba kerül, amelyből a javítás néhány óra alatt kihozza, és közben tudjuk, hogy a védelem kiesett, tehát a folyamatot biztonságos állapotba lehet vinni. Egy veszélyes, rejtett meghibásodás után viszont egy olyan állapotba kerül, amelyből csak az ismétlődő vizsgálat vagy egy valódi igény hozza ki. Ha a vizsgálatot évente végzik, a rendszer átlagosan fél évet tölthet ebben az állapotban védtelenül. Egy biztonságos meghibásodás után a rendszer leáll, és újraindítás után visszatér a működőképes állapotba.</p>
+<div id="fig-allapotok-elozetes" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-allapotok-elozetes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/allapotok-elozetes.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-allapotok-elozetes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">2.9. ábra.</span> A meghibásodási osztályok mint állapotok. A rendszer a működőképes állapotból a részráták szerint kerül át a többi állapotba, és a javítás, a vizsgálat vagy az újraindítás hozza vissza. A piros állapotban a rendszer védtelen, és ezt senki sem tudja. Ebből az ábrából lesz a <a href="12-markov.html" class="quarto-xref"><span>12</span></a>. fejezetben Markov-modell.
+</figcaption>
+</figure>
+</div>
+<p>Ez az ábra már egy állapotgráf, amelynek élein meghibásodási és javítási intenzitások állnak. A <a href="12-markov.html" class="quarto-xref"><span>12</span></a>. fejezetben pontosan ebből építünk Markov-modellt, és kiszámoljuk belőle, mekkora valószínűséggel van a rendszer a piros állapotban. Ez a valószínűség az igénybevételkori meghibásodás valószínűsége (PFD, <em>probability of failure on demand</em>), a <a href="13-sil.html" class="quarto-xref"><span>13</span></a>. fejezet központi mennyisége. A részrátákat pedig az FMEDA (<em>failure modes, effects and diagnostic analysis</em>) adja meg, amelyet a <a href="06-fmea.html" class="quarto-xref"><span>6</span></a>. fejezet mutat be.</p>
+</section>
+<section id="sec-kozos-ok" class="level3" data-number="2.6.3">
+<h3 data-number="2.6.3" class="anchored" data-anchor-id="sec-kozos-ok"><span class="header-section-number">2.6.3.</span> Független, közös okú és kaszkád meghibásodások</h3>
+<p>A megbízhatósági modellek legtöbbje feltételezi, hogy az elemek egymástól függetlenül hibásodnak meg. A valóságban ez a feltevés gyakran sérül:</p>
+<ul>
+<li><strong>Közös okú meghibásodás</strong> (CCF, <em>common cause failure</em>): két vagy több elem meghibásodása, amelyek egyetlen közös okra vezethetők vissza (közös tápellátás, azonos tervezési hiba, közös környezeti hatás, például hő, nedvesség, víz vagy rezgés, közös karbantartási hiba).</li>
+<li><strong>Közös módusú meghibásodás</strong> (<em>common mode failure</em>): több elem ugyanazon a módon hibásodik meg. Gyakran a közös ok következménye, de nem feltétlenül.</li>
+<li><strong>Kaszkád meghibásodás</strong> (<em>cascading failure</em>): egy elem meghibásodása más elemek meghibásodását idézi elő (például egy rövidzár kiold egy közös biztosítékot).</li>
+<li><strong>Kétpontos meghibásodás</strong> (<em>dual-point failure</em>, ISO 26262): két független hiba együttese sért meg egy biztonsági célt, tipikusan egy biztonsági elem és az azt védő biztonsági mechanizmus egyidejű meghibásodása.</li>
+</ul>
+<p>A közös okú meghibásodás a redundáns rendszerek legfontosabb korlátja. Két azonos elem párhuzamos kapcsolása elméletben a meghibásodási valószínűség négyzetére csökkenti a kockázatot: ha egy elem <span class="math inline">\(10^{-2}\)</span> valószínűséggel nem működik igénykor, kettő együtt <span class="math inline">\(10^{-4}\)</span> valószínűséggel. A gyakorlatban azonban a közös okú rész gyakran nagyságrendekkel nagyobb, mint a független rész. Ha a meghibásodások 10%-a közös okú, a két elem együttes meghibásodásának valószínűsége nem <span class="math inline">\(10^{-4}\)</span>, hanem <span class="math inline">\(10^{-3}\)</span> körül lesz. A <a href="13-sil.html" class="quarto-xref"><span>13</span></a>. fejezet számpéldájában a ReaktorVéd két redundáns szelepének PFD-jéből a közös okú tag nagyjából 89%-ot tesz ki.</p>
+<p>Fukushima a közös okú meghibásodás tankönyvi példája: tizenhárom tartalék generátor, amelyek közül egy közös környezeti hatás, a víz, tizenkettőt egyszerre tett használhatatlanná. A redundancia a független meghibásodások ellen védett, a közös ok ellen nem. Ez ellen a térbeli elválasztás (a generátorok különböző magasságban, különböző épületekben), a diverzitás (eltérő elven működő tartalék, például léghűtéses generátor vagy gőzhajtású szivattyú) és a közös ok kiküszöbölése (a tervezési alap felülvizsgálata) véd. Az egyetlen üzemképes generátor is magasabban álló, léghűtéses egység volt <span class="citation" data-cites="iaea2011">(<a href="../irodalom.html#ref-iaea2011" role="doc-biblioref">International Atomic Energy Agency 2011</a>)</span>.</p>
+</section>
+<section id="sec-ido-mertek" class="level3" data-number="2.6.4">
+<h3 data-number="2.6.4" class="anchored" data-anchor-id="sec-ido-mertek"><span class="header-section-number">2.6.4.</span> Időbeli lefolyás és mérték szerint</h3>
+<p>A meghibásodások az időbeli lefolyásuk szerint három csoportba sorolhatók (<a href="#fig-hibak-idobeli" class="quarto-xref"><span>2.10</span></a>. ábra), és ez a felosztás a diagnosztika és a tesztelés tervezésénél válik fontossá.</p>
+<div id="fig-hibak-idobeli" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hibak-idobeli-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/hibak-idobeli-lefolyas.svg" class="img-fluid figure-img" style="width:90.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hibak-idobeli-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<span class="abraszam">2.10. ábra.</span> A hibaokok időbeli lefolyása. A tartós hibaok a megjelenése után megmarad, az átmeneti egyszer, rövid ideig hat, az időszakos szabálytalanul ismétlődik. Vedd észre, hogy egy egyszeri vizsgálat az időszakos hibát könnyen „elkerülheti”.
+</figcaption>
+</figure>
+</div>
+<p>A <strong>tartós</strong> (<em>permanent</em>) hibaok a megjelenése után megmarad, amíg ki nem javítják: egy kiégett tekercs, egy elszakadt vezeték. Ezeket egy jól megtervezett vizsgálat biztosan feltárja. Az <strong>átmeneti</strong> (<em>transient</em>) hibaok rövid ideig hat, például egy kozmikus sugárzás okozta bitátbillenés a memóriában (<em>single event upset</em>). A hibaok eltűnik, a következménye viszont tartós lehet, ha az átbillent bit egy hibás vezérlőjelhez vezet. Ellene hibajavító kódolás és a kritikus adatok ismételt ellenőrzése véd. Az <strong>időszakos</strong> (<em>intermittent</em>) hibaok szabálytalanul jelenik meg és tűnik el: egy laza csatlakozó, egy repedt forrasztás, amely csak meleg vagy rezgés hatására szakad meg. Ezek a legnehezebben diagnosztizálhatók, mert a vizsgálat pillanatában a rendszer gyakran hibátlannak látszik, és a hiba a műhelyben nem reprodukálható.</p>
+<p>A működőképesség elvesztésének mértéke szerint degradációs, részleges, teljes és katasztrofális meghibásodást különböztetünk meg. A fokozatosan kialakuló, degradációs meghibásodások (egy szivattyú romló hatásfoka, egy szelep növekvő zárási ideje) előre jelezhetők, ha a rendszer állapotát folyamatosan figyeled. Ez a prediktív karbantartás és az állapotfelügyelet tárgya, és egyben a biztonsági funkciók részleges vizsgálatának alapja is, amelyet a <a href="13-sil.html" class="quarto-xref"><span>13</span></a>. fejezet tárgyal.</p>
+</section>
+</section>
+<section id="sec-hibakezeles" class="level2" data-number="2.7">
+<h2 data-number="2.7" class="anchored" data-anchor-id="sec-hibakezeles"><span class="header-section-number">2.7.</span> A hibák kezelésének négy eszköze</h2>
+<p>Avižienis és munkatársai a hibák elleni védekezés négy alapvető eszközét különböztetik meg <span class="citation" data-cites="avizienis2004">(<a href="../irodalom.html#ref-avizienis2004" role="doc-biblioref">Avižienis és mtsai. 2004</a>)</span>, és ezek a <a href="#fig-uzembiztonsag" class="quarto-xref"><span>2.4</span></a>. ábra jobb oldali ágát alkotják:</p>
+<ol type="1">
+<li><strong>Hibamegelőzés</strong> (<em>fault prevention</em>): a hibaokok keletkezésének megakadályozása gondos specifikációval, bevált tervezési elvekkel, minőségirányítással, képzéssel.</li>
+<li><strong>Hibatűrés</strong> (<em>fault tolerance</em>): a szolgáltatás fenntartása hibaok jelenlétében is, redundanciával, diagnosztikával, hibaelszigeteléssel és biztonságos állapotba vezérléssel.</li>
+<li><strong>Hibaeltávolítás</strong> (<em>fault removal</em>): a hibaokok felderítése és megszüntetése verifikációval (felülvizsgálat, analízis, tesztelés) a fejlesztés során, illetve karbantartással az üzemeltetés során.</li>
+<li><strong>Hibaelőrejelzés</strong> (<em>fault forecasting</em>): a jelen lévő hibaokok számának, a jövőbeli előfordulásuknak és következményeiknek becslése megbízhatósági modellekkel és elemzésekkel.</li>
+</ol>
+<p>Egyik eszköz sem tökéletes önmagában. A hibamegelőzés nem garantálja, hogy nem marad hiba a rendszerben. A hibatűrés a közös okú hibák ellen korlátozottan hatékony, ahogy Fukushima is megmutatta. A tesztelés csak a hibák jelenlétét mutathatja ki, a hiányukat nem. Az előrejelzés pedig csak annyira jó, amennyire a modell és az adatok. A biztonságkritikus rendszerek fejlesztése ezért mindig a négy eszköz összehangolt alkalmazása.</p>
+<p>A szabványok követelményrendszere is ezt tükrözi. A véletlenszerű hardvermeghibásodások ellen elsősorban a hibatűrés és az előrejelzés véd: a szabvány kvantitatív célértékeket ír elő, és ezek teljesülését modellekkel kell igazolni (III. rész). A szisztematikus meghibásodások ellen a hibamegelőzés és a hibaeltávolítás véd: a szabvány a fejlesztési folyamatra ír elő követelményeket, a módszerektől a verifikáción át a független értékelésig (<a href="04-eletciklus.html" class="quarto-xref"><span>4</span></a>. és <a href="15-szoftver.html" class="quarto-xref"><span>15</span></a>. fejezet).</p>
+</section>
+<section id="sec-fogalmak-esetek" class="level2" data-number="2.8">
+<h2 data-number="2.8" class="anchored" data-anchor-id="sec-fogalmak-esetek"><span class="header-section-number">2.8.</span> A futó esetek fogalmi térképe</h2>
+<div class="doboz doboz-esetA"><div class="doboz-cim">ReaktorVéd: veszély, veszélyes esemény, kár</div><div class="doboz-tartalom">
+<ul>
+<li><strong>Irányított berendezés:</strong> a 6 m³-es félszakaszos keverős reaktor a hűtőköpennyel, az adagolórendszerrel és a hűtővízkörrel.</li>
+<li><strong>Veszély:</strong> az exoterm reakció hőtermelése és a reaktorban felhalmozódó, még el nem reagált reaktáns.</li>
+<li><strong>Veszélyes helyzet:</strong> a reakciós fázisban a reaktor hűtése csak a hűtővízkörön múlik, és a reaktor közelében kezelők dolgoznak.</li>
+<li><strong>Veszélyes esemény:</strong> a hűtés kiesése után a hőmérséklet megfut, a nyomás a tervezési nyomás fölé nő, és a reaktor felhasad.</li>
+<li><strong>Kár:</strong> a közelben tartózkodók halálos sérülése, mérgező anyag kibocsátása, a berendezés megsemmisülése.</li>
+<li><strong>Biztonsági funkció:</strong> „Ha bármelyik hőmérséklet-távadó a 95 °C-os határértéket meghaladja, a biztonsági rendszer 10 másodpercen belül zárja az adagoló vezeték mindkét gyorszáró szelepét.”</li>
+</ul>
+<p>Vedd észre a Fukushima-párhuzamot: az adagolás leállítása megállítja a további hőtermelés forrását, de a már bent lévő, el nem reagált anyag tovább reagálhat. Ezért a ReaktorVéd tervezésénél azt is vizsgálni kell, mekkora lehet a felhalmozódott reaktáns mennyisége a leállítás pillanatában.</p>
+</div></div>
+<div class="doboz doboz-esetB"><div class="doboz-cim">VészFék: egy funkció, két veszély</div><div class="doboz-tartalom">
+<p>A vészfékező asszisztens kétféleképpen okozhat kárt. Ha <strong>indokolatlanul fékez</strong> (például egy híd árnyékát akadálynak érzékeli), a hátulról érkező jármű ráfuthat. Ha <strong>nem fékez, amikor kellene</strong>, nem akadályozza meg a frontális ütközést. Az első tipikusan meghibásodás vagy téves érzékelés következménye, a második gyakran az érzékelés teljesítőképességének korlátja (például ködben). A két veszély más-más szabvány fogalmaival kezelhető: az előbbi főként az ISO 26262 (funkcionális biztonság), az utóbbi az ISO 21448 (a rendeltetésszerű funkció biztonsága) tárgya (<a href="17-biztonsagi-erveles.html#sec-sotif" class="quarto-xref"><span>17.5</span></a>. szakasz). Ennél a funkciónál tehát a „biztonságos meghibásodás” (az indokolatlan fékezés) maga is veszélyes lehet, ezért itt nem létezik olyan egyszerű biztonságos állapot, mint a reaktor leállítása.</p>
+</div></div>
+<div class="doboz doboz-esetC"><div class="doboz-cim">KoboCella: a veszély az együttműködésből fakad</div><div class="doboz-tartalom">
+<p>A kollaboratív robotcellában a fő veszély a robotkar mozgási energiája és szorítóereje. A veszélyes helyzet maga a munka célja: a szerelő és a robot közös munkatérben dolgozik. A veszélyes esemény az ütközés vagy a becsípődés, a kár a szerelő sérülése. A cella biztonsági funkciói (sebesség- és távolságfelügyelet, erő- és teljesítménykorlátozás) nem megszüntetik a veszélyes helyzetet, hanem a kár súlyosságát és valószínűségét tartják elfogadható szinten. A kockázati térképen ez azt jelenti, hogy az esemény pontját egyszerre balra (kisebb erő, kisebb sérülés) és lefelé (ritkább ütközés) tolják.</p>
+</div></div>
+<div class="doboz doboz-eszkoz"><div class="doboz-cim">Hol próbálhatod ki?</div><div class="doboz-tartalom">
+<ul>
+<li><strong>Kockázati mátrix:</strong> a <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/laborok/02-kockazati-matrix.html">2. gyakorlat</a> böngészős <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/alkalmazasok/kockazati-matrix.html" target="_blank" rel="noopener">kockázatimátrix-alkalmazásában</a> saját mátrixot szerkeszthetsz, és elhelyezheted rajta a nemkívánatos eseményeket.</li>
+<li><strong>Meghibásodási osztályok:</strong> a <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/blob/main/gyakorlat/notebookok/04_fmeda.ipynb" target="_blank" rel="noopener">04_fmeda</a> Colab-notebook egy hőmérséklet-távadó meghibásodási rátáját bontja a négy részrátára, és kiszámolja a diagnosztikai lefedettséget.</li>
+<li><strong>Állapotok és rendelkezésre állás:</strong> a <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/alkalmazasok/markov.html" target="_blank" rel="noopener">Markov-alkalmazásban</a> már most kipróbálhatod, hogyan függ a rendelkezésre állás az MTTF-től és az MTTR-től.</li>
+<li><strong>Diasor és teszt:</strong> <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/diasorok/02-fogalmak.pdf">2. diasor (PDF)</a> és <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/oktatas/tesztek/02.html">2. önellenőrző teszt</a>.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-osszefoglalo"><div class="doboz-cim">Összefoglalás</div><div class="doboz-tartalom">
+<ul>
+<li>A veszély a kár forrása; a kockázat egy nemkívánatos esemény gyakoriságának és következménye súlyosságának együttese; a biztonság a nem tolerálható kockázattól való mentesség.</li>
+<li>A kockázatot a gyakoriság–súlyosság síkon ábrázoljuk. Az izokockázati görbék elfogadható, tolerálható (ALARP) és nem tolerálható tartományra osztják a síkot; a kockázati mátrix ennek kategóriákra bontott közelítése.</li>
+<li>A kockázatcsökkentés három pontja: a veszély elkerülése, a veszélyes esemény megelőzése, a következmények csökkentése.</li>
+<li>A funkcionális biztonság az E/E/PE biztonsági rendszerek helyes működésén múló biztonság; a biztonsági funkciót meghatározott integritással kell megvalósítani.</li>
+<li>Az MTTF a működési, az MTTR a kiesési szakaszok átlaga, az MTBF a kettő összege. A megbízhatóság egy időtartamra, a rendelkezésre állás egy pillanatra vonatkozik.</li>
+<li>A hibaok–hiba–meghibásodás lánc rekurzív: az alsóbb szint meghibásodása a felsőbb szint hibaoka. A hibás belső állapot észlelése a hibatűrés kulcsa.</li>
+<li>A véletlenszerű hardvermeghibásodások valószínűségi modellekkel, a szisztematikus meghibásodások (köztük minden szoftverhiba) folyamatkövetelményekkel kezelhetők.</li>
+<li>A veszélyes, rejtett meghibásodás (<span class="math inline">\(\lambda_{DU}\)</span>) és a közös okú meghibásodás a védelmi rendszerek legfontosabb gyengeségei. A meghibásodási osztályok állapotként felfogva a Markov-modellek alapját adják.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-onell"><div class="doboz-cim">Önellenőrzés</div><div class="doboz-tartalom">
+<ol type="1">
+<li>Egy autópálya-alagútban a szellőztetés kiesése esetén a levegő szén-monoxid-koncentrációja megnőhet. Nevezd meg a veszélyt, a veszélyes helyzetet, a veszélyes eseményt és a kárt!</li>
+<li>Hova kerül a kockázati mátrixon egy évente egyszer előforduló, csekély kárt okozó esemény, és hova egy tízezer évente egyszer előforduló katasztrófa? Miért lehet mindkettő a sárga tartományban?</li>
+<li>Miért nem lehet a szoftver biztonsági integritását meghibásodási rátával igazolni?</li>
+<li>Egy javítható rendszer átlagos működési ideje két meghibásodás között (MTTF) 2000 óra, az átlagos helyreállítási idő (MTTR) 10 óra. Mekkora az MTBF és a hosszú távú rendelkezésre állás? Mit mond ez a rendszer megbízhatóságáról 5000 órás időtartamra?</li>
+<li>Egy nyomástávadó veszélyes meghibásodási rátája <span class="math inline">\(\lambda_D = 2\cdot 10^{-6}\,\text{h}^{-1}\)</span>, amelyből a diagnosztika <span class="math inline">\(1{,}2\cdot 10^{-6}\,\text{h}^{-1}\)</span>-et fed fel. Mekkora a diagnosztikai lefedettség és a <span class="math inline">\(\lambda_{DU}\)</span>? Melyik állapotba kerül a rendszer a két részráta szerint, és hogyan jut ki onnan?</li>
+<li>Miért nem védett Fukushimában a tizenhárom tartalék generátor? Mi védett volna?</li>
+</ol>
+<details class="megoldas"><summary>Megoldás</summary>
+<ol type="1">
+<li>Veszély: a mérgező szén-monoxid (a járművek kipufogógáza). Veszélyes helyzet: az alagútban járművek és utasok tartózkodnak, a szellőztetés kiesett. Veszélyes esemény: a koncentráció az egészségre ártalmas szint fölé nő, miközben az emberek nem tudják elhagyni az alagutat (például torlódás miatt). Kár: mérgezés, haláleset.</li>
+<li>Az első a mátrix bal felső részébe (gyakori, csekély), a második a jobb alsó részébe (valószínűtlen, katasztrofális) kerül. Mindkettő a középső, sárga sávba eshet, mert az izokockázati görbék átlósan futnak: a nagy gyakoriságot kis súlyosság, a nagy súlyosságot kis gyakoriság ellensúlyozhatja.</li>
+<li>Mert a szoftverhibák szisztematikusak: nem véletlen időpontban, egymástól függetlenül következnek be, hanem determinisztikusan, meghatározott bemenetek és állapotok mellett, minden példányban azonosan. A meghibásodási ráta fogalma egy populáció véletlenszerű meghibásodásaira értelmes; a szoftver integritását a fejlesztési folyamat szigorúságával kell biztosítani.</li>
+<li><span class="math inline">\(\text{MTBF} = 2000 + 10 = 2010\)</span> óra, <span class="math inline">\(A = 2000/2010 \approx 0{,}995\)</span>. Ez a rendelkezésre állás nagy, de nem mond semmit arról, hogy az első meghibásodás előtt a rendszer kibír-e 5000 órát. Exponenciális élettartam esetén <span class="math inline">\(R(5000) = e^{-5000/2000} \approx 0{,}082\)</span>, vagyis a rendszer 92%-os valószínűséggel meghibásodik ennyi idő alatt, csak gyorsan javítják.</li>
+<li><span class="math inline">\(DC = 1{,}2/2{,}0 = 60\%\)</span>, <span class="math inline">\(\lambda_{DU} = 2\cdot 10^{-6} - 1{,}2\cdot 10^{-6} = 8\cdot 10^{-7}\,\text{h}^{-1}\)</span>. A <span class="math inline">\(\lambda_{DD}\)</span> szerint a rendszer az észlelt veszélyes állapotba kerül, ahonnan a javítás (néhány óra) hozza ki; a <span class="math inline">\(\lambda_{DU}\)</span> szerint a rejtett veszélyes állapotba, ahonnan csak az ismétlődő funkcionális vizsgálat vagy egy valódi igény.</li>
+<li>Mert egyetlen közös ok, az elárasztás egy kivételével mindegyiket elérte: a többségük azonos helyen, a turbinaépületek alagsorában állt, és a tervezési alap mindenütt ugyanaz a túl alacsony cunamifeltevés volt. A térbeli elválasztás (magasabban, más épületben elhelyezett tartalék), a diverzitás (eltérő elvű tartalék hűtés) és a tervezési alap felülvizsgálata védett volna.</li>
+</ol>
+</details>
+</div></div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-avizienis2004" class="csl-entry" role="listitem">
+Avižienis, Algirdas, Jean-Claude Laprie, Brian Randell, és Carl Landwehr. 2004. <span>„Basic Concepts and Taxonomy of Dependable and Secure Computing”</span>. <em>IEEE Transactions on Dependable and Secure Computing</em> 1 (1): 11–33. <a href="https://doi.org/10.1109/TDSC.2004.2">https://doi.org/10.1109/TDSC.2004.2</a>.
+</div>
+<div id="ref-iec61508" class="csl-entry" role="listitem">
+IEC. 2010. <em><span>IEC</span> 61508-1…7: Functional Safety of Electrical/Electronic/Programmable Electronic Safety-Related Systems</em>. 2. kiad. International Electrotechnical Commission.
+</div>
+<div id="ref-iec60050" class="csl-entry" role="listitem">
+IEC. 2015. <em><span>IEC</span> 60050-192: International Electrotechnical Vocabulary – Part 192: Dependability</em>.
+</div>
+<div id="ref-iaea2011" class="csl-entry" role="listitem">
+International Atomic Energy Agency. 2011. <em><span>IAEA</span> International Fact Finding Expert Mission of the <span>Fukushima Dai-ichi NPP</span> Accident Following the Great East Japan Earthquake and Tsunami: Mission Report</em>. IAEA.
+</div>
+<div id="ref-iaea2015" class="csl-entry" role="listitem">
+International Atomic Energy Agency. 2015. <em>The <span>Fukushima Daiichi</span> Accident: Report by the Director General</em>. IAEA.
+</div>
+<div id="ref-isoguide51" class="csl-entry" role="listitem">
+ISO/IEC. 2014. <em><span>ISO/IEC Guide</span> 51: Safety Aspects – Guidelines for Their Inclusion in Standards</em>. 3. kiad.
+</div>
+<div id="ref-rausand2014" class="csl-entry" role="listitem">
+Rausand, Marvin. 2014. <em>Reliability of Safety-Critical Systems: Theory and Applications</em>. Wiley. <a href="https://doi.org/10.1002/9781118776353">https://doi.org/10.1002/9781118776353</a>.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kimásolva!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kimásolva!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/biztonsagkritikus-rendszerek\/kezikonyv\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../fejezetek/01-balesetek.html" class="pagination-link" aria-label="Miért hibáznak a rendszerek? Balesetek és balesetmodellek">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1.</span>&nbsp; <span class="chapter-title">Miért hibáznak a rendszerek? Balesetek és balesetmodellek</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../fejezetek/03-kockazatertekeles.html" class="pagination-link" aria-label="Kockázatértékelés és a kockázat elfogadhatósága">
+        <span class="nav-page-text"><span class="chapter-number">3.</span>&nbsp; <span class="chapter-title">Kockázatértékelés és a kockázat elfogadhatósága</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 Abonyi János · Pannon Egyetem · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/edit/main/kezikonyv/fejezetek/02-fogalmak.qmd" class="toc-action"><i class="bi bi-github"></i>Oldal szerkesztése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/issues/new" class="toc-action"><i class="bi empty"></i>Hiba vagy javaslat bejelentése</a></li><li><a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/blob/main/kezikonyv/fejezetek/02-fogalmak.qmd" class="toc-action"><i class="bi empty"></i>Forrás megtekintése</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/gyakorlat/">Gyakorlati útmutató</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

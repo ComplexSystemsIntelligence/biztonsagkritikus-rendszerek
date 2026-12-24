@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Open-access handbook on the design and assurance of safety-critical systems: accident models, risk assessment, HAZOP, FMEA, STPA, fault trees, LOPA, Markov models, SIL verification, safe architectures, software, human factors, the safety case, SOTIF, machine learning and cybersecurity.">
+
+<title>6&nbsp; FMEA, FMECA and FMEDA – Safety-Critical Systems</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/07-stpa.html" rel="next">
+<link href="../chapters/05-hazard-identification.html" rel="prev">
+<link href="../assets/logo/pe-favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-18038207a4bfd50187eff2b2f0526436.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-b782e8c9483d78fae688a1cc86c2872f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="6&nbsp; FMEA, FMECA and FMEDA – Safety-Critical Systems">
+<meta property="og:description" content="Open-access handbook on the design and assurance of safety-critical systems: accident models, risk assessment, HAZOP, FMEA, STPA, fault trees, LOPA, Markov models, SIL verification, safe architectures, software, human factors, the safety case, SOTIF, machine learning and cybersecurity.">
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/handbook/abrak/gen/terkep-06.svg">
+<meta property="og:site_name" content="Safety-Critical Systems">
+<link rel="alternate" hreflang="hu" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/06-fmea.html"><link rel="alternate" hreflang="en" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/handbook/chapters/06-fmea.html"><link rel="alternate" hreflang="x-default" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/handbook/chapters/06-fmea.html"></head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/">
+    <span class="navbar-title">Safety-Critical Systems</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Handbook</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/"> 
+<span class="menu-text">Practical guide</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/06-fmea.html"> 
+<span class="menu-text">Magyar</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">All textbooks</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/tree/main/en/text/kezikonyv/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../safety-critical-systems.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Download PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../safety-critical-systems.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Download ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/05-hazard-identification.html">Part II – Hazard identification</a></li><li class="breadcrumb-item"><a href="../chapters/06-fmea.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">FMEA, FMECA and FMEDA</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/" class="sidebar-logo-link">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I – Foundations</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-accidents.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Why do systems fail? Accidents and accident models</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-concepts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Concepts: hazard, risk, safety, reliability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-risk-assessment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Risk assessment and the acceptability of risk</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-lifecycle.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">The safety life cycle and the system of standards</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II – Hazard identification</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-hazard-identification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Hazard identification: from hazard lists to HAZOP</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-fmea.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">FMEA, FMECA and FMEDA</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-stpa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Systems-theoretic hazard analysis: STAMP and STPA</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III – Quantitative reliability and safety</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-reliability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Reliability theory and lifetime data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-rbd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">System reliability: block diagrams and k-out-of-n systems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-fault-tree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Fault tree analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-event-tree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Event trees, layers of protection and the bow-tie model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-markov.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Markov models and availability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-sil.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Verifying safety integrity: PFD, PFH and SIL</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part IV – Designing for safety</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-architectures.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Safe architectures and design principles</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-software.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Software safety</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-human.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">People in safety-critical systems</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Part V – Assurance and artificial intelligence</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-safety-case.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Safety case, intended functionality and cybersecurity</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-artificial-intelligence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Artificial intelligence in safety-critical systems</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/a-probability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Summary of probability theory</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/b-case-studies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">The three case studies</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/c-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">English–Hungarian glossary</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/d-standards.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Standards and legislation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/e-abbreviations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Abbreviations</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-fmea-alapgondolat" id="toc-sec-fmea-alapgondolat" class="nav-link active" data-scroll-target="#sec-fmea-alapgondolat"><span class="header-section-number">6.1</span> The basic idea of FMEA</a>
+  <ul class="collapse">
+  <li><a href="#sec-fmea-tipusai" id="toc-sec-fmea-tipusai" class="nav-link" data-scroll-target="#sec-fmea-tipusai"><span class="header-section-number">6.1.1</span> Types of FMEA and how they are related</a></li>
+  <li><a href="#sec-fmea-mikor" id="toc-sec-fmea-mikor" class="nav-link" data-scroll-target="#sec-fmea-mikor"><span class="header-section-number">6.1.2</span> When should an FMEA be prepared or updated?</a></li>
+  </ul></li>
+  <li><a href="#sec-fmea-lepesei" id="toc-sec-fmea-lepesei" class="nav-link" data-scroll-target="#sec-fmea-lepesei"><span class="header-section-number">6.2</span> The seven steps of FMEA</a></li>
+  <li><a href="#sec-sod" id="toc-sec-sod" class="nav-link" data-scroll-target="#sec-sod"><span class="header-section-number">6.3</span> Rating: severity, occurrence, detection</a>
+  <ul class="collapse">
+  <li><a href="#sec-rpn" id="toc-sec-rpn" class="nav-link" data-scroll-target="#sec-rpn"><span class="header-section-number">6.3.1</span> The risk priority number and its limitations</a></li>
+  <li><a href="#sec-ap" id="toc-sec-ap" class="nav-link" data-scroll-target="#sec-ap"><span class="header-section-number">6.3.2</span> Action priority</a></li>
+  </ul></li>
+  <li><a href="#sec-fmeca" id="toc-sec-fmeca" class="nav-link" data-scroll-target="#sec-fmeca"><span class="header-section-number">6.4</span> Criticality analysis (FMECA)</a></li>
+  <li><a href="#sec-fmeda" id="toc-sec-fmeda" class="nav-link" data-scroll-target="#sec-fmeda"><span class="header-section-number">6.5</span> FMEDA: the FMEA of safety functions</a></li>
+  <li><a href="#sec-fmea-gyakorlat" id="toc-sec-fmea-gyakorlat" class="nav-link" data-scroll-target="#sec-fmea-gyakorlat"><span class="header-section-number">6.6</span> FMEA in practice</a>
+  <ul class="collapse">
+  <li><a href="#sec-fmea-utogondozas" id="toc-sec-fmea-utogondozas" class="nav-link" data-scroll-target="#sec-fmea-utogondozas"><span class="header-section-number">6.6.1</span> Follow-up</a></li>
+  <li><a href="#sec-szoftver-fmea" id="toc-sec-szoftver-fmea" class="nav-link" data-scroll-target="#sec-szoftver-fmea"><span class="header-section-number">6.6.2</span> Software FMEA</a></li>
+  <li><a href="#sec-fmea-korlatai" id="toc-sec-fmea-korlatai" class="nav-link" data-scroll-target="#sec-fmea-korlatai"><span class="header-section-number">6.6.3</span> Strengths and limitations</a></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/05-hazard-identification.html">Part II – Hazard identification</a></li><li class="breadcrumb-item"><a href="../chapters/06-fmea.html"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">FMEA, FMECA and FMEDA</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-fmea" class="quarto-section-identifier"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">FMEA, FMECA and FMEDA</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><em>FMEA: failure mode and effects analysis; FMECA: failure mode, effects and criticality analysis; FMEDA: failure modes, effects and diagnostic analysis.</em></p>
+<p><img src="../abrak/gen/terkep-06.svg" class="img-fluid" style="width:100.0%"></p>
+<div class="doboz doboz-nyito"><div class="doboz-cim">Apollo 13: a switch that could not take the voltage (1970)</div><div class="doboz-tartalom">
+<p>On 13 April 1970, oxygen tank 2 exploded in the service module of Apollo 13 on its way to the Moon. Using the lunar module as a lifeboat, the crew returned to Earth in four days and survived. The review board traced the accident to one small component <span class="citation" data-cites="cortright1970">(<a href="../references.html#ref-cortright1970" role="doc-biblioref">Apollo 13 Review Board 1970</a>)</span>.</p>
+<p>The oxygen tanks had originally been designed for the 28-volt direct current supply of the command and service module. They were later modified to work from the 65-volt ground supply of the Kennedy Space Center as well. Every component was redesigned for 65 volts except the thermostatic switches of the tank heater, which escaped attention. Their job was to open the heater circuit at 80 °F (27 °C) <span class="citation" data-cites="cortright1970">(<a href="../references.html#ref-cortright1970" role="doc-biblioref">Apollo 13 Review Board 1970</a>)</span>. During a pre-launch test the tank could not be emptied in the usual way, so the heater was used to boil off the oxygen, for eight hours, on 65 volts. The switch contacts welded together, the heater did not cut out, and the temperature inside the tank may have reached as much as 1000 °F (540 °C), severely damaging the Teflon insulation of the wiring. The technician could see none of this, because the scale of the temperature gauge ended not far above 80 °F <span class="citation" data-cites="cortright1970">(<a href="../references.html#ref-cortright1970" role="doc-biblioref">Apollo 13 Review Board 1970</a>)</span>. The damaged tank was installed in the spacecraft. When the tank’s stirring fan was switched on during the flight, a short circuit formed between the bare wires, a fire broke out, and the tank exploded.</p>
+</div></div>
+<p>Every element of an FMEA is in this story. A component (the switch) had a function (to open at 80 °F). It had a failure mode (the contacts weld together when breaking a 65-volt load), which was caused by a change at an interface, and whose effect at system level was a near-disaster. And there was a means of detection (the temperature gauge), which was blind in precisely the dangerous range. Had anyone gone through the components one by one at the time of the 65-volt modification, asking “what happens if this item does not perform its function under the new conditions?”, the switch would have been caught.</p>
+<p>Failure mode and effects analysis (FMEA) asks exactly this question, methodically, for every item. It is perhaps the best-known method of reliability and safety engineering. It was born in the US defence industry in the late 1940s, spread in the Apollo programme, became a standard method of the automotive industry from the 1970s, and is used today in almost every industry. FMEA works from the bottom up: for every component or process step it asks how it can fail and what the effect will be. In this chapter you will learn the method in its current, harmonised form, the rating of severity, occurrence and detection, the limitations of the risk priority number (RPN) and the action priority (AP) that replaces it, criticality analysis (FMECA), and finally the variant that is key to safety functions, FMEDA, which splits failure rates into safe and dangerous, detected and undetected parts.</p>
+<div class="doboz doboz-cel"><div class="doboz-cim">Learning outcomes</div><div class="doboz-tartalom">
+<p>By the end of this chapter you will be able to</p>
+<ul>
+<li>explain the basic idea of FMEA, its types and its place in the life cycle;</li>
+<li>take an FMEA through the seven steps of AIAG–VDA, with a correctly formulated failure chain (effect–mode–cause);</li>
+<li>rate severity, occurrence and detection, and interpret the RPN critically;</li>
+<li>explain why action priority has replaced the RPN;</li>
+<li>calculate FMECA criticality;</li>
+<li>prepare an FMEDA for a simple device, and calculate its diagnostic coverage and safe failure fraction.</li>
+</ul>
+</div></div>
+<section id="sec-fmea-alapgondolat" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="sec-fmea-alapgondolat"><span class="header-section-number">6.1</span> The basic idea of FMEA</h2>
+<p>FMEA is a design, development and documentation method that systematically identifies the consequences of the failure modes of individual components or process steps, and that supports the continuous improvement of the quality and reliability of products and processes. The method is <strong>inductive</strong>: it starts from the question “What happens if this item fails in this way?” Its characteristics:</p>
+<ul>
+<li><strong>it works from the bottom up:</strong> starting from the failure mode of the component or process step, it follows the effects up to the higher system levels (unlike the fault tree, which works downwards from the top event, Chapter <a href="10-fault-tree.html" class="quarto-xref"><span>10</span></a>);</li>
+<li><strong>it examines single faults:</strong> it treats every failure mode as independent of the others and does not analyse combinations of faults;</li>
+<li><strong>it examines what is possible in principle:</strong> it does not matter whether the failure has already occurred or is only theoretically possible;</li>
+<li><strong>it is preventive:</strong> the emphasis is on preventing failures and improving the design or process, not on analysing faults after they have happened.</li>
+</ul>
+<p>One of the most important conditions for a successful FMEA is that it should be a <strong>never-ending process</strong>: a living document that has to be updated continuously as the design progresses, changes are made and new experience is gained.</p>
+<p>Several standards and handbooks apply to FMEA: the general IEC 60812:2018 <span class="citation" data-cites="iec60812">(<a href="../references.html#ref-iec60812" role="doc-biblioref">IEC 2018</a>)</span>; the automotive AIAG–VDA <em>FMEA Handbook</em> (2019) <span class="citation" data-cites="aiagvda2019">(<a href="../references.html#ref-aiagvda2019" role="doc-biblioref">AIAG and VDA 2019</a>)</span>, which unified the previously different methodologies of the US Automotive Industry Action Group (AIAG) and the German Association of the Automotive Industry (VDA, <em>Verband der Automobilindustrie</em>); and the American SAE J1739 (2021).</p>
+<section id="sec-fmea-tipusai" class="level3" data-number="6.1.1">
+<h3 data-number="6.1.1" class="anchored" data-anchor-id="sec-fmea-tipusai"><span class="header-section-number">6.1.1</span> Types of FMEA and how they are related</h3>
+<p>FMEA is not a single method but a family, whose members build on each other (Figure <a href="#fig-fmea-tipusok" class="quarto-xref"><span>6.1</span></a>). It helps to think of them as versions of the same question (“what happens if this does not work as it should?”) applied to different objects.</p>
+<div id="fig-fmea-tipusok" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-fmea-tipusok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/fmea-tipusok.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fmea-tipusok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.1: The FMEA family and the relationships between its members. The effects in the system FMEA are the failure modes of the design FMEA; the special characteristics of the design FMEA are inputs to the process FMEA; the FMEA for monitoring and system response (FMEA-MSR) examines the diagnostics. FMECA and FMEDA are quantitative extensions: the former gives the criticality, the latter the failure rates and the diagnostic coverage, and these are inputs to the fault tree and the PFD calculation.
+</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong>System FMEA:</strong> analysis of the functions and interfaces of the system, before the detailed design. This is where it emerges, for example, what conditions a connection between two subsystems (the supply voltage of Apollo 13) imposes on the components.</li>
+<li><strong>Design FMEA</strong> (DFMEA): analysis of the design of the product, uncovering potential faults that originate in the design, before production begins. The analyses at subsystem and component level are linked: the failure effect of the subsystem is a failure mode at system level, and the failure mode of the component is a cause at subsystem level.</li>
+<li><strong>Process FMEA</strong> (PFMEA): analysis of the manufacturing and assembly process, uncovering potential faults that arise during production. It builds on the design FMEA: the <strong>special characteristics</strong> (critical dimensions, torques, material properties) that the design FMEA marked as important for safety must be ensured with particular care in production. Its result is the control plan.</li>
+<li><strong>FMEA for monitoring and system response</strong> (FMEA-MSR): a supplementary method in the AIAG–VDA handbook, which examines whether the diagnostics detect the failure during operation and whether the system reaches a safe state. It creates a direct link to functional safety.</li>
+<li><strong>FMECA</strong> and <strong>FMEDA:</strong> quantitative extensions, discussed in Sections <a href="#sec-fmeca" class="quarto-xref"><span>6.4</span></a> and <a href="#sec-fmeda" class="quarto-xref"><span>6.5</span></a>.</li>
+</ul>
+<p>Where to draw the boundaries is for the team to decide. What matters is that the analyses at the different levels can be linked, and that the consequence of a failure found at a lower level also appears at the higher level.</p>
+</section>
+<section id="sec-fmea-mikor" class="level3" data-number="6.1.2">
+<h3 data-number="6.1.2" class="anchored" data-anchor-id="sec-fmea-mikor"><span class="header-section-number">6.1.2</span> When should an FMEA be prepared or updated?</h3>
+<ul>
+<li><strong>New product, technology or manufacturing process:</strong> the FMEA covers the whole product or process.</li>
+<li><strong>Modification of an existing product or process:</strong> the earlier FMEA must be extended to the effect of the change.</li>
+<li><strong>New application or environment for an existing product or process:</strong> the focus must be on the changed use, location or environment.</li>
+<li><strong>Field problems and complaints:</strong> the new failure modes and causes must be incorporated.</li>
+</ul>
+</section>
+</section>
+<section id="sec-fmea-lepesei" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="sec-fmea-lepesei"><span class="header-section-number">6.2</span> The seven steps of FMEA</h2>
+<p>The AIAG–VDA handbook divides FMEA into seven steps (Figure <a href="#fig-fmea-lepesek" class="quarto-xref"><span>6.2</span></a>), which apply to every type of FMEA. The steps combine the best elements of earlier practice, and by bringing structure and function analysis to the fore they make the analysis much more consistent.</p>
+<div id="fig-fmea-lepesek" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-fmea-lepesek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/fmea-het-lepes.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fmea-lepesek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.2: The seven steps of FMEA according to the AIAG–VDA handbook. The first three steps are about understanding the system (what we are examining, what it consists of, what it has to do), the fourth and fifth are the analysis proper, and the sixth and seventh are improvement and communication.
+</figcaption>
+</figure>
+</div>
+<ol type="1">
+<li><strong>Planning and preparation.</strong> Defining the purpose, scope and boundaries of the analysis, assembling the team, choosing the schedule and the tools. The team is multidisciplinary: designer, manufacturing engineer, quality and reliability specialists and, as needed, a safety specialist. The value of the FMEA depends on this knowledge: the method gives script-like support, but it does not replace professional expertise.</li>
+<li><strong>Structure analysis.</strong> Breaking the system down into a hierarchical structure (system, subsystem, component; or process, process step, work element) and identifying the interfaces.</li>
+<li><strong>Function analysis.</strong> Assigning to every structural element its functions and the requirements on them, in measurable form where possible (temperature range, pressure, service life). If an element has several functions, all of them must be listed.</li>
+<li><strong>Failure analysis.</strong> Formulating the <strong>failure chain</strong> for every function: the failure mode (FM), its failure effect (FE) at the higher level and its failure cause (FC) at the lower level (Figure <a href="#fig-fmea-lanc" class="quarto-xref"><span>6.3</span></a>).</li>
+<li><strong>Risk analysis.</strong> Recording the existing prevention and detection controls, rating severity (S), occurrence (O) and detection (D), then determining the action priority (AP).</li>
+<li><strong>Optimisation.</strong> Defining actions to reduce the risk, with a person responsible and a deadline; repeating the rating after implementation.</li>
+<li><strong>Results documentation.</strong> Summarising the results and communicating them to those concerned.</li>
+</ol>
+<div id="fig-fmea-lanc" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-fmea-lanc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/fmea-lanc.svg" class="img-fluid figure-img" style="width:96.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fmea-lanc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.3: The failure chain: effect, mode and cause are tied to three adjacent structural levels. This is the same recursion that Section <a href="02-concepts.html#sec-hibalanc" class="quarto-xref"><span>2.5</span></a> described with the fault–error–failure chain, only in the language of FMEA.
+</figcaption>
+</figure>
+</div>
+<p>A correctly formulated failure chain is the key to the quality of an FMEA. Some rules:</p>
+<ul>
+<li>The <strong>failure mode</strong> describes in physical, technical terms <em>how</em> the item does not perform its function (“the seal does not hold above 3 bar”, “the switch contacts weld together when breaking 65 volts”), not the symptom perceived by the user.</li>
+<li>The <strong>effect</strong> must be formulated as the customer (whether an internal customer or the end user) perceives it. If the failure affects safety or regulatory compliance, this must be clearly indicated.</li>
+<li>The <strong>cause</strong> is what triggers the failure mode: a design weakness (wrong choice of material, undersizing), a manufacturing deviation or an environmental influence. All reasonably possible causes must be listed for every mode, because effective actions are aimed at the causes.</li>
+<li>Modes that occur under special circumstances (low or high temperature, dust, moisture, more frequent use, rough terrain) must also be considered.</li>
+</ul>
+</section>
+<section id="sec-sod" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="sec-sod"><span class="header-section-number">6.3</span> Rating: severity, occurrence, detection</h2>
+<p>Risk assessment in FMEA is built on three questions, each scored on a scale from 1 to 10. Figure <a href="#fig-fmea-ertekeles" class="quarto-xref"><span>6.4</span></a> shows how the failure chain leads through the three scores to a priority, and the priority to an action.</p>
+<div id="fig-fmea-ertekeles" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-fmea-ertekeles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/fmea-ertekeles.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fmea-ertekeles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.4: The course of FMEA rating. You score every row of the failure chain on three criteria; from the three scores, the action priority table gives a high, medium or low priority. A high priority calls for action, and after the action the chain must be rated again.
+</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong>Severity</strong> (S): how serious is the most serious effect? Severity belongs to the effect, not to the cause, so it can be reduced only by changing the design. For the Apollo 13 switch the effect could have been the loss of the mission and the crew: <span class="math inline">\(S = 10\)</span>.</li>
+<li><strong>Occurrence</strong> (O): what is the chance that the cause arises and leads to a failure, given the existing prevention controls? If the switch is rated for 28 volts and receives 65, the cause is almost certain to arise once the heater runs for a long time: a high <span class="math inline">\(O\)</span>.</li>
+<li><strong>Detection</strong> (D): what is the chance that the existing detection controls (tests, inspections, checks) do <em>not</em> catch the cause or the failure mode before the product reaches the customer? A high value means poor detection. A gauge that shows nothing in the dangerous range earns <span class="math inline">\(D = 10\)</span>.</li>
+</ul>
+<p>Table <a href="#tbl-sod-skala" class="quarto-xref"><span>6.1</span></a> shows a general scale, developed further from the tables of the 2014 lecture notes. Industry handbooks give more detailed, industry-specific scales; what matters is that the team applies one scale consistently throughout the analysis.</p>
+<div id="tbl-sod-skala" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[8,32,30,30]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sod-skala-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;6.1: General S–O–D rating scale
+</figcaption>
+<div aria-describedby="tbl-sod-skala-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 8%">
+<col style="width: 32%">
+<col style="width: 30%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Rating</th>
+<th style="text-align: left;">Severity (S)</th>
+<th style="text-align: left;">Occurrence (O)</th>
+<th style="text-align: left;">Detection (D)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">9–10</td>
+<td style="text-align: left;">dangerous to the user, violates regulations; 10: without warning</td>
+<td style="text-align: left;">failure is almost certain; no prevention</td>
+<td style="text-align: left;">no control, or the control cannot detect it</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">7–8</td>
+<td style="text-align: left;">the product does not work, or a primary function is impaired</td>
+<td style="text-align: left;">frequent; prevention is weak</td>
+<td style="text-align: left;">control with a poor chance of detection (visual inspection, small sample)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">4–6</td>
+<td style="text-align: left;">noticeable, annoying, but the product basically works</td>
+<td style="text-align: left;">occasional; prevention is partly effective</td>
+<td style="text-align: left;">moderate chance, for example statistical inspection</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2–3</td>
+<td style="text-align: left;">the user probably notices it but is hardly disturbed</td>
+<td style="text-align: left;">rare; effective prevention</td>
+<td style="text-align: left;">good chance, proven test method</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">the user does not notice it</td>
+<td style="text-align: left;">excluded by prevention (for example fail-safe design)</td>
+<td style="text-align: left;">the cause or mode is certain to be detected, or is physically impossible</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>It is worth recording the controls in two columns: <strong>prevention</strong> controls (such as design guidelines and sizing calculations) influence occurrence, while <strong>detection</strong> controls (tests, measurements) influence detection. Prevention is always the better solution.</p>
+<section id="sec-rpn" class="level3" data-number="6.3.1">
+<h3 data-number="6.3.1" class="anchored" data-anchor-id="sec-rpn"><span class="header-section-number">6.3.1</span> The risk priority number and its limitations</h3>
+<p>Traditional FMEA ranked the failure modes by the product of the three scores, the risk priority number (RPN):</p>
+<p><span id="eq-rpn"><span class="math display">\[
+RPN = S \cdot O \cdot D, \qquad 1 \le RPN \le 1000 .
+\tag{6.1}\]</span></span></p>
+<p>The RPN is simple and popular, but it has serious methodological flaws:</p>
+<ol type="1">
+<li><strong>Multiplying ordinal scales.</strong> S, O and D are ordinal scales: a severity of 8 is not “twice as severe” as 4. The product of such numbers has no quantitative meaning.</li>
+<li><strong>Equal weighting.</strong> The RPN treats severity, occurrence and detection as equals. A rare failure with fatal consequences (<span class="math inline">\(S=10\)</span>, <span class="math inline">\(O=2\)</span>, <span class="math inline">\(D=2\)</span>; <span class="math inline">\(RPN=40\)</span>) is thus given a lower priority than an annoying but harmless, more frequent fault (<span class="math inline">\(S=4\)</span>, <span class="math inline">\(O=5\)</span>, <span class="math inline">\(D=5\)</span>; <span class="math inline">\(RPN=100\)</span>).</li>
+<li><strong>Uneven and ambiguous distribution.</strong> The 1000 possible combinations yield only 120 different RPN values (Figure <a href="#fig-rpn" class="quarto-xref"><span>6.5</span></a>). The same value can cover very different risks: the value 120, for example, arises from 24 different <span class="math inline">\((S,O,D)\)</span> combinations.</li>
+<li><strong>Arbitrary thresholds.</strong> The thresholds widespread in practice (for example “<span class="math inline">\(RPN &lt; 40\)</span> acceptable, <span class="math inline">\(RPN &gt; 100\)</span> action required”, as the 2014 lecture notes also stated) appear in no standard, and for the reasons above they cannot be justified either. What is more, they encourage the team to “round down” the scores.</li>
+</ol>
+<div id="fig-rpn" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rpn-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/rpn-eloszlas.svg" class="img-fluid figure-img" style="width:96.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rpn-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.5: Distribution of the possible RPN values. The 1000 combinations yield only 120 different values, and the upper part of the scale is very sparsely populated.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="sec-ap" class="level3" data-number="6.3.2">
+<h3 data-number="6.3.2" class="anchored" data-anchor-id="sec-ap"><span class="header-section-number">6.3.2</span> Action priority</h3>
+<p>For these reasons the AIAG–VDA handbook introduced <strong>action priority</strong> (AP) in place of the RPN. The AP is a table that assigns one of three priority levels to every <span class="math inline">\((S,O,D)\)</span> combination: <strong>high</strong> (H, action is required, or it must be justified and documented why the existing controls are adequate), <strong>medium</strong> (M, action should be considered) or <strong>low</strong> (L, action is possible). The principle behind the AP is that severity matters most, occurrence comes next, and detection only last. For a failure of high severity, then, the priority can be high even when detection is good, because prevention is more important than filtering out.</p>
+<p>The official AP table can be found in the handbook. Table <a href="#tbl-ap-egyszerusitett" class="quarto-xref"><span>6.2</span></a> shows a simplified rule of our own, which only illustrates the <em>logic</em> of the table.</p>
+<div id="tbl-ap-egyszerusitett" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[20,80]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ap-egyszerusitett-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;6.2: The logic of action priority in a simplified rule. This is not the table of the AIAG–VDA handbook.
+</figcaption>
+<div aria-describedby="tbl-ap-egyszerusitett-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 80%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Priority</th>
+<th style="text-align: left;">Simplified rule (illustration)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">high (H)</td>
+<td style="text-align: left;"><span class="math inline">\(S \ge 9\)</span> and (<span class="math inline">\(O \ge 4\)</span> or <span class="math inline">\(D \ge 7\)</span>); or <span class="math inline">\(7 \le S \le 8\)</span> and <span class="math inline">\(O \ge 6\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">medium (M)</td>
+<td style="text-align: left;"><span class="math inline">\(S \ge 7\)</span> if not high; or <span class="math inline">\(4 \le S \le 6\)</span> and <span class="math inline">\(O \ge 6\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">low (L)</td>
+<td style="text-align: left;">all other cases</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Independently of this, professional practice is unambiguous: if the severity of a failure is 9 or 10 (dangerous to the user or in breach of regulations), then whatever the RPN and the AP, a targeted action must be defined to avoid the consequence, by eliminating, reducing or controlling the cause. The order of corrective actions is to improve severity first (only by changing the design), then occurrence, and finally detection.</p>
+<div class="doboz doboz-esetB"><div class="doboz-cim">AutoBrake: design FMEA for the radar sensor (extract)</div><div class="doboz-tartalom">
+<div id="tbl-dfmea-veszfek" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[13,15,13,4,15,20,4,4,6,6]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-dfmea-veszfek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;6.3: Extract from the design FMEA of the AutoBrake radar sensor. *AP according to the simplified rule of Table <a href="#tbl-ap-egyszerusitett" class="quarto-xref"><span>6.2</span></a>.
+</figcaption>
+<div aria-describedby="tbl-dfmea-veszfek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 15%">
+<col style="width: 13%">
+<col style="width: 4%">
+<col style="width: 15%">
+<col style="width: 20%">
+<col style="width: 4%">
+<col style="width: 4%">
+<col style="width: 6%">
+<col style="width: 6%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Function</th>
+<th style="text-align: left;">Failure mode</th>
+<th style="text-align: left;">Effect (vehicle)</th>
+<th style="text-align: center;">S</th>
+<th style="text-align: left;">Cause</th>
+<th style="text-align: left;">Prevention / detection</th>
+<th style="text-align: center;">O</th>
+<th style="text-align: center;">D</th>
+<th style="text-align: center;">RPN</th>
+<th style="text-align: center;">AP*</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">detect obstacles at 0.5–150 m</td>
+<td style="text-align: left;">does not detect the obstacle at the required distance</td>
+<td style="text-align: left;">no emergency braking</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: left;">ice or mud on the cover</td>
+<td style="text-align: left;">heated cover / blindness diagnostics based on signal level</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">128</td>
+<td style="text-align: center;">M</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">detect obstacles</td>
+<td style="text-align: left;">reports a false (ghost) target</td>
+<td style="text-align: left;">unintended hard braking</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: left;">multipath reflection from metal structures</td>
+<td style="text-align: left;">target tracking algorithm / simulation test with few cases</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">240</td>
+<td style="text-align: center;">H</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">measure distance to obstacle</td>
+<td style="text-align: left;">the measured distance is offset</td>
+<td style="text-align: left;">braking starts late</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: left;">temperature drift of the oscillator</td>
+<td style="text-align: left;">temperature compensation / climatic chamber test</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">63</td>
+<td style="text-align: center;">M</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">send data to the brake controller</td>
+<td style="text-align: left;">the data arrive late</td>
+<td style="text-align: left;">braking starts late</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: left;">overload of the CAN (controller area network) bus</td>
+<td style="text-align: left;">scheduling analysis / timing monitoring</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">28</td>
+<td style="text-align: center;">M</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The second row has high priority: the false target can cause unintended braking, whose severity is the highest according to the HARA (Section <a href="04-lifecycle.html#sec-iso26262" class="quarto-xref"><span>4.4.2</span></a>). The team’s actions: comparing the signals of the radar and the camera before braking (sensor fusion with a plausibility check), and extending the simulation test set based on recordings of real traffic. After the actions, <span class="math inline">\(O=2\)</span> and <span class="math inline">\(D=3\)</span> (RPN = 60). The severity does not change, because it can be reduced only by modifying the concept of the function.</p>
+<p>Note that the RPN of the first row (128) is greater than that of the fourth (28) but smaller than that of the second (240). Here this order agrees with the AP; the “fatal but rare” example above shows, however, that this is not always so.</p>
+</div></div>
+</section>
+</section>
+<section id="sec-fmeca" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="sec-fmeca"><span class="header-section-number">6.4</span> Criticality analysis (FMECA)</h2>
+<p>Failure mode, effects and criticality analysis (FMECA) is an extension of FMEA that ranks the failure modes by their <strong>criticality</strong>: by how likely they are to cause harm and how severe that harm may be. In the classic quantitative version, which originates in the US military standard MIL-STD-1629A, the criticality of a failure mode is</p>
+<p><span id="eq-fmeca"><span class="math display">\[
+C_m = \lambda_p \cdot \alpha \cdot \beta \cdot t ,
+\tag{6.2}\]</span></span></p>
+<p>where <span class="math inline">\(\lambda_p\)</span> is the failure rate of the component, <span class="math inline">\(\alpha\)</span> is the failure mode ratio (the fraction of failures that occur in this mode), <span class="math inline">\(\beta\)</span> is the conditional probability that the mode causes the effect under study, and <span class="math inline">\(t\)</span> is the operating time. The criticality of a component is the sum of the criticalities of its modes with severe effects. The result can be shown in a <strong>criticality matrix</strong> (severity category against criticality), a relative of the risk matrix.</p>
+<div class="doboz doboz-pelda"><div class="doboz-cim">Criticality of a quick-closing shut-off valve</div><div class="doboz-tartalom">
+<p>The dangerous failure rate of valve XV-101 of ReactorGuard is <span class="math inline">\(\lambda_p = 2.5\cdot 10^{-6}\,\text{h}^{-1}\)</span>. Of the dangerous failures, 70% occur in the mode “does not close” (stuck) and 30% in the mode “closes slowly”. If the valve does not close, the safety function is certainly lost (<span class="math inline">\(\beta = 1\)</span>); if it closes slowly, the response time requirement is violated in half of the cases (<span class="math inline">\(\beta = 0.5\)</span>). For one year of operation (<span class="math inline">\(t = 8760\)</span> h):</p>
+<p><span class="math display">\[
+C_{\text{does not close}} = 2.5\cdot 10^{-6} \cdot 0.7 \cdot 1 \cdot 8760 = 1.53\cdot 10^{-2}, \qquad
+C_{\text{closes slowly}} = 2.5\cdot 10^{-6} \cdot 0.3 \cdot 0.5 \cdot 8760 = 3.3\cdot 10^{-3}.
+\]</span></p>
+<p>The criticality of sticking is almost five times that of slow closing, so preventive measures (such as partial stroke testing, Chapter <a href="13-sil.html" class="quarto-xref"><span>13</span></a>) must be aimed primarily at sticking.</p>
+</div></div>
+<p>Criticality analysis finds the system elements that need special attention during design and operation. The FMEA and FMECA procedures are described in detail in IEC 60812.</p>
+</section>
+<section id="sec-fmeda" class="level2" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="sec-fmeda"><span class="header-section-number">6.5</span> FMEDA: the FMEA of safety functions</h2>
+<p>Failure modes, effects and diagnostic analysis (FMEDA) is the quantitative version of FMEA, developed for devices used in safety functions. Its aim is to split the failure rate of the device into the four parts introduced in Section <a href="02-concepts.html#sec-biztonsagos-veszelyes" class="quarto-xref"><span>2.6.2</span></a> (<span class="math inline">\(\lambda_{SD}\)</span>, <span class="math inline">\(\lambda_{SU}\)</span>, <span class="math inline">\(\lambda_{DD}\)</span>, <span class="math inline">\(\lambda_{DU}\)</span>). These values are direct inputs to the PFD calculation (Chapter <a href="13-sil.html" class="quarto-xref"><span>13</span></a>) and the architectural constraints. The data in device manufacturers’ certificates typically come from an FMEDA.</p>
+<p>The steps of FMEDA:</p>
+<ol type="1">
+<li>breaking the device down into components or functional blocks;</li>
+<li>determining the failure rate and the failure modes of every component (from component databases, for example according to IEC 61709 or SN 29500, or from field data);</li>
+<li>deciding for every mode whether it is <strong>safe</strong> or <strong>dangerous</strong> with respect to the safety function;</li>
+<li>deciding whether the built-in <strong>diagnostics</strong> (self-test, out-of-range monitoring, read-back, watchdog) detect it, and with what coverage;</li>
+<li>summing the partial rates and calculating the metrics.</li>
+</ol>
+<p>The two most important metrics are the <strong>diagnostic coverage</strong> and the <strong>safe failure fraction</strong> (SFF):</p>
+<p><span id="eq-dc-sff"><span class="math display">\[
+DC = \frac{\sum \lambda_{DD}}{\sum \lambda_{DD} + \sum \lambda_{DU}}, \qquad
+SFF = \frac{\sum \lambda_{S} + \sum \lambda_{DD}}{\sum \lambda_{S} + \sum \lambda_{D}} .
+\tag{6.3}\]</span></span></p>
+<p>The SFF expresses what fraction of the failures is <em>not</em> both dangerous and undetected: they are either safe or detected by the diagnostics. The architectural constraints of IEC 61508 (Chapter <a href="13-sil.html" class="quarto-xref"><span>13</span></a>) limit the SIL that can be claimed, depending on the SFF and the hardware fault tolerance.</p>
+<div class="doboz doboz-esetA"><div class="doboz-cim">ReactorGuard: FMEDA of temperature transmitter TT-101</div><div class="doboz-tartalom">
+<p>TT-101 is a transmitter with a resistance temperature detector (RTD) and a 4–20 mA output. What matters for the safety function is the indication of <em>high</em> temperature: a failure is dangerous if it makes the transmitter show a <em>lower</em> value than the true one, so that the trip does not occur. A failure that gives a higher value or an out-of-range signal causes a trip, and is therefore safe. The logic treats an out-of-range signal (below 3.6 mA or above 21 mA), as defined in recommendation NE 43 of NAMUR, the German process automation user association, as a fault, and trips.</p>
+<div id="tbl-fmeda-tt101" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[14,18,7,16,21,8,8,8]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-fmeda-tt101-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;6.4: Simplified FMEDA of transmitter TT-101 (1 FIT <span class="math inline">\(=10^{-9}\,\text{h}^{-1}\)</span>)
+</figcaption>
+<div aria-describedby="tbl-fmeda-tt101-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 18%">
+<col style="width: 7%">
+<col style="width: 16%">
+<col style="width: 21%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Block</th>
+<th style="text-align: left;">Failure mode</th>
+<th style="text-align: right;">λ [FIT]</th>
+<th style="text-align: left;">Consequence</th>
+<th style="text-align: left;">Diagnostics</th>
+<th style="text-align: right;">λ<sub>S</sub></th>
+<th style="text-align: right;">λ<sub>DD</sub></th>
+<th style="text-align: right;">λ<sub>DU</sub></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">RTD sensing element</td>
+<td style="text-align: left;">open circuit</td>
+<td style="text-align: right;">150</td>
+<td style="text-align: left;">signal above range</td>
+<td style="text-align: left;">open-circuit monitoring</td>
+<td style="text-align: right;">150</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">short circuit</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: left;">low value</td>
+<td style="text-align: left;">resistance limit monitoring</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">slow downward drift</td>
+<td style="text-align: right;">250</td>
+<td style="text-align: left;">low value</td>
+<td style="text-align: left;">none</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">250</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">A/D converter</td>
+<td style="text-align: left;">frozen or wrong value</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: left;">wrong value</td>
+<td style="text-align: left;">reference comparison (70%)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">140</td>
+<td style="text-align: right;">60</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">microcontroller</td>
+<td style="text-align: left;">program execution error</td>
+<td style="text-align: right;">300</td>
+<td style="text-align: left;">frozen output</td>
+<td style="text-align: left;">watchdog, RAM/ROM test (90%)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">270</td>
+<td style="text-align: right;">30</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">output stage</td>
+<td style="text-align: left;">current at the upper limit</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: left;">trip</td>
+<td style="text-align: left;">–</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;">current stuck at an intermediate value</td>
+<td style="text-align: right;">150</td>
+<td style="text-align: left;">frozen value</td>
+<td style="text-align: left;">current read-back (60%)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">60</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">power supply</td>
+<td style="text-align: left;">loss of power</td>
+<td style="text-align: right;">150</td>
+<td style="text-align: left;">0 mA, out-of-range signal</td>
+<td style="text-align: left;">the logic trips</td>
+<td style="text-align: right;">150</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>total</strong></td>
+<td style="text-align: left;"></td>
+<td style="text-align: right;"><strong>1500</strong></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: right;"><strong>500</strong></td>
+<td style="text-align: right;"><strong>600</strong></td>
+<td style="text-align: right;"><strong>400</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The results (Figure <a href="#fig-fmeda" class="quarto-xref"><span>6.6</span></a>):</p>
+<p><span class="math display">\[
+\lambda_D = 600 + 400 = 1000~\text{FIT} = 1.0\cdot10^{-6}\,\text{h}^{-1}, \qquad DC = \frac{600}{1000} = 60\%, \qquad SFF = \frac{500 + 600}{1500} = 73.3\%.
+\]</span></p>
+<p>The values <span class="math inline">\(\lambda_{DU} = 4\cdot 10^{-7}\,\text{h}^{-1}\)</span> and <span class="math inline">\(\lambda_{DD} = 6\cdot 10^{-7}\,\text{h}^{-1}\)</span> are inputs to the PFD calculation of Chapter <a href="13-sil.html" class="quarto-xref"><span>13</span></a>. The largest dangerous undetected contribution is the slow drift of the sensing element (250 FIT). The diagnostics do not reveal it, but comparing the signals of the two transmitters (deviation monitoring in the safety logic) would. This is a good example of how an architecture-level decision can improve device-level metrics.</p>
+</div></div>
+<div id="fig-fmeda" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-fmeda-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/fmeda-tt101.svg" class="img-fluid figure-img" style="width:90.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fmeda-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6.6: Breakdown of the failure rate of transmitter TT-101 by block and category. The red segments are the dangerous undetected failures: the largest of them is the slow drift of the sensing element, which the built-in diagnostics cannot see.
+</figcaption>
+</figure>
+</div>
+<div class="doboz doboz-hiba"><div class="doboz-cim">The result of an FMEDA also depends on the application</div><div class="doboz-tartalom">
+<p>The same failure mode can be safe in one application and dangerous in another. The above-range signal of TT-101 is safe for a high-temperature trip, but dangerous for protection against <em>low</em> temperature (such as frost protection). In the same way, the “0 mA” signal is safe only if the logic really trips on it and does not merely raise an alarm. The FMEDA data in a certificate are therefore always valid only under the conditions laid down with the certificate (in the safety manual).</p>
+</div></div>
+</section>
+<section id="sec-fmea-gyakorlat" class="level2" data-number="6.6">
+<h2 data-number="6.6" class="anchored" data-anchor-id="sec-fmea-gyakorlat"><span class="header-section-number">6.6</span> FMEA in practice</h2>
+<section id="sec-fmea-utogondozas" class="level3" data-number="6.6.1">
+<h3 data-number="6.6.1" class="anchored" data-anchor-id="sec-fmea-utogondozas"><span class="header-section-number">6.6.1</span> Follow-up</h3>
+<p>The importance of implementing and tracking the corrective actions cannot be overstated. However thoroughly it was prepared, an FMEA has little value if no actions follow it. The person responsible for the FMEA must make sure that the actions have been implemented and are effective, for example by reviewing technical drawings, process descriptions and work instructions, and by revising the control plan. The FMEA is a living document: it must be started at the design concept stage, updated continuously during development, and completed before the production tooling is released.</p>
+</section>
+<section id="sec-szoftver-fmea" class="level3" data-number="6.6.2">
+<h3 data-number="6.6.2" class="anchored" data-anchor-id="sec-szoftver-fmea"><span class="header-section-number">6.6.2</span> Software FMEA</h3>
+<p>FMEA can be applied to software too, but differently from hardware. The failure modes of software elements (functions, modules, data) are a wrong value, a missing or late output, unexpected execution, an incorrect state transition, and data corruption. Software FMEA does not quantify the reliability of software (it is unsuitable for that, because software faults are systematic); it examines what effect a software fault has on the system and whether there are safeguards against it. It is especially useful in systems where hardware protection is minimal and the software also has the task of handling hardware faults (Chapter <a href="15-software.html" class="quarto-xref"><span>15</span></a>).</p>
+</section>
+<section id="sec-fmea-korlatai" class="level3" data-number="6.6.3">
+<h3 data-number="6.6.3" class="anchored" data-anchor-id="sec-fmea-korlatai"><span class="header-section-number">6.6.3</span> Strengths and limitations</h3>
+<p><strong>Advantages:</strong> a consistent method; risk management instead of “crisis management”; quantified (though ordinal) risk; documented experience; targeted cause–effect analysis; systematic discovery of weak points and corrective actions.</p>
+<p><strong>Disadvantages:</strong> time-consuming; subjective risk estimates; costs and benefits are hard to estimate; considerable follow-up is required; it does not handle multiple failures, common cause failures or dynamic interactions between components. FMEA has worked best where the hazard comes from mechanical equipment or electrical failures, and less well where it comes from process dynamics. HAZOP is better suited to the latter, and STPA to complex control interactions.</p>
+<p>FMEA and the fault tree complement each other: FMEA uncovers the individual failure modes from the bottom up, and the fault tree uncovers their combinations from the top down. In practice, the results of an FMEA are often the source of the basic events of a fault tree. The Apollo 13 accident was itself a combination of two faults: an earlier damage (insulation overheated during the test) and a later activation (switching on the fan). An FMEA could have found the first fault on its own; the combination of the two is shown by a fault tree.</p>
+<div class="doboz doboz-eszkoz"><div class="doboz-cim">Where can you try it?</div><div class="doboz-tartalom">
+<ul>
+<li><strong>Exercise and app:</strong> the browser-based <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/apps/fmea.html" target="_blank" rel="noopener">FMEA worksheet</a> of <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/labs/04-fmea.html">Exercise 4: FMEA</a> calculates the RPN and the action priority side by side for the same table, and marks the rows where the two rankings contradict each other.</li>
+<li><strong>Notebook:</strong> the Colab notebook <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/blob/gh-pages/en/practice/notebooks/04_fmeda.ipynb" target="_blank" rel="noopener">04_fmeda</a> works through the FMEDA of TT-101 and shows how the DC and the SFF change as the diagnostics are improved.</li>
+<li><strong>Slide deck and quiz:</strong> <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/teaching/slides/06-fmea.pdf">Slide deck 6 (PDF)</a> and <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/teaching/quizzes/06.html">self-check quiz 6</a>.</li>
+<li><strong>Further reading:</strong> the full version of the AP tables is in the AIAG–VDA handbook <span class="citation" data-cites="aiagvda2019">(<a href="../references.html#ref-aiagvda2019" role="doc-biblioref">AIAG and VDA 2019</a>)</span>, and a detailed discussion of FMEDA is in Chapters 7–8 of Rausand’s book <span class="citation" data-cites="rausand2014">(<a href="../references.html#ref-rausand2014" role="doc-biblioref">Rausand 2014</a>)</span>.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-osszefoglalo"><div class="doboz-cim">Summary</div><div class="doboz-tartalom">
+<ul>
+<li>FMEA is an inductive, bottom-up method that uncovers the effects of individual failure modes; it examines single, mutually independent faults.</li>
+<li>The seven steps of AIAG–VDA: planning, structure analysis, function analysis, failure analysis (effect–mode–cause chain), risk analysis, optimisation, documentation.</li>
+<li>The RPN is a product of ordinal scales; because of its equal weighting, ambiguous distribution and arbitrary thresholds it is poorly suited to ranking. Its place has been taken by action priority, which puts severity first.</li>
+<li>Failures with a severity of 9–10 require a targeted action regardless of the priority number.</li>
+<li>FMECA ranks the failure modes by their criticality (<span class="math inline">\(C_m = \lambda_p \alpha \beta t\)</span>).</li>
+<li>FMEDA splits the failure rate into safe and dangerous, detected and undetected parts; its results, the DC and the SFF, are inputs to the PFD calculation and the architectural constraints.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-onell"><div class="doboz-cim">Check yourself</div><div class="doboz-tartalom">
+<ol type="1">
+<li>What is the difference between a failure mode and a failure effect? Give an example for the winding insulation of an electric motor.</li>
+<li>Two failure modes: (a) <span class="math inline">\(S=9\)</span>, <span class="math inline">\(O=3\)</span>, <span class="math inline">\(D=3\)</span>; (b) <span class="math inline">\(S=3\)</span>, <span class="math inline">\(O=6\)</span>, <span class="math inline">\(D=6\)</span>. Calculate the RPN. Which one does the RPN rank first, and which one should come first?</li>
+<li>The failure rates of a device: <span class="math inline">\(\lambda_S = 300\)</span> FIT, <span class="math inline">\(\lambda_{DD} = 450\)</span> FIT, <span class="math inline">\(\lambda_{DU} = 250\)</span> FIT. What are the DC and the SFF?</li>
+<li>Why does the result of an FMEDA depend on the safety function in which the device is used?</li>
+<li>Write down the failure chain of the Apollo 13 thermostatic switch (function, mode, effect, cause), and score it for S, O and D. Which score is the most telling?</li>
+</ol>
+<details class="megoldas"><summary>Solution</summary>
+<ol type="1">
+<li>The failure mode is <em>how</em> the item fails to perform its function (for example, the winding insulation breaks down and an earth fault develops). The effect is what is perceived at the higher level or by the user (the motor stops, the protection trips, the driven equipment comes to a halt). The cause is what triggers the mode (for example, insulation ageing due to overheating).</li>
+<li><ol type="a">
+<li><span class="math inline">\(RPN = 81\)</span>, (b) <span class="math inline">\(RPN = 108\)</span>. The RPN ranks (b) first, although the severity of (a) is 9 (dangerous to the user), so (a) should have the higher priority; by the logic of action priority too, (a) is the more important.</li>
+</ol></li>
+<li><span class="math inline">\(DC = 450/(450+250) = 64.3\%\)</span>; <span class="math inline">\(SFF = (300+450)/(300+450+250) = 75\%\)</span>.</li>
+<li>Because whether a failure mode is safe or dangerous depends on the direction of the safety function (high or low limit, energise-to-trip or de-energise-to-trip), and the effect of the diagnostics also depends on how the logic responds to the fault signal (trips or only raises an alarm).</li>
+<li>Function: to open the heater circuit at 80 °F. Mode: the contacts weld together when breaking 65 volts, and the circuit does not open. Effect: the heater does not cut out, the wire insulation is damaged, later there is a short circuit, a fire and the explosion of the tank; loss of the mission and the crew threatens (<span class="math inline">\(S=10\)</span>). Cause: the change in supply voltage was not carried through to the specification of the switch (<span class="math inline">\(O\)</span> is high). Detection: the temperature gauge is blind in the dangerous range (<span class="math inline">\(D=10\)</span>). Detection is the most telling: the failure persisted for hours, and nobody could see it.</li>
+</ol>
+</details>
+</div></div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-aiagvda2019" class="csl-entry" role="listitem">
+AIAG, and VDA. 2019. <em>Failure Mode and Effects Analysis – <span>FMEA</span> Handbook</em>. Automotive Industry Action Group; Verband der Automobilindustrie.
+</div>
+<div id="ref-cortright1970" class="csl-entry" role="listitem">
+Apollo 13 Review Board. 1970. <em>Report of <span>Apollo 13</span> Review Board</em>. NASA-TM-X-65270. National Aeronautics; Space Administration.
+</div>
+<div id="ref-iec60812" class="csl-entry" role="listitem">
+IEC. 2018. <em><span>IEC</span> 60812: Failure Modes and Effects Analysis (<span>FMEA</span> and <span>FMECA</span>)</em>. 3rd edn.
+</div>
+<div id="ref-rausand2014" class="csl-entry" role="listitem">
+Rausand, Marvin. 2014. <em>Reliability of Safety-Critical Systems: Theory and Applications</em>. Wiley. <a href="https://doi.org/10.1002/9781118776353">https://doi.org/10.1002/9781118776353</a>.
+</div>
+</div>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/biztonsagkritikus-rendszerek\/en\/handbook\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/05-hazard-identification.html" class="pagination-link" aria-label="Hazard identification: from hazard lists to HAZOP">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Hazard identification: from hazard lists to HAZOP</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/07-stpa.html" class="pagination-link" aria-label="Systems-theoretic hazard analysis: STAMP and STPA">
+        <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Systems-theoretic hazard analysis: STAMP and STPA</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 János Abonyi · University of Pannonia · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/">Practical guide</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

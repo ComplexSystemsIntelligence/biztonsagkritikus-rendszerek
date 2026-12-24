@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Open-access handbook on the design and assurance of safety-critical systems: accident models, risk assessment, HAZOP, FMEA, STPA, fault trees, LOPA, Markov models, SIL verification, safe architectures, software, human factors, the safety case, SOTIF, machine learning and cybersecurity.">
+
+<title>1&nbsp; Why do systems fail? Accidents and accident models – Safety-Critical Systems</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/02-concepts.html" rel="next">
+<link href="../index.html" rel="prev">
+<link href="../assets/logo/pe-favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-18038207a4bfd50187eff2b2f0526436.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-b782e8c9483d78fae688a1cc86c2872f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+
+
+<meta property="og:title" content="1&nbsp; Why do systems fail? Accidents and accident models – Safety-Critical Systems">
+<meta property="og:description" content="Open-access handbook on the design and assurance of safety-critical systems: accident models, risk assessment, HAZOP, FMEA, STPA, fault trees, LOPA, Markov models, SIL verification, safe architectures, software, human factors, the safety case, SOTIF, machine learning and cybersecurity.">
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/handbook/abrak/gen/terkep-01.svg">
+<meta property="og:site_name" content="Safety-Critical Systems">
+<link rel="alternate" hreflang="hu" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/01-balesetek.html"><link rel="alternate" hreflang="en" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/handbook/chapters/01-accidents.html"><link rel="alternate" hreflang="x-default" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/handbook/chapters/01-accidents.html"></head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/">
+    <span class="navbar-title">Safety-Critical Systems</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Handbook</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/"> 
+<span class="menu-text">Practical guide</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/01-balesetek.html"> 
+<span class="menu-text">Magyar</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">All textbooks</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/tree/main/en/text/kezikonyv/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../safety-critical-systems.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Download PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../safety-critical-systems.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Download ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/01-accidents.html">Part I – Foundations</a></li><li class="breadcrumb-item"><a href="../chapters/01-accidents.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Why do systems fail? Accidents and accident models</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/" class="sidebar-logo-link">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I – Foundations</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-accidents.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Why do systems fail? Accidents and accident models</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-concepts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Concepts: hazard, risk, safety, reliability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-risk-assessment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Risk assessment and the acceptability of risk</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-lifecycle.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">The safety life cycle and the system of standards</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II – Hazard identification</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-hazard-identification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Hazard identification: from hazard lists to HAZOP</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-fmea.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">FMEA, FMECA and FMEDA</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-stpa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Systems-theoretic hazard analysis: STAMP and STPA</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III – Quantitative reliability and safety</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-reliability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Reliability theory and lifetime data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-rbd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">System reliability: block diagrams and k-out-of-n systems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-fault-tree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Fault tree analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-event-tree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Event trees, layers of protection and the bow-tie model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-markov.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Markov models and availability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-sil.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Verifying safety integrity: PFD, PFH and SIL</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part IV – Designing for safety</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-architectures.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Safe architectures and design principles</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-software.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Software safety</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-human.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">People in safety-critical systems</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Part V – Assurance and artificial intelligence</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-safety-case.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Safety case, intended functionality and cybersecurity</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-artificial-intelligence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Artificial intelligence in safety-critical systems</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/a-probability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Summary of probability theory</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/b-case-studies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">The three case studies</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/c-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">English–Hungarian glossary</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/d-standards.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Standards and legislation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/e-abbreviations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Abbreviations</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-balesetek-tanulsag" id="toc-sec-balesetek-tanulsag" class="nav-link active" data-scroll-target="#sec-balesetek-tanulsag"><span class="header-section-number">1.1</span> What can we learn from accidents?</a></li>
+  <li><a href="#sec-hat-baleset" id="toc-sec-hat-baleset" class="nav-link" data-scroll-target="#sec-hat-baleset"><span class="header-section-number">1.2</span> Six accidents, six lessons</a></li>
+  <li><a href="#sec-kozos-mintazatok" id="toc-sec-kozos-mintazatok" class="nav-link" data-scroll-target="#sec-kozos-mintazatok"><span class="header-section-number">1.3</span> Common patterns</a></li>
+  <li><a href="#sec-balesetmodellek" id="toc-sec-balesetmodellek" class="nav-link" data-scroll-target="#sec-balesetmodellek"><span class="header-section-number">1.4</span> The evolution of accident models</a>
+  <ul class="collapse">
+  <li><a href="#sec-oklanc" id="toc-sec-oklanc" class="nav-link" data-scroll-target="#sec-oklanc"><span class="header-section-number">1.4.1</span> Linear causal chain models: the domino theory</a></li>
+  <li><a href="#sec-energia-gat" id="toc-sec-energia-gat" class="nav-link" data-scroll-target="#sec-energia-gat"><span class="header-section-number">1.4.2</span> The energy–barrier model</a></li>
+  <li><a href="#sec-sajtszelet" id="toc-sec-sajtszelet" class="nav-link" data-scroll-target="#sec-sajtszelet"><span class="header-section-number">1.4.3</span> The Swiss cheese model: active failures and latent conditions</a></li>
+  <li><a href="#sec-perrow" id="toc-sec-perrow" class="nav-link" data-scroll-target="#sec-perrow"><span class="header-section-number">1.4.4</span> Normal accidents: complexity and coupling</a></li>
+  <li><a href="#sec-rasmussen" id="toc-sec-rasmussen" class="nav-link" data-scroll-target="#sec-rasmussen"><span class="header-section-number">1.4.5</span> Drift towards the boundary</a></li>
+  <li><a href="#sec-stamp-bevezetes" id="toc-sec-stamp-bevezetes" class="nav-link" data-scroll-target="#sec-stamp-bevezetes"><span class="header-section-number">1.4.6</span> STAMP: safety is a control problem</a></li>
+  <li><a href="#sec-safety-ii" id="toc-sec-safety-ii" class="nav-link" data-scroll-target="#sec-safety-ii"><span class="header-section-number">1.4.7</span> Safety-I and Safety-II</a></li>
+  </ul></li>
+  <li><a href="#sec-balesetek-mernok" id="toc-sec-balesetek-mernok" class="nav-link" data-scroll-target="#sec-balesetek-mernok"><span class="header-section-number">1.5</span> What does all this mean for the engineer?</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/01-accidents.html">Part I – Foundations</a></li><li class="breadcrumb-item"><a href="../chapters/01-accidents.html"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Why do systems fail? Accidents and accident models</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-balesetek" class="quarto-section-identifier"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Why do systems fail? Accidents and accident models</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="../abrak/gen/terkep-01.svg" class="img-fluid" style="width:100.0%"></p>
+<div class="doboz doboz-nyito"><div class="doboz-cim">Challenger and the evening before launch (1986)</div><div class="doboz-tartalom">
+<p>On the evening of 27 January 1986, engineers from NASA and from Morton Thiokol, the manufacturer of the solid rocket boosters (SRBs), held a teleconference to discuss whether the space shuttle Challenger could launch the next morning. The Florida forecast was for temperatures around freezing. The Thiokol engineers feared that the rubber O-rings sealing the joints between the booster segments would harden in the cold and fail to seal quickly enough. Erosion of the O-rings and blow-by of hot gases had already occurred on several earlier flights. Thiokol’s first, written recommendation was not to launch until the O-ring temperature reached 53 °F (12 °C), the value measured at the coldest previous launch <span class="citation" data-cites="rogers1986">(<a href="../references.html#ref-rogers1986" role="doc-biblioref">Presidential Commission on the Space Shuttle Challenger Accident 1986</a>)</span>.</p>
+<p>NASA’s representatives did not accept the recommendation, because the engineers could not prove that the cold was dangerous. After a short internal discussion Thiokol’s managers withdrew the objection and approved the launch over the protests of their engineers. The NASA managers who made the launch decision never learned of the engineers’ original recommendation. On 28 January the air temperature was 36 °F (2 °C), 15 °F colder than at any previous launch. Challenger broke apart 73 seconds after lift-off, and all seven crew members died. The presidential commission of inquiry (the Rogers Commission) found that the O-rings in the aft joint of the right-hand booster had failed to seal, and that the decision to launch had been flawed <span class="citation" data-cites="rogers1986">(<a href="../references.html#ref-rogers1986" role="doc-biblioref">Presidential Commission on the Space Shuttle Challenger Accident 1986</a>)</span>.</p>
+<p>The data were there. The charts shown on the evening before launch, however, included only the flights on which the O-rings had been damaged, and these revealed no clear relationship with temperature. Had the undamaged flights been plotted as well, it would have been obvious that every cold launch had produced damage <span class="citation" data-cites="rogers1986 dalal1989">(<a href="../references.html#ref-rogers1986" role="doc-biblioref">Presidential Commission on the Space Shuttle Challenger Accident 1986</a>; <a href="../references.html#ref-dalal1989" role="doc-biblioref">Dalal et al. 1989</a>)</span>. The sociologist Diane Vaughan later showed how, over the years, deviance had become “normalised” at NASA: O-ring erosion was at once a known problem and an accepted risk, because until then it had always ended well <span class="citation" data-cites="vaughan1996">(<a href="../references.html#ref-vaughan1996" role="doc-biblioref">Vaughan 1996</a>)</span>.</p>
+</div></div>
+<p>The story of Challenger contains, in condensed form, everything this chapter is about. The immediate cause was the behaviour of a component, the cold rubber. Yet that is not enough of an explanation. There was the poor data analysis, the organisational pressure (NASA was planning for two dozen launches a year <span class="citation" data-cites="rogers1986">(<a href="../references.html#ref-rogers1986" role="doc-biblioref">Presidential Commission on the Space Shuttle Challenger Accident 1986</a>)</span>), the reversal of the burden of proof (it was the danger that had to be proved, not the safety), and a culture in which warning signs gradually became routine. If you fix only the rubber, the next accident will happen somewhere else, but for the same reasons.</p>
+<div id="fig-challenger" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-challenger-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/challenger-oringek.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-challenger-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.1: O-ring thermal distress and launch temperature on the 23 flights before Challenger. The left-hand plot shows only the flights with damage: no clear trend can be read from it. The right-hand plot includes every flight, and it is immediately apparent that every launch below 18 °C involved damage and that Challenger’s launch lay far outside the range of experience. Data: <span class="citation" data-cites="rogers1986">Presidential Commission on the Space Shuttle Challenger Accident (<a href="../references.html#ref-rogers1986" role="doc-biblioref">1986</a>)</span> and <span class="citation" data-cites="dalal1989">Dalal et al. (<a href="../references.html#ref-dalal1989" role="doc-biblioref">1989</a>)</span>.
+</figcaption>
+</figure>
+</div>
+<p>Safety engineering has learned almost everything it knows today from accidents. Behind the requirements of the standards, the design principles and the methods of analysis there is almost always a specific disaster that many people afterwards called “avoidable”. In this chapter we look closely at six well-documented accidents and search for what they have in common. You will then follow how engineers and psychologists have thought about the origins of accidents over the past hundred years: from the domino theory, through the energy–barrier model and the Swiss cheese model, to the systems-theoretic models. The aim of the chapter is not to frighten you but to shape the way you think. You will use the later methods well if you understand what kinds of phenomena they are up against.</p>
+<div class="doboz doboz-cel"><div class="doboz-cim">Learning outcomes</div><div class="doboz-tartalom">
+<p>By the end of this chapter you will be able to</p>
+<ul>
+<li>summarise the causes and lessons of six major accidents (Therac-25, Ariane 5, Texas City, Buncefield, Boeing 737 MAX, Uber ATG) on the basis of the investigation reports;</li>
+<li>distinguish between linear causal chain models, the energy–barrier model, epidemiological models and systemic accident models, and say what each is suited to;</li>
+<li>analyse an accident using the concepts of the Swiss cheese model, Rasmussen’s drift model and STAMP;</li>
+<li>explain why improving the reliability of individual components is not enough to achieve safety.</li>
+</ul>
+</div></div>
+<section id="sec-balesetek-tanulsag" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="sec-balesetek-tanulsag"><span class="header-section-number">1.1</span> What can we learn from accidents?</h2>
+<p>The saying that “anything that can go wrong will go wrong” is attributed to the American engineer Edward Murphy. According to the story, a series of acceleration measurement tests had to be repeated in 1949 because the transducers had been installed the wrong way round. The saying is witty, but for an engineer it is also dangerous, because it suggests that failure is a matter of fate. The experience of accident investigation is more nuanced, and much more hopeful. Serious accidents rarely stem from a single fault, and they are almost always preceded by warning signs, measures not taken and risks misjudged. In the case of Challenger, O-ring erosion had been documented for years. What can be foreseen can also be prevented.</p>
+<p>The purpose of accident investigation today is no longer to find the culprit but to understand how the accident became possible and how a recurrence can be prevented. This is the approach taken by the independent investigation bodies: the US National Transportation Safety Board (NTSB), the US Chemical Safety and Hazard Investigation Board (CSB) and the French civil aviation accident investigation bureau (BEA, <em>Bureau d’Enquêtes et d’Analyses</em>). Their reports are public and are among the most important teaching materials in safety engineering. If you are starting work in a new field, one of the best investments you can make is to read the investigation reports on two or three of its major accidents.</p>
+<p>It is worth being aware that accident investigation itself follows a model. Those who look for a faulty component will find a component. Those who look for operator error will find operator error. Those who ask why the decision seemed reasonable at the time will also learn something about how the organisation works. This is why accident models receive special attention in this chapter: they determine what we see in an accident.</p>
+</section>
+<section id="sec-hat-baleset" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="sec-hat-baleset"><span class="header-section-number">1.2</span> Six accidents, six lessons</h2>
+<p>The following cases come from different industries, and each became part of the profession’s collective memory for a different reason. The descriptions are based on the official investigation reports and on the literature that discusses them. As you read, notice how often the same few patterns appear: the false assumption, the protection that is not independent, the habituation to warning signs, and the task that is handed to a human but is in fact impossible to perform.</p>
+<div class="doboz doboz-baleset"><div class="doboz-cim">Therac-25: when software takes over the role of hardware protection (1985–1987)</div><div class="doboz-tartalom">
+<p>The Therac-25 radiotherapy accelerator operated in two modes: with a low-intensity electron beam, and with X-rays produced by passing a high-intensity beam through a target. In its predecessors, hardware interlocks prevented the high-intensity beam from reaching the patient without the target in place. In the Therac-25 these interlocks were replaced by software checks. In six known accidents patients received many times the intended dose, and several of the cases were fatal <span class="citation" data-cites="leveson1993">(<a href="../references.html#ref-leveson1993" role="doc-biblioref">Leveson and Turner 1993</a>)</span>.</p>
+<p>The investigation uncovered several causes that reinforced one another. The software contained a race condition: if the operator edited the entered data quickly, the machine settings and the values shown on the screen could differ. The error messages were cryptic (“MALFUNCTION 54”), and operators had grown used to simply carrying on. After the first reports the manufacturer was unable to reproduce the problem, and for a long time ruled out the software as its cause. The software was not subjected to independent review, and code taken from older models was reused, even though it had previously operated in the “shadow” of the hardware interlocks.</p>
+<p><strong>Lesson:</strong> software fails systematically, not randomly; replacing hardware protection with software creates new hazards; the design of the user interface and of error messages is a safety issue.</p>
+</div></div>
+<div class="doboz doboz-baleset"><div class="doboz-cim">Ariane 5, flight 501: flawless code in the wrong environment (1996)</div><div class="doboz-tartalom">
+<p>On 4 June 1996 the European Space Agency’s new launch vehicle veered off course on its maiden flight, about forty seconds after lift-off, and was destroyed. According to the inquiry board, the software of the inertial reference system (SRI, <em>Système de Référence Inertielle</em>) converted a 64-bit floating-point value (a variable related to horizontal velocity) into a 16-bit signed integer, and the overflow caused an unhandled exception <span class="citation" data-cites="lions1996">(<a href="../references.html#ref-lions1996" role="doc-biblioref">Lions 1996</a>)</span>. The code had been taken over from Ariane 4, where the rocket’s trajectory meant that this value could never grow so large. With the greater horizontal acceleration of Ariane 5, it could. What is more, the function concerned no longer served any purpose after lift-off.</p>
+<p>Redundancy did not help: the two SRI units ran the same software, so they failed at the same moment for the same reason. The on-board computer interpreted the diagnostic data from the failed unit as flight data and commanded full nozzle deflection.</p>
+<p><strong>Lesson:</strong> a reused component is proven only under its original conditions; replication offers no protection against the common cause failure of identical redundant units; tracing requirements and assumptions (what did the author of the code take for granted?) is a safety issue.</p>
+</div></div>
+<div class="doboz doboz-baleset"><div class="doboz-cim">BP Texas City: the erosion of warning signs (2005)</div><div class="doboz-tartalom">
+<p>On 23 March 2005 a distillation column was overfilled during the start-up of the isomerisation unit at a Texas refinery. Through the relief valves, which opened because of the overpressure, flammable liquid flowed into an atmospheric blowdown drum and stack, and from there into the open. The resulting vapour cloud exploded. Fifteen people died and more than a hundred were injured; those killed were in temporary office trailers sited nearby <span class="citation" data-cites="csb2007">(<a href="../references.html#ref-csb2007" role="doc-biblioref">U.S. Chemical Safety and Hazard Investigation Board 2007</a>)</span>.</p>
+<p>Besides the technical causes (faulty level measurement, a high-level alarm that did not sound, an outdated blowdown system), the CSB report placed strong emphasis on organisational causes: cost cutting in maintenance, operator fatigue, disregard for earlier similar events, and the fact that the company took improvements in occupational safety indicators (such as the number of lost-time injuries) for improvements in process safety.</p>
+<p><strong>Lesson:</strong> occupational safety and process safety are two different things and need different indicators; minor events and near misses are precursors of major accidents; siting decisions (where people are placed) are also part of the risk.</p>
+</div></div>
+<div class="doboz doboz-baleset"><div class="doboz-cim">Buncefield: the protection layer that was not independent (2005)</div><div class="doboz-tartalom">
+<p>In the early hours of 11 December 2005 a tank was overfilled at the Buncefield fuel storage depot in England. The level gauge had stuck and was showing a constant value, while the independent high-level switch was ineffective because of an installation and maintenance error. The escaping petrol formed a vapour cloud, which exploded and caused a fire that spread to several tanks in the area. There were no fatalities, but forty-three people were injured, and the damage was among the greatest industrial losses in Europe <span class="citation" data-cites="buncefield2008">(<a href="../references.html#ref-buncefield2008" role="doc-biblioref">Buncefield Major Incident Investigation Board 2008</a>)</span>.</p>
+<p><strong>Lesson:</strong> protection layers that are independent on paper may share a weakness in practice (common maintenance practice, a common false assumption); the protective function must be tested regularly and realistically (proof test); the planned risk reduction is real only if operations sustain it.</p>
+</div></div>
+<div class="doboz doboz-baleset"><div class="doboz-cim">Boeing 737 MAX: a single sensor and a hidden automatic function (2018–2019)</div><div class="doboz-tartalom">
+<p>A total of 346 people died in the crashes of Lion Air flight 610 (29 October 2018) and Ethiopian Airlines flight 302 (10 March 2019). In both cases a new flight control function, the Maneuvering Characteristics Augmentation System (MCAS), repeatedly trimmed the aircraft nose down on the basis of a faulty angle-of-attack signal. MCAS relied on the signal of a single angle-of-attack sensor, could activate repeatedly, and had its authority increased during development. The pilots’ training materials did not describe it in detail <span class="citation" data-cites="jatr2019">(<a href="../references.html#ref-jatr2019" role="doc-biblioref">Joint Authorities Technical Review 2019</a>)</span>.</p>
+<p>The Joint Authorities Technical Review (JATR) found, among other things, that the hazard classification of a malfunction of the system and the assumptions made during certification (for example, that pilots would recognise and handle the situation within a few seconds) had not kept pace with the changes to the function.</p>
+<p><strong>Lesson:</strong> a safety-critical function must not rely on a single sensor; when functions change during design, their hazard analysis must be reassessed; assumptions about human intervention must be verified, not merely made.</p>
+</div></div>
+<div class="doboz doboz-baleset"><div class="doboz-cim">Uber ATG, Tempe: automation and the supervising human (2018)</div><div class="doboz-tartalom">
+<p>The abbreviation in the title refers to Uber’s self-driving vehicle division, the Advanced Technologies Group (ATG). On the night of 18 March 2018, in the city of Tempe, Arizona, a self-driving test vehicle under development struck and killed a pedestrian who was pushing a bicycle. According to the NTSB investigation, the system detected the pedestrian about 5.6 seconds before impact but reclassified them several times (vehicle, other object, bicycle), discarding the history of their motion with each reclassification. The vehicle’s factory-fitted emergency braking function had been disabled for the tests, and the system left intervention to the safety driver, who, according to the investigation, had been watching a video on a phone before the accident <span class="citation" data-cites="ntsb2019">(<a href="../references.html#ref-ntsb2019" role="doc-biblioref">National Transportation Safety Board 2019</a>)</span>.</p>
+<p>The NTSB named the safety driver’s inattention in its probable cause, but the contributing factors it listed included the company’s inadequate safety risk assessment, the lack of monitoring of operators’ attention and the failure to address automation complacency.</p>
+<p><strong>Lesson:</strong> a human forced into passive supervision is an unreliable safety backup; the uncertainty of perception and classification must be handled by the system architecture; development and testing activities themselves carry safety risk.</p>
+</div></div>
+</section>
+<section id="sec-kozos-mintazatok" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="sec-kozos-mintazatok"><span class="header-section-number">1.3</span> Common patterns</h2>
+<p>Decades and industries separate the six cases, yet they are strikingly similar. Table <a href="#tbl-mintazatok" class="quarto-xref"><span>1.1</span></a> summarises the patterns for which the later chapters of the book offer methods. Read the table as a guide as well: if one of the patterns turns up in a project of your own, the right-hand column shows where to find the tool that goes with it.</p>
+<div id="tbl-mintazatok" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mintazatok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1.1: Common patterns in the accidents and the related chapters
+</figcaption>
+<div aria-describedby="tbl-mintazatok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Pattern</th>
+<th style="text-align: left;">Example</th>
+<th style="text-align: left;">The book’s answer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">The fault lies in the specification or the assumptions, not in the component</td>
+<td style="text-align: left;">Ariane 5, Therac-25, 737 MAX</td>
+<td style="text-align: left;">hazard identification (Chapters 5–7), requirements traceability (Chapter 15)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Redundant units fail from a common cause</td>
+<td style="text-align: left;">Ariane 5, Buncefield</td>
+<td style="text-align: left;">modelling of common cause failures (Chapters 10 and 13)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Protection layers erode over time</td>
+<td style="text-align: left;">Texas City, Buncefield, Challenger</td>
+<td style="text-align: left;">periodic proof testing, operation phase (Chapter 13)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Software brings new, systematic failure modes</td>
+<td style="text-align: left;">Therac-25, Ariane 5</td>
+<td style="text-align: left;">software safety (Chapter 15)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Humans are not reliable as supervisors and backups</td>
+<td style="text-align: left;">Uber, 737 MAX</td>
+<td style="text-align: left;">humans in the system (Chapter 16)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Organisational pressure and weak safety culture</td>
+<td style="text-align: left;">Texas City, Uber, Challenger</td>
+<td style="text-align: left;">safety case and safety management (Chapter 17)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">New technology operates beyond the limits of existing methods</td>
+<td style="text-align: left;">Uber</td>
+<td style="text-align: left;">intended functionality, machine learning (Chapter 18)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Two general conclusions follow. The first is that <strong>reliability and safety are not the same.</strong> The Ariane 5 software did what it was specified to do; the Therac-25 software worked correctly in the overwhelming majority of the cases covered by its specification. A system can be reliable and still be hazardous, and it can be rather unreliable and still be safe, for example if it goes to a safe state whenever it fails. Chapter <a href="02-concepts.html" class="quarto-xref"><span>2</span></a> defines this difference precisely.</p>
+<p>The second is that <strong>behind accidents there are system-level causes.</strong> A component failure, a human mistake or a software fault is an immediate cause, but whether it turned into an accident depended on the structure of the system, the workings of the organisation and the regulatory environment. The development of accident models, presented in the next section, followed this recognition.</p>
+</section>
+<section id="sec-balesetmodellek" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="sec-balesetmodellek"><span class="header-section-number">1.4</span> The evolution of accident models</h2>
+<p>An accident model is the conceptual framework we use to explain how accidents come about. It is not a mathematical model but a point of view, one that decides what we look for in an investigation, what we regard as a cause and which measures we consider effective. If you see an accident as a row of dominoes, you look for the link that has to be taken out. If you see it as a transfer of energy, you look for the barriers. If you see it as a control problem, you look for who did not know what at the moment of decision. Figure <a href="#fig-modellek-idovonal" class="quarto-xref"><span>1.2</span></a> shows the most important models in chronological order, grouped into three broad families: simple causal chains, complex epidemiological models and systemic models.</p>
+<div id="fig-modellek-idovonal" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-modellek-idovonal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/balesetmodellek-idovonal.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-modellek-idovonal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.2: The evolution of accident models. Moving from left to right, the models take into account more and more causes and more and more levels (component, human, organisation, regulation). The newer models do not make the older ones redundant; they complement them.
+</figcaption>
+</figure>
+</div>
+<section id="sec-oklanc" class="level3" data-number="1.4.1">
+<h3 data-number="1.4.1" class="anchored" data-anchor-id="sec-oklanc"><span class="header-section-number">1.4.1</span> Linear causal chain models: the domino theory</h3>
+<p>In a book published in 1931, Herbert W. Heinrich, who worked in insurance, described the accident as a series of dominoes falling one after another <span class="citation" data-cites="heinrich1931">(<a href="../references.html#ref-heinrich1931" role="doc-biblioref">Heinrich 1931</a>)</span>. The five dominoes (Figure <a href="#fig-domino" class="quarto-xref"><span>1.3</span></a>, part a) are ancestry and social environment, the fault of the person, the unsafe act or condition, the accident itself and finally the injury. If the first domino falls, it brings down those that follow. The logic of prevention comes from this: take one domino out of the row, the chain is broken and the injury does not occur. According to Heinrich the best candidate is the middle one, the unsafe act or condition, because it is the most tangible and can be eliminated by rules, training and supervision.</p>
+<div id="fig-domino" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-domino-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/domino-modell.svg" class="img-fluid figure-img" style="width:88.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-domino-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.3: The linear causal chain model and reality. a) Heinrich’s domino theory: a single chain from which one element can be removed to prevent the accident. b) What accident investigations actually find is a network of causes, many of which arose years earlier. Notice that in part b) the operator’s action is only the last link, not the sole cause.
+</figcaption>
+</figure>
+</div>
+<p>Heinrich’s name is also associated with the much-quoted but methodologically weak claim that the great majority of accidents are caused by human “unsafe acts”. The claim was based on processing insurance claim reports, which typically described the event from the point of view of the injured person or their supervisor, so that organisational and design causes never entered them in the first place.</p>
+<p>The domino theory is simple and easy to communicate, which is why it is still alive today, for example in naive versions of root cause analysis and in “why, why, why” questioning. It has three limitations, which are also shown in part b of Figure <a href="#fig-domino" class="quarto-xref"><span>1.3</span></a>. First, it reduces the accident to a single chain, whereas in reality several interacting causes lead to it. Second, the chain ends where the investigator stops asking questions, and this is almost always at the operator’s error, the last visible link. Third, the model is static: it does not tell us why the dominoes fell at that particular time. In the case of Challenger, removing a single domino (replacing the cold rubber, for instance) would not have eliminated the organisational causes, which could have produced the next accident in the same way somewhere else.</p>
+</section>
+<section id="sec-energia-gat" class="level3" data-number="1.4.2">
+<h3 data-number="1.4.2" class="anchored" data-anchor-id="sec-energia-gat"><span class="header-section-number">1.4.2</span> The energy–barrier model</h3>
+<p>The next great step was taken in the 1960s and 1970s by the psychologist James Gibson and the physician and public health specialist William Haddon. Instead of looking for causes, they asked what physically produces the harm. Their answer was the unwanted <strong>transfer of energy</strong> <span class="citation" data-cites="haddon1973">(<a href="../references.html#ref-haddon1973" role="doc-biblioref">Haddon 1973</a>)</span>. Harm occurs when mechanical, thermal, chemical, electrical or radiation energy reaches a person or another asset in an amount that exceeds what it can withstand. In a car crash it is kinetic energy that causes the injury, in a chemical plant explosion chemical energy, in an electric shock electrical energy.</p>
+<p>From this point of view three elements describe an accident (Figure <a href="#fig-energia-gat" class="quarto-xref"><span>1.4</span></a>): the <strong>energy source</strong> (the hazard), the <strong>target</strong> to be protected (people, the environment, equipment, property) and the <strong>barriers</strong> between the two, which block or limit the path of the energy. An accident happens when the energy gets through every barrier. A barrier may be physical (a wall, a tank, a guard, a relief valve), functional (an interlock, an automatic shutdown), organisational (a permit to work, a procedure) or human (an operator’s intervention).</p>
+<div id="fig-energia-gat" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-energia-gat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/energia-gat-modell.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-energia-gat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.4: The energy–barrier model. Harm is caused by the unwanted transfer of energy; barriers block the path of the energy. Haddon’s ten countermeasure strategies can be grouped according to whether they act at the source, on the separation or at the target. Note the order: strategies acting at the source are the most effective, because there the hazard does not even appear.
+</figcaption>
+</figure>
+</div>
+<p>Haddon arranged the means of prevention into ten countermeasure strategies. They begin at the source: do not create the hazard, reduce its amount, prevent its release, slow down or disperse the release, and change the nature of the hazard (for example, by rounding off the edges on a machine). Separation comes next: separate the hazard and the target in space or time, or place a physical barrier between them. The last group acts at the target: make it more resistant (protective equipment, a strengthened structure), start countering the damage that has already occurred (firefighting, first aid), then stabilise, repair and restore the original condition. The order is no accident: the closer a measure acts to the source, the less it depends on whether the barriers and the people happen to be working well at that moment.</p>
+<p>The energy–barrier idea is the foundation of today’s process safety. Layer of protection analysis (LOPA) and the bow-tie diagram, discussed in Chapter <a href="11-event-tree.html" class="quarto-xref"><span>11</span></a>, build directly on it, and the principle of inherent safety discussed in Chapter <a href="14-architectures.html" class="quarto-xref"><span>14</span></a> (less hazardous material, lower pressure, smaller batches) is also about reducing the energy source. In the Texas City accident the energy source was the flammable content of the overfilled column, and the barriers were the level measurement, the alarm, the blowdown system and the distance of the office trailers. All four barriers let the energy through.</p>
+</section>
+<section id="sec-sajtszelet" class="level3" data-number="1.4.3">
+<h3 data-number="1.4.3" class="anchored" data-anchor-id="sec-sajtszelet"><span class="header-section-number">1.4.3</span> The Swiss cheese model: active failures and latent conditions</h3>
+<p>In his books <em>Human Error</em> (1990) and <em>Managing the Risks of Organizational Accidents</em> (1997), the British psychologist James Reason introduced the representation usually called the “Swiss cheese model” to explain organisational accidents <span class="citation" data-cites="reason1990 reason1997">(<a href="../references.html#ref-reason1990" role="doc-biblioref">Reason 1990</a>, <a href="../references.html#ref-reason1997" role="doc-biblioref">1997</a>)</span>. The model takes the energy–barrier idea further: it regards the barriers not as perfect but as full of holes. Imagine the system’s protection layers (organisational decisions, design, control, alarms, protection system) as slices with holes in them (Figure <a href="#fig-sajtszelet" class="quarto-xref"><span>1.5</span></a>). The holes are not permanent: they open, close and move around as the staff, the state of maintenance or the load changes. An accident happens when, for a moment, the holes in all the slices line up and the hazard passes through them.</p>
+<div id="fig-sajtszelet" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sajtszelet-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/sajtszelet-modell.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sajtszelet-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.5: The Swiss cheese model. The red trajectory passes through holes that line up for a moment, all the way to the accident; the grey dashed trajectory is stopped at the second layer. The holes in the first three slices are latent conditions, that in the fourth is an active failure on the front line, and that in the fifth is a hidden, undetected failure in the protection system.
+</figcaption>
+</figure>
+</div>
+<p>Reason distinguishes two types. <strong>Active failures</strong> are the errors and violations of people working on the front line (operators, pilots, maintenance staff), and their effect is immediate. <strong>Latent conditions</strong> arise from the decisions of designers, managers and regulators: inadequate training, a misleading user interface, maintenance deficiencies, time pressure. They can stay hidden for years until they combine with an active failure and lead to an accident. In the case of Challenger the latent conditions were the design of the booster joint, the culture that accepted erosion and the pressure of the launch schedule; the active failure was the decision to launch. In Reason’s own analogy, latent conditions are like “resident pathogens” in the organisation: they cause no symptoms until circumstances become favourable for them. This is why such models are called epidemiological models.</p>
+<p>The model’s most important message is that the operator’s error is often only the last, visible element of the chain, and that lasting improvement comes from eliminating the latent conditions. If an investigation ends with the operator being dismissed, the holes in the other slices remain, and they can line up with the next operator in just the same way.</p>
+<p>The Swiss cheese model is extremely popular in practice, and the 2014 lecture notes <span class="citation" data-cites="abonyi2014">(<a href="../references.html#ref-abonyi2014" role="doc-biblioref">Abonyi and Fülep 2014</a>)</span> also used it to illustrate the importance of independent protection layers. It is important, however, to see its limitations. It does not explain why the holes line up. It depicts the layers as independent of one another, although the Buncefield accident was precisely about two “independent” layers sharing a common maintenance weakness. And it easily tempts us simply to add more slices to the system.</p>
+<div class="doboz doboz-hiba"><div class="doboz-cim">Does “one more protection layer” always help?</div><div class="doboz-tartalom">
+<p>The message of the Swiss cheese model can be misread as saying that the more slices there are, the safer the system. In reality a new layer can also bring new failure modes, new complexity and a false sense of security. Operators, for example, may rely more on the automatic protection and pay attention to the process less often. Layers multiply the risk reduction only if they are truly independent of one another. In Chapter <a href="11-event-tree.html" class="quarto-xref"><span>11</span></a> we shall express this through the strict criteria for an independent protection layer (IPL).</p>
+</div></div>
+</section>
+<section id="sec-perrow" class="level3" data-number="1.4.4">
+<h3 data-number="1.4.4" class="anchored" data-anchor-id="sec-perrow"><span class="header-section-number">1.4.4</span> Normal accidents: complexity and coupling</h3>
+<p>On 28 March 1979, following a maintenance disturbance, a pressure relief valve in the primary circuit stuck open in Unit 2 of the Three Mile Island nuclear power plant in Pennsylvania. The lamp in the control room that indicated the state of the valve showed only that a command had been given to close it, not whether the valve was actually closed. From their instruments the operators judged that there was too much water in the system, and they throttled back the emergency cooling. Part of the reactor core melted <span class="citation" data-cites="kemeny1979">(<a href="../references.html#ref-kemeny1979" role="doc-biblioref">President’s Commission on the Accident at Three Mile Island 1979</a>)</span>. There was no single great failure, only several small ones that reinforced one another in unexpected ways, and the operators faced a situation the designers had not foreseen.</p>
+<p>Analysing this accident led the sociologist Charles Perrow to the conclusion that in certain systems accidents are inevitable, or “normal” <span class="citation" data-cites="perrow1984">(<a href="../references.html#ref-perrow1984" role="doc-biblioref">Perrow 1984</a>)</span>. He singled out two characteristics that together make a system prone to them (Figure <a href="#fig-perrow" class="quarto-xref"><span>1.6</span></a>):</p>
+<ul>
+<li><strong>interactive complexity:</strong> the elements of the system can affect one another in unexpected, unplanned and barely transparent ways, the operators cannot see the state of the process directly, and failures propagate through common elements;</li>
+<li><strong>tight coupling:</strong> processes run fast, in a fixed sequence and with little slack, there is no room for delay, and there is no time to intervene if something departs from the plan.</li>
+</ul>
+<div id="fig-perrow" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-perrow-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/perrow-ter.svg" class="img-fluid figure-img" style="width:72.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-perrow-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.6: Perrow’s interaction–coupling space. The horizontal axis shows how transparent the interactions between the system’s elements are, the vertical axis how much time and slack remain for intervention. The risk of a “normal accident” is greatest for systems in the upper right quadrant.
+</figcaption>
+</figure>
+</div>
+<p>The two axes have to be interpreted together. A dam or a railway line is tightly coupled, but its interactions are transparent, so the consequences of failures can be predicted. A university is a complicated organisation but loosely coupled: if something goes wrong, there is time to notice and correct it. The nuclear power plant, the chemical plant and the modern aircraft fall into the critical quadrant on both counts.</p>
+<p>According to Perrow, in systems that fall into the upper right quadrant the unexpected interaction of several independent failures will sooner or later lead to an accident, and redundancy can add further complexity. The theory is contested. Researchers of high reliability organisations (HROs) have shown on aircraft carriers, in air traffic control and in nuclear power plants that, with the right organisational culture, even these systems can be operated safely over the long term. Such organisations are constantly preoccupied with possible failure, do not simplify their interpretations, pay attention to small signs in operations, and in a crisis pass the decision to the person with the greatest expertise, regardless of rank <span class="citation" data-cites="weick2007">(<a href="../references.html#ref-weick2007" role="doc-biblioref">Weick and Sutcliffe 2007</a>)</span>. For the engineer, Perrow nevertheless carries an important message: complexity and coupling are design parameters, and reducing them is itself a safety measure. A simpler, more loosely coupled system is often safer than a complicated one with multiple redundancy.</p>
+</section>
+<section id="sec-rasmussen" class="level3" data-number="1.4.5">
+<h3 data-number="1.4.5" class="anchored" data-anchor-id="sec-rasmussen"><span class="header-section-number">1.4.5</span> Drift towards the boundary</h3>
+<p>In a 1997 paper the Danish engineer and psychologist Jens Rasmussen described safety not as a state but as a dynamic equilibrium <span class="citation" data-cites="rasmussen1997">(<a href="../references.html#ref-rasmussen1997" role="doc-biblioref">Rasmussen 1997</a>)</span>. The operation of the system moves within a space enclosed by three boundaries (Figure <a href="#fig-rasmussen" class="quarto-xref"><span>1.7</span></a>): the boundary of economic failure (beyond which operation is not sustainable), the boundary of unacceptable workload (beyond which people cannot do their jobs) and the boundary of operation that leads to an accident. Management strives to increase efficiency, workers to reduce effort. Both aspirations are entirely understandable and reasonable. Together, however, the two pressures slowly and imperceptibly push operations towards the safety boundary.</p>
+<div id="fig-rasmussen" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rasmussen-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/rasmussen-sodrodas.svg" class="img-fluid figure-img" style="width:82.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rasmussen-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.7: Rasmussen’s model. Economic pressure and the tendency towards less effort push operations towards the safety boundary. The official safety margin (dashed line) has often already been crossed by the time the accident happens, because the boundary itself is not visible.
+</figcaption>
+</figure>
+</div>
+<p>Drift is insidious because every single step seems reasonable, and since no accident follows, the smaller margin becomes customary. In her analysis of the Challenger decision, Diane Vaughan described the same phenomenon as the normalisation of deviance: O-ring erosion was first an unexpected anomaly, then an acceptable risk, and finally a normal part of operations <span class="citation" data-cites="vaughan1996">(<a href="../references.html#ref-vaughan1996" role="doc-biblioref">Vaughan 1996</a>)</span>. The Texas City accident is also a good example of drift. The postponed maintenance, the neglected procedures and the accepted irregularities did not cause an accident one by one, but together they wiped out the safety margin.</p>
+<p>Two practical conclusions follow from Rasmussen’s model. One is that safety cannot be “built into” the system once and for all; it has to be monitored throughout operation. This calls for indicators that signal the approach to the boundary before an accident occurs: missed proof tests, bypassed protections, a growing number of alarms, the number of near misses. Chapter <a href="17-safety-case.html" class="quarto-xref"><span>17</span></a> discusses these as leading safety indicators. The other is that the boundaries must be made visible to decision makers. Managers can resist the pressure for efficiency only if they can see how much margin is left.</p>
+</section>
+<section id="sec-stamp-bevezetes" class="level3" data-number="1.4.6">
+<h3 data-number="1.4.6" class="anchored" data-anchor-id="sec-stamp-bevezetes"><span class="header-section-number">1.4.6</span> STAMP: safety is a control problem</h3>
+<p>The abbreviation in the title stands for Systems-Theoretic Accident Model and Processes (STAMP). The model was formulated in the early 2000s by Nancy Leveson, a professor at the Massachusetts Institute of Technology (MIT), and set out in her book <em>Engineering a Safer World</em> <span class="citation" data-cites="leveson2011">(<a href="../references.html#ref-leveson2011" role="doc-biblioref">Leveson 2011</a>)</span>. STAMP interprets the accident not as a chain of failures but as a <strong>control problem</strong>. Safety is an emergent property of the system: it arises not in the individual elements but in their interactions. It is present when the safety constraints on the system’s behaviour are enforced by every level of the hierarchical control structure: by the operator in the process, by management in the organisation, by the regulator in the industry.</p>
+<p>The control loop is the key to understanding this (Figure <a href="#fig-stamp-hurok" class="quarto-xref"><span>1.8</span></a>). The controller (human or machine) makes decisions on the basis of its <strong>process model</strong>, that is, what it believes about the state of the process. Feedback updates the process model through the sensors, and the decision acts on the process through the actuators. According to STAMP the cause of an accident is that a safety constraint was not enforced. Typical reasons are that the controller decided on the basis of a faulty or outdated process model, that feedback was missing or late, or that the controller’s action had no effect on the process.</p>
+<div id="fig-stamp-hurok" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-stamp-hurok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/iranyitasi-hurok.svg" class="img-fluid figure-img" style="width:80.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-stamp-hurok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.8: The control loop according to STAMP. The controller decides on the basis of its process model, and this model is updated from feedback. The red labels mark the typical sources of failure in the loop: the accident often begins where the controller’s picture departs from reality.
+</figcaption>
+</figure>
+</div>
+<p>In this view component failure is only one of the possible causes. An accident can also happen when not a single component fails but the interaction between the components is unsafe. The classic example is the loss of the Mars Polar Lander in 1999 <span class="citation" data-cites="leveson2011">(<a href="../references.html#ref-leveson2011" role="doc-biblioref">Leveson 2011</a>)</span>. The software interpreted the vibration produced when the landing legs deployed as the signal of touchdown, and shut down the descent engine prematurely. Both the sensor and the software worked to specification; the fault was in the software’s process model, which did not take this interaction into account. The operators at Three Mile Island also decided on the basis of a faulty process model: they believed the valve was closed, because the feedback indicated the command and not the state. In the case of Challenger the faulty process model was at the organisational level: the managers who decided on the launch did not know about the engineers’ original recommendation.</p>
+<p>The hazard analysis method built on STAMP, system-theoretic process analysis (STPA), is discussed in detail in Chapter <a href="07-stpa.html" class="quarto-xref"><span>7</span></a>. There you will also learn how unsafe control actions can be derived methodically from the control loops.</p>
+</section>
+<section id="sec-safety-ii" class="level3" data-number="1.4.7">
+<h3 data-number="1.4.7" class="anchored" data-anchor-id="sec-safety-ii"><span class="header-section-number">1.4.7</span> Safety-I and Safety-II</h3>
+<p>The models so far have all asked why things go wrong. Erik Hollnagel and the proponents of resilience engineering turned the question round <span class="citation" data-cites="hollnagel2014">(<a href="../references.html#ref-hollnagel2014" role="doc-biblioref">Hollnagel 2014</a>)</span>. In their view traditional safety engineering (which they call Safety-I) learns from rare failures and accidents, and defines safety as the absence of unwanted events. If a plant has no accident for ten years, then according to the Safety-I view there is nothing to learn from. In the Safety-II view, safety is the system’s ability to work successfully under varying conditions. This can best be understood from the cases that go well, from people’s continuous adaptation (Figure <a href="#fig-safety-ii" class="quarto-xref"><span>1.9</span></a>).</p>
+<div id="fig-safety-ii" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-safety-ii-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/safety-i-ii.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-safety-ii-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1.9: The Safety-I and Safety-II perspectives on the distribution of the outcomes of everyday operation. Safety-I looks at the rare failures (red tail), Safety-II at the much larger range in which operation succeeds despite varying conditions (green part).
+</figcaption>
+</figure>
+</div>
+<p>Two concepts help to explain why this matters. One is the difference between <strong>work-as-imagined and work-as-done</strong>. Designers, managers and the authors of procedures imagine a way of working, but in reality operators constantly have to adapt to missing parts, inaccurate documentation and unexpected situations <span class="citation" data-cites="hollnagel2014">(<a href="../references.html#ref-hollnagel2014" role="doc-biblioref">Hollnagel 2014</a>)</span>. This adaptation is what makes it possible for the system to work, but it is also the source of drift. The other is the <strong>efficiency–thoroughness trade-off</strong> (ETTO): in the course of their work people continually weigh up how much time and attention to give to a task, because the time available is finite <span class="citation" data-cites="hollnagel2009">(<a href="../references.html#ref-hollnagel2009" role="doc-biblioref">Hollnagel 2009</a>)</span>. The evening before the Challenger launch saw a trade-off of this kind too; it just went the wrong way.</p>
+<p>The two views do not exclude but complement each other. Design needs the methods of Safety-I (hazard identification, risk reduction), and operation needs the outlook of Safety-II (understanding and supporting everyday adaptation). The methodological emphasis of this book is on the Safety-I toolkit, because the design and licensing of safety-critical systems are built on it. In Chapter <a href="16-human.html" class="quarto-xref"><span>16</span></a>, however, we return to how human adaptation can be taken into account in design as well.</p>
+</section>
+</section>
+<section id="sec-balesetek-mernok" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="sec-balesetek-mernok"><span class="header-section-number">1.5</span> What does all this mean for the engineer?</h2>
+<p>Accident models are not passing fashions, each replacing the last, but layers that build on one another. Each illuminates a different side of the same phenomenon, and in practice a good professional chooses the model that fits the situation. The methodology of this book draws on all of them:</p>
+<ul>
+<li>the <strong>reductionist methods</strong> (FMEA, fault tree, reliability block diagram, Markov model) quantify the effect of component failures and their combinations, and are indispensable for demonstrating the integrity of safety functions (Part III);</li>
+<li>the <strong>barrier and layer view</strong> (LOPA, bow-tie diagram) makes the structure of risk reduction transparent (Chapter <a href="11-event-tree.html" class="quarto-xref"><span>11</span></a>);</li>
+<li>the <strong>systems-theoretic view</strong> (STAMP, STPA) reveals hazards arising from interactions, specification faults and the cooperation between humans and automation (Chapter <a href="07-stpa.html" class="quarto-xref"><span>7</span></a>);</li>
+<li>the <strong>organisational and human view</strong> (Reason, Rasmussen, Hollnagel) draws attention to questions of operation and safety culture (Chapters <a href="16-human.html" class="quarto-xref"><span>16</span></a> and <a href="17-safety-case.html" class="quarto-xref"><span>17</span></a>).</li>
+</ul>
+<p>Perhaps the lesson of the Challenger story can be put in one sentence: safety is not a property of a component but of the system that designs, manufactures and inspects the component and decides on its use. From the next chapter onwards you will be given tools for designing that system.</p>
+<div class="doboz doboz-esetA"><div class="doboz-cim">ReactorGuard: which accident holds a lesson for the reactor?</div><div class="doboz-tartalom">
+<p>What makes the ReactorGuard reactor hazardous is the heat generated by an exothermic reaction. The Texas City and Buncefield accidents are directly relevant: in both, overfilling and the erosion of protection layers led to disaster. The design team therefore asks three questions as early as the concept phase, and each of them follows from one of the accident models. How much energy do we store, and can it be reduced (smaller batches, slower dosing)? This is the question of the energy–barrier model. Which protection layers are truly independent of one another? This is the question of the Swiss cheese model and the Buncefield accident. How do we ensure that the protective functions remain operational throughout the years of operation? This is the question of Rasmussen’s drift model.</p>
+</div></div>
+<div class="doboz doboz-esetB"><div class="doboz-cim">AutoBrake: the lesson of the Uber accident</div><div class="doboz-tartalom">
+<p>The AutoBrake development team distils two design principles from the report on the Uber accident. The uncertainty of perception (the fluctuating classification of the object) must be handled by the logic of the function, not by the driver. And the system must not depend on human intervention for which the driver has neither the time nor the attention. Seen through STAMP, both are about the process model: what the function “knows” about its environment, and what the driver “knows” about the function. These considerations return in Section <a href="17-safety-case.html#sec-sotif" class="quarto-xref"><span>17.5</span></a>, on the safety of the intended functionality (SOTIF).</p>
+</div></div>
+<div class="doboz doboz-eszkoz"><div class="doboz-cim">Where can you try it?</div><div class="doboz-tartalom">
+<ul>
+<li><strong>Exercise:</strong> <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/labs/01-accident-analysis.html">Exercise 1: Accident analysis</a> guides you through working up a public accident investigation report of your choice from the perspectives of the Swiss cheese model and STAMP, with a model solution.</li>
+<li><strong>Sample prompts:</strong> the exercise also shows how you can use a large language model as a critical reading partner in working through the report, with uncertainties marked and without invented references.</li>
+<li><strong>Slide deck and quiz:</strong> <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/teaching/slides/01-accidents.pdf">Slide deck 1 (PDF)</a> and <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/teaching/quizzes/01.html">Self-check quiz 1</a>.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-osszefoglalo"><div class="doboz-cim">Summary</div><div class="doboz-tartalom">
+<ul>
+<li>Serious accidents rarely stem from a single fault; behind them lie specification faults, common cause failures, eroding protection layers, human factors and organisational pressure.</li>
+<li>Reliability (operation according to the specification) and safety (the avoidance of unacceptable harm) are two different properties.</li>
+<li>The domino theory sees a single causal chain and tends to stop at the last link, the operator. The energy–barrier model directs attention to the physical source of harm and to the barriers, with Haddon’s ten countermeasure strategies.</li>
+<li>The Swiss cheese model regards the barriers as full of holes and distinguishes active failures from latent conditions. Perrow draws attention to the role of complexity and coupling, Rasmussen to drift towards the boundary, STAMP to flaws in control loops and process models, and Safety-II to understanding successful operation.</li>
+<li>Modern safety engineering applies the reductionist, barrier, systems-theoretic and organisational views together.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-onell"><div class="doboz-cim">Check yourself</div><div class="doboz-tartalom">
+<ol type="1">
+<li>What would Challenger’s O-ring data have shown on the evening before launch if the undamaged flights had been plotted as well? Why does this matter from the point of view of accident investigation too?</li>
+<li>Why did the two inertial reference units offer no protection against the Ariane 5 accident?</li>
+<li>List Haddon’s countermeasure strategies according to where they act. Which group is the most effective, and why?</li>
+<li>In Reason’s terms, what is the difference between an active failure and a latent condition? Give an example of each from the Texas City accident.</li>
+<li>How does Rasmussen’s model explain that a plant operates for years without an accident and then one day a serious accident happens?</li>
+<li>Can there be an accident when every element of the system works to its specification? Justify your answer with an example.</li>
+</ol>
+<details class="megoldas"><summary>Solution</summary>
+<ol type="1">
+<li>That the O-rings had been damaged on every one of the coldest previous launches but not on most of the warmer ones, in other words that there was a strong dependence on temperature. For accident investigation this matters because it shows that the information needed for the decision was available: the fault lay in the analysis and the decision process, not in a lack of data.</li>
+<li>Because they ran the same software, so the same input triggered the same unhandled exception in both at the same moment. This is a common cause failure; replicating identical units gives no protection against it, only diversity (a different design) or eliminating the cause of the failure does.</li>
+<li>At the source: do not create the hazard, reduce its amount, prevent its release, slow down or disperse the release, change its nature. By separation: in space or time, or by a physical barrier. At the target: make it more resistant, start countering the damage, restore the original condition. Strategies acting at the source are the most effective, because there the hazard does not even appear, so safety depends neither on the functioning of further barriers nor on human intervention.</li>
+<li>An active failure is an error or violation committed on the front line with immediate effect (for example, overfilling the column during start-up, ignoring the level indication). A latent condition is a hidden weakness of design or organisational origin (for example, the outdated blowdown system, overworked operators, cuts in maintenance spending, the poor siting of the temporary offices).</li>
+<li>Economic pressure and the tendency towards less effort slowly reduce the safety margin. Because no accident happens for a long time, every small step becomes accepted, and operations drift unnoticed to the safety boundary. At that point even a small disturbance is enough to cause an accident.</li>
+<li>Yes. According to STAMP, an accident can also arise from the unsafe interaction of the elements. An example is the Mars Polar Lander: the software took the signal produced when the legs deployed for touchdown and shut down the engine, although every component was working to its specification. The fault lay in the specification, in overlooking the interaction.</li>
+</ol>
+</details>
+</div></div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-abonyi2014" class="csl-entry" role="listitem">
+Abonyi, János, and Tímea Fülep. 2014. <em>Biztonságkritikus Rendszerek [Safety-Critical Systems]</em>. Pannon Egyetem.
+</div>
+<div id="ref-buncefield2008" class="csl-entry" role="listitem">
+Buncefield Major Incident Investigation Board. 2008. <em>The <span>Buncefield</span> Incident 11 December 2005: The Final Report of the Major Incident Investigation Board</em>. HSE Books.
+</div>
+<div id="ref-dalal1989" class="csl-entry" role="listitem">
+Dalal, Siddhartha R., Edward B. Fowlkes, and Bruce Hoadley. 1989. <span>‘Risk Analysis of the Space Shuttle: Pre-<span>Challenger</span> Prediction of Failure’</span>. <em>Journal of the American Statistical Association</em> 84 (408): 945–57. <a href="https://doi.org/10.1080/01621459.1989.10478858">https://doi.org/10.1080/01621459.1989.10478858</a>.
+</div>
+<div id="ref-haddon1973" class="csl-entry" role="listitem">
+Haddon, William. 1973. <span>‘Energy Damage and the Ten Countermeasure Strategies’</span>. <em>Journal of Trauma</em> 13 (4): 321–31.
+</div>
+<div id="ref-heinrich1931" class="csl-entry" role="listitem">
+Heinrich, Herbert W. 1931. <em>Industrial Accident Prevention: A Scientific Approach</em>. McGraw-Hill.
+</div>
+<div id="ref-hollnagel2009" class="csl-entry" role="listitem">
+Hollnagel, Erik. 2009. <em>The <span>ETTO</span> Principle: Efficiency–Thoroughness Trade-Off</em>. Ashgate.
+</div>
+<div id="ref-hollnagel2014" class="csl-entry" role="listitem">
+Hollnagel, Erik. 2014. <em>Safety-<span>I</span> and Safety-<span>II</span>: The Past and Future of Safety Management</em>. Ashgate.
+</div>
+<div id="ref-jatr2019" class="csl-entry" role="listitem">
+Joint Authorities Technical Review. 2019. <em>Boeing 737 <span>MAX</span> Flight Control System: Observations, Findings, and Recommendations</em>. Federal Aviation Administration.
+</div>
+<div id="ref-leveson2011" class="csl-entry" role="listitem">
+Leveson, Nancy G. 2011. <em>Engineering a Safer World: Systems Thinking Applied to Safety</em>. MIT Press. <a href="https://doi.org/10.7551/mitpress/8179.001.0001">https://doi.org/10.7551/mitpress/8179.001.0001</a>.
+</div>
+<div id="ref-leveson1993" class="csl-entry" role="listitem">
+Leveson, Nancy G., and Clark S. Turner. 1993. <span>‘An Investigation of the <span>Therac-25</span> Accidents’</span>. <em>Computer</em> 26 (7): 18–41. <a href="https://doi.org/10.1109/MC.1993.274940">https://doi.org/10.1109/MC.1993.274940</a>.
+</div>
+<div id="ref-lions1996" class="csl-entry" role="listitem">
+Lions, Jacques-Louis. 1996. <em><span>ARIANE 5</span> Flight 501 Failure: Report by the Inquiry Board</em>. European Space Agency.
+</div>
+<div id="ref-ntsb2019" class="csl-entry" role="listitem">
+National Transportation Safety Board. 2019. <em>Collision Between Vehicle Controlled by Developmental Automated Driving System and Pedestrian, <span>Tempe</span>, <span>Arizona</span>, March 18, 2018</em>. NTSB/HAR-19/03. NTSB.
+</div>
+<div id="ref-perrow1984" class="csl-entry" role="listitem">
+Perrow, Charles. 1984. <em>Normal Accidents: Living with High-Risk Technologies</em>. Basic Books.
+</div>
+<div id="ref-kemeny1979" class="csl-entry" role="listitem">
+President’s Commission on the Accident at Three Mile Island. 1979. <em>Report of the President’s Commission on the Accident at <span>Three Mile Island</span>: The Need for Change: The Legacy of <span>TMI</span></em>. U.S. Government Printing Office.
+</div>
+<div id="ref-rogers1986" class="csl-entry" role="listitem">
+Presidential Commission on the Space Shuttle Challenger Accident. 1986. <em>Report to the President by the Presidential Commission on the Space Shuttle Challenger Accident</em>. U.S. Government Printing Office.
+</div>
+<div id="ref-rasmussen1997" class="csl-entry" role="listitem">
+Rasmussen, Jens. 1997. <span>‘Risk Management in a Dynamic Society: A Modelling Problem’</span>. <em>Safety Science</em> 27 (2–3): 183–213. <a href="https://doi.org/10.1016/S0925-7535(97)00052-0">https://doi.org/10.1016/S0925-7535(97)00052-0</a>.
+</div>
+<div id="ref-reason1990" class="csl-entry" role="listitem">
+Reason, James. 1990. <em>Human Error</em>. Cambridge University Press.
+</div>
+<div id="ref-reason1997" class="csl-entry" role="listitem">
+Reason, James. 1997. <em>Managing the Risks of Organizational Accidents</em>. Ashgate.
+</div>
+<div id="ref-csb2007" class="csl-entry" role="listitem">
+U.S. Chemical Safety and Hazard Investigation Board. 2007. <em>Investigation Report: Refinery Explosion and Fire, <span>BP</span> <span>Texas City</span>, <span>Texas</span>, March 23, 2005</em>. 2005-04-I-TX. CSB.
+</div>
+<div id="ref-vaughan1996" class="csl-entry" role="listitem">
+Vaughan, Diane. 1996. <em>The <span>Challenger</span> Launch Decision: Risky Technology, Culture, and Deviance at <span>NASA</span></em>. University of Chicago Press.
+</div>
+<div id="ref-weick2007" class="csl-entry" role="listitem">
+Weick, Karl E., and Kathleen M. Sutcliffe. 2007. <em>Managing the Unexpected: Resilient Performance in an Age of Uncertainty</em>. 2nd edn. Jossey-Bass.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/biztonsagkritikus-rendszerek\/en\/handbook\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../index.html" class="pagination-link" aria-label="Preface">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Preface</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/02-concepts.html" class="pagination-link" aria-label="Concepts: hazard, risk, safety, reliability">
+        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Concepts: hazard, risk, safety, reliability</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 János Abonyi · University of Pannonia · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/">Practical guide</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

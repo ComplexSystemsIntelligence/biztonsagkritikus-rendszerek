@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Open-access handbook on the design and assurance of safety-critical systems: accident models, risk assessment, HAZOP, FMEA, STPA, fault trees, LOPA, Markov models, SIL verification, safe architectures, software, human factors, the safety case, SOTIF, machine learning and cybersecurity.">
+
+<title>13&nbsp; Verifying safety integrity: PFD, PFH and SIL – Safety-Critical Systems</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/14-architectures.html" rel="next">
+<link href="../chapters/12-markov.html" rel="prev">
+<link href="../assets/logo/pe-favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-18038207a4bfd50187eff2b2f0526436.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-b782e8c9483d78fae688a1cc86c2872f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="13&nbsp; Verifying safety integrity: PFD, PFH and SIL – Safety-Critical Systems">
+<meta property="og:description" content="Open-access handbook on the design and assurance of safety-critical systems: accident models, risk assessment, HAZOP, FMEA, STPA, fault trees, LOPA, Markov models, SIL verification, safe architectures, software, human factors, the safety case, SOTIF, machine learning and cybersecurity.">
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/handbook/abrak/gen/terkep-13.svg">
+<meta property="og:site_name" content="Safety-Critical Systems">
+<link rel="alternate" hreflang="hu" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/13-sil.html"><link rel="alternate" hreflang="en" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/handbook/chapters/13-sil.html"><link rel="alternate" hreflang="x-default" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/handbook/chapters/13-sil.html"></head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/">
+    <span class="navbar-title">Safety-Critical Systems</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Handbook</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/"> 
+<span class="menu-text">Practical guide</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/13-sil.html"> 
+<span class="menu-text">Magyar</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">All textbooks</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/tree/main/en/text/kezikonyv/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../safety-critical-systems.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Download PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../safety-critical-systems.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Download ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/08-reliability.html">Part III – Quantitative reliability and safety</a></li><li class="breadcrumb-item"><a href="../chapters/13-sil.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Verifying safety integrity: PFD, PFH and SIL</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/" class="sidebar-logo-link">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I – Foundations</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-accidents.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Why do systems fail? Accidents and accident models</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-concepts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Concepts: hazard, risk, safety, reliability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-risk-assessment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Risk assessment and the acceptability of risk</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-lifecycle.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">The safety life cycle and the system of standards</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II – Hazard identification</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-hazard-identification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Hazard identification: from hazard lists to HAZOP</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-fmea.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">FMEA, FMECA and FMEDA</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-stpa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Systems-theoretic hazard analysis: STAMP and STPA</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III – Quantitative reliability and safety</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-reliability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Reliability theory and lifetime data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-rbd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">System reliability: block diagrams and k-out-of-n systems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-fault-tree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Fault tree analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-event-tree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Event trees, layers of protection and the bow-tie model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-markov.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Markov models and availability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-sil.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Verifying safety integrity: PFD, PFH and SIL</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part IV – Designing for safety</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-architectures.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Safe architectures and design principles</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-software.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Software safety</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-human.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">People in safety-critical systems</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Part V – Assurance and artificial intelligence</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-safety-case.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Safety case, intended functionality and cybersecurity</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-artificial-intelligence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Artificial intelligence in safety-critical systems</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/a-probability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Summary of probability theory</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/b-case-studies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">The three case studies</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/c-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">English–Hungarian glossary</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/d-standards.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Standards and legislation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/e-abbreviations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Abbreviations</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-sil-menet" id="toc-sec-sil-menet" class="nav-link active" data-scroll-target="#sec-sil-menet"><span class="header-section-number">13.1</span> The course of the verification</a>
+  <ul class="collapse">
+  <li><a href="#sec-meghibasodasi-kategoriak" id="toc-sec-meghibasodasi-kategoriak" class="nav-link" data-scroll-target="#sec-meghibasodasi-kategoriak"><span class="header-section-number">13.1.1</span> Failure categories</a></li>
+  </ul></li>
+  <li><a href="#sec-pfd-szamitas" id="toc-sec-pfd-szamitas" class="nav-link" data-scroll-target="#sec-pfd-szamitas"><span class="header-section-number">13.2</span> Calculating the PFD<sub>avg</sub></a></li>
+  <li><a href="#sec-architekturalis-korlatok" id="toc-sec-architekturalis-korlatok" class="nav-link" data-scroll-target="#sec-architekturalis-korlatok"><span class="header-section-number">13.3</span> Architectural constraints</a></li>
+  <li><a href="#sec-szisztematikus-kepesseg" id="toc-sec-szisztematikus-kepesseg" class="nav-link" data-scroll-target="#sec-szisztematikus-kepesseg"><span class="header-section-number">13.4</span> Systematic capability</a></li>
+  <li><a href="#sec-pst-ptc" id="toc-sec-pst-ptc" class="nav-link" data-scroll-target="#sec-pst-ptc"><span class="header-section-number">13.5</span> Partial stroke testing and the imperfect proof test</a></li>
+  <li><a href="#sec-sil-erzekenyseg" id="toc-sec-sil-erzekenyseg" class="nav-link" data-scroll-target="#sec-sil-erzekenyseg"><span class="header-section-number">13.6</span> Sensitivity analysis</a></li>
+  <li><a href="#sec-teves-leallas" id="toc-sec-teves-leallas" class="nav-link" data-scroll-target="#sec-teves-leallas"><span class="header-section-number">13.7</span> Spurious trips</a></li>
+  <li><a href="#sec-pfh" id="toc-sec-pfh" class="nav-link" data-scroll-target="#sec-pfh"><span class="header-section-number">13.8</span> High demand: calculating the PFH</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/08-reliability.html">Part III – Quantitative reliability and safety</a></li><li class="breadcrumb-item"><a href="../chapters/13-sil.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Verifying safety integrity: PFD, PFH and SIL</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-sil" class="quarto-section-identifier"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Verifying safety integrity: PFD, PFH and SIL</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><em>PFD: probability of failure on demand; PFH: average frequency of dangerous failure per hour; SIL: safety integrity level.</em></p>
+<p><img src="../abrak/gen/terkep-13.svg" class="img-fluid" style="width:100.0%"></p>
+<div class="doboz doboz-nyito"><div class="doboz-cim">Buncefield: the hidden fault left behind by a test (2005)</div><div class="doboz-tartalom">
+<p>The Buncefield explosion was already mentioned briefly in Chapter <a href="01-accidents.html" class="quarto-xref"><span>1</span></a>; here we take a closer look from the viewpoint of the safety function. On the night of 10–11 December 2005, at the Buncefield oil storage depot in England, Tank 912 was being filled with petrol. The tank had two independent level protections: the alarms of the automatic tank gauging system (ATG), by which the operators supervised the filling, and an independent high-level switch (IHLS), which should have shut off the feed automatically in the event of overfilling. During the night the gauge “stuck” and showed the level in the tank as unchanged while the filling continued; the level switch did not work either <span class="citation" data-cites="hsebuncefield2011">(<a href="../references.html#ref-hsebuncefield2011" role="doc-biblioref">COMAH Competent Authority 2011</a>)</span>. Some 300 tonnes of petrol spilled out at the top of the tank <span class="citation" data-cites="aria31312">(<a href="../references.html#ref-aria31312" role="doc-biblioref">BARPI 2006</a>)</span>; the vapour cloud that formed exploded in the morning, and the fire spread to 23 large storage tanks. Nobody was killed, but 43 people were injured, and the damage came to nearly one billion pounds <span class="citation" data-cites="hsebuncefield2011">(<a href="../references.html#ref-hsebuncefield2011" role="doc-biblioref">COMAH Competent Authority 2011</a>)</span>.</p>
+<p>The two faults did not happen to occur at the same time by chance. The gauge had stuck repeatedly since the tank was serviced in August, but nobody had responded to this effectively. The level switch could be tested by raising a lever, and after the test the lever should have been secured in the operating position with a padlock. The manufacturer had not communicated this critical detail to the installer, to the maintenance contractor or to the operator, so after the tests the switch was left in an inoperable position <span class="citation" data-cites="hsebuncefield2011">(<a href="../references.html#ref-hsebuncefield2011" role="doc-biblioref">COMAH Competent Authority 2011</a>)</span>. The test, then, did not reveal the hidden fault: it created it.</p>
+</div></div>
+<p>Two lessons of Buncefield provide the framework of this chapter. The first is that the probabilistic calculation of a safety function is worth only as much as the assumptions behind it: that the test is perfect, that the system really is fault-free after repair, that the two protections are truly independent. The second is that, besides the numerical target for random hardware failures, the architecture and the defence against systematic faults must also be adequate. SIL verification therefore rests on three pillars.</p>
+<p>Risk analysis and LOPA tell you how much risk reduction a safety function has to provide (Chapters <a href="03-risk-assessment.html" class="quarto-xref"><span>3</span></a> and <a href="11-event-tree.html" class="quarto-xref"><span>11</span></a>). The design then proposes a specific architecture: sensors, logic, final elements, redundancy and a testing strategy. This chapter is about how to verify that the function as designed really meets the requirement. The verification has three pillars (Section <a href="04-lifecycle.html#sec-sil-pillerek" class="quarto-xref"><span>4.3.2</span></a>): the numerical target for random hardware failures, the architectural constraints and the systematic capability. The chapter brings the results of the reliability, fault tree and Markov models together in a single practical procedure, and uses the ReactorGuard example to take you through a complete SIL verification, spurious trips included.</p>
+<div class="doboz doboz-cel"><div class="doboz-cim">Learning outcomes</div><div class="doboz-tartalom">
+<p>By the end of this chapter you will be able to</p>
+<ul>
+<li>classify the failures of the elements of a safety function as safe, dangerous detected or dangerous undetected, and calculate the diagnostic coverage and the safe failure fraction;</li>
+<li>use the simplified formulas of IEC 61508-6 to calculate the PFD<sub>avg</sub> of 1oo1, 1oo2 and 2oo3 subsystems and the PFH of high demand functions;</li>
+<li>check the architectural constraints according to IEC 61508 and IEC 61511, and interpret the requirement for systematic capability;</li>
+<li>identify by sensitivity analysis the factors that influence the PFD most, and assess the effect of partial stroke testing and of an imperfect proof test;</li>
+<li>estimate the spurious trip rate of a safety function as well, and weigh up the balance between safety and availability.</li>
+</ul>
+</div></div>
+<section id="sec-sil-menet" class="level2" data-number="13.1">
+<h2 data-number="13.1" class="anchored" data-anchor-id="sec-sil-menet"><span class="header-section-number">13.1</span> The course of the verification</h2>
+<p>SIL verification is not a single calculation but part of a cyclic design process (Figure <a href="#fig-sil-igazolas-folyamat" class="quarto-xref"><span>13.1</span></a>). The starting point is the <strong>safety requirements specification</strong> (SRS), which records the function, the SIL, the demand mode, the response time, the safe state and the permitted spurious trip rate <span class="citation" data-cites="iec61511">(<a href="../references.html#ref-iec61511" role="doc-biblioref">IEC 2016</a>)</span>. The designers propose an architecture, collect the failure data of the elements, and then check the design against the three pillars. If any of them is not satisfied, they modify the design (redundancy, better diagnostics, a shorter proof test interval, partial stroke testing, diversity, other elements) and check again. At the end, the assumptions used in the calculation (the frequency and coverage of the tests, the repair time, the rules for bypasses) become part of the operation and maintenance requirements, since the verification is valid only as long as they hold.</p>
+<div id="fig-sil-igazolas-folyamat" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sil-igazolas-folyamat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/sil-igazolas-folyamat.svg" class="img-fluid figure-img" style="width:80.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sil-igazolas-folyamat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13.1: The SIL verification process. All three pillars are needed together; the assumptions of the calculation become operating requirements.
+</figcaption>
+</figure>
+</div>
+<section id="sec-meghibasodasi-kategoriak" class="level3" data-number="13.1.1">
+<h3 data-number="13.1.1" class="anchored" data-anchor-id="sec-meghibasodasi-kategoriak"><span class="header-section-number">13.1.1</span> Failure categories</h3>
+<p>We classify the failures of the elements of the safety function by their effect on the function (Section <a href="02-concepts.html#sec-biztonsagos-veszelyes" class="quarto-xref"><span>2.6.2</span></a>, Section <a href="06-fmea.html#sec-fmeda" class="quarto-xref"><span>6.5</span></a>). The failure rate is</p>
+<p><span id="eq-lambda-bontas"><span class="math display">\[
+\lambda = \lambda_S + \lambda_D, \qquad \lambda_D = \lambda_{DD} + \lambda_{DU},
+\tag{13.1}\]</span></span></p>
+<p>where <span class="math inline">\(\lambda_S\)</span> is the rate of <strong>safe</strong> failures (which do not impede the function and at most cause it to operate spuriously), <span class="math inline">\(\lambda_{DD}\)</span> that of <strong>dangerous detected</strong> failures (noticed by the diagnostics within a short time) and <span class="math inline">\(\lambda_{DU}\)</span> that of <strong>dangerous undetected</strong> failures. Two characteristics are derived from these:</p>
+<p><span id="eq-dc-sff"><span class="math display">\[
+\text{DC} = \frac{\lambda_{DD}}{\lambda_D}, \qquad
+\text{SFF} = \frac{\lambda_S + \lambda_{DD}}{\lambda_S + \lambda_D} .
+\tag{13.2}\]</span></span></p>
+<p>The <strong>diagnostic coverage</strong> (DC) is the detected fraction of dangerous failures, and the <strong>safe failure fraction</strong> (SFF) is the proportion of failures that do not lead to a dangerous undetected state <span class="citation" data-cites="iec61508">(<a href="../references.html#ref-iec61508" role="doc-biblioref">IEC 2010</a>)</span>. For the PFD, <span class="math inline">\(\lambda_{DU}\)</span> is decisive: these faults are revealed only by the proof test or by a real demand.</p>
+<p>The sources of failure data are manufacturers’ certificates based on FMEDA (failure modes, effects and diagnostic analysis, Section <a href="06-fmea.html#sec-fmeda" class="quarto-xref"><span>6.5</span></a>), industry databases and handbooks (such as the data of SINTEF’s PDS method <span class="citation" data-cites="hauge2013">(<a href="../references.html#ref-hauge2013" role="doc-biblioref">Hauge et al. 2013</a>)</span>), and the plant’s own operating data. Each has its own assumptions: a certificate usually assumes ideal installation and environment, databases give the average of many kinds of application, and in-house data are based on few failures. We saw in Chapter <a href="08-reliability.html" class="quarto-xref"><span>8</span></a> that with few observations the upper confidence limit of the rate can be as much as one and a half to two times the point estimate. The verification must always record where each piece of data was taken from and why we consider it valid in the given application.</p>
+</section>
+</section>
+<section id="sec-pfd-szamitas" class="level2" data-number="13.2">
+<h2 data-number="13.2" class="anchored" data-anchor-id="sec-pfd-szamitas"><span class="header-section-number">13.2</span> Calculating the PFD<sub>avg</sub></h2>
+<p>For low demand functions (with at most one demand a year, Section <a href="04-lifecycle.html#sec-sil-fogalom" class="quarto-xref"><span>4.3</span></a>) the measure is the average probability of dangerous failure on demand, the PFD<sub>avg</sub>. The PFD<sub>avg</sub> of the complete function is the sum of those of the subsystems (sensors, logic, final elements), since the failure of any subsystem means the failure of the function:</p>
+<p><span id="eq-pfd-osszeg"><span class="math display">\[
+\text{PFD}_{\text{SIF}} \approx \text{PFD}_{\text{sensors}} + \text{PFD}_{\text{logic}} + \text{PFD}_{\text{final elements}} .
+\tag{13.3}\]</span></span></p>
+<p>Annex B of IEC 61508-6 gives simplified formulas for the PFD<sub>avg</sub> of the subsystems <span class="citation" data-cites="iec61508">(<a href="../references.html#ref-iec61508" role="doc-biblioref">IEC 2010</a>)</span>. These are approximations of the multiphase Markov models of Chapter <a href="12-markov.html" class="quarto-xref"><span>12</span></a>, and they are accurate if <span class="math inline">\(\lambda T_1 \ll 1\)</span>, the channels are tested at the same time and the test is perfect. They define two <strong>equivalent down times</strong>, that of the channel (<span class="math inline">\(t_{CE}\)</span>) and that of the group (<span class="math inline">\(t_{GE}\)</span>),</p>
+<p><span id="eq-tce-tge"><span class="math display">\[
+t_{CE} = \frac{\lambda_{DU}}{\lambda_D}\left(\frac{T_1}{2} + \text{MRT}\right) + \frac{\lambda_{DD}}{\lambda_D}\,\text{MTTR}, \qquad
+t_{GE} = \frac{\lambda_{DU}}{\lambda_D}\left(\frac{T_1}{3} + \text{MRT}\right) + \frac{\lambda_{DD}}{\lambda_D}\,\text{MTTR},
+\tag{13.4}\]</span></span></p>
+<p>where <span class="math inline">\(T_1\)</span> is the proof test interval, MRT (mean repair time) is the average time to repair a hidden fault after it has been revealed, and MTTR is the mean time to restoration of a detected fault. (In the examples below we denote both by MTTR for simplicity.) The <span class="math inline">\(T_1/3\)</span> is the source of the time-averaging factor of 4/3 that we saw in Chapter <a href="10-fault-tree.html" class="quarto-xref"><span>10</span></a>. The formulas of the three most important architectures are:</p>
+<p><span id="eq-pfd-kepletek"><span class="math display">\[
+\begin{aligned}
+\text{PFD}_{1\text{oo}1} &amp;= \lambda_D\, t_{CE}, \\
+\text{PFD}_{1\text{oo}2} &amp;= 2\bigl[(1-\beta_D)\lambda_{DD} + (1-\beta)\lambda_{DU}\bigr]^2 t_{CE}\, t_{GE} + \beta_D\lambda_{DD}\,\text{MTTR} + \beta\lambda_{DU}\left(\frac{T_1}{2} + \text{MRT}\right), \\
+\text{PFD}_{2\text{oo}3} &amp;= 6\bigl[(1-\beta_D)\lambda_{DD} + (1-\beta)\lambda_{DU}\bigr]^2 t_{CE}\, t_{GE} + \beta_D\lambda_{DD}\,\text{MTTR} + \beta\lambda_{DU}\left(\frac{T_1}{2} + \text{MRT}\right).
+\end{aligned}
+\tag{13.5}\]</span></span></p>
+<p>In the formulas for redundant architectures the first term is the contribution of independent double failures, and the second and third are the common cause contributions of detected and undetected faults respectively; <span class="math inline">\(\beta\)</span> and <span class="math inline">\(\beta_D\)</span> are the common cause factors for undetected and detected faults (Section <a href="10-fault-tree.html#sec-ccf-hibafa" class="quarto-xref"><span>10.6</span></a>). The multiplier of 6 in the independent term of 2oo3 arises because a double failure in any of the three pairs of channels is enough for the function to fail. A 2oo2 subsystem is simply two 1oo1 channels in series: <span class="math inline">\(\text{PFD}_{2\text{oo}2} = 2\lambda_D t_{CE}\)</span>.</p>
+<div class="doboz doboz-esetA"><div class="doboz-cim">ReactorGuard: calculating the PFD~avg~</div><div class="doboz-tartalom">
+<p>The data of the ReactorGuard safety function are summarised in Table <a href="#tbl-reaktorved-adatok" class="quarto-xref"><span>13.1</span></a>. The function has a fail-safe design: the valves close when de-energised, and the transmitters are connected by current loops with a live zero (Section <a href="10-fault-tree.html#sec-ccf-hibafa" class="quarto-xref"><span>10.6</span></a>).</p>
+<div id="tbl-reaktorved-adatok" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-reaktorved-adatok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;13.1: Data of the ReactorGuard safety function (<span class="math inline">\(T_1 = 8760\)</span> h, MTTR = 8 h)
+</figcaption>
+<div aria-describedby="tbl-reaktorved-adatok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 16%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Subsystem</th>
+<th style="text-align: center;">Architecture</th>
+<th style="text-align: right;"><span class="math inline">\(\lambda_{DU}\)</span> [h<sup>-1</sup>]</th>
+<th style="text-align: right;"><span class="math inline">\(\lambda_{DD}\)</span> [h<sup>-1</sup>]</th>
+<th style="text-align: right;"><span class="math inline">\(\lambda_S\)</span> [h<sup>-1</sup>]</th>
+<th style="text-align: center;"><span class="math inline">\(\beta\)</span> / <span class="math inline">\(\beta_D\)</span></th>
+<th style="text-align: center;">Type</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">temperature transmitters (TT-101/102)</td>
+<td style="text-align: center;">1oo2</td>
+<td style="text-align: right;"><span class="math inline">\(4\cdot10^{-7}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6\cdot10^{-7}\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5\cdot10^{-7}\)</span></td>
+<td style="text-align: center;">5% / 2.5%</td>
+<td style="text-align: center;">B</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">safety PLC</td>
+<td style="text-align: center;">1oo1 (certified)</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: center;">–</td>
+<td style="text-align: center;">SIL 3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">quick-closing shut-off valves (XV-101/102)</td>
+<td style="text-align: center;">1oo2</td>
+<td style="text-align: right;"><span class="math inline">\(2.5\cdot10^{-6}\)</span></td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">–</td>
+<td style="text-align: center;">10% / –</td>
+<td style="text-align: center;">A</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Transmitters.</strong> <span class="math inline">\(\lambda_D = 10^{-6}\,\text{h}^{-1}\)</span>, <span class="math inline">\(\text{DC} = 60\%\)</span>. The equivalent down times are <span class="math inline">\(t_{CE} = 0.4\cdot 4388 + 0.6\cdot 8 = 1760\)</span> hours and <span class="math inline">\(t_{GE} = 0.4\cdot 2928 + 0.6\cdot 8 = 1176\)</span> hours. The independent term is <span class="math inline">\(2\cdot(5.85\cdot10^{-7} + 3.8\cdot10^{-7})^2 \cdot 1760 \cdot 1176 = 3.86\cdot10^{-6}\)</span>, and the common cause terms are <span class="math inline">\(0.025\cdot 6\cdot10^{-7}\cdot 8 + 0.05\cdot 4\cdot10^{-7}\cdot 4388 = 8.79\cdot10^{-5}\)</span>. In total, <span class="math inline">\(\text{PFD}_{\text{TT}} = 9.17\cdot10^{-5}\)</span>.</p>
+<p><strong>Logic.</strong> The manufacturer’s value for the certified safety PLC is <span class="math inline">\(\text{PFD}_{\text{L}} = 5\cdot10^{-5}\)</span> for the given proof test interval.</p>
+<p><strong>Valves.</strong> <span class="math inline">\(\lambda_{DD} = 0\)</span>, so <span class="math inline">\(t_{CE} = 4388\)</span> hours and <span class="math inline">\(t_{GE} = 2928\)</span> hours. The independent term is <span class="math inline">\(2\cdot(2.25\cdot10^{-6})^2\cdot 4388\cdot 2928 = 1.30\cdot10^{-4}\)</span>, and the common cause term is <span class="math inline">\(0.1\cdot 2.5\cdot10^{-6}\cdot 4388 = 1.097\cdot10^{-3}\)</span>. In total, <span class="math inline">\(\text{PFD}_{\text{V}} = 1.227\cdot10^{-3}\)</span>.</p>
+<p><strong>The function.</strong> <span class="math inline">\(\text{PFD}_{\text{SIF}} = 9.17\cdot10^{-5} + 5\cdot10^{-5} + 1.227\cdot10^{-3} = 1.369\cdot10^{-3}\)</span>, that is, <span class="math inline">\(\text{RRF} = 731\)</span>. The LOPA requirement (<span class="math inline">\(\text{PFD} \le 2\cdot10^{-3}\)</span>, <span class="math inline">\(\text{RRF} \ge 500\)</span>) is met. The valves account for 90% of the PFD, and within that it is common cause failure that counts; the transmitters and the logic together contribute only 10%.</p>
+<p>The result agrees well with those of the fault tree (<span class="math inline">\(1.335\cdot10^{-3}\)</span>, Section <a href="10-fault-tree.html#sec-ccf-hibafa" class="quarto-xref"><span>10.6</span></a>) and of the multiphase Markov model (<span class="math inline">\(1.22\cdot10^{-3}\)</span> for the valves, Section <a href="12-markov.html#sec-markov-teszteles" class="quarto-xref"><span>12.5</span></a>), and is much larger than the naive estimate of the block diagram (<span class="math inline">\(1.7\cdot10^{-4}\)</span>, Chapter <a href="09-rbd.html" class="quarto-xref"><span>9</span></a>). The difference is due to common cause failure and correct time averaging, neither of which the block diagram takes into account.</p>
+</div></div>
+<div class="doboz doboz-hiba"><div class="doboz-cim">Common mistakes in PFD calculations</div><div class="doboz-tartalom">
+<ul>
+<li><strong><span class="math inline">\(\lambda_{DU}\)</span> instead of <span class="math inline">\(\lambda_D\)</span>, or the other way round:</strong> detected faults worsen the PFD only during the repair time; if we calculate with the full <span class="math inline">\(\lambda_D\)</span> and <span class="math inline">\(T_1/2\)</span>, the result is very pessimistic, and if we ignore the detected faults altogether, it is slightly optimistic.</li>
+<li><strong>Leaving out common cause failure:</strong> in redundant subsystems this is often the dominant term, as with the ReactorGuard valves.</li>
+<li><strong>Assuming a perfect proof test:</strong> real tests rarely reveal every fault (Section <a href="#sec-pst-ptc" class="quarto-xref"><span>13.5</span></a>).</li>
+<li><strong>Adopting the manufacturer’s PFD without checking the assumptions:</strong> the certificate is valid for a specific proof test interval, repair time and environment.</li>
+<li><strong>Multiplying the PFDs of redundant channels:</strong> the product of averages is not the average of the product, and this also leaves out the common cause term (Chapter <a href="10-fault-tree.html" class="quarto-xref"><span>10</span></a>).</li>
+<li><strong>“SIL 2 device”:</strong> SIL is a property of the safety <em>function</em>. A device is at most <em>suitable</em> for use in a function of a given SIL, on the basis of its systematic capability and hardware characteristics.</li>
+</ul>
+</div></div>
+</section>
+<section id="sec-architekturalis-korlatok" class="level2" data-number="13.3">
+<h2 data-number="13.3" class="anchored" data-anchor-id="sec-architekturalis-korlatok"><span class="header-section-number">13.3</span> Architectural constraints</h2>
+<p>The calculated PFD is not enough on its own, because the failure data are uncertain and the assumptions of the model may be violated. The standards therefore prescribe a minimum <strong>hardware fault tolerance</strong> (HFT): HFT = N means that N+1 faults could cause the loss of the function (the HFT of a 1oo2 subsystem is 1, that of a 2oo3 is also 1, and that of a 1oo3 is 2).</p>
+<p>IEC 61508-2 offers two routes <span class="citation" data-cites="iec61508">(<a href="../references.html#ref-iec61508" role="doc-biblioref">IEC 2010</a>)</span>. <strong>Route 1H</strong> ties the permitted SIL to the safe failure fraction and the type of the element (Table <a href="#tbl-route1h" class="quarto-xref"><span>13.2</span></a>). The failure modes of <strong>Type A</strong> elements are well known, and their behaviour under fault conditions can be completely determined (for example valves, relays, simple analogue sensors); <strong>Type B</strong> elements are complex, typically microprocessor-based, and not all their failure modes are known (for example smart transmitters, PLCs).</p>
+<div id="tbl-route1h" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-route1h-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;13.2: The highest achievable SIL according to Route 1H of IEC 61508-2
+</figcaption>
+<div aria-describedby="tbl-route1h-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">SFF</th>
+<th style="text-align: center;">Type A, HFT = 0</th>
+<th style="text-align: center;">HFT = 1</th>
+<th style="text-align: center;">HFT = 2</th>
+<th style="text-align: center;">Type B, HFT = 0</th>
+<th style="text-align: center;">HFT = 1</th>
+<th style="text-align: center;">HFT = 2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">&lt; 60%</td>
+<td style="text-align: center;">SIL 1</td>
+<td style="text-align: center;">SIL 2</td>
+<td style="text-align: center;">SIL 3</td>
+<td style="text-align: center;">not allowed</td>
+<td style="text-align: center;">SIL 1</td>
+<td style="text-align: center;">SIL 2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">60% – &lt; 90%</td>
+<td style="text-align: center;">SIL 2</td>
+<td style="text-align: center;">SIL 3</td>
+<td style="text-align: center;">SIL 4</td>
+<td style="text-align: center;">SIL 1</td>
+<td style="text-align: center;">SIL 2</td>
+<td style="text-align: center;">SIL 3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">90% – &lt; 99%</td>
+<td style="text-align: center;">SIL 3</td>
+<td style="text-align: center;">SIL 4</td>
+<td style="text-align: center;">SIL 4</td>
+<td style="text-align: center;">SIL 2</td>
+<td style="text-align: center;">SIL 3</td>
+<td style="text-align: center;">SIL 4</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">≥ 99%</td>
+<td style="text-align: center;">SIL 3</td>
+<td style="text-align: center;">SIL 4</td>
+<td style="text-align: center;">SIL 4</td>
+<td style="text-align: center;">SIL 3</td>
+<td style="text-align: center;">SIL 4</td>
+<td style="text-align: center;">SIL 4</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Route 2H</strong> builds on failure data from actual operating experience and sets a simpler HFT requirement: HFT = 2 for SIL 4, HFT = 1 for SIL 3, HFT = 1 for SIL 2 in high demand mode and HFT = 0 in low demand mode, and HFT = 0 for SIL 1. In return, the failure rates have to be estimated at a confidence level of at least 70%, and it has to be shown with the uncertainty taken into account that the target is met <span class="citation" data-cites="iec61508">(<a href="../references.html#ref-iec61508" role="doc-biblioref">IEC 2010</a>)</span>. The 2016 edition of the process industry standard IEC 61511 uses a similar simple table (Table <a href="#tbl-61511-hft" class="quarto-xref"><span>13.3</span></a>) and has dropped the SFF from the requirements <span class="citation" data-cites="iec61511">(<a href="../references.html#ref-iec61511" role="doc-biblioref">IEC 2016</a>)</span>.</p>
+<div id="tbl-61511-hft" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-61511-hft-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;13.3: Minimum hardware fault tolerance according to IEC 61511-1:2016
+</figcaption>
+<div aria-describedby="tbl-61511-hft-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">SIL</th>
+<th style="text-align: left;">Demand mode</th>
+<th style="text-align: center;">Minimum HFT</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">any</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">low demand</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">high demand or continuous</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">any</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">any</td>
+<td style="text-align: center;">2</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The role of the architectural constraints is disputed. According to the analysis by Lundteigen and Rausand, the constraints and the PFD calculation do not always steer the designer in the same direction, and the SFF can also encourage “fattening up” the safe failures, which does not improve real safety but does increase spurious trips <span class="citation" data-cites="lundteigen2009">(<a href="../references.html#ref-lundteigen2009" role="doc-biblioref">Lundteigen and Rausand 2009</a>)</span>. This too played a part in the new edition of IEC 61511 moving to a simpler, HFT-based requirement.</p>
+<div class="doboz doboz-esetA"><div class="doboz-cim">ReactorGuard: checking the architectural constraints</div><div class="doboz-tartalom">
+<p>The SFF of the transmitters is <span class="math inline">\((5 + 6)\cdot10^{-7}/(1.5\cdot10^{-6}) = 73\%\)</span>; they are Type B with HFT = 1, so by Route 1H they can be used up to SIL 2. The valves are Type A; without diagnostics their SFF is below 60%, but with HFT = 1 they can be used up to SIL 2. According to its certificate, the safety PLC is suitable up to SIL 3. The function therefore meets the architectural requirements of SIL 2 by Route 1H of IEC 61508. According to IEC 61511, HFT = 0 would also be sufficient for SIL 2 in low demand mode; redundancy is needed here because of the PFD target, not because of the architectural constraint. With single-channel valves the PFD of the function would be above <span class="math inline">\(1.1\cdot10^{-2}\)</span>, in the SIL 1 range.</p>
+</div></div>
+</section>
+<section id="sec-szisztematikus-kepesseg" class="level2" data-number="13.4">
+<h2 data-number="13.4" class="anchored" data-anchor-id="sec-szisztematikus-kepesseg"><span class="header-section-number">13.4</span> Systematic capability</h2>
+<p>The numerical target and the architectural constraints protect against random hardware failures. Systematic faults (in specification, design, software, manufacturing and maintenance), however, cannot be described by a failure rate (Chapter <a href="02-concepts.html" class="quarto-xref"><span>2</span></a>). The Buncefield level switch is a good example: the wrong lever position after the test was not a random failure but the consequence of a missing instruction, which could recur in the same way at every test. The protection against such faults is the rigour of the development process: for every SIL, IEC 61508 prescribes specific methods and techniques from specification to validation. The <strong>systematic capability</strong> (SC 1–4) of an element expresses the SIL of the functions in which it can be used from the viewpoint of systematic integrity <span class="citation" data-cites="iec61508">(<a href="../references.html#ref-iec61508" role="doc-biblioref">IEC 2010</a>)</span>.</p>
+<p>Systematic capability can be demonstrated in three ways: by development in accordance with IEC 61508 (Route 1S), by proven in use evidence (Route 2S), and for pre-existing software by Route 3S. For the process industries, IEC 61511 introduces the concept of <strong>prior use</strong>: a device may be selected if its suitability is supported by the operator’s documented experience in a similar application and environment <span class="citation" data-cites="iec61511">(<a href="../references.html#ref-iec61511" role="doc-biblioref">IEC 2016</a>)</span>. For the application software (the logic running in the safety PLC), IEC 61511 sets its own life cycle requirements; software safety is discussed in Chapter <a href="15-software.html" class="quarto-xref"><span>15</span></a>.</p>
+</section>
+<section id="sec-pst-ptc" class="level2" data-number="13.5">
+<h2 data-number="13.5" class="anchored" data-anchor-id="sec-pst-ptc"><span class="header-section-number">13.5</span> Partial stroke testing and the imperfect proof test</h2>
+<p>The annual proof test of the shut-off valves requires the process to be shut down, so the test interval cannot be shortened at will. <strong>Partial stroke testing</strong> (PST) moves the valve only part of the way (for example 10–20%) during operation, and checks that the valve is not stuck and that the actuator, the solenoid valve and the spring work. PST does not replace the full test, because it does not check the tightness of closure or the full stroke, but it reveals some of the hidden faults much more often <span class="citation" data-cites="rausand2014">(<a href="../references.html#ref-rausand2014" role="doc-biblioref">Rausand 2014</a>)</span>.</p>
+<p>The effect of PST can be calculated by the reasoning of Section <a href="12-markov.html#sec-nem-tokeletes-teszt" class="quarto-xref"><span>12.5.1</span></a>: a fraction <span class="math inline">\(\text{DC}_{\text{PST}}\)</span> of the hidden faults of the valve is revealed at the PST interval, the rest at the interval of the full test. The reverse of this is the <strong>imperfect proof test</strong>: if the coverage of the full test is <span class="math inline">\(\text{PTC} &lt; 100\%\)</span>, the faults it misses are revealed only at the overhaul.</p>
+<div class="doboz doboz-esetA"><div class="doboz-cim">ReactorGuard: what difference does the quality of the test make?</div><div class="doboz-tartalom">
+<p>If the annual test of the valves reveals only 90% of the faults (for example because it does not check the tightness of closure under the operating pressure difference) and the valves are overhauled every ten years, the PFD of the function rises to <span class="math inline">\(2.69\cdot10^{-3}\)</span> (Figure <a href="#fig-pfd-hozzajarulas" class="quarto-xref"><span>13.2</span></a>). This does <em>not meet</em> the LOPA requirement. A minor procedural detail can thus invalidate the SIL verification.</p>
+<p>If, on the other hand, a partial stroke test that reveals 60% of the valve faults is carried out every month, the common cause term of the valves falls from <span class="math inline">\(1.097\cdot10^{-3}\)</span> to <span class="math inline">\(4.95\cdot10^{-4}\)</span>, and the independent term from <span class="math inline">\(1.30\cdot10^{-4}\)</span> to <span class="math inline">\(2.6\cdot10^{-5}\)</span>. The PFD of the function is <span class="math inline">\(6.63\cdot10^{-4}\)</span> and <span class="math inline">\(\text{RRF} = 1508\)</span>: a threefold margin over the requirement (RRF ≥ 500). We also checked the calculations by numerical time averaging; the deviation from the formulas is 1–3%.</p>
+<div id="fig-pfd-hozzajarulas" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pfd-hozzajarulas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/pfd-hozzajarulas.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pfd-hozzajarulas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13.2: PFD components of the ReactorGuard safety function under three testing strategies. The imperfect test takes the PFD above the requirement; partial stroke testing gives a threefold margin.
+</figcaption>
+</figure>
+</div>
+<p>The coverage of the PST has to be justified, however: it depends on the type of valve and actuator, on the failure modes and on how the test is carried out. The 60% is an assumption to be supported by a careful FMEDA, not a general value.</p>
+</div></div>
+</section>
+<section id="sec-sil-erzekenyseg" class="level2" data-number="13.6">
+<h2 data-number="13.6" class="anchored" data-anchor-id="sec-sil-erzekenyseg"><span class="header-section-number">13.6</span> Sensitivity analysis</h2>
+<p>The input data of the PFD calculation are uncertain, and the assumptions may change during operation. Sensitivity analysis shows which factors influence the result most, and hence what operations have to pay the most attention to. According to the ReactorGuard tornado diagram (Figure <a href="#fig-pfd-erzekenyseg" class="quarto-xref"><span>13.3</span></a>), the strongest effects are those of the proof test interval (between half a year and two years the PFD varies between <span class="math inline">\(6.8\cdot10^{-4}\)</span> and <span class="math inline">\(2.95\cdot10^{-3}\)</span>), the dangerous undetected failure rate of the valves, the test coverage and the common cause factor of the valves. The effect of the repair time is negligible: even 72 hours increases the PFD by only 1.6%, because with redundant valves the other valve still protects while a single fault is being repaired.</p>
+<div id="fig-pfd-erzekenyseg" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pfd-erzekenyseg-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/pfd-erzekenyseg.svg" class="img-fluid figure-img" style="width:92.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pfd-erzekenyseg-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13.3: Sensitivity of the ReactorGuard safety function to the main parameters (tornado diagram). The dashed line is the LOPA requirement; the proof test interval, the valve data and the test coverage can each take the PFD above the requirement.
+</figcaption>
+</figure>
+</div>
+<p>The lesson is a practical one: the safety of ReactorGuard depends on the valves. A two-year test interval, valve data twice as bad or a test coverage of 90% is each enough for the function to miss the requirement. The verification therefore has to concentrate on the selection of the valves (operating experience, the right type), on reducing common cause failures (separate solenoid valves and power supplies, valves of different make or type, staggered maintenance) and on the quality of the test procedure. The transmitters and the logic are much less critical.</p>
+</section>
+<section id="sec-teves-leallas" class="level2" data-number="13.7">
+<h2 data-number="13.7" class="anchored" data-anchor-id="sec-teves-leallas"><span class="header-section-number">13.7</span> Spurious trips</h2>
+<p>A safety function can fail in two ways: dangerously and safely (Section <a href="09-rbd.html#sec-szavazo" class="quarto-xref"><span>9.3.1</span></a>). Safe failures cause a <strong>spurious trip</strong> of the process. This is not only a loss of production: shutdowns and restarts are themselves hazardous transient states, and frequent spurious trips can encourage operators to bypass the protection. IEC 61511 therefore requires the safety requirements specification to record the maximum permitted spurious trip rate <span class="citation" data-cites="iec61511">(<a href="../references.html#ref-iec61511" role="doc-biblioref">IEC 2016</a>)</span>. The characteristics used are the <strong>spurious trip rate</strong> (STR) and its reciprocal, the mean time to spurious trip (MTTF<sub>S</sub>).</p>
+<p>A 1oo2 subsystem trips on a false signal from either channel, so its spurious trip rate is <span class="math inline">\(\text{STR}_{1\text{oo}2} \approx 2(\lambda_S + \lambda_{DD})\)</span>, provided that the response to dangerous detected faults is also a trip. A 2oo3 subsystem trips only on simultaneous false signals from two channels, so <span class="math inline">\(\text{STR}_{2\text{oo}3} \approx 6(\lambda_S + \lambda_{DD})^2\,\text{MTTR}\)</span>, which is orders of magnitude smaller.</p>
+<div class="doboz doboz-esetA"><div class="doboz-cim">ReactorGuard: the price of the fail-safe design</div><div class="doboz-tartalom">
+<p>The fail-safe redesign (Section <a href="10-fault-tree.html#sec-ccf-hibafa" class="quarto-xref"><span>10.6</span></a>) moved the loss of the power supplies from the dangerous fault tree to the fault tree of spurious trips. Table <a href="#tbl-teves-leallas" class="quarto-xref"><span>13.4</span></a> is based on the following assumptions: <span class="math inline">\(\lambda_S + \lambda_{DD} = 1.1\cdot10^{-6}\,\text{h}^{-1}\)</span> for the transmitters, <span class="math inline">\(10^{-6}\,\text{h}^{-1}\)</span> for the spurious closure of a valve, <span class="math inline">\(10^{-6}\,\text{h}^{-1}\)</span> for a false output of the logic, and <span class="math inline">\(5\cdot10^{-6}\,\text{h}^{-1}\)</span> for the loss of a power supply.</p>
+<div id="tbl-teves-leallas" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-teves-leallas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;13.4: Spurious trip rate of ReactorGuard with different designs
+</figcaption>
+<div aria-describedby="tbl-teves-leallas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Version</th>
+<th style="text-align: right;">STR [1/year]</th>
+<th style="text-align: right;">MTTF<sub>S</sub> [years]</th>
+<th style="text-align: left;">Dominant term</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1oo2 transmitters, two single power supplies</td>
+<td style="text-align: right;">0.133</td>
+<td style="text-align: right;">7.5</td>
+<td style="text-align: left;">power supplies (66%)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">1oo2 transmitters, redundant power supply</td>
+<td style="text-align: right;">0.046</td>
+<td style="text-align: right;">21.9</td>
+<td style="text-align: left;">valves, transmitters, logic</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2oo3 transmitters, redundant power supply</td>
+<td style="text-align: right;">0.026</td>
+<td style="text-align: right;">38.0</td>
+<td style="text-align: left;">valves, logic</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>With single power supplies the reactor would trip spuriously once every seven and a half years on average, and two thirds of these trips would be caused by the power supplies. A redundant (diode-OR) power supply practically eliminates this contribution. With 2oo3 transmitters the spurious trips of the transmitters disappear as well, while the PFD remains almost unchanged (<span class="math inline">\(9.94\cdot10^{-5}\)</span> compared with <span class="math inline">\(9.17\cdot10^{-5}\)</span> for 1oo2), because the common cause term dominates in both cases. The same problem, the shared power supply, threatened safety in Chapter <a href="10-fault-tree.html" class="quarto-xref"><span>10</span></a> and threatens availability here; in both cases the solution is to recognise the dependency and eliminate it.</p>
+</div></div>
+</section>
+<section id="sec-pfh" class="level2" data-number="13.8">
+<h2 data-number="13.8" class="anchored" data-anchor-id="sec-pfh"><span class="header-section-number">13.8</span> High demand: calculating the PFH</h2>
+<p>If the safety function is called upon often, several times a year, or operates continuously (for example the safe speed monitoring of a machine or the monitoring of a vehicle’s steering system), the measure is the average frequency of dangerous failure per hour, the PFH (Table <a href="04-lifecycle.html#tbl-sil" class="quarto-xref"><span>4.2</span></a>). Figure <a href="04-lifecycle.html#fig-uzemmodok" class="quarto-xref"><span>4.5</span></a> shows the difference between the two measures. When demands are rare, the question is whether the function <em>happens to be</em> faulty when the demand arrives; this is what the PFD measures. When demands are frequent, there is nothing to wait for: a hidden fault leads to a hazardous event practically at once, since a demand will soon occur. What matters then is <em>how often</em> the function fails dangerously, so the PFH is expressed as a frequency per hour, not as a probability.</p>
+<p>For a single-channel subsystem <span class="math inline">\(\text{PFH}_{1\text{oo}1} \approx \lambda_{DU}\)</span>, if the system reaches a safe state in time on detected faults. In a two-channel subsystem a dangerous failure can arise in three ways (Figure <a href="#fig-pfh-felbontas" class="quarto-xref"><span>13.4</span></a>, part a):</p>
+<ul>
+<li><strong>independent double failure:</strong> one channel fails, and before this is detected and repaired, the other channel also fails undetected. The frequency of the first event is the sum of the independent rates of the two channels; the probability of the second is the undetected rate of the second channel multiplied by the time (<span class="math inline">\(t_{CE}\)</span>) for which the first fault persists;</li>
+<li><strong>common cause detected failure:</strong> a common cause disables both channels at once. The diagnostics do notice this, but in high demand mode a demand may arrive before the diagnostic reaction;</li>
+<li><strong>common cause undetected failure:</strong> the common cause makes both channels fail undetected.</li>
+</ul>
+<p>The sum of the frequencies of the three paths is the PFH of the 1oo2 subsystem according to IEC 61508-6 <span class="citation" data-cites="iec61508">(<a href="../references.html#ref-iec61508" role="doc-biblioref">IEC 2010</a>)</span>:</p>
+<p><span id="eq-pfh-1oo2"><span class="math display">\[
+\text{PFH}_{1\text{oo}2} = \underbrace{2\bigl[(1-\beta_D)\lambda_{DD} + (1-\beta)\lambda_{DU}\bigr](1-\beta)\lambda_{DU}\,t_{CE}}_{\text{independent double failure}} + \underbrace{\beta_D\lambda_{DD}}_{\text{common cause detected}} + \underbrace{\beta\lambda_{DU}}_{\text{common cause undetected}} .
+\tag{13.6}\]</span></span></p>
+<p>Notice the difference from the PFD formula (Equation (<a href="#eq-pfd-kepletek" class="quarto-xref"><span>13.5</span></a>)): there the independent term contains the product of <em>two</em> durations (<span class="math inline">\(t_{CE}\,t_{GE}\)</span>, a probability), here only <em>one</em> (<span class="math inline">\(t_{CE}\)</span>, because the frequency of the first failure is already a frequency). And the common cause terms here are simply the rates, not multiplied by the time for which the fault persists.</p>
+<div id="fig-pfh-felbontas" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pfh-felbontas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/pfh-1oo2-felbontas.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pfh-felbontas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13.4: How the PFH of a two-channel (1oo2) function is made up. a) The three paths to dangerous failure. b) PFH components of the CobotCell stop function at 99% and 90% diagnostic coverage, on a logarithmic scale. In both cases the result is dominated by the common cause detected failure and stays well below the limit of SIL 3 and PL e.
+</figcaption>
+</figure>
+</div>
+<div class="doboz doboz-esetC"><div class="doboz-cim">CobotCell: the PFH of the safe stop, step by step</div><div class="doboz-tartalom">
+<p>The safe stop function of CobotCell is implemented on two independent channels (1oo2). The calculation has five steps.</p>
+<p><strong>1. Splitting the failure rate.</strong> For each channel <span class="math inline">\(\lambda_D = 10^{-6}\,\text{h}^{-1}\)</span> (the mean time to dangerous failure, MTTF<sub>D</sub>, is about 114 years). The diagnostic coverage is 99%, so <span class="math inline">\(\lambda_{DD} = 9.9\cdot10^{-7}\)</span> and <span class="math inline">\(\lambda_{DU} = 10^{-8}\,\text{h}^{-1}\)</span>. The common cause factors are <span class="math inline">\(\beta = 2\%\)</span> and <span class="math inline">\(\beta_D = 1\%\)</span>.</p>
+<p><strong>2. The equivalent down time.</strong> The undetected faults would be revealed only at the end of the twenty-year mission time (<span class="math inline">\(T_1 = 175{,}200\)</span> hours); the repair of detected faults takes 8 hours: <span class="math inline">\(t_{CE} = 0.01\cdot(87{,}600 + 8) + 0.99\cdot 8 = 884\)</span> hours.</p>
+<p><strong>3. The independent term.</strong> <span class="math inline">\(2\cdot(0.99\cdot 9.9\cdot10^{-7} + 0.98\cdot10^{-8})\cdot 0.98\cdot10^{-8}\cdot 884 = 1.7\cdot10^{-11}\,\text{h}^{-1}\)</span>.</p>
+<p><strong>4. The common cause terms.</strong> <span class="math inline">\(\beta_D\lambda_{DD} = 9.9\cdot10^{-9}\)</span> and <span class="math inline">\(\beta\lambda_{DU} = 2\cdot10^{-10}\,\text{h}^{-1}\)</span>.</p>
+<p><strong>5. Sum and evaluation.</strong> <span class="math inline">\(\text{PFH} = 1.01\cdot10^{-8}\,\text{h}^{-1}\)</span>, which meets the requirement of PL<sub>r</sub> = e (<span class="math inline">\(\text{PFH} &lt; 10^{-7}\)</span>, Table <a href="04-lifecycle.html#tbl-pl" class="quarto-xref"><span>4.6</span></a>) and falls in the SIL 3 range.</p>
+<p>The calculation also yields a surprising lesson: the PFH comes almost entirely from the term <span class="math inline">\(\beta_D\lambda_{DD}\)</span>, that is, from the common cause fraction of the <em>detected</em> faults (Figure <a href="#fig-pfh-felbontas" class="quarto-xref"><span>13.4</span></a>, part b). If the diagnostic coverage were only 90%, <span class="math inline">\(\lambda_{DU}\)</span> would increase tenfold and the independent term a hundredfold (to <span class="math inline">\(1.7\cdot10^{-9}\)</span>), yet the total PFH would rise only to <span class="math inline">\(1.27\cdot10^{-8}\)</span>. In high demand mode, diagnostics protect only if detecting the fault and reaching the safe state is faster than the next demand; and a simultaneous common cause failure of two channels can create a hazardous situation even before the diagnostic reaction. A fast diagnostic reaction and measures against common cause failures (separation, diversity) are therefore worth more in high demand functions than a further increase in diagnostic coverage.</p>
+</div></div>
+<p>For machinery, ISO 13849-1 also offers a simplified procedure, which gives the PFH and the performance level (PL) from tables on the basis of the category, the MTTF<sub>D</sub> per channel and the average diagnostic coverage; the measures against common cause failure are assessed by a scoring list, on which at least 65 points have to be reached from Category 2 upwards <span class="citation" data-cites="iso13849">(<a href="../references.html#ref-iso13849" role="doc-biblioref">ISO 2023</a>)</span>.</p>
+<div class="doboz doboz-esetB"><div class="doboz-cim">AutoBrake: hardware metrics according to ISO 26262</div><div class="doboz-tartalom">
+<p>For road vehicles, ISO 26262-5 assesses random hardware failures by three metrics (Table <a href="04-lifecycle.html#tbl-asil-metrikak" class="quarto-xref"><span>4.5</span></a>) <span class="citation" data-cites="iso26262">(<a href="../references.html#ref-iso26262" role="doc-biblioref">ISO 2018</a>)</span>: the single-point fault metric (SPFM), the latent fault metric (LFM) and the probabilistic metric for random hardware failures (PMHF), which measures the violation of the safety goal due to random hardware failures and is the counterpart of the PFH. Suppose that the total failure rate of the safety-related elements of the emergency braking control unit is 500 FIT (<span class="math inline">\(5\cdot10^{-7}\,\text{h}^{-1}\)</span>); of this, the rate of single-point faults and of residual faults not covered by the diagnostics is 3 FIT, and among the multiple-point faults the rate of the latent ones (noticed neither by the diagnostics nor by the driver) is 20 FIT. Then <span class="math inline">\(\text{SPFM} = 1 - 3/500 = 99.4\%\)</span> and <span class="math inline">\(\text{LFM} = 1 - 20/(500 - 3) = 96.0\%\)</span>, which meets the ASIL D targets (at least 99% and 90% respectively). The PMHF is dominated by the 3 FIT rate of the single-point and residual faults, because the contribution of latent double faults (a latent fault and a second fault present at the same time) is orders of magnitude smaller; so the ASIL D target of 10 FIT is also met. The reasoning is the same as in IEC 61508: separating detected from undetected faults, and limiting the time it takes to reveal the undetected ones.</p>
+</div></div>
+<div class="doboz doboz-eszkoz"><div class="doboz-cim">Where can you try it?</div><div class="doboz-tartalom">
+<ul>
+<li><strong>Exercise and app:</strong> with the browser-based <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/apps/sil.html" target="_blank" rel="noopener">PFD/SIL calculator</a> of <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/labs/11-sil.html">Exercise 11: SIL verification</a> you can put together the ReactorGuard safety function: as you change the architecture and failure data of the subsystems, the proof test interval, the common cause factors, the partial stroke test and the proof test coverage, you immediately see the PFD<sub>avg</sub>, the achievable SIL, the architectural constraints and the spurious trip rate.</li>
+<li><strong>Colab notebook:</strong> the <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/blob/gh-pages/en/practice/notebooks/11_sil.ipynb" target="_blank" rel="noopener">SIL verification notebook</a> also compares the formulas with the multiphase Markov model and with Monte Carlo simulation, draws the tornado diagram, and calculates the PFH of CobotCell as well.</li>
+<li><strong>Slide deck and quiz:</strong> <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/teaching/slides/13-sil.pdf">Slide deck 13 (PDF)</a> and <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/teaching/quizzes/13.html">Self-check quiz 13</a>.</li>
+<li><strong>Going further:</strong> the source of the formulas and of the architectural constraints is IEC 61508-2 and -6 <span class="citation" data-cites="iec61508">(<a href="../references.html#ref-iec61508" role="doc-biblioref">IEC 2010</a>)</span>, that of the process industry requirements IEC 61511-1 <span class="citation" data-cites="iec61511">(<a href="../references.html#ref-iec61511" role="doc-biblioref">IEC 2016</a>)</span>; the calculation of PFD and PFH, partial stroke testing and the imperfect proof test are covered in Rausand’s book <span class="citation" data-cites="rausand2014">(<a href="../references.html#ref-rausand2014" role="doc-biblioref">Rausand 2014</a>)</span>, practical calculations in the handbook by Smith and Simpson <span class="citation" data-cites="smith2020">(<a href="../references.html#ref-smith2020" role="doc-biblioref">Smith and Simpson 2020</a>)</span>, and a widely used source of failure data is SINTEF’s PDS handbook <span class="citation" data-cites="hauge2013">(<a href="../references.html#ref-hauge2013" role="doc-biblioref">Hauge et al. 2013</a>)</span>. The lessons of Buncefield are summarised in the report of the competent authorities <span class="citation" data-cites="hsebuncefield2011">(<a href="../references.html#ref-hsebuncefield2011" role="doc-biblioref">COMAH Competent Authority 2011</a>)</span>.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-osszefoglalo"><div class="doboz-cim">Summary</div><div class="doboz-tartalom">
+<ul>
+<li>The three pillars of SIL verification are the numerical target (PFD<sub>avg</sub> or PFH), the architectural constraints and the systematic capability; the assumptions of the calculation become operating requirements.</li>
+<li>Failures can be classified as safe, dangerous detected and dangerous undetected; the PFD is determined primarily by the dangerous undetected ones.</li>
+<li>The formulas of IEC 61508-6 are based on the equivalent down times of the channel and of the group; in redundant subsystems the common cause term is often dominant.</li>
+<li>The ReactorGuard function, with <span class="math inline">\(\text{PFD} = 1.37\cdot10^{-3}\)</span>, meets the requirement of <span class="math inline">\(2\cdot10^{-3}\)</span>; 90% of the PFD comes from the valves.</li>
+<li>By Route 1H of IEC 61508 the architectural constraints depend on the SFF, the type and the HFT; by Route 2H and IEC 61511 they depend only on the HFT.</li>
+<li>The quality of the test is decisive: a test coverage of 90% can invalidate the verification, and partial stroke testing can strengthen it.</li>
+<li>The fail-safe design increases the spurious trip rate; a redundant power supply and 2oo3 voting preserve both safety and availability.</li>
+<li>In high demand mode the PFH is the measure; the common cause fraction of the detected faults and the diagnostic reaction time are then particularly important.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-onell"><div class="doboz-cim">Check yourself</div><div class="doboz-tartalom">
+<ol type="1">
+<li>A transmitter has <span class="math inline">\(\lambda_S = 3\cdot10^{-7}\)</span>, <span class="math inline">\(\lambda_{DD} = 9\cdot10^{-7}\)</span> and <span class="math inline">\(\lambda_{DU} = 3\cdot10^{-7}\,\text{h}^{-1}\)</span>. What are its DC and SFF? As a Type B element with HFT = 0, up to what SIL can it be used by Route 1H?</li>
+<li>Calculate the PFD<sub>avg</sub> of a 1oo1 valve with <span class="math inline">\(\lambda_{DU} = 2.5\cdot10^{-6}\,\text{h}^{-1}\)</span>, <span class="math inline">\(T_1 = 2\)</span> years and MTTR = 8 hours. Which SIL range does it fall in?</li>
+<li>Why does replacing the ReactorGuard transmitters with a 2oo3 architecture do little to reduce the PFD? Why is it worth considering all the same?</li>
+<li>The common cause factor of the ReactorGuard valves is 10%. What technical measures could reduce it?</li>
+<li>Why can it invalidate the SIL verification if the operator extends the proof test interval from one year to two?</li>
+<li>Calculate the PFH of a 1oo2 function if for each channel <span class="math inline">\(\lambda_{DD} = 9\cdot10^{-7}\)</span> and <span class="math inline">\(\lambda_{DU} = 10^{-7}\,\text{h}^{-1}\)</span>, with <span class="math inline">\(\beta = 2\%\)</span>, <span class="math inline">\(\beta_D = 1\%\)</span>, <span class="math inline">\(T_1 = 20\)</span> years and MTTR = 8 hours. Which term is the largest?</li>
+<li>At Buncefield the lever was left in an inoperable position after the level switch had been tested. How would this appear in the PFD calculation, and which pillar (numerical target, architectural constraint, systematic capability) does its prevention belong to?</li>
+</ol>
+<details class="megoldas"><summary>Solution</summary>
+<ol type="1">
+<li><span class="math inline">\(\lambda_D = 1.2\cdot10^{-6}\)</span>, <span class="math inline">\(\text{DC} = 9/12 = 75\%\)</span>; <span class="math inline">\(\text{SFF} = (3 + 9)/15 = 80\%\)</span>. As a Type B element with HFT = 0 and an SFF between 60% and 90%, it can be used up to SIL 1 by Route 1H.</li>
+<li><span class="math inline">\(\text{PFD} = 2.5\cdot10^{-6}\cdot(8760 + 8) = 2.19\cdot10^{-2}\)</span>; SIL 1 range (<span class="math inline">\(10^{-2} \le \text{PFD} &lt; 10^{-1}\)</span>).</li>
+<li>Because the PFD of the transmitters is dominated by the common cause term even with 1oo2 (<span class="math inline">\(8.8\cdot10^{-5}\)</span>), which 2oo3 does not change, and the transmitters account for only 7% of the PFD of the function. The advantage of 2oo3 is that it greatly reduces spurious trips, and that fault tolerance is retained even while a transmitter is under maintenance (in 1oo2 mode).</li>
+<li>Separate solenoid valves and actuator air supplies, valves of different type or make (diversity), physical separation, maintenance and testing staggered in time and done by different people, materials better suited to the process medium, and partial stroke testing, which also reveals some of the common cause faults early.</li>
+<li>Because the PFD is nearly proportional to the test interval: with two years the PFD of the function is <span class="math inline">\(2.95\cdot10^{-3}\)</span>, which exceeds the requirement of <span class="math inline">\(2\cdot10^{-3}\)</span>. The proof test interval is an assumption of the verification, so the verification has to be repeated before the change is made (management of change, Chapter <a href="04-lifecycle.html" class="quarto-xref"><span>4</span></a>).</li>
+<li><span class="math inline">\(t_{CE} = 0.1\cdot 87{,}608 + 0.9\cdot 8 = 8768\)</span> hours; the independent term is <span class="math inline">\(2\cdot(0.99\cdot9\cdot10^{-7} + 0.98\cdot10^{-7})\cdot0.98\cdot10^{-7}\cdot8768 = 1.70\cdot10^{-9}\)</span>, and the common cause terms are <span class="math inline">\(9\cdot10^{-9}\)</span> and <span class="math inline">\(2\cdot10^{-9}\)</span>; in total <span class="math inline">\(1.27\cdot10^{-8}\,\text{h}^{-1}\)</span>. The largest is the common cause detected term (<span class="math inline">\(\beta_D\lambda_{DD}\)</span>).</li>
+<li>After the test the switch was left in a state with a hidden fault, so the assumption of the PFD calculation that “the test restores the fault-free state” did not hold: the real PFD did not drop back to zero after the test but was close to one. This is a systematic fault (a missing instruction, an incomplete maintenance procedure), so it belongs to the pillar of systematic capability: it is prevented by the manufacturer’s safety manual, a written test procedure, checking the reinstatement after the test and preparing the maintenance staff. The last step of a well-written proof test procedure is always to verify that the function has been returned to its operating state.</li>
+</ol>
+</details>
+</div></div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-aria31312" class="csl-entry" role="listitem">
+BARPI. 2006. <em>Explosion Et Incendie Dans Un Dépôt Pétrolier, <span>Buncefield</span>, <span>Royaume-Uni</span>, 11 Décembre 2005 (<span>ARIA</span> 31312)</em>. Base de données ARIA, Ministère de la Transition écologique. <a href="https://www.aria.developpement-durable.gouv.fr/fiche_detaillee/31312_en/?lang=en">https://www.aria.developpement-durable.gouv.fr/fiche_detaillee/31312_en/?lang=en</a>.
+</div>
+<div id="ref-hsebuncefield2011" class="csl-entry" role="listitem">
+COMAH Competent Authority. 2011. <em>Buncefield: Why Did It Happen? The Underlying Causes of the Explosion and Fire at the <span>Buncefield</span> Oil Storage Depot, <span>Hemel Hempstead</span>, <span>Hertfordshire</span> on 11 December 2005</em>. Health; Safety Executive, Environment Agency, Scottish Environment Protection Agency.
+</div>
+<div id="ref-hauge2013" class="csl-entry" role="listitem">
+Hauge, Stein, Mary Ann Lundteigen, Per Hokstad, and Solfrid Håbrekke. 2013. <em>Reliability Prediction Method for Safety Instrumented Systems – <span>PDS</span> Method Handbook</em>. SINTEF A24442. SINTEF.
+</div>
+<div id="ref-iec61508" class="csl-entry" role="listitem">
+IEC. 2010. <em><span>IEC</span> 61508-1…7: Functional Safety of Electrical/Electronic/Programmable Electronic Safety-Related Systems</em>. 2nd edn. International Electrotechnical Commission.
+</div>
+<div id="ref-iec61511" class="csl-entry" role="listitem">
+IEC. 2016. <em><span>IEC</span> 61511-1: Functional Safety – Safety Instrumented Systems for the Process Industry Sector – Part 1: Framework, Definitions, System, Hardware and Application Programming Requirements</em>. 2nd edn.
+</div>
+<div id="ref-iso26262" class="csl-entry" role="listitem">
+ISO. 2018. <em><span>ISO</span> 26262-1…12: Road Vehicles – Functional Safety</em>. 2nd edn.
+</div>
+<div id="ref-iso13849" class="csl-entry" role="listitem">
+ISO. 2023. <em><span>ISO</span> 13849-1: Safety of Machinery – Safety-Related Parts of Control Systems – Part 1: General Principles for Design</em>. 4th edn.
+</div>
+<div id="ref-lundteigen2009" class="csl-entry" role="listitem">
+Lundteigen, Mary Ann, and Marvin Rausand. 2009. <span>‘Architectural Constraints in <span>IEC</span> 61508: Do They Have the Intended Effect?’</span> <em>Reliability Engineering &amp; System Safety</em> 94 (2): 520–25. <a href="https://doi.org/10.1016/j.ress.2008.06.003">https://doi.org/10.1016/j.ress.2008.06.003</a>.
+</div>
+<div id="ref-rausand2014" class="csl-entry" role="listitem">
+Rausand, Marvin. 2014. <em>Reliability of Safety-Critical Systems: Theory and Applications</em>. Wiley. <a href="https://doi.org/10.1002/9781118776353">https://doi.org/10.1002/9781118776353</a>.
+</div>
+<div id="ref-smith2020" class="csl-entry" role="listitem">
+Smith, David J., and Kenneth G. L. Simpson. 2020. <em>The Safety Critical Systems Handbook: A Straightforward Guide to Functional Safety</em>. 5th edn. Butterworth-Heinemann.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/biztonsagkritikus-rendszerek\/en\/handbook\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/12-markov.html" class="pagination-link" aria-label="Markov models and availability">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Markov models and availability</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/14-architectures.html" class="pagination-link" aria-label="Safe architectures and design principles">
+        <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Safe architectures and design principles</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 János Abonyi · University of Pannonia · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/">Practical guide</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

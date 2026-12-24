@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Open-access handbook on the design and assurance of safety-critical systems: accident models, risk assessment, HAZOP, FMEA, STPA, fault trees, LOPA, Markov models, SIL verification, safe architectures, software, human factors, the safety case, SOTIF, machine learning and cybersecurity.">
+
+<title>18&nbsp; Artificial intelligence in safety-critical systems – Safety-Critical Systems</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../references.html" rel="next">
+<link href="../chapters/17-safety-case.html" rel="prev">
+<link href="../assets/logo/pe-favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-18038207a4bfd50187eff2b2f0526436.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-b782e8c9483d78fae688a1cc86c2872f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+
+
+<meta property="og:title" content="18&nbsp; Artificial intelligence in safety-critical systems – Safety-Critical Systems">
+<meta property="og:description" content="Open-access handbook on the design and assurance of safety-critical systems: accident models, risk assessment, HAZOP, FMEA, STPA, fault trees, LOPA, Markov models, SIL verification, safe architectures, software, human factors, the safety case, SOTIF, machine learning and cybersecurity.">
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/handbook/abrak/gen/terkep-18.svg">
+<meta property="og:site_name" content="Safety-Critical Systems">
+<link rel="alternate" hreflang="hu" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/18-uj-kihivasok.html"><link rel="alternate" hreflang="en" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/handbook/chapters/18-artificial-intelligence.html"><link rel="alternate" hreflang="x-default" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/handbook/chapters/18-artificial-intelligence.html"></head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/">
+    <span class="navbar-title">Safety-Critical Systems</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Handbook</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/"> 
+<span class="menu-text">Practical guide</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/18-uj-kihivasok.html"> 
+<span class="menu-text">Magyar</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">All textbooks</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/tree/main/en/text/kezikonyv/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../safety-critical-systems.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Download PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../safety-critical-systems.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Download ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/17-safety-case.html">Part V – Assurance and artificial intelligence</a></li><li class="breadcrumb-item"><a href="../chapters/18-artificial-intelligence.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Artificial intelligence in safety-critical systems</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/" class="sidebar-logo-link">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I – Foundations</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-accidents.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Why do systems fail? Accidents and accident models</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-concepts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Concepts: hazard, risk, safety, reliability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-risk-assessment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Risk assessment and the acceptability of risk</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-lifecycle.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">The safety life cycle and the system of standards</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II – Hazard identification</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-hazard-identification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Hazard identification: from hazard lists to HAZOP</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-fmea.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">FMEA, FMECA and FMEDA</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-stpa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Systems-theoretic hazard analysis: STAMP and STPA</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III – Quantitative reliability and safety</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-reliability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Reliability theory and lifetime data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-rbd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">System reliability: block diagrams and k-out-of-n systems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-fault-tree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Fault tree analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-event-tree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Event trees, layers of protection and the bow-tie model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-markov.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Markov models and availability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-sil.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Verifying safety integrity: PFD, PFH and SIL</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part IV – Designing for safety</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-architectures.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Safe architectures and design principles</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-software.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Software safety</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-human.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">People in safety-critical systems</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Part V – Assurance and artificial intelligence</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-safety-case.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Safety case, intended functionality and cybersecurity</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-artificial-intelligence.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Artificial intelligence in safety-critical systems</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/a-probability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Summary of probability theory</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/b-case-studies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">The three case studies</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/c-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">English–Hungarian glossary</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/d-standards.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Standards and legislation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/e-abbreviations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Abbreviations</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-gepi-tanulas" id="toc-sec-gepi-tanulas" class="nav-link active" data-scroll-target="#sec-gepi-tanulas"><span class="header-section-number">18.1</span> What makes a learning component different?</a></li>
+  <li><a href="#sec-ml-igazolas" id="toc-sec-ml-igazolas" class="nav-link" data-scroll-target="#sec-ml-igazolas"><span class="header-section-number">18.2</span> How do we justify the safety of a learning component?</a>
+  <ul class="collapse">
+  <li><a href="#sec-simplex" id="toc-sec-simplex" class="nav-link" data-scroll-target="#sec-simplex"><span class="header-section-number">18.2.1</span> Architecture as the most powerful tool</a></li>
+  </ul></li>
+  <li><a href="#sec-mi-retegek" id="toc-sec-mi-retegek" class="nav-link" data-scroll-target="#sec-mi-retegek"><span class="header-section-number">18.3</span> Three layers: product, organisation, law</a>
+  <ul class="collapse">
+  <li><a href="#sec-iso42001" id="toc-sec-iso42001" class="nav-link" data-scroll-target="#sec-iso42001"><span class="header-section-number">18.3.1</span> The AI management system: ISO/IEC 42001</a></li>
+  <li><a href="#sec-mi-rendelet" id="toc-sec-mi-rendelet" class="nav-link" data-scroll-target="#sec-mi-rendelet"><span class="header-section-number">18.3.2</span> The requirements of the EU AI Act</a></li>
+  <li><a href="#sec-mi-illesztes" id="toc-sec-mi-illesztes" class="nav-link" data-scroll-target="#sec-mi-illesztes"><span class="header-section-number">18.3.3</span> How do the three layers fit together?</a></li>
+  </ul></li>
+  <li><a href="#sec-uj-szabalyozas" id="toc-sec-uj-szabalyozas" class="nav-link" data-scroll-target="#sec-uj-szabalyozas"><span class="header-section-number">18.4</span> The regulatory timetable</a></li>
+  <li><a href="#sec-mi-eszkoz" id="toc-sec-mi-eszkoz" class="nav-link" data-scroll-target="#sec-mi-eszkoz"><span class="header-section-number">18.5</span> Artificial intelligence as a tool for the safety engineer</a></li>
+  <li><a href="#sec-kitekintes" id="toc-sec-kitekintes" class="nav-link" data-scroll-target="#sec-kitekintes"><span class="header-section-number">18.6</span> Looking further</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/17-safety-case.html">Part V – Assurance and artificial intelligence</a></li><li class="breadcrumb-item"><a href="../chapters/18-artificial-intelligence.html"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Artificial intelligence in safety-critical systems</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-uj-kihivasok" class="quarto-section-identifier"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Artificial intelligence in safety-critical systems</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="../abrak/gen/terkep-18.svg" class="img-fluid" style="width:100.0%"></p>
+<div class="doboz doboz-nyito"><div class="doboz-cim">Cruise: a robotaxi that did not know what was underneath it (2023)</div><div class="doboz-tartalom">
+<p>On the evening of 2 October 2023, a car driven by a human struck a pedestrian at an intersection in San Francisco, and the impact threw her in front of a driverless Cruise robotaxi travelling in the adjacent lane. The robotaxi braked but ran her over. After a brief stop, the vehicle tried to pull over to the side of the road, because it did not detect that the woman was underneath it, and dragged her for some six metres (20 feet) <span class="citation" data-cites="nhtsa2024cruise doj2024cruise">(<a href="../references.html#ref-nhtsa2024cruise" role="doc-biblioref">National Highway Traffic Safety Administration 2024</a>; <a href="../references.html#ref-doj2024cruise" role="doc-biblioref">U.S. Attorney’s Office, Northern District of California 2024</a>)</span>. The victim was seriously injured. The California authority suspended the company’s permits, and Cruise halted its driverless operations nationwide <span class="citation" data-cites="ap2024cruise">(<a href="../references.html#ref-ap2024cruise" role="doc-biblioref">Chapman 2024</a>)</span>.</p>
+<p>The second half of the accident took place inside the organisation. Cruise’s first reports to the US National Highway Traffic Safety Administration (NHTSA) did not mention that the vehicle had dragged the pedestrian; the agency therefore imposed a penalty of 1.5 million dollars and strict reporting obligations <span class="citation" data-cites="nhtsa2024cruise">(<a href="../references.html#ref-nhtsa2024cruise" role="doc-biblioref">National Highway Traffic Safety Administration 2024</a>)</span>. In an agreement with the US Department of Justice, the company admitted that it had submitted a false report to influence a federal investigation, and paid a fine of 500,000 dollars <span class="citation" data-cites="doj2024cruise">(<a href="../references.html#ref-doj2024cruise" role="doc-biblioref">U.S. Attorney’s Office, Northern District of California 2024</a>)</span>.</p>
+</div></div>
+<p>The Cruise case raises two questions at once, and this chapter seeks an answer to both. The first is technical: how can a system be safe if its perception and its decisions come from models built by machine learning, and if it makes the wrong decision in a rare situation that its developers did not expect (a person underneath the vehicle)? The second is organisational and legal: how can we ensure that the organisation that develops and operates such a system uncovers the lessons honestly, shares them with the authorities, and improves the system accordingly? The first question is answered by the toolkit of functional safety and SOTIF, supplemented with methods specific to machine learning. The second is answered by a new standard, ISO/IEC 42001, which describes AI management systems, and by the European Union’s AI Act. The main message of the chapter is that these are not two separate worlds: the safety engineer’s toolkit forms the backbone of what the regulation and the management system require.</p>
+<p>The chapter is structured accordingly. First we look at how a learning component differs, and what methods have been developed to justify its safety. Then we discuss architecture as the most powerful tool. Next comes the new part of the chapter: the three layers of product, organisation and law, ISO/IEC 42001, the requirements of the EU AI Act, and how the two fit together with functional safety. Using the example of CobotCell, we follow the path by which an AI component reaches conformity. At the end of the chapter we review the regulatory timetable, the responsible use of artificial intelligence as an engineering tool, and the closing thoughts of the book.</p>
+<div class="doboz doboz-cel"><div class="doboz-cim">Learning outcomes</div><div class="doboz-tartalom">
+<p>By the end of this chapter you will be able to</p>
+<ul>
+<li>summarise the main challenges of the safety of machine learning components, and the answers given by AMLAS, ISO/PAS 8800, ISO/IEC TR 5469 and the forthcoming ISO/IEC TS 22440;</li>
+<li>propose a safety architecture for a system containing a machine learning component;</li>
+<li>explain the structure of the AI management system of ISO/IEC 42001, and distinguish functional safety risk from AI risk and from impact assessment;</li>
+<li>map the EU requirements for high-risk AI systems to the corresponding practices of functional safety and ISO/IEC 42001;</li>
+<li>plan the path of an AI component to conformity, including change management and monitoring during operation;</li>
+<li>use large language models responsibly to support safety analyses.</li>
+</ul>
+</div></div>
+<section id="sec-gepi-tanulas" class="level2" data-number="18.1">
+<h2 data-number="18.1" class="anchored" data-anchor-id="sec-gepi-tanulas"><span class="header-section-number">18.1</span> What makes a learning component different?</h2>
+<p>Machine learning (ML) components, especially deep neural networks, achieve outstanding performance in tasks for which no conventional algorithm can be written: interpreting images and scenes, recognising complex patterns, predicting human behaviour. From the point of view of safety justification, however, they differ fundamentally from conventional software:</p>
+<ul>
+<li><strong>The data are the specification.</strong> The behaviour of the component is determined not by individually written requirements but by the training data. If a situation is not adequately represented in the data, the behaviour of the model there is unpredictable.</li>
+<li><strong>Distributional shift.</strong> The model works well on the distribution of the training data; if the real environment differs from this (new vehicle types, a different climate, worn road markings), performance may deteriorate unnoticed.</li>
+<li><strong>Robustness.</strong> Szegedy and co-authors showed that carefully chosen changes to the input, imperceptible to the eye, can lead a neural network to a completely wrong classification <span class="citation" data-cites="szegedy2014">(<a href="../references.html#ref-szegedy2014" role="doc-biblioref">Szegedy et al. 2014</a>)</span>; this is a safety risk and a security risk at the same time.</li>
+<li><strong>Opacity.</strong> The internal operation of the model cannot be traced back to rules that humans can understand, so conventional review and structural coverage cannot be applied.</li>
+<li><strong>Unintended optimisation.</strong> Amodei and co-authors described numerous ways in which a learning system can satisfy its objective function contrary to the designers’ intentions, with undesirable side effects <span class="citation" data-cites="amodei2016">(<a href="../references.html#ref-amodei2016" role="doc-biblioref">Amodei et al. 2016</a>)</span>.</li>
+</ul>
+<p>According to the analysis of Salay, Queiroz and Czarnecki, a considerable proportion of the software development methods of ISO 26262 can be applied to machine learning components only partially or not at all <span class="citation" data-cites="salay2017">(<a href="../references.html#ref-salay2017" role="doc-biblioref">Salay et al. 2017</a>)</span>. Several guidelines and standards have been produced in recent years in response to this challenge.</p>
+<p>All this can also be put in the terms of Section <a href="17-safety-case.html#sec-sotif" class="quarto-xref"><span>17.5</span></a>: a machine learning component is the foremost source of functional insufficiencies, and its triggering conditions often cannot be described by rules meaningful to humans. The Cruise case shows this well. After the collision, the vehicle should have recognised a situation that can hardly have occurred in the training data, and the safety manoeuvre it chose (pulling over) became dangerous in precisely this situation.</p>
+</section>
+<section id="sec-ml-igazolas" class="level2" data-number="18.2">
+<h2 data-number="18.2" class="anchored" data-anchor-id="sec-ml-igazolas"><span class="header-section-number">18.2</span> How do we justify the safety of a learning component?</h2>
+<p>Several methodologies, guidelines and standards have been produced in recent years for the safety justification of machine learning components. What they have in common is that they supplement the conventional software V-model with a data and model life cycle, and use the safety case (Chapter <a href="17-safety-case.html" class="quarto-xref"><span>17</span></a>) to bring the evidence together.</p>
+<p><strong>AMLAS</strong> (<em>Assurance of Machine Learning for use in Autonomous Systems</em>) is the methodology of the University of York. It breaks the development of the machine learning component down into six stages, and assigns a safety argument pattern and the necessary evidence to each (Figure <a href="#fig-amlas-folyamat" class="quarto-xref"><span>18.1</span></a>) <span class="citation" data-cites="hawkins2021">(<a href="../references.html#ref-hawkins2021" role="doc-biblioref">Hawkins et al. 2021</a>)</span>: definition of the safety scope of the machine learning; the safety requirements of the component (for example requirements for performance, robustness and interpretability); data management (relevance, completeness, accuracy and balance of the training, validation and test data); training of the model; verification of the model (on independent test data, with robustness tests and, where possible, with formal methods); and finally deployment and monitoring during operation.</p>
+<div id="fig-amlas-folyamat" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-amlas-folyamat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/amlas-folyamat.svg" class="img-fluid figure-img" style="width:92.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-amlas-folyamat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;18.1: The six stages of AMLAS. Each stage produces a safety argument pattern and the associated evidence; the experience of verification and deployment feeds back into the requirements.
+</figcaption>
+</figure>
+</div>
+<p><strong>ISO/PAS 8800</strong> provides guidance on the safety of road vehicle systems containing artificial intelligence: as a supplement to ISO 26262 and ISO 21448, it covers the safety life cycle of AI-based system elements, the derivation of safety requirements, the data life cycle and monitoring during operation <span class="citation" data-cites="isopas8800">(<a href="../references.html#ref-isopas8800" role="doc-biblioref">ISO 2024</a>)</span>.</p>
+<p>The sector-independent technical report <strong>ISO/IEC TR 5469</strong> starts from the observation that AI can appear in three kinds of role around a safety system <span class="citation" data-cites="isotr5469">(<a href="../references.html#ref-isotr5469" role="doc-biblioref">ISO/IEC 2024</a>)</span>: <em>inside</em> the safety function, as its implementation; <em>outside</em> the safety function, as AI-controlled equipment protected by a conventional, non-AI safety function; and finally as a <em>tool for developing</em> safety functions. The three roles mean three different justification tasks (Figure <a href="#fig-mi-szerepek" class="quarto-xref"><span>18.2</span></a>). The report is informative; the sector-independent technical specification that formulates requirements, ISO/IEC TS 22440, is currently a committee draft <span class="citation" data-cites="isots22440">(<a href="../references.html#ref-isots22440" role="doc-biblioref">ISO/IEC 2026</a>)</span>.</p>
+<div id="fig-mi-szerepek" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mi-szerepek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/mi-szerepek.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mi-szerepek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;18.2: The three roles of AI around a safety system according to ISO/IEC TR 5469. Case a) is the most difficult, because there the model itself is the safety function; b) is the most common solution today and the easiest to justify; c) is a question of qualifying development tools.
+</figcaption>
+</figure>
+</div>
+<section id="sec-simplex" class="level3" data-number="18.2.1">
+<h3 data-number="18.2.1" class="anchored" data-anchor-id="sec-simplex"><span class="header-section-number">18.2.1</span> Architecture as the most powerful tool</h3>
+<p>Perhaps the most powerful tool for the safety of machine learning components is architecture. The idea of the <strong>Simplex architecture</strong> is to place alongside a high-performance controller that is hard to verify a simple safety controller that can be verified by conventional methods, together with decision logic that switches over to the simple controller when the state of the system approaches the boundary of the safe region <span class="citation" data-cites="sha2001">(<a href="../references.html#ref-sha2001" role="doc-biblioref">Sha 2001</a>)</span>. The same pattern appears in the E-Gas monitoring of Section <a href="14-architectures.html#sec-egas" class="quarto-xref"><span>14.6</span></a> and in ReactorGuard’s independent safety function: a simple, diverse, independent monitor checks the complex function. Applied to machine learning components, this may be a physical plausibility check (the vehicle may not brake hard if none of the independent sensors sees an obstacle), a safety envelope based on a conventional sensor (the certified laser scanner limits the speed of the robot, whatever the camera-based AI suggests), or the recognition that the input is <em>out of distribution</em>, which then triggers a switch to a more cautious mode.</p>
+<p>The Simplex pattern is the technical implementation of role b) of ISO/IEC TR 5469 (Figure <a href="#fig-mi-szerepek" class="quarto-xref"><span>18.2</span></a>). Its advantage is that it shifts the burden of safety justification: we have to prove not that the model never errs, but that the monitor always catches the model’s error in time. This has a price: the monitor can check only what can be formulated in simple, verifiable rules, and its every intervention comes at the expense of performance (availability), as the CobotCell example in Chapter <a href="12-markov.html" class="quarto-xref"><span>12</span></a> also showed.</p>
+</section>
+</section>
+<section id="sec-mi-retegek" class="level2" data-number="18.3">
+<h2 data-number="18.3" class="anchored" data-anchor-id="sec-mi-retegek"><span class="header-section-number">18.3</span> Three layers: product, organisation, law</h2>
+<p>The second half of the Cruise case is a warning that the safety of a learning system does not end at the boundary of the product. The behaviour of the model depends on the data, on the training and on the updates made during operation, in other words on the <em>organisation</em> that manages these. And it is the <em>law</em> that holds the organisation to account. The safety of AI systems can therefore be interpreted in three layers (Figure <a href="#fig-mi-retegek" class="quarto-xref"><span>18.3</span></a>):</p>
+<ul>
+<li><strong>the layer of the product and the function:</strong> is the function safe? This is justified with the tools of functional safety (IEC 61508, ISO 26262, ISO 13849), SOTIF (ISO 21448), the AI-specific guidelines (AMLAS, ISO/PAS 8800, ISO/IEC TR 5469) and cybersecurity (IEC 62443, ISO/SAE 21434);</li>
+<li><strong>the layer of the organisation:</strong> is the organisation capable of developing, operating and improving its AI systems consistently and under control? The framework for this is the AI management system of ISO/IEC 42001, functional safety management and quality management;</li>
+<li><strong>the layer of law and the market:</strong> can we demonstrate all this to the authority and to the market? The framework for this is the EU AI Act, the Machinery Regulation and the Cyber Resilience Act, together with the harmonised standards developed for them.</li>
+</ul>
+<div id="fig-mi-retegek" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mi-retegek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/mi-retegek.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mi-retegek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;18.3: The three layers of the safety of AI systems. Requirements flow downwards and evidence flows upwards; the layers are connected by the integrated, living safety case, which is also the backbone of the technical documentation.
+</figcaption>
+</figure>
+</div>
+<section id="sec-iso42001" class="level3" data-number="18.3.1">
+<h3 data-number="18.3.1" class="anchored" data-anchor-id="sec-iso42001"><span class="header-section-number">18.3.1</span> The AI management system: ISO/IEC 42001</h3>
+<p>ISO/IEC 42001 is the first international standard to set out requirements for establishing, operating and continually improving an artificial intelligence management system (AIMS); it was published in December 2023 <span class="citation" data-cites="iso42001">(<a href="../references.html#ref-iso42001" role="doc-biblioref">ISO/IEC 2023</a>)</span>. Its structure follows that of other ISO management system standards (for example the quality management standard ISO 9001 or the information security standard ISO/IEC 27001), so it can be operated together with these in a single integrated management system. From the context of the organisation (4) through leadership (5), planning (6), support (7), operation (8) and performance evaluation (9) to improvement (10), its main clauses describe the familiar plan–do–check–act cycle <span class="citation" data-cites="iso42001">(<a href="../references.html#ref-iso42001" role="doc-biblioref">ISO/IEC 2023</a>)</span>.</p>
+<p>The three key concepts of the standard are AI risk assessment (6.1.2), AI risk treatment (6.1.3) and <strong>AI system impact assessment</strong> (6.1.4). The last of these examines what consequences the AI system, its intended use and its foreseeable misuse may have for individuals, groups and society <span class="citation" data-cites="iso42001">(<a href="../references.html#ref-iso42001" role="doc-biblioref">ISO/IEC 2023</a>)</span>. The normative Annex A lists 38 <em>controls</em> organised around nine objectives: from the AI policy (A.2), internal organisation (A.3) and resources (A.4), through assessing impacts (A.5), the AI system life cycle (A.6) and data for AI systems (A.7), to information for interested parties (A.8), the use of AI systems (A.9) and relationships with third parties and customers (A.10) <span class="citation" data-cites="iso42001">(<a href="../references.html#ref-iso42001" role="doc-biblioref">ISO/IEC 2023</a>)</span>. The organisation chooses from these, and justifies in a statement of applicability which ones it applies or omits, and why; Annex B gives guidance on implementation.</p>
+<p>For the safety engineer, the most important realisation is that ISO/IEC 42001 is <em>not</em> a safety standard in the sense of this book. It does not define integrity levels, does not say what error frequency is acceptable, and does not prescribe architectural constraints. At the same time, its concept of risk is <em>broader</em> than that of functional safety: besides physical injury, it includes fairness, privacy, transparency and societal impacts. The two therefore complement each other (Table <a href="#tbl-kockazatfogalmak" class="quarto-xref"><span>18.1</span></a>): ISO/IEC 42001 ensures that the organisation asks <em>regularly and in a controlled way</em> what the AI system may cause, and functional safety ensures that the response to physical hazards has <em>engineering precision</em>.</p>
+<div id="tbl-kockazatfogalmak" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[16,42,42]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-kockazatfogalmak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;18.1: The concept of risk in functional safety and in AI management
+</figcaption>
+<div aria-describedby="tbl-kockazatfogalmak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 42%">
+<col style="width: 42%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Aspect</th>
+<th style="text-align: left;">Functional safety (IEC 61508, ISO 26262)</th>
+<th style="text-align: left;">AI management (ISO/IEC 42001)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">What does it protect?</td>
+<td style="text-align: left;">people’s health, property and the environment from physical harm</td>
+<td style="text-align: left;">individuals, groups and society from any harmful impact of the AI system</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Source of risk</td>
+<td style="text-align: left;">failures, systematic faults</td>
+<td style="text-align: left;">the characteristics, data, use and misuse of the AI system</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Target</td>
+<td style="text-align: left;">numerical (SIL, ASIL, PL, PFD, PFH)</td>
+<td style="text-align: left;">acceptance criteria defined by the organisation</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Justification</td>
+<td style="text-align: left;">safety case, independent assessment</td>
+<td style="text-align: left;">internal audit, management review, certification</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Scope</td>
+<td style="text-align: left;">the life cycle of one product or function</td>
+<td style="text-align: left;">all AI systems of the organisation</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-mi-rendelet" class="level3" data-number="18.3.2">
+<h3 data-number="18.3.2" class="anchored" data-anchor-id="sec-mi-rendelet"><span class="header-section-number">18.3.2</span> The requirements of the EU AI Act</h3>
+<p>Regulation (EU) 2024/1689 on artificial intelligence (the EU AI Act) introduces risk-based regulation <span class="citation" data-cites="eu2024ai">(<a href="../references.html#ref-eu2024ai" role="doc-biblioref">European Parliament and Council 2024a</a>)</span>. From the point of view of safety-critical systems, the most important category is the <strong>high-risk AI system</strong>: this includes every AI system that is a safety component of a product covered by EU harmonisation legislation (for example the rules on machinery, toys, lifts or medical devices), or is itself such a product, and that is required to undergo third-party conformity assessment <span class="citation" data-cites="eu2024ai">(<a href="../references.html#ref-eu2024ai" role="doc-biblioref">European Parliament and Council 2024a</a>)</span>. The requirements for high-risk systems are set out in Section 2 of Chapter III of the regulation: a risk management system for the whole life cycle (Article 9), requirements for data governance and data quality (Article 10), technical documentation (Article 11), automatic logging (Article 12), transparency and information for deployers (Article 13), human oversight (Article 14), and an appropriate level of accuracy, robustness and cybersecurity (Article 15). The provider must operate a quality management system (Article 17), and, once the system is on the market, must monitor its operation (Article 72) and report serious incidents (Article 73) <span class="citation" data-cites="eu2024ai">(<a href="../references.html#ref-eu2024ai" role="doc-biblioref">European Parliament and Council 2024a</a>)</span>.</p>
+<p>From the point of view of machine learning, the concept of <strong>substantial modification</strong> is especially important. If a system already placed on the market is changed in a way that was not foreseen in the original conformity assessment and that affects compliance with the requirements, a new conformity assessment is needed <span class="citation" data-cites="eu2024ai">(<a href="../references.html#ref-eu2024ai" role="doc-biblioref">European Parliament and Council 2024a</a>)</span>. For systems that continue to learn, however, changes that the provider determined in advance, and that were assessed as part of the technical documentation at the time of the initial conformity assessment, do not constitute a substantial modification <span class="citation" data-cites="eu2024ai">(<a href="../references.html#ref-eu2024ai" role="doc-biblioref">European Parliament and Council 2024a</a>)</span>. Translated into engineering language, this is a <em>pre-justified change envelope</em>: learning is allowed, but only within a justified range fixed in advance.</p>
+<p>Harmonised standards make it easier to meet the requirements. The first of these, EN 18286, describes the quality management system of providers of high-risk AI systems; the Commission published its reference in October 2026, so its application confers a presumption of conformity with Article 11(1) and Article 17(1) <span class="citation" data-cites="en18286 eu2026hs">(<a href="../references.html#ref-en18286" role="doc-biblioref">CEN-CENELEC 2026a</a>; <a href="../references.html#ref-eu2026hs" role="doc-biblioref">European Commission 2026a</a>)</span>. The European Commission pointed out specifically that the objectives and concepts of ISO/IEC 42001 do not coincide with the quality management requirements of the regulation, which is why a new standard tailored to the regulation was needed <span class="citation" data-cites="ec2026aistd">(<a href="../references.html#ref-ec2026aistd" role="doc-biblioref">European Commission 2026b</a>)</span>. The harmonised standards for risk management, data quality, cybersecurity and the trustworthiness framework are still being prepared. The draft risk management standard (prEN 18228) deserves the safety engineer’s attention: it covers risks to health, safety and fundamental rights alike, applies to the whole life cycle, and requires objective acceptance criteria from the provider, but does not define their level <span class="citation" data-cites="pren18228">(<a href="../references.html#ref-pren18228" role="doc-biblioref">CEN-CENELEC 2026b</a>)</span>. This way of thinking is close to the tolerability principles of Chapter <a href="03-risk-assessment.html" class="quarto-xref"><span>3</span></a>.</p>
+</section>
+<section id="sec-mi-illesztes" class="level3" data-number="18.3.3">
+<h3 data-number="18.3.3" class="anchored" data-anchor-id="sec-mi-illesztes"><span class="header-section-number">18.3.3</span> How do the three layers fit together?</h3>
+<p>If we place the requirements of the EU AI Act, the corresponding parts of ISO/IEC 42001 and the established practice of functional safety side by side, a surprising picture emerges (Table <a href="#tbl-mi-megfeleltetes" class="quarto-xref"><span>18.2</span></a>). The safety engineer already has a tool for most of the requirements: risk management corresponds to hazard and risk analysis, technical documentation to the safety case, post-market monitoring to the living safety case, and quality management to functional safety management. Three areas are genuinely new: <em>data</em> as part of the specification, <em>learning</em> as continuous change, and <em>impacts on fundamental rights and society</em>, which go beyond physical harm.</p>
+<div id="tbl-mi-megfeleltetes" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[24,22,30,24]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mi-megfeleltetes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;18.2: Mapping of the requirements of the EU AI Act to ISO/IEC 42001 and to functional safety practice (author’s summary; for exact compliance, the text of the legislation and of the standards is authoritative)
+</figcaption>
+<div aria-describedby="tbl-mi-megfeleltetes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 24%">
+<col style="width: 22%">
+<col style="width: 30%">
+<col style="width: 24%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">EU AI Act (high-risk systems)</th>
+<th style="text-align: left;">ISO/IEC 42001</th>
+<th style="text-align: left;">Functional safety counterpart</th>
+<th style="text-align: left;">What is new</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">risk management system (Article 9)</td>
+<td style="text-align: left;">AI risk assessment and treatment (6.1, 8.2–8.3)</td>
+<td style="text-align: left;">hazard and risk analysis, safety life cycle (IEC 61508-1, ISO 26262-3, ISO 21448)</td>
+<td style="text-align: left;">non-physical harms; impact assessment (6.1.4)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">data and data governance (Article 10)</td>
+<td style="text-align: left;">data for AI systems (A.7)</td>
+<td style="text-align: left;">no direct counterpart; ISO/PAS 8800, data stage of AMLAS</td>
+<td style="text-align: left;">data as specification</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">technical documentation (Article 11), quality management (Article 17)</td>
+<td style="text-align: left;">documented information (7.5), the management system as a whole; EN 18286</td>
+<td style="text-align: left;">safety plan, functional safety management, safety case</td>
+<td style="text-align: left;">quality management tailored to the regulation</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">logging (Article 12)</td>
+<td style="text-align: left;">AI system life cycle (A.6)</td>
+<td style="text-align: left;">event recording, diagnostics</td>
+<td style="text-align: left;">traceability of the model’s decisions</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">transparency and human oversight (Articles 13–14)</td>
+<td style="text-align: left;">information for interested parties, use of AI systems (A.8–A.9)</td>
+<td style="text-align: left;">human–machine interface, alarm management (Chapter <a href="16-human.html" class="quarto-xref"><span>16</span></a>)</td>
+<td style="text-align: left;">managing automation bias</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">accuracy, robustness, cybersecurity (Article 15)</td>
+<td style="text-align: left;">AI system life cycle (A.6)</td>
+<td style="text-align: left;">safety requirements, V&amp;V, IEC 62443, ISO/SAE 21434</td>
+<td style="text-align: left;">distributional shift, adversarial inputs</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">monitoring and reporting of serious incidents (Articles 72–73)</td>
+<td style="text-align: left;">performance evaluation, improvement (9–10)</td>
+<td style="text-align: left;">living safety case, operating experience, change management</td>
+<td style="text-align: left;">learning as continuous change</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Five design principles follow from the table, which we formulate as this book’s own proposal for safety-critical systems containing learning components:</p>
+<ol type="1">
+<li><strong>Start from the hazard, not from the model.</strong> The role of the AI (inside or outside the safety function, Figure <a href="#fig-mi-szerepek" class="quarto-xref"><span>18.2</span></a>) should be decided by the hazard analysis, not by the appeal of the technology. The performance requirements of the model must be derived from the hazardous failure modes, not from average accuracy.</li>
+<li><strong>Constrain by architecture what you cannot justify.</strong> Where the behaviour of the model cannot be justified with the necessary integrity, a simple, diverse, verifiable monitor sets the limits of its freedom of action (Section <a href="#sec-simplex" class="quarto-xref"><span>18.2.1</span></a>).</li>
+<li><strong>The data are part of the specification.</strong> The requirements for the data (relevance, completeness, balance, coverage of the operational domain) are traceable to the safety requirements, and are subject to the same configuration management as the code.</li>
+<li><strong>Learning is change.</strong> Every retraining is a modification that requires impact analysis and re-verification. If the system also learns during operation, the envelope of permitted changes must be fixed and justified in advance; whatever falls outside it is a substantial modification.</li>
+<li><strong>One safety case, one management system.</strong> Functional safety management, the AI management system and the quality management required by the regulation should not be three parallel paper mills but one integrated system, whose backbone is the living safety case (Figure <a href="17-safety-case.html#fig-integralt-erveles" class="quarto-xref"><span>17.6</span></a>), and which, as the Cruise case teaches, also extends to the honest investigation and reporting of incidents.</li>
+</ol>
+<div class="doboz doboz-esetC"><div class="doboz-cim">CobotCell: the path of an AI component to conformity</div><div class="doboz-tartalom">
+<p>The developers of CobotCell would like to supplement the laser scanner with a camera-based person detector using machine learning, which would also recognise the posture of the assembly worker and the direction of their movement, and could thus regulate the speed of the robot more finely. Figure <a href="#fig-kobo-mi-ut" class="quarto-xref"><span>18.4</span></a> shows the path that the team follows.</p>
+<p><strong>The first question is the role.</strong> Under Regulation (EU) 2023/1230 on machinery, safety components with fully or partially self-evolving behaviour that use machine learning and perform a safety function belong to the higher-risk products, and their conformity must be assessed with the involvement of a notified body <span class="citation" data-cites="eu2023machinery">(<a href="../references.html#ref-eu2023machinery" role="doc-biblioref">European Parliament and Council 2023</a>)</span>. If the camera-based AI were part of the safety function, therefore, it would be both a higher-risk machinery component and a high-risk AI system, with all the requirements that follow from this.</p>
+<p><strong>The team’s decision for the first version.</strong> The safety function continues to be performed by the certified laser scanner and the two-channel safety-related part of the robot controller (justified according to PL<sub>r</sub>); the camera-based AI improves only <em>productivity</em>, within the safety limits (for example, it replans the path of the robot to avoid the assembly worker). The risk assessment of the machine must demonstrate that an error by the AI can cause at most unnecessary slowing down, not a hazardous situation; this is role b) of ISO/IEC TR 5469 (Figure <a href="#fig-mi-szerepek" class="quarto-xref"><span>18.2</span></a>), the Simplex pattern.</p>
+<p><strong>The plan for the second version.</strong> If they wish to build the AI into the safety function in the future, the product layer will require justification according to AMLAS and compliance with the requirements of the forthcoming ISO/IEC TS 22440; in the organisational layer, the company introduces an AI management system according to ISO/IEC 42001, and builds the quality management required by the regulation onto its existing ISO 9001 system on the basis of EN 18286; in the legal layer, the notified body also examines the requirements of the EU AI Act as part of the conformity assessment of the machine. Retraining of the model is restricted to a change envelope fixed in advance (with what data, within what performance limits, with what verification), and they have this assessed as part of the technical documentation. The evidence of every branch is brought together by a single safety case, which is the backbone of the technical documentation.</p>
+</div></div>
+<div id="fig-kobo-mi-ut" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-kobo-mi-ut-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/kobo-mi-ut.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kobo-mi-ut-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;18.4: The path of an AI component to conformity, using the example of CobotCell. The decisive question is the role of the AI: outside the safety function, the usual risk assessment of the machine is enough, whereas inside it every requirement of the product, organisational and legal layers applies. Monitoring during operation and retraining feed back through change management.
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="sec-uj-szabalyozas" class="level2" data-number="18.4">
+<h2 data-number="18.4" class="anchored" data-anchor-id="sec-uj-szabalyozas"><span class="header-section-number">18.4</span> The regulatory timetable</h2>
+<p>In the European Union, three new regulations are reshaping the rules for safety-critical products, and all three affect products containing AI (Figure <a href="#fig-szabalyozasi-idovonal" class="quarto-xref"><span>18.5</span></a>).</p>
+<p><strong>Regulation (EU) 2023/1230 on machinery</strong> replaces the Machinery Directive from 20 January 2027. The new regulation deals explicitly with artificial intelligence and cybersecurity: machinery must remain safe even with predictably changing, self-evolving behaviour, and the safety functions must be protected against malicious interference <span class="citation" data-cites="eu2023machinery">(<a href="../references.html#ref-eu2023machinery" role="doc-biblioref">European Parliament and Council 2023</a>)</span>.</p>
+<p>The requirements of <strong>Regulation (EU) 2024/1689 on artificial intelligence</strong> were discussed in Section <a href="#sec-mi-rendelet" class="quarto-xref"><span>18.3.2</span></a>. The application of the obligations for high-risk systems was postponed by the digital omnibus regulation promulgated in July 2026: they apply from 2 December 2027 to stand-alone systems (Annex III), and from 2 August 2028 to systems built into products as safety components (Annex I) <span class="citation" data-cites="eu2026omnibus">(<a href="../references.html#ref-eu2026omnibus" role="doc-biblioref">European Parliament and Council 2026</a>)</span>.</p>
+<p><strong>Regulation (EU) 2024/2847, the Cyber Resilience Act,</strong> sets cybersecurity requirements for products with digital elements over their whole life cycle, including vulnerability handling and security updates. The obligation to report severe incidents and actively exploited vulnerabilities applies from 11 September 2026, and the rest of the regulation from 11 December 2027 <span class="citation" data-cites="eu2024cra">(<a href="../references.html#ref-eu2024cra" role="doc-biblioref">European Parliament and Council 2024b</a>)</span>.</p>
+<div id="fig-szabalyozasi-idovonal" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-szabalyozasi-idovonal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/szabalyozasi-idovonal.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-szabalyozasi-idovonal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;18.5: The timing of the new EU legislation relevant to safety. The deadlines for high-risk AI systems were modified by the digital omnibus regulation of 2026.
+</figcaption>
+</figure>
+</div>
+<p>The three regulations build on each other: all three may apply at once to a networked machine containing an AI-based safety component. The harmonised standards are being developed, and in the coming years the functional safety standards (among them the third edition of IEC 61508, expected in 2027) are also likely to incorporate requirements for AI and cybersecurity. For engineering practice, the most important message is that safety, cybersecurity and the trustworthiness of AI cannot be managed in separate silos; they need a common risk analysis, a common architecture and a common, living safety case.</p>
+</section>
+<section id="sec-mi-eszkoz" class="level2" data-number="18.5">
+<h2 data-number="18.5" class="anchored" data-anchor-id="sec-mi-eszkoz"><span class="header-section-number">18.5</span> Artificial intelligence as a tool for the safety engineer</h2>
+<p>The third role in ISO/IEC TR 5469, AI as a development tool, concerns the safety engineer’s own work. Large language models are changing this work too. They can help with brainstorming in hazard identification (suggesting guideword deviations, failure modes, unsafe control actions), with reviewing standards and literature, with preparing documentation, with checking calculations, and with writing analysis code similar to the notebooks of the practical guide. According to the experimental study by Diemert and Weber, a large language model can assist hazard analysis with useful suggestions, but some of the suggestions are wrong or irrelevant, and the model does not replace expert judgement <span class="citation" data-cites="diemert2023">(<a href="../references.html#ref-diemert2023" role="doc-biblioref">Diemert and Weber 2023</a>)</span>.</p>
+<p>The principles of responsible use follow from the lessons on automation in Chapter <a href="16-human.html" class="quarto-xref"><span>16</span></a>: the model is a brainstorming partner, not a decision maker; its every statement must be checked, especially numbers, references to standards and legal statements; we must beware of automation bias, which tends to accept the machine’s suggestion even when our own knowledge contradicts it; confidential design data may be shared only under appropriate data protection conditions; and the safety case must document what role the model played in an analysis and who checked its output. If the output of an AI tool can get into a safety work product without verification (for example, it generates code that is not reviewed, or the result of an analysis is adopted directly), then according to the standards it must be treated as a development tool, and its use must be qualified in the same way as that of a compiler or a test generator <span class="citation" data-cites="iec61508 iso26262">(<a href="../references.html#ref-iec61508" role="doc-biblioref">IEC 2010</a>; <a href="../references.html#ref-iso26262" role="doc-biblioref">ISO 2018</a>)</span>. The sample prompts of the practical guide follow this division of labour: the model suggests, the analyst decides, and the record contains both.</p>
+<div class="doboz doboz-prompt"><div class="doboz-cim">A large language model as an STPA assistant</div><div class="doboz-tartalom">
+<p><em>“We are carrying out the STPA of a collaborative robot cell. The controller is the safety-related part of the robot controller; its control actions are speed reduction, safe stop and restart. The feedback is the signal of the laser scanner (person in the 0.5 m or in the 1.2 m zone) and the speed measurement of the robot. The loss: injury of the assembly worker; the hazard: the robot moves at high speed while the assembly worker is in the shared workspace. For each of the four types of unsafe control action (not provided; provided when it should not be; provided at the wrong time or in the wrong order; stopped too soon or applied too long), list possible cases, and the context for each. Then suggest causal scenarios, including for faults in the feedback. Indicate if any of your suggestions is uncertain, and do not refer to a clause of a standard unless you are sure of it.”</em></p>
+<p>The team compares the model’s answer with its own analysis (Chapter <a href="07-stpa.html" class="quarto-xref"><span>7</span></a>); the output may be included in the record only if an expert has checked and accepted it.</p>
+</div></div>
+</section>
+<section id="sec-kitekintes" class="level2" data-number="18.6">
+<h2 data-number="18.6" class="anchored" data-anchor-id="sec-kitekintes"><span class="header-section-number">18.6</span> Looking further</h2>
+<p>The science of safety-critical systems has come a long way, from the first fault trees to learning, networked systems based on a division of labour between human and machine. The methods in this book offer a hold on this development in three directions. <strong>Probabilistic models</strong> (reliability, fault trees, event trees, Markov models, SIL verification) remain indispensable where failures are random and data are reliable. The <strong>systems-theoretic view</strong> (STAMP, STPA, safety culture, Safety-II) is indispensable where accidents stem from interactions, from the organisation and from change. And the <strong>safety case</strong> is the framework that brings the two together with the design decisions and the experience of operation in a single, verifiable and living whole. New technologies do not make these tools superfluous; on the contrary, in the age of machine learning, autonomy and networking, the most important ability of the safety engineer will be to know which tool is suitable for what, and for what it is not.</p>
+<p>The opening case of this chapter also reminds us that safety ultimately depends on human decisions. The technical fault in the Cruise case might perhaps have been prevented by a well-designed monitor, a more thorough SOTIF analysis or a narrower operational domain; but no standard can make up for the organisational fault, the concealment of facts. The management system of ISO/IEC 42001, the reporting obligation of the EU AI Act and the living safety case all serve to make the organisation learn from its own mistakes. This is also the lesson of the first chapter of this book: only those who are willing to face accidents honestly learn from them.</p>
+<div class="doboz doboz-eszkoz"><div class="doboz-cim">Where can you try it?</div><div class="doboz-tartalom">
+<ul>
+<li><strong>Exercise:</strong> one of the optional topics of <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/labs/12-project.html">Exercise 12: project assignment</a> is a system containing an AI component; the sample prompts of the guide also show the responsible use of large language models in the individual steps of the analysis.</li>
+<li><strong>Slide deck and quiz:</strong> <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/teaching/slides/18-artificial-intelligence.pdf">Slide deck 18 (PDF)</a> and <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/teaching/quizzes/18.html">Self-check quiz 18</a>.</li>
+<li><strong>Further reading:</strong> the methodology for justifying machine learning components is AMLAS <span class="citation" data-cites="hawkins2021">(<a href="../references.html#ref-hawkins2021" role="doc-biblioref">Hawkins et al. 2021</a>)</span>, for road vehicles ISO/PAS 8800 <span class="citation" data-cites="isopas8800">(<a href="../references.html#ref-isopas8800" role="doc-biblioref">ISO 2024</a>)</span>, and independently of sector ISO/IEC TR 5469 <span class="citation" data-cites="isotr5469">(<a href="../references.html#ref-isotr5469" role="doc-biblioref">ISO/IEC 2024</a>)</span>; the seminal paper on the Simplex architecture is by Sha <span class="citation" data-cites="sha2001">(<a href="../references.html#ref-sha2001" role="doc-biblioref">Sha 2001</a>)</span>. The AI management system is laid down in ISO/IEC 42001 <span class="citation" data-cites="iso42001">(<a href="../references.html#ref-iso42001" role="doc-biblioref">ISO/IEC 2023</a>)</span>, the requirements for high-risk systems in the EU AI Act <span class="citation" data-cites="eu2024ai">(<a href="../references.html#ref-eu2024ai" role="doc-biblioref">European Parliament and Council 2024a</a>)</span> and in EN 18286 <span class="citation" data-cites="en18286">(<a href="../references.html#ref-en18286" role="doc-biblioref">CEN-CENELEC 2026a</a>)</span>, and the timetable in the digital omnibus regulation <span class="citation" data-cites="eu2026omnibus">(<a href="../references.html#ref-eu2026omnibus" role="doc-biblioref">European Parliament and Council 2026</a>)</span>.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-osszefoglalo"><div class="doboz-cim">Summary</div><div class="doboz-tartalom">
+<ul>
+<li>The challenges of the safety of machine learning components are data as specification, distributional shift, robustness, opacity and unintended optimisation; AMLAS, ISO/PAS 8800 and ISO/IEC TR 5469 respond to them, and the forthcoming ISO/IEC TS 22440 formulates the requirements.</li>
+<li>AI can appear in three kinds of role: inside the safety function, in equipment protected by a conventional safety function, or as a development tool. Architecture is the most powerful tool: a simple, verifiable monitor (the Simplex pattern) limits the effect of the complex component.</li>
+<li>The safety of AI systems can be interpreted in three layers: product, organisation and law; the layers are connected by the integrated, living safety case.</li>
+<li>At the level of the organisation, the AI management system of ISO/IEC 42001 ensures the regular assessment of AI risks and impacts; its concept of risk is broader than that of functional safety, but it gives no integrity targets.</li>
+<li>Functional safety already has a tool for most of the EU AI Act’s requirements for high-risk systems; what is genuinely new is data, learning as continuous change, and the management of non-physical harms. The pre-justified change envelope is what makes systems that continue to learn possible.</li>
+<li>Large language models are useful helpers in safety analysis, but an expert must check all their output; if the output can get into the work product without verification, the tool must be qualified.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-onell"><div class="doboz-cim">Check yourself</div><div class="doboz-tartalom">
+<ol type="1">
+<li>Why is 99.9% accuracy of a machine learning model, measured on test data, not enough for the safety justification?</li>
+<li>Propose a Simplex-type architecture for an emergency braking system containing an AI-based pedestrian detector.</li>
+<li>To which of the three roles of ISO/IEC TR 5469 does each of the following belong: (a) a camera-based AI that plans the path of the robot while the certified laser scanner limits its speed; (b) a neural network that makes the trip decision for the overpressure protection of a pressure vessel; (c) a large language model that suggests HAZOP deviations?</li>
+<li>How does the impact assessment of ISO/IEC 42001 differ from the hazard and risk analysis of functional safety? Why are both needed?</li>
+<li>The provider of a system that continues to learn retrains the model every month with data collected in the field. What must be fixed in advance so that retraining does not constitute a substantial modification, and to which safety engineering practice does this correspond?</li>
+<li>Which lessons of the Cruise case belong to the product layer, which to the organisational layer and which to the legal layer?</li>
+</ol>
+<details class="megoldas"><summary>Solution</summary>
+<ol type="1">
+<li>Because accuracy is an average over the distribution of the test data: it says nothing about rare but hazardous situations, about out-of-distribution inputs, about robustness, or about <em>what kind</em> of errors the errors are (dangerous or harmless). The safety requirements must be formulated and justified for the hazardous failure modes, with complete coverage of the operational domain.</li>
+<li>For example: the AI-based detector suggests braking, but hard braking requires confirmation by an independent channel verified by conventional methods (for example a time to collision calculated from the distance and speed measurement of the radar); to protect against erroneous braking, the AI alone may initiate only a warning or gentle braking. If the input of the detector appears to be out of distribution (for example in unusual weather), the system switches to a more cautious mode and warns the driver.</li>
+<li><ol type="a">
+<li>AI outside the safety function, protected by a conventional safety function (role b), the Simplex pattern). (b) AI inside the safety function: this is the most difficult case; either the model itself must satisfy the integrity requirements of the safety function, or a diverse, conventional channel must monitor it. (c) AI as a development tool: an expert checks the suggestions; if the output could get into the record without verification, the tool would have to be qualified.</li>
+</ol></li>
+<li>Hazard and risk analysis examines the scenarios and the frequency of physical harm (injury, damage to the environment and property), and derives a numerical integrity target from them. The impact assessment of ISO/IEC 42001 is broader: it examines any impact of the AI system on individuals, groups and society (for example fairness, privacy, transparency), but gives no integrity target. A safety-critical AI system needs both: one for the engineering justification of physical safety, the other to make sure that non-physical harms do not remain hidden either.</li>
+<li>The envelope of permitted changes must be fixed in advance: with what data (source, quality requirements, coverage of the operational domain), with what training procedure and within what performance and robustness limits the model may change, and with what verification it is demonstrated after every retraining that the model has stayed within the limits. The provider must have this assessed as part of the technical documentation at the time of the initial conformity assessment. This corresponds to the practice of change management (impact analysis, re-verification) and of the operating range justified in advance.</li>
+<li>Product layer: the vehicle did not recognise that the pedestrian was underneath it, and the safety manoeuvre it chose (pulling over) was dangerous in this situation; this is a question of SOTIF and AI justification. Organisational layer: the culture of investigating incidents and reporting them internally, and responsibility for communicating with the authorities; this is a question of the management system (ISO/IEC 42001, safety culture). Legal layer: the breach of the reporting obligation and the consequences of the false report; the reporting obligation of the EU AI Act for serious incidents serves the same purpose.</li>
+</ol>
+</details>
+</div></div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-amodei2016" class="csl-entry" role="listitem">
+Amodei, Dario, Chris Olah, Jacob Steinhardt, Paul Christiano, John Schulman, and Dan Mané. 2016. <span>‘Concrete Problems in <span>AI</span> Safety’</span>. <em>arXiv Preprint arXiv:1606.06565</em>.
+</div>
+<div id="ref-en18286" class="csl-entry" role="listitem">
+CEN-CENELEC. 2026a. <em><span>EN</span> 18286: Artificial Intelligence – Quality Management System for <span>EU AI Act</span> Regulatory Purposes</em>.
+</div>
+<div id="ref-pren18228" class="csl-entry" role="listitem">
+CEN-CENELEC. 2026b. <em><span class="nocase">prEN</span> 18228: <span>AI</span> Risk Management</em>.
+</div>
+<div id="ref-ap2024cruise" class="csl-entry" role="listitem">
+Chapman, Michelle. 2024. <em><span>NHTSA</span>: <span>Cruise</span> to Pay $1.5<span>M</span> Penalty After Failing to Fully Report Crash Involving Pedestrian</em>. Associated Press. <a href="https://abcnews.go.com/US/wireStory/nhtsa-cruise-pay-15m-penalty-after-failing-fully-114358807">https://abcnews.go.com/US/wireStory/nhtsa-cruise-pay-15m-penalty-after-failing-fully-114358807</a>.
+</div>
+<div id="ref-diemert2023" class="csl-entry" role="listitem">
+Diemert, Simon, and Jens H. Weber. 2023. <span>‘Can Large Language Models Assist in Hazard Analysis?’</span> <em>Computer Safety, Reliability, and Security. SAFECOMP 2023 Workshops</em>, Lecture notes in computer science, vol. 14182: 410–22.
+</div>
+<div id="ref-eu2026hs" class="csl-entry" role="listitem">
+European Commission. 2026a. <em>Implementing Decision (EU) 2026/2274 on Harmonised Standards for High-Risk AI Systems Drafted in Support of Regulation (EU) 2024/1689</em>.
+</div>
+<div id="ref-ec2026aistd" class="csl-entry" role="listitem">
+European Commission. 2026b. <em>Understanding Standardisation of the <span>AI Act</span> – General <span>FAQ</span></em>. Shaping Europe’s Digital Future. <a href="https://digital-strategy.ec.europa.eu/en/faqs/understanding-standardisation-ai-act">https://digital-strategy.ec.europa.eu/en/faqs/understanding-standardisation-ai-act</a>.
+</div>
+<div id="ref-eu2023machinery" class="csl-entry" role="listitem">
+European Parliament and Council. 2023. <em>Regulation (EU) 2023/1230 on Machinery</em>.
+</div>
+<div id="ref-eu2024ai" class="csl-entry" role="listitem">
+European Parliament and Council. 2024a. <em>Regulation (EU) 2024/1689 Laying down Harmonised Rules on Artificial Intelligence (Artificial Intelligence Act)</em>.
+</div>
+<div id="ref-eu2024cra" class="csl-entry" role="listitem">
+European Parliament and Council. 2024b. <em>Regulation (EU) 2024/2847 on Horizontal Cybersecurity Requirements for Products with Digital Elements (Cyber Resilience Act)</em>.
+</div>
+<div id="ref-eu2026omnibus" class="csl-entry" role="listitem">
+European Parliament and Council. 2026. <em>Regulation Amending Regulation (EU) 2024/1689 as Regards the Simplification of the Implementation of Harmonised Rules on Artificial Intelligence (Digital Omnibus on AI)</em>.
+</div>
+<div id="ref-hawkins2021" class="csl-entry" role="listitem">
+Hawkins, Richard, Colin Paterson, Chiara Picardi, Yan Jia, Radu Calinescu, and Ibrahim Habli. 2021. <em>Guidance on the Assurance of Machine Learning in Autonomous Systems (<span>AMLAS</span>)</em>. Assuring Autonomy International Programme, University of York.
+</div>
+<div id="ref-iec61508" class="csl-entry" role="listitem">
+IEC. 2010. <em><span>IEC</span> 61508-1…7: Functional Safety of Electrical/Electronic/Programmable Electronic Safety-Related Systems</em>. 2nd edn. International Electrotechnical Commission.
+</div>
+<div id="ref-iso26262" class="csl-entry" role="listitem">
+ISO. 2018. <em><span>ISO</span> 26262-1…12: Road Vehicles – Functional Safety</em>. 2nd edn.
+</div>
+<div id="ref-isopas8800" class="csl-entry" role="listitem">
+ISO. 2024. <em><span>ISO/PAS</span> 8800: Road Vehicles – Safety and Artificial Intelligence</em>.
+</div>
+<div id="ref-iso42001" class="csl-entry" role="listitem">
+ISO/IEC. 2023. <em><span>ISO/IEC</span> 42001: Information Technology – Artificial Intelligence – Management System</em>.
+</div>
+<div id="ref-isotr5469" class="csl-entry" role="listitem">
+ISO/IEC. 2024. <em><span>ISO/IEC TR</span> 5469: Artificial Intelligence – Functional Safety and <span>AI</span> Systems</em>.
+</div>
+<div id="ref-isots22440" class="csl-entry" role="listitem">
+ISO/IEC. 2026. <em><span>ISO/IEC CD TS</span> 22440-1: Artificial Intelligence – Functional Safety and <span>AI</span> Systems – Part 1: Requirements</em>.
+</div>
+<div id="ref-nhtsa2024cruise" class="csl-entry" role="listitem">
+National Highway Traffic Safety Administration. 2024. <em><span>NHTSA</span> Announces Consent Order with <span>Cruise</span> After Company Failed to Fully Report Crash Involving Pedestrian</em>. Press release. <a href="https://www.nhtsa.gov/press-releases/consent-order-cruise-crash-reporting">https://www.nhtsa.gov/press-releases/consent-order-cruise-crash-reporting</a>.
+</div>
+<div id="ref-salay2017" class="csl-entry" role="listitem">
+Salay, Rick, Rodrigo Queiroz, and Krzysztof Czarnecki. 2017. <em>An Analysis of <span>ISO</span> 26262: Using Machine Learning Safely in Automotive Software</em>. arXiv:1709.02435.
+</div>
+<div id="ref-sha2001" class="csl-entry" role="listitem">
+Sha, Lui. 2001. <span>‘Using Simplicity to Control Complexity’</span>. <em>IEEE Software</em> 18 (4): 20–28. <a href="https://doi.org/10.1109/MS.2001.936213">https://doi.org/10.1109/MS.2001.936213</a>.
+</div>
+<div id="ref-szegedy2014" class="csl-entry" role="listitem">
+Szegedy, Christian, Wojciech Zaremba, Ilya Sutskever, et al. 2014. <span>‘Intriguing Properties of Neural Networks’</span>. <em>International Conference on Learning Representations (ICLR)</em>.
+</div>
+<div id="ref-doj2024cruise" class="csl-entry" role="listitem">
+U.S. Attorney’s Office, Northern District of California. 2024. <em>Cruise Admits to Submitting a False Report to Influence a Federal Investigation and Agrees to Pay $500,000</em>. Press release. <a href="https://www.justice.gov/usao-ndca/pr/cruise-admits-submitting-false-report-influence-federal-investigation-and-agrees-pay">https://www.justice.gov/usao-ndca/pr/cruise-admits-submitting-false-report-influence-federal-investigation-and-agrees-pay</a>.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/biztonsagkritikus-rendszerek\/en\/handbook\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/17-safety-case.html" class="pagination-link" aria-label="Safety case, intended functionality and cybersecurity">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Safety case, intended functionality and cybersecurity</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../references.html" class="pagination-link" aria-label="References">
+        <span class="nav-page-text">References</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 János Abonyi · University of Pannonia · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/">Practical guide</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

@@ -1,0 +1,1551 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Open-access handbook on the design and assurance of safety-critical systems: accident models, risk assessment, HAZOP, FMEA, STPA, fault trees, LOPA, Markov models, SIL verification, safe architectures, software, human factors, the safety case, SOTIF, machine learning and cybersecurity.">
+
+<title>2&nbsp; Concepts: hazard, risk, safety, reliability – Safety-Critical Systems</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/03-risk-assessment.html" rel="next">
+<link href="../chapters/01-accidents.html" rel="prev">
+<link href="../assets/logo/pe-favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-18038207a4bfd50187eff2b2f0526436.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-b782e8c9483d78fae688a1cc86c2872f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="2&nbsp; Concepts: hazard, risk, safety, reliability – Safety-Critical Systems">
+<meta property="og:description" content="Open-access handbook on the design and assurance of safety-critical systems: accident models, risk assessment, HAZOP, FMEA, STPA, fault trees, LOPA, Markov models, SIL verification, safe architectures, software, human factors, the safety case, SOTIF, machine learning and cybersecurity.">
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/handbook/abrak/gen/terkep-02.svg">
+<meta property="og:site_name" content="Safety-Critical Systems">
+<link rel="alternate" hreflang="hu" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/02-fogalmak.html"><link rel="alternate" hreflang="en" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/handbook/chapters/02-concepts.html"><link rel="alternate" hreflang="x-default" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/handbook/chapters/02-concepts.html"></head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/">
+    <span class="navbar-title">Safety-Critical Systems</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Handbook</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/"> 
+<span class="menu-text">Practical guide</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/02-fogalmak.html"> 
+<span class="menu-text">Magyar</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">All textbooks</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/tree/main/en/text/kezikonyv/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../safety-critical-systems.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Download PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../safety-critical-systems.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Download ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/01-accidents.html">Part I – Foundations</a></li><li class="breadcrumb-item"><a href="../chapters/02-concepts.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Concepts: hazard, risk, safety, reliability</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/" class="sidebar-logo-link">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I – Foundations</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-accidents.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Why do systems fail? Accidents and accident models</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-concepts.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Concepts: hazard, risk, safety, reliability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-risk-assessment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Risk assessment and the acceptability of risk</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-lifecycle.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">The safety life cycle and the system of standards</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II – Hazard identification</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-hazard-identification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Hazard identification: from hazard lists to HAZOP</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-fmea.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">FMEA, FMECA and FMEDA</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-stpa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Systems-theoretic hazard analysis: STAMP and STPA</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III – Quantitative reliability and safety</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-reliability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Reliability theory and lifetime data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-rbd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">System reliability: block diagrams and k-out-of-n systems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-fault-tree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Fault tree analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-event-tree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Event trees, layers of protection and the bow-tie model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-markov.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Markov models and availability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-sil.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Verifying safety integrity: PFD, PFH and SIL</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part IV – Designing for safety</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-architectures.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Safe architectures and design principles</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-software.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Software safety</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-human.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">People in safety-critical systems</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Part V – Assurance and artificial intelligence</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-safety-case.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Safety case, intended functionality and cybersecurity</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-artificial-intelligence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Artificial intelligence in safety-critical systems</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/a-probability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Summary of probability theory</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/b-case-studies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">The three case studies</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/c-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">English–Hungarian glossary</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/d-standards.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Standards and legislation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/e-abbreviations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Abbreviations</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-veszely-kar" id="toc-sec-veszely-kar" class="nav-link active" data-scroll-target="#sec-veszely-kar"><span class="header-section-number">2.1</span> From hazard to harm</a></li>
+  <li><a href="#sec-kockazat-fogalom" id="toc-sec-kockazat-fogalom" class="nav-link" data-scroll-target="#sec-kockazat-fogalom"><span class="header-section-number">2.2</span> Risk</a>
+  <ul class="collapse">
+  <li><a href="#sec-kockazat-abrazolas" id="toc-sec-kockazat-abrazolas" class="nav-link" data-scroll-target="#sec-kockazat-abrazolas"><span class="header-section-number">2.2.1</span> Representing risk: the risk map and the risk matrix</a></li>
+  <li><a href="#sec-egyeni-tarsadalmi" id="toc-sec-egyeni-tarsadalmi" class="nav-link" data-scroll-target="#sec-egyeni-tarsadalmi"><span class="header-section-number">2.2.2</span> Individual and societal risk</a></li>
+  </ul></li>
+  <li><a href="#sec-biztonsag-fogalom" id="toc-sec-biztonsag-fogalom" class="nav-link" data-scroll-target="#sec-biztonsag-fogalom"><span class="header-section-number">2.3</span> Safety and functional safety</a>
+  <ul class="collapse">
+  <li><a href="#sec-funkcionalis-biztonsag" id="toc-sec-funkcionalis-biztonsag" class="nav-link" data-scroll-target="#sec-funkcionalis-biztonsag"><span class="header-section-number">2.3.1</span> Functional safety</a></li>
+  <li><a href="#sec-bpcs-sis" id="toc-sec-bpcs-sis" class="nav-link" data-scroll-target="#sec-bpcs-sis"><span class="header-section-number">2.3.2</span> Basic process control and the protection system</a></li>
+  </ul></li>
+  <li><a href="#sec-uzembiztonsag" id="toc-sec-uzembiztonsag" class="nav-link" data-scroll-target="#sec-uzembiztonsag"><span class="header-section-number">2.4</span> The terminology of dependability</a>
+  <ul class="collapse">
+  <li><a href="#sec-ido-felosztas" id="toc-sec-ido-felosztas" class="nav-link" data-scroll-target="#sec-ido-felosztas"><span class="header-section-number">2.4.1</span> How is time divided up? MTTF, MTTR and MTBF</a></li>
+  </ul></li>
+  <li><a href="#sec-hibalanc" id="toc-sec-hibalanc" class="nav-link" data-scroll-target="#sec-hibalanc"><span class="header-section-number">2.5</span> Fault, error, failure</a></li>
+  <li><a href="#sec-meghibasodas-osztalyok" id="toc-sec-meghibasodas-osztalyok" class="nav-link" data-scroll-target="#sec-meghibasodas-osztalyok"><span class="header-section-number">2.6</span> Classifying failures</a>
+  <ul class="collapse">
+  <li><a href="#sec-veletlen-szisztematikus" id="toc-sec-veletlen-szisztematikus" class="nav-link" data-scroll-target="#sec-veletlen-szisztematikus"><span class="header-section-number">2.6.1</span> Random and systematic failures</a></li>
+  <li><a href="#sec-biztonsagos-veszelyes" id="toc-sec-biztonsagos-veszelyes" class="nav-link" data-scroll-target="#sec-biztonsagos-veszelyes"><span class="header-section-number">2.6.2</span> Safe and dangerous, detected and undetected failures</a></li>
+  <li><a href="#sec-kozos-ok" id="toc-sec-kozos-ok" class="nav-link" data-scroll-target="#sec-kozos-ok"><span class="header-section-number">2.6.3</span> Independent, common cause and cascading failures</a></li>
+  <li><a href="#sec-ido-mertek" id="toc-sec-ido-mertek" class="nav-link" data-scroll-target="#sec-ido-mertek"><span class="header-section-number">2.6.4</span> By behaviour over time and by extent</a></li>
+  </ul></li>
+  <li><a href="#sec-hibakezeles" id="toc-sec-hibakezeles" class="nav-link" data-scroll-target="#sec-hibakezeles"><span class="header-section-number">2.7</span> The four means of dealing with faults</a></li>
+  <li><a href="#sec-fogalmak-esetek" id="toc-sec-fogalmak-esetek" class="nav-link" data-scroll-target="#sec-fogalmak-esetek"><span class="header-section-number">2.8</span> A conceptual map of the running cases</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/01-accidents.html">Part I – Foundations</a></li><li class="breadcrumb-item"><a href="../chapters/02-concepts.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Concepts: hazard, risk, safety, reliability</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-fogalmak" class="quarto-section-identifier"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Concepts: hazard, risk, safety, reliability</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="../abrak/gen/terkep-02.svg" class="img-fluid" style="width:100.0%"></p>
+<div class="doboz doboz-nyito"><div class="doboz-cim">Fukushima Daiichi: the shutdown worked, the cooling did not (2011)</div><div class="doboz-tartalom">
+<p>On the afternoon of 11 March 2011 a magnitude 9 earthquake struck off the Tohoku coast of Japan. The three operating reactors of the Fukushima Daiichi nuclear power plant responded exactly as designed: the control rods were inserted and the chain reaction stopped. The plant lost its external power supply, but the emergency diesel generators started and supplied the cooling systems <span class="citation" data-cites="iaea2011">(<a href="../references.html#ref-iaea2011" role="doc-biblioref">International Atomic Energy Agency 2011</a>)</span>.</p>
+<p>About three quarters of an hour after the earthquake the tsunami arrived. The waves at the site were more than 14 metres high, whereas the design had allowed for a tsunami of at most 5.7 metres <span class="citation" data-cites="iaea2011 iaea2015">(<a href="../references.html#ref-iaea2011" role="doc-biblioref">International Atomic Energy Agency 2011</a>, <a href="../references.html#ref-iaea2015" role="doc-biblioref">2015</a>)</span>. The water flooded the basements of the turbine buildings, which housed most of the diesel generators, the switchgear and the batteries. Of the thirteen emergency generators one remained operational, and that one supplied Units 5 and 6. Units 1 to 3 lost their electrical power, their instruments and their cooling. In the reactors that had been shut down, however, the decay of fission products went on generating heat, and there was nothing to carry this decay heat away. Within days all three reactor cores had largely melted, and hydrogen explosions had damaged the reactor buildings <span class="citation" data-cites="iaea2015">(<a href="../references.html#ref-iaea2015" role="doc-biblioref">International Atomic Energy Agency 2015</a>)</span>.</p>
+<p>The safety function, shutting down the reactor, worked flawlessly. Yet the hazard remained, because the shutdown eliminated only the chain reaction, not the decay heat. Multiple redundancy (thirteen generators) did not help either, because a single common cause, the water, reached all but one of them. The tsunami hazard was known; its risk was underestimated.</p>
+</div></div>
+<p>The Fukushima accident stands at the beginning of this chapter because it illustrates almost every concept we shall discuss: the <strong>hazard</strong> (the decay heat), the <strong>hazardous event</strong> (the loss of cooling), the <strong>harm</strong>, the <strong>risk</strong> (the frequency and consequence of the tsunami), the <strong>safety function</strong> (shutdown and cooling), the difference between <strong>reliability</strong> and <strong>safety</strong>, and the <strong>common cause failure</strong>. If you use these concepts precisely, you can take a story like this apart into its elements and say where it would have been possible to intervene.</p>
+<p>In safety engineering the precise use of words is not a formality. If the designer talks about a “hazard”, the manager about a “risk” and the standard about a “hazardous event”, and all three mean something different, the result of the risk assessment will be impossible to interpret. In this chapter we lay the conceptual foundations of the book in line with the international standards (ISO/IEC Guide 51, IEC 61508-4, IEC 60050-192) <span class="citation" data-cites="isoguide51 iec61508 iec60050">(<a href="../references.html#ref-isoguide51" role="doc-biblioref">ISO/IEC 2014</a>; <a href="../references.html#ref-iec61508" role="doc-biblioref">IEC 2010</a>, <a href="../references.html#ref-iec60050" role="doc-biblioref">2015</a>)</span> and the taxonomy regarded as the seminal work of dependability research <span class="citation" data-cites="avizienis2004">(<a href="../references.html#ref-avizienis2004" role="doc-biblioref">Avižienis et al. 2004</a>)</span>. First we describe the path that leads from hazard to harm, then the concepts of risk and safety, reliability and availability, and finally the classification of failures on which the quantitative methods of Part III are built.</p>
+<div class="doboz doboz-cel"><div class="doboz-cim">Learning outcomes</div><div class="doboz-tartalom">
+<p>By the end of this chapter you will be able to</p>
+<ul>
+<li>define precisely and distinguish between the concepts of hazard, hazardous situation, hazardous event, harm and risk;</li>
+<li>plot risk on a risk map and in a risk matrix, and identify the acceptable, tolerable and intolerable regions;</li>
+<li>explain what is meant by safety, functional safety and safety function;</li>
+<li>interpret MTTF, MTTR and MTBF by dividing up time, and distinguish reliability from availability;</li>
+<li>apply the fault–error–failure chain at several system levels;</li>
+<li>classify failures (random and systematic, safe and dangerous, detected and undetected, common cause), and say how each class appears in the later models.</li>
+</ul>
+</div></div>
+<section id="sec-veszely-kar" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="sec-veszely-kar"><span class="header-section-number">2.1</span> From hazard to harm</h2>
+<p>The common foundation of the terminology used in safety standards is ISO/IEC Guide 51:2014 <span class="citation" data-cites="isoguide51">(<a href="../references.html#ref-isoguide51" role="doc-biblioref">ISO/IEC 2014</a>)</span>, which lays down the basic safety concepts for the writers of standards. The definitions form a chain that leads from the source of harm to the harm itself (Figure <a href="#fig-veszely-kar" class="quarto-xref"><span>2.1</span></a>).</p>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">Harm, hazard, hazardous situation, hazardous event</div><div class="doboz-tartalom">
+<ul>
+<li><strong>Harm</strong>: injury or damage to human health, or damage to property or the environment.</li>
+<li><strong>Hazard</strong>: a potential source of harm.</li>
+<li><strong>Hazardous situation</strong>: a circumstance in which people, property or the environment are exposed to one or more hazards.</li>
+<li><strong>Hazardous event</strong>: an event that can cause harm.</li>
+</ul>
+</div></div>
+<div id="fig-veszely-kar" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-veszely-kar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/veszely-kar-lanc.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-veszely-kar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.1: The path from hazard to harm and the three points of intervention. The green bands show where the chain can be broken: by avoiding the hazard, by preventing the hazardous event and by mitigating the consequences. The brackets at the top indicate that risk links the two ends of the chain: the frequency of occurrence and the severity of the harm.
+</figcaption>
+</figure>
+</div>
+<p>A hazard is a property of the system: the heat of reaction stored in the reactor, the kinetic energy of the vehicle, the mass and speed of the robot arm, the decay heat of a nuclear reactor that has been shut down. A hazard in itself does no harm. For that, someone or something has to be exposed to it (a hazardous situation), and an event has to occur that turns the hazard into harm. In the language of the energy–barrier model introduced in Section <a href="01-accidents.html#sec-energia-gat" class="quarto-xref"><span>1.4.2</span></a>, the hazard is the energy source, the hazardous situation is that the target is in the path of the energy, and the hazardous event is that the energy gets through the barriers.</p>
+<p>At Fukushima the hazard was the decay heat of the reactor core, the hazardous situation was that only electrically driven pumps could remove this heat, the hazardous event was the loss of cooling, and the harm was the melting of the core, the radioactive release and the evacuation of the surrounding population.</p>
+<p>It is possible to intervene at three points of the chain. The most effective is <strong>avoiding or reducing the hazard</strong>: less hazardous material, lower pressure, lower speed. If the hazard cannot be eliminated, the next option is <strong>preventing the hazardous event</strong>, for example with a protective function that shuts the process down before the hazard turns into harm. The last is <strong>mitigating the consequences</strong>: a containment bund, a protective enclosure, an airbag, an emergency plan. This order is the basis of the hierarchy of risk reduction, to which we return in Chapter <a href="03-risk-assessment.html" class="quarto-xref"><span>3</span></a>, and it also matches the order of Haddon’s countermeasure strategies.</p>
+<p>You can also group hazards by their origin (Table <a href="#tbl-veszelykategoriak" class="quarto-xref"><span>2.1</span></a>). This book deals mainly with the internal hazards of technical systems, but natural hazards and deliberate ones (<em>security</em> threats) appear in risk assessment as external influences. Fukushima showed how important they are: it was an external, natural event that turned the internal hazard into harm.</p>
+<div id="tbl-veszelykategoriak" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-veszelykategoriak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2.1: Hazards grouped by origin
+</figcaption>
+<div aria-describedby="tbl-veszelykategoriak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Origin</th>
+<th style="text-align: left;">Example of hazard</th>
+<th style="text-align: left;">Typical hazardous event</th>
+<th style="text-align: left;">Possible harm</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Mechanical</td>
+<td style="text-align: left;">moving machine part, pressurised vessel</td>
+<td style="text-align: left;">collision, trapping, vessel rupture</td>
+<td style="text-align: left;">injury, death, material damage</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Thermal, chemical</td>
+<td style="text-align: left;">exothermic reaction, flammable vapour</td>
+<td style="text-align: left;">runaway reaction, explosion, release</td>
+<td style="text-align: left;">burns, poisoning, environmental pollution</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Electrical</td>
+<td style="text-align: left;">live part</td>
+<td style="text-align: left;">electric shock, arc, fire</td>
+<td style="text-align: left;">injury, death</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Radiation</td>
+<td style="text-align: left;">ionising radiation, laser</td>
+<td style="text-align: left;">overdose, irradiation</td>
+<td style="text-align: left;">damage to health</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Natural</td>
+<td style="text-align: left;">flood, earthquake, lightning</td>
+<td style="text-align: left;">loss of infrastructure, tank flotation</td>
+<td style="text-align: left;">indirect technical accident</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Deliberate</td>
+<td style="text-align: left;">cyberattack, sabotage</td>
+<td style="text-align: left;">unauthorised intervention in the control system</td>
+<td style="text-align: left;">any of the above</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-kockazat-fogalom" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="sec-kockazat-fogalom"><span class="header-section-number">2.2</span> Risk</h2>
+<p>Risk is one of the most frequently used words in this book, so it is worth defining very precisely. The starting point is always an <strong>undesired event</strong>: in the terms introduced above, a hazardous event and the harm it causes. You ask two questions about it: how often does it occur, and how much harm does it do when it occurs?</p>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">Risk</div><div class="doboz-tartalom">
+<p><strong>Risk</strong>: the combination of the probability that harm occurs and the severity of that harm <span class="citation" data-cites="isoguide51">(<a href="../references.html#ref-isoguide51" role="doc-biblioref">ISO/IEC 2014</a>)</span>. For a given undesired event it has two components:</p>
+<ul>
+<li>the <strong>frequency</strong> <span class="math inline">\(F\)</span> (or the probability over a given period): how many times the event occurs in a year;</li>
+<li>the <strong>severity</strong> <span class="math inline">\(C\)</span> (consequence): how much harm it does when it occurs (number of injuries or deaths, environmental or material damage).</li>
+</ul>
+</div></div>
+<p>The definition deliberately does not say how the two components should be “combined”. The simplest form, and one often used in engineering practice, is the product, the expected harm:</p>
+<p><span id="eq-kockazat"><span class="math display">\[
+R = F \cdot C,
+\tag{2.1}\]</span></span></p>
+<p>where <span class="math inline">\(F\)</span> is the frequency of the hazardous event (for example 1/year) and <span class="math inline">\(C\)</span> is the severity of the consequence (for example the number of deaths, or the damage in monetary terms). If several mutually exclusive hazardous scenarios are possible in the system, the total risk is their sum:</p>
+<p><span id="eq-kockazat-osszeg"><span class="math display">\[
+R = \sum_{i=1}^{n} F_i \, C_i .
+\tag{2.2}\]</span></span></p>
+<p>It is important that a frequency always belongs to a period of time. “<span class="math inline">\(10^{-2}\)</span> per year” and “<span class="math inline">\(10^{-2}\)</span> over the lifetime” mean completely different risks. In a power plant with an operating life of fifty years, an event with a frequency of <span class="math inline">\(10^{-2}\)</span> per year will occur during the lifetime with a probability of roughly 40%.</p>
+<div class="doboz doboz-pelda"><div class="doboz-cim">Expected harm from two scenarios</div><div class="doboz-tartalom">
+<p>Two hazardous scenarios have been identified at a storage depot. The estimated frequency of a minor leak is <span class="math inline">\(F_1 = 0.1/\text{year}\)</span> and its damage is <span class="math inline">\(C_1 =\)</span> HUF 2 million; for the catastrophic failure of the tank <span class="math inline">\(F_2 = 10^{-4}/\text{year}\)</span> and the damage is <span class="math inline">\(C_2 =\)</span> HUF 5 billion. The expected annual damage is</p>
+<p><span class="math display">\[
+R = 0.1 \cdot 2 \cdot 10^6 + 10^{-4} \cdot 5 \cdot 10^9 = 2 \cdot 10^5 + 5 \cdot 10^5 = 7 \cdot 10^5~\text{HUF/year}.
+\]</span></p>
+<p>The expected damage of the two scenarios is of the same order of magnitude, yet they are not equivalent: the second is a rare but catastrophic event that may threaten the very existence of the company and cost human lives. In such cases the expected value alone is not enough for a decision. This is why we plot risk in the two-dimensional space of frequency and severity, as the next section shows.</p>
+</div></div>
+<section id="sec-kockazat-abrazolas" class="level3" data-number="2.2.1">
+<h3 data-number="2.2.1" class="anchored" data-anchor-id="sec-kockazat-abrazolas"><span class="header-section-number">2.2.1</span> Representing risk: the risk map and the risk matrix</h3>
+<p>If you put severity on the horizontal axis and frequency on the vertical axis (both on a logarithmic scale, because they span many orders of magnitude), every undesired event becomes a point on this plane. This is the <strong>risk map</strong> (Figure <a href="#fig-iso-matrix" class="quarto-xref"><span>2.2</span></a>, part a). Points of equal risk lie on curves known as <strong>iso-risk curves</strong>. With the product in Equation (<a href="#eq-kockazat" class="quarto-xref"><span>2.1</span></a>) these are straight lines on a log-log scale; if society judges high-consequence events more severely than their expected value (this is called risk aversion), the curves are steeper.</p>
+<p>Two iso-risk curves divide the plane into three regions:</p>
+<ul>
+<li>the <strong>intolerable</strong> region (red): a risk here must be reduced whatever the cost, or the activity must be abandoned;</li>
+<li>the <strong>tolerable</strong> region (yellow): a risk here may be taken, but only if reducing it further would require a grossly disproportionate sacrifice; this is the ALARP principle (<em>as low as reasonably practicable</em>), discussed in detail in Section <a href="03-risk-assessment.html#sec-alarp" class="quarto-xref"><span>3.2.1</span></a>;</li>
+<li>the <strong>acceptable</strong> (broadly accepted) region (green): a risk here is so small that it needs no further reduction, only monitoring.</li>
+</ul>
+<div id="fig-iso-matrix" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-iso-matrix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/iso-kockazat-matrix.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-iso-matrix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.2: Representing risk. (a) The risk map: two iso-risk curves delimit the acceptable, the tolerable (ALARP) and the intolerable region. (b) The risk matrix: the continuous map is divided into categories, and each cell takes the colour of its region. When reading the matrix, always bear in mind that the cells only approximate the curves.
+</figcaption>
+</figure>
+</div>
+<p>In practice frequency and severity are rarely known precisely. The map is therefore divided into categories: frequency, for example, into five levels (improbable, remote, occasional, probable, frequent), and severity also into five (negligible, minor, significant, severe, catastrophic). This gives the <strong>risk matrix</strong> (Figure <a href="#fig-iso-matrix" class="quarto-xref"><span>2.2</span></a>, part b). Every undesired event goes into a cell, and the colour of the cell shows which region its risk falls into. The matrix is quick and easy to communicate, which is why it is used in almost every industry. At the same time, the cells only approximate the curves, and two events with quite different risks may end up in the same cell. The rules for constructing the matrix, its calibration and its limitations are discussed in Section <a href="03-risk-assessment.html#sec-kockazati-matrix" class="quarto-xref"><span>3.3</span></a>.</p>
+<p>In the case of Fukushima the designers assigned the tsunami to a cell that practically ruled out larger waves: when the 5.7-metre design basis was reviewed, data pointing to larger historical tsunamis in the region were not given proper consideration <span class="citation" data-cites="iaea2015">(<a href="../references.html#ref-iaea2015" role="doc-biblioref">International Atomic Energy Agency 2015</a>)</span>. The real event belonged in a different cell: rare but catastrophic.</p>
+</section>
+<section id="sec-egyeni-tarsadalmi" class="level3" data-number="2.2.2">
+<h3 data-number="2.2.2" class="anchored" data-anchor-id="sec-egyeni-tarsadalmi"><span class="header-section-number">2.2.2</span> Individual and societal risk</h3>
+<p>The concept of risk is refined by the question of whom it affects. <strong>Individual risk</strong> is the probability that a particular person will die (or be injured) within a year because of the activity in question. <strong>Societal risk</strong> expresses how frequently accidents claiming a given number of victims occur. The two differ: a plant in a sparsely populated area may present a high individual risk next to the fence and yet a low societal risk, and vice versa. A plant beside a densely populated town may present a low individual risk, because nobody spends much time next to the fence, but a high societal risk, because an accident could affect many people. The measures and acceptance criteria for both are covered in Chapter <a href="03-risk-assessment.html" class="quarto-xref"><span>3</span></a>.</p>
+<div class="doboz doboz-hiba"><div class="doboz-cim">Hazard or risk?</div><div class="doboz-tartalom">
+<p>In everyday language the two words are blurred together, but in safety engineering they are not interchangeable. A <strong>hazard</strong> is the source of harm; a <strong>risk</strong> is the combination of the probability and the severity of harm. Instead of “this machine is a big hazard” it is more precise to say: “the moving parts of the machine are a hazard; the risk of the operator being trapped is not acceptable”. A great hazard (such as the heat in the core of a nuclear reactor) may go together with a small risk if the protection systems make the occurrence of harm extremely improbable. Fukushima showed precisely what happens when this assumption collapses because of a common cause.</p>
+</div></div>
+</section>
+</section>
+<section id="sec-biztonsag-fogalom" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="sec-biztonsag-fogalom"><span class="header-section-number">2.3</span> Safety and functional safety</h2>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">Safety, tolerable risk</div><div class="doboz-tartalom">
+<ul>
+<li><strong>Safety</strong>: freedom from risk that is not tolerable <span class="citation" data-cites="isoguide51">(<a href="../references.html#ref-isoguide51" role="doc-biblioref">ISO/IEC 2014</a>)</span>.</li>
+<li><strong>Tolerable risk</strong>: the level of risk that is accepted in given circumstances on the basis of society’s current values.</li>
+</ul>
+</div></div>
+<p>The definition says two important things. First, safety is not the complete absence of risk. There is no such thing as a risk-free system, so safety can only be understood relative to an accepted residual risk. When somebody says that a system is “safe”, it is always worth asking: relative to what level of risk, and who accepted that level? Second, the “tolerable” level is not the engineer’s individual decision but the outcome of a social, legal and organisational agreement. What counts as acceptable varies from industry to industry, from country to country and from one era to another.</p>
+<p>In design it is worth distinguishing three levels of risk:</p>
+<ul>
+<li>the <strong>initial risk</strong> is the risk the system would present without protective measures;</li>
+<li>the <strong>tolerable risk</strong> is the target;</li>
+<li>the <strong>residual risk</strong> is what remains after the risk reduction measures; if risk management is successful, it is no greater than the tolerable risk.</li>
+</ul>
+<p>On the risk map this is a path: the point of the initial risk lies in the red region, and the risk reduction measures push it down (lower frequency) or to the left (lower severity) until it reaches the yellow or the green region. Unidentified risk deserves special attention: this is risk that none of the analyses has uncovered, so it does not appear on the map either. It cannot be reduced directly, only narrowed down through thorough hazard identification and a diversity of methods.</p>
+<section id="sec-funkcionalis-biztonsag" class="level3" data-number="2.3.1">
+<h3 data-number="2.3.1" class="anchored" data-anchor-id="sec-funkcionalis-biztonsag"><span class="header-section-number">2.3.1</span> Functional safety</h3>
+<p>In modern technical systems much of the risk reduction is performed by electrical, electronic and programmable electronic (E/E/PE) systems: the temperature protection of the reactor, the anti-lock braking system of the vehicle, the speed monitoring of the robot, the shutdown system of a nuclear power plant. This is why IEC 61508 <span class="citation" data-cites="iec61508">(<a href="../references.html#ref-iec61508" role="doc-biblioref">IEC 2010</a>)</span> introduced the concept of functional safety.</p>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">Functional safety, safety function, safety-related system</div><div class="doboz-tartalom">
+<ul>
+<li><strong>Functional safety</strong>: the part of overall safety that relates to the equipment under control and its control system, and that depends on the correct functioning of the E/E/PE safety-related systems and other risk reduction measures.</li>
+<li><strong>Equipment under control</strong> (EUC): the machine, equipment or plant whose hazards are handled by the safety functions.</li>
+<li><strong>Safety function</strong>: a function implemented by a safety-related system in order to achieve or maintain a safe state of the equipment under control with respect to a specified hazardous event.</li>
+<li><strong>Safety-related system</strong>: a system that implements the required safety functions and has sufficient safety integrity to do so.</li>
+</ul>
+</div></div>
+<p>Functional safety, then, does not mean safety as a whole. The wall thickness of a vessel, an explosion-proof design or a guard rail is part of safety but not of functional safety, because it does not depend on the correct functioning of a control system. At the same time, the functional safety approach (a specified function, a specified integrity, demonstrated performance) can also be applied well to mechanical and human protection layers.</p>
+<p>“Safe state” is the key term in the definition of a safety function. For a chemical reactor the safe state is generally the shut-down, cooled state. Fukushima showed that a reactor that has been shut down is not yet in a safe state if the decay heat has to be removed: a working function was needed to maintain the safe state too. Systems whose safe state itself requires active operation must be designed with particular care.</p>
+<p><strong>Safety integrity</strong> is the probability that the safety-related system satisfactorily performs the required safety functions under specified conditions and within a specified period of time. Its discrete steps are the safety integrity levels (SILs), which are covered in Chapters <a href="04-lifecycle.html" class="quarto-xref"><span>4</span></a> and <a href="13-sil.html" class="quarto-xref"><span>13</span></a>.</p>
+</section>
+<section id="sec-bpcs-sis" class="level3" data-number="2.3.2">
+<h3 data-number="2.3.2" class="anchored" data-anchor-id="sec-bpcs-sis"><span class="header-section-number">2.3.2</span> Basic process control and the protection system</h3>
+<p>In the process industry two mutually independent systems supervise the equipment under control (Figure <a href="#fig-bpcs-sis" class="quarto-xref"><span>2.3</span></a>). The <strong>basic process control system</strong> (BPCS) takes care of normal operation: it regulates temperature, pressure and level. The <strong>safety instrumented system</strong> (SIS) acts only when the process leaves the safe range, and then brings it to a safe state (for example, by stopping the feed).</p>
+<div id="fig-bpcs-sis" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bpcs-sis-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/bpcs-sis.svg" class="img-fluid figure-img" style="width:88.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bpcs-sis-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.3: Basic process control and the independent safety system. The loop on the left works continuously, the one on the right acts only on demand; each has its own sensor, logic and final element, and the behaviour and typical failures of the two systems are fundamentally different.
+</figcaption>
+</figure>
+</div>
+<p>The failures of the two systems differ in nature (Table <a href="#tbl-bpcs-sis-hibak" class="quarto-xref"><span>2.2</span></a>). Basic control is continuously active, so its failures soon come to light: the operator sees when the controlled variable departs from the set point, and intervenes. The protection system is passive: it receives no demand for months or years, and if one of its elements fails in the meantime, the failure can remain hidden until the next demand. This is why the protection system must be checked regularly by a <strong>proof test</strong> that imitates real operation, reveals the hidden failures and restores the system as nearly as possible to an “as new” condition.</p>
+<div id="tbl-bpcs-sis-hibak" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bpcs-sis-hibak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2.2: Typical failure modes of the basic control system and the protection system
+</figcaption>
+<div aria-describedby="tbl-bpcs-sis-hibak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Basic process control system (BPCS)</th>
+<th style="text-align: left;">Protection system (SIS)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">The final element is driven to its limit or sticks</td>
+<td style="text-align: left;">Does not work on demand (dangerous failure)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">The controller output is too high or too low</td>
+<td style="text-align: left;">Works too late (dangerous failure)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">The transmitter signal or the movement of the final element is erratic</td>
+<td style="text-align: left;">Works without a demand, spurious trip (safe failure)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">The failure comes to light during operation</td>
+<td style="text-align: left;">A dangerous failure can remain hidden until the next demand or test</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The standards have required the independence of the two systems from the very beginning. Until the mid-1990s physical separation was the only accepted solution. Today, when both functions are implemented by programmable devices, the standards (IEC 61511) require functional independence: separate sensors, a separate logic solver and separate final elements, or demonstrably independent parts of these. Data communication may use a shared network, provided that it cannot affect the operation of the protective function. Lack of independence, as you saw in the example of Buncefield, is one of the most common weaknesses of layered protection. At Fukushima it was the lack of spatial independence that was decisive: most of the supposedly independent emergency generators stood in the same low-lying part of the building.</p>
+</section>
+</section>
+<section id="sec-uzembiztonsag" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="sec-uzembiztonsag"><span class="header-section-number">2.4</span> The terminology of dependability</h2>
+<p>Safety is only one of the attributes covered by the term <strong>dependability</strong>: the ability of a system to deliver a service that can justifiably be trusted. A unified taxonomy was provided in 2004 in a paper by Avižienis, Laprie, Randell and Landwehr <span class="citation" data-cites="avizienis2004">(<a href="../references.html#ref-avizienis2004" role="doc-biblioref">Avižienis et al. 2004</a>)</span>. Figure <a href="#fig-uzembiztonsag" class="quarto-xref"><span>2.4</span></a> summarises it in three branches: the attributes say what we expect of the system, the threats what stands in the way of this, and the means what we can do about it.</p>
+<div id="fig-uzembiztonsag" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-uzembiztonsag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/uzembiztonsag-fa.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-uzembiztonsag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.4: The concepts of dependability, after Avižienis and co-authors. The attributes (left) are the characteristics expected of the system, the threats (centre) are the elements of the fault–error–failure chain, and the means (right) are the four ways of defending against faults.
+</figcaption>
+</figure>
+</div>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">The attributes of dependability</div><div class="doboz-tartalom">
+<ul>
+<li><strong>Availability</strong>: the system is ready for correct operation at a given point in time.</li>
+<li><strong>Reliability</strong>: the system operates correctly without interruption over a given period.</li>
+<li><strong>Safety</strong>: the operation of the system has no catastrophic consequences for its users and the environment.</li>
+<li><strong>Integrity</strong>: the system is not altered in an unauthorised way.</li>
+<li><strong>Maintainability</strong>: the system can be repaired and modified.</li>
+</ul>
+</div></div>
+<p>The word <em>reliability</em> is used in more than one sense. In this book we use <strong>reliability</strong> in the narrower, mathematically precise sense: the probability that the system operates without failure over a given period. This is described by the reliability function <span class="math inline">\(R(t)\)</span> (Chapter <a href="08-reliability.html" class="quarto-xref"><span>8</span></a>).</p>
+<section id="sec-ido-felosztas" class="level3" data-number="2.4.1">
+<h3 data-number="2.4.1" class="anchored" data-anchor-id="sec-ido-felosztas"><span class="header-section-number">2.4.1</span> How is time divided up? MTTF, MTTR and MTBF</h3>
+<p>The three abbreviations in this section are MTTF, the mean time to failure; MTTR, the mean time to restoration (or repair); and MTBF, the mean time between failures. The easiest way to understand the difference between reliability and availability is to look at how the life of an item divides into uptime and downtime (Figure <a href="#fig-ido-felosztas" class="quarto-xref"><span>2.5</span></a>).</p>
+<div id="fig-ido-felosztas" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ido-felosztas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/ido-felosztas.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ido-felosztas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.5: Dividing time into uptime and downtime. (a) A non-repairable item works until its first failure; the expected value of this time is the MTTF. (b) The life of a repairable item alternates between up (<span class="math inline">\(U_i\)</span>) and down (<span class="math inline">\(D_i\)</span>) periods. The mean of the up periods is the MTTF, that of the down periods the MTTR, and the average time between two consecutive failures is MTBF = MTTF + MTTR.
+</figcaption>
+</figure>
+</div>
+<p>A <strong>non-repairable</strong> item (a light bulb, a solid-state relay, a component of a space probe) works until its first failure and is then lost. The expected value of this lifetime is the <strong>mean time to failure</strong> (MTTF). Reliability is simple here: <span class="math inline">\(R(t)\)</span> is the probability that the lifetime is longer than <span class="math inline">\(t\)</span>.</p>
+<p>The life of a <strong>repairable</strong> item (a pump, a control valve, a server) alternates between up and down periods. The lengths of the up periods are <span class="math inline">\(U_1, U_2, \ldots\)</span>, and their mean is again the MTTF. The lengths of the down periods <span class="math inline">\(D_1, D_2, \ldots\)</span> include detecting the failure, repairing it and restarting; their mean is the <strong>mean time to restoration</strong> (MTTR). One down period and one up period pass between two consecutive failures, so the <strong>mean time between failures</strong> (MTBF) is the sum of the two:</p>
+<p><span id="eq-mtbf"><span class="math display">\[
+\text{MTBF} = \text{MTTF} + \text{MTTR}.
+\tag{2.3}\]</span></span></p>
+<p>In practice the MTTR is usually much smaller than the MTTF, so the two quantities MTTF and MTBF are often confused. The difference is important all the same, because they answer different questions: the MTTF tells us how long the system works until the next failure, the MTBF how often it fails.</p>
+<p><strong>Reliability</strong> refers to the whole of the interval <span class="math inline">\([0,t]\)</span>: it is about the time to the first failure. <strong>Availability</strong> refers to a given instant: the system may have failed several times in the meantime, but at the instant in question, after repair, it happens to be working. For repairable systems the availability can remain high indefinitely even when the reliability over a long period falls close to zero. Part b of Figure <a href="#fig-ido-felosztas" class="quarto-xref"><span>2.5</span></a> shows that in the long run the system works for a fraction <span class="math inline">\(\text{MTTF}/(\text{MTTF}+\text{MTTR})\)</span> of the time, so the steady-state availability is</p>
+<p><span id="eq-rendelkezesre-allas-elozetes"><span class="math display">\[
+A = \frac{\text{MTTF}}{\text{MTTF}+\text{MTTR}} = \frac{\text{MTTF}}{\text{MTBF}}.
+\tag{2.4}\]</span></span></p>
+<p>In Chapter <a href="12-markov.html" class="quarto-xref"><span>12</span></a> we also derive this relationship from a Markov model and show how the instantaneous availability approaches this steady-state value.</p>
+<p>There can also be a peculiar tension between safety and reliability. A protection system that shuts the process down in every doubtful situation is safe, but frequent spurious trips reduce availability and tempt operators to bypass the protection. A well-designed system keeps the two considerations in balance; in Chapter <a href="13-sil.html" class="quarto-xref"><span>13</span></a> we examine this through the analysis of the spurious trip rate as well.</p>
+</section>
+</section>
+<section id="sec-hibalanc" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="sec-hibalanc"><span class="header-section-number">2.5</span> Fault, error, failure</h2>
+<p>In everyday language the words “fault”, “error” and “failure” are used almost interchangeably, but they stand for three different concepts, and for a precise analysis these have to be kept apart.</p>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">The fault–error–failure chain</div><div class="doboz-tartalom">
+<ul>
+<li><strong>Failure</strong>: the event in which the service delivered by the system departs from correct service. In other words, the system loses its ability to perform the required function.</li>
+<li><strong>Error</strong>: the part of the system’s state that may lead to a failure; an incorrect internal state.</li>
+<li><strong>Fault</strong>: the established or hypothesised cause of an error.</li>
+</ul>
+</div></div>
+<p>Figure <a href="#fig-hibaok-lanc" class="quarto-xref"><span>2.6</span></a> shows how the chain works. A fault (such as a cracked solder joint or a mistyped limit value in software) may lie <strong>dormant</strong> for a long time, until an input or an environmental condition <strong>activates</strong> it and creates an erroneous internal state. The cracked solder joint is activated by vibration: the signal starts to break up, and the measured value becomes lower than the real one. If the erroneous state reaches the output of the system and the service departs from the correct one, a failure occurs: the transmitter does not indicate the excess temperature.</p>
+<div id="fig-hibaok-lanc" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hibaok-lanc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/hibaok-hiba-meghibasodas.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hibaok-lanc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.6: The fault–error–failure chain in the example of a temperature transmitter. When activated, the fault creates an erroneous internal state, which propagates and leads to a failure. The green branch shows fault tolerance: if the diagnostics detect the erroneous state, the failure can be avoided. The blue arrow indicates that at the next system level the failure appears as a fault.
+</figcaption>
+</figure>
+</div>
+<p>The middle element, the error, matters because this is where it is possible to intervene before the service deteriorates. An erroneous internal state can often be detected: a transmitter signal leaves the physically possible range, two redundant measurements disagree, a checksum does not match. If the diagnostics recognise this, the system can go to a safe state before the failure occurs. This is the essence of <strong>fault tolerance</strong>, to which we return in Chapter <a href="14-architectures.html" class="quarto-xref"><span>14</span></a>.</p>
+<p>The chain is <strong>recursive</strong> (Figure <a href="#fig-hibalanc" class="quarto-xref"><span>2.7</span></a>): a failure at a lower system level is a fault from the point of view of the higher level. The failure of the sensor is a fault of the safety function, and the failure of the safety function is, at the level of the reactor, a fault that leads to an accident when a demand arises (loss of cooling). In the terminology of ISO 26262, a hazard is caused by the malfunctioning behaviour of the <em>item</em>, that is, a system that implements a function at the vehicle level, and it has to be stated at the level of the vehicle; the failure of a component appears at the level of the item as a fault.</p>
+<div id="fig-hibalanc" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hibalanc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/hibalanc-szintek.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hibalanc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.7: Recursive propagation of the fault–error–failure chain between system levels in the ReactorGuard example. Each row is a system level; the blue arrows show how a failure at the lower level becomes a fault at the level above, until at the top level a demand (loss of cooling) turns it into an accident.
+</figcaption>
+</figure>
+</div>
+<p>This recursion is the essence of fault tree analysis: moving down from the top event, at every level we look for the faults that lead to the failure at that level (Chapter <a href="10-fault-tree.html" class="quarto-xref"><span>10</span></a>). FMEA follows the chain in the other direction: starting from the failure of a component, it looks upwards for the effects (Chapter <a href="06-fmea.html" class="quarto-xref"><span>6</span></a>). The two methods thus travel along the same chain, only in opposite directions.</p>
+</section>
+<section id="sec-meghibasodas-osztalyok" class="level2" data-number="2.6">
+<h2 data-number="2.6" class="anchored" data-anchor-id="sec-meghibasodas-osztalyok"><span class="header-section-number">2.6</span> Classifying failures</h2>
+<p>Failures are classified from several points of view, and each of these will be the input to one of the later methods. The distinction between random and systematic failure decides whether we handle it with a probabilistic model or with a process requirement. The division into safe and dangerous, detected and undetected underpins the calculation of the integrity of safety functions. Common cause failure marks the limits of redundancy, and behaviour over time is needed for planning diagnostics and testing. Rausand’s book gives a detailed overview from the perspective of protection systems <span class="citation" data-cites="rausand2014">(<a href="../references.html#ref-rausand2014" role="doc-biblioref">Rausand 2014</a>)</span>.</p>
+<section id="sec-veletlen-szisztematikus" class="level3" data-number="2.6.1">
+<h3 data-number="2.6.1" class="anchored" data-anchor-id="sec-veletlen-szisztematikus"><span class="header-section-number">2.6.1</span> Random and systematic failures</h3>
+<p>IEC 61508 distinguishes two fundamentally different kinds of failure, and this distinction determines the entire methodology of functional safety.</p>
+<div class="doboz doboz-fogalom"><div class="doboz-cim">Random hardware failure and systematic failure</div><div class="doboz-tartalom">
+<ul>
+<li><strong>Random hardware failure</strong>: a failure that occurs at a random time and results from one or more of the possible degradation mechanisms in the hardware (ageing, wear, corrosion, semiconductor failure).</li>
+<li><strong>Systematic failure</strong>: a failure that can be traced deterministically to a specific cause, and that can be eliminated only by modifying the design, the manufacturing process, the operating procedure, the documentation or some other factor.</li>
+</ul>
+</div></div>
+<p>Random failures can be described well by statistics in a population of components: the failure rate can be measured, collected in databases and used in probabilistic models. You cannot predict the moment at which a particular valve will fail, but you can predict roughly how many out of a thousand identical valves will fail in a year.</p>
+<p>Systematic failures, by contrast, are not “rare” or “frequent”; they are either present in the system or not. A specification fault is there in every copy and is always activated under the same conditions. Both inertial units of Ariane 5 failed at the same time because they contained the same systematic fault. The design basis of Fukushima was also a systematic fault: the assumption of too low a tsunami made the generators vulnerable all at once.</p>
+<p><strong>Software faults are, without exception, systematic</strong>: software does not wear out, does not age and does not break down at random. The safety integrity of software therefore cannot be demonstrated with a failure rate. Instead, the rigour of the development process (methods, verification, independent assessment) has to be matched to the integrity required (Chapter <a href="15-software.html" class="quarto-xref"><span>15</span></a>). The same is true of design faults in hardware.</p>
+</section>
+<section id="sec-biztonsagos-veszelyes" class="level3" data-number="2.6.2">
+<h3 data-number="2.6.2" class="anchored" data-anchor-id="sec-biztonsagos-veszelyes"><span class="header-section-number">2.6.2</span> Safe and dangerous, detected and undetected failures</h3>
+<p>In the analysis of protection systems failures are classified from two points of view (Figure <a href="#fig-meghibasodas-osztalyok" class="quarto-xref"><span>2.8</span></a>). The first is the effect: what does the failure do to the safety function?</p>
+<ul>
+<li><strong>Safe failure</strong>: it does not impede the safety function, and often even triggers it. A typical example is the spurious trip: a wire of the transmitter breaks, the signal jumps above the trip threshold and the system shuts the process down although there is no danger.</li>
+<li><strong>Dangerous failure</strong>: it prevents the safety function from working on demand. For example, the shut-off valve sticks in the open position and does not close when a demand arises.</li>
+</ul>
+<p>The second point of view is detectability: does the failure come to light before there is trouble?</p>
+<ul>
+<li><strong>Detected failure</strong>: the built-in diagnostics (self-test, range monitoring, comparison of two measurements, watchdog circuit) reveal it and give an indication.</li>
+<li><strong>Undetected failure</strong>: it comes to light only on demand or during the proof test.</li>
+</ul>
+<div id="fig-meghibasodas-osztalyok" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-meghibasodas-osztalyok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/meghibasodas-osztalyok.svg" class="img-fluid figure-img" style="width:88.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-meghibasodas-osztalyok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.8: Splitting the failure rate into safe/dangerous and detected/undetected parts. The four cells give four partial rates, whose sum is the total failure rate. The bottom right cell, the dangerous undetected failure (<span class="math inline">\(\lambda_{DU}\)</span>), is the main determinant of the integrity of the safety function.
+</figcaption>
+</figure>
+</div>
+<p>Together the two points of view give four classes, each with different consequences (Table <a href="#tbl-negy-osztaly" class="quarto-xref"><span>2.3</span></a>). The total failure rate is the sum of these four partial rates: <span class="math inline">\(\lambda = \lambda_{SD} + \lambda_{SU} + \lambda_{DD} + \lambda_{DU}\)</span>.</p>
+<div id="tbl-negy-osztaly" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-negy-osztaly-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2.3: The four failure classes and their consequences
+</figcaption>
+<div aria-describedby="tbl-negy-osztaly-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Class</th>
+<th style="text-align: left;">Example from the ReactorGuard temperature transmitter</th>
+<th style="text-align: left;">What happens?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">safe, detected (<span class="math inline">\(\lambda_{SD}\)</span>)</td>
+<td style="text-align: left;">the signal jumps above the measuring range and the diagnostics report it</td>
+<td style="text-align: left;">alarm or spurious trip, the failure comes to light and is repaired</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">safe, undetected (<span class="math inline">\(\lambda_{SU}\)</span>)</td>
+<td style="text-align: left;">the signal gradually creeps upwards and crosses the threshold</td>
+<td style="text-align: left;">spurious trip, after which the cause comes to light</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">dangerous, detected (<span class="math inline">\(\lambda_{DD}\)</span>)</td>
+<td style="text-align: left;">the signal drops below the measuring range and the diagnostics report it</td>
+<td style="text-align: left;">alarm; the operator or the logic keeps the process in a safe state until the repair is done</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">dangerous, undetected (<span class="math inline">\(\lambda_{DU}\)</span>)</td>
+<td style="text-align: left;">the signal “freezes” within the range at a low value</td>
+<td style="text-align: left;">nothing; the function does not work on demand, and only the test or the accident reveals this</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Of the four partial rates the <strong>dangerous undetected</strong> one (<span class="math inline">\(\lambda_{DU}\)</span>) is the most critical. This is the failure that silently strips the system of its protection: the operator believes that the protection works, but it does not. The <strong>diagnostic coverage</strong> (DC) expresses what fraction of the dangerous failures the diagnostics reveal:</p>
+<p><span id="eq-dc"><span class="math display">\[
+DC = \frac{\lambda_{DD}}{\lambda_{DD} + \lambda_{DU}} .
+\tag{2.5}\]</span></span></p>
+<p>You will really see why this particular division is the important one if you think of the classes as <strong>states</strong> of the system (Figure <a href="#fig-allapotok-elozetes" class="quarto-xref"><span>2.9</span></a>). Most of the time the system is in working order. After a dangerous detected failure it enters a state from which repair brings it back within a few hours, and in the meantime we know that the protection is out of action, so the process can be brought to a safe state. After a dangerous undetected failure, however, it enters a state from which only the proof test or a real demand will bring it out. If the test is carried out once a year, the system may on average spend half a year in this state without protection. After a safe failure the system shuts down and, once restarted, returns to the working state.</p>
+<div id="fig-allapotok-elozetes" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-allapotok-elozetes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/allapotok-elozetes.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-allapotok-elozetes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.9: The failure classes as states. The system moves from the working state to the other states at the partial rates, and repair, testing or restarting brings it back. In the red state the system is unprotected, and nobody knows it. In Chapter <a href="12-markov.html" class="quarto-xref"><span>12</span></a> this figure will become a Markov model.
+</figcaption>
+</figure>
+</div>
+<p>This figure is already a state graph, with failure and repair rates on its edges. In Chapter <a href="12-markov.html" class="quarto-xref"><span>12</span></a> we build a Markov model from exactly this and use it to calculate the probability that the system is in the red state. This probability is the probability of failure on demand (PFD), the central quantity of Chapter <a href="13-sil.html" class="quarto-xref"><span>13</span></a>. The partial rates themselves are supplied by FMEDA (failure modes, effects and diagnostic analysis), presented in Chapter <a href="06-fmea.html" class="quarto-xref"><span>6</span></a>.</p>
+</section>
+<section id="sec-kozos-ok" class="level3" data-number="2.6.3">
+<h3 data-number="2.6.3" class="anchored" data-anchor-id="sec-kozos-ok"><span class="header-section-number">2.6.3</span> Independent, common cause and cascading failures</h3>
+<p>Most reliability models assume that items fail independently of one another. In reality this assumption is often violated:</p>
+<ul>
+<li><strong>Common cause failure</strong> (CCF): the failure of two or more items that can be traced to a single common cause (shared power supply, identical design fault, common environmental effect such as heat, moisture, water or vibration, common maintenance error).</li>
+<li><strong>Common mode failure</strong>: several items fail in the same way. This is often the consequence of a common cause, but not necessarily.</li>
+<li><strong>Cascading failure</strong>: the failure of one item brings about the failure of others (for example, a short circuit blows a shared fuse).</li>
+<li><strong>Dual-point failure</strong> (ISO 26262): two independent faults together violate a safety goal, typically the simultaneous failure of a safety-related element and of the safety mechanism that protects it.</li>
+</ul>
+<p>Common cause failure is the most important limitation of redundant systems. In theory, connecting two identical items in parallel reduces the risk to the square of the failure probability: if one item fails to work on demand with probability <span class="math inline">\(10^{-2}\)</span>, two together do so with probability <span class="math inline">\(10^{-4}\)</span>. In practice, however, the common cause part is often orders of magnitude greater than the independent part. If 10% of the failures have a common cause, the probability that both items fail together will be not <span class="math inline">\(10^{-4}\)</span> but around <span class="math inline">\(10^{-3}\)</span>. In the numerical example in Chapter <a href="13-sil.html" class="quarto-xref"><span>13</span></a>, the common cause term makes up roughly 89% of the PFD of ReactorGuard’s two redundant valves.</p>
+<p>Fukushima is the textbook example of common cause failure: of thirteen emergency generators, a common environmental effect, the water, put twelve out of action at the same time. Redundancy protected against independent failures, but not against the common cause. What does protect against it is spatial separation (generators at different heights, in different buildings), diversity (backup working on a different principle, such as an air-cooled generator or a steam-driven pump) and eliminating the common cause (reviewing the design basis). The one generator that remained operational was itself an air-cooled unit installed higher up <span class="citation" data-cites="iaea2011">(<a href="../references.html#ref-iaea2011" role="doc-biblioref">International Atomic Energy Agency 2011</a>)</span>.</p>
+</section>
+<section id="sec-ido-mertek" class="level3" data-number="2.6.4">
+<h3 data-number="2.6.4" class="anchored" data-anchor-id="sec-ido-mertek"><span class="header-section-number">2.6.4</span> By behaviour over time and by extent</h3>
+<p>By their behaviour over time failures can be placed in three groups (Figure <a href="#fig-hibak-idobeli" class="quarto-xref"><span>2.10</span></a>), and this division becomes important when diagnostics and testing are planned.</p>
+<div id="fig-hibak-idobeli" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hibak-idobeli-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/hibak-idobeli-lefolyas.svg" class="img-fluid figure-img" style="width:90.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hibak-idobeli-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2.10: Behaviour of faults over time. A permanent fault remains once it has appeared, a transient one acts once for a short time, and an intermittent one recurs irregularly. Notice that a one-off test can easily “miss” the intermittent fault.
+</figcaption>
+</figure>
+</div>
+<p>A <strong>permanent</strong> fault remains from the time it appears until it is repaired: a burnt-out coil, a broken wire. A well-designed test is certain to reveal it. A <strong>transient</strong> fault acts for a short time, for example a bit flip in memory caused by cosmic radiation (<em>single event upset</em>). The fault disappears, but its consequence can be lasting if the flipped bit leads to an incorrect control signal. Error-correcting codes and repeated checking of critical data protect against it. An <strong>intermittent</strong> fault appears and disappears irregularly: a loose connector, a cracked solder joint that opens only under heat or vibration. These are the hardest to diagnose, because at the moment of testing the system often seems faultless and the problem cannot be reproduced in the workshop.</p>
+<p>According to the extent to which the ability to function is lost, we distinguish degraded, partial, complete and catastrophic failure. Gradually developing, degraded failures (the falling efficiency of a pump, the increasing closing time of a valve) can be predicted if you monitor the condition of the system continuously. This is the subject of predictive maintenance and condition monitoring, and also the basis of the partial testing of safety functions, which is discussed in Chapter <a href="13-sil.html" class="quarto-xref"><span>13</span></a>.</p>
+</section>
+</section>
+<section id="sec-hibakezeles" class="level2" data-number="2.7">
+<h2 data-number="2.7" class="anchored" data-anchor-id="sec-hibakezeles"><span class="header-section-number">2.7</span> The four means of dealing with faults</h2>
+<p>Avižienis and co-authors distinguish four basic means of defending against faults <span class="citation" data-cites="avizienis2004">(<a href="../references.html#ref-avizienis2004" role="doc-biblioref">Avižienis et al. 2004</a>)</span>, which form the right-hand branch of Figure <a href="#fig-uzembiztonsag" class="quarto-xref"><span>2.4</span></a>:</p>
+<ol type="1">
+<li><strong>Fault prevention</strong>: preventing the introduction of faults through careful specification, proven design principles, quality management and training.</li>
+<li><strong>Fault tolerance</strong>: maintaining the service even in the presence of faults, through redundancy, diagnostics, fault isolation and transition to a safe state.</li>
+<li><strong>Fault removal</strong>: finding and eliminating faults through verification (review, analysis, testing) during development, and through maintenance during operation.</li>
+<li><strong>Fault forecasting</strong>: estimating the number of faults present, their future occurrence and their consequences by means of reliability models and analyses.</li>
+</ol>
+<p>None of these means is perfect on its own. Fault prevention does not guarantee that no fault remains in the system. Fault tolerance is of limited effectiveness against common cause failures, as Fukushima also showed. Testing can demonstrate only the presence of faults, not their absence. And forecasting is only as good as the model and the data. The development of safety-critical systems is therefore always the coordinated application of all four.</p>
+<p>The requirements of the standards reflect this too. Against random hardware failures the main protection comes from fault tolerance and forecasting: the standard prescribes quantitative targets, and compliance with them must be demonstrated using models (Part III). Against systematic failures the protection comes from fault prevention and fault removal: the standard prescribes requirements for the development process, from methods through verification to independent assessment (Chapters <a href="04-lifecycle.html" class="quarto-xref"><span>4</span></a> and <a href="15-software.html" class="quarto-xref"><span>15</span></a>).</p>
+</section>
+<section id="sec-fogalmak-esetek" class="level2" data-number="2.8">
+<h2 data-number="2.8" class="anchored" data-anchor-id="sec-fogalmak-esetek"><span class="header-section-number">2.8</span> A conceptual map of the running cases</h2>
+<div class="doboz doboz-esetA"><div class="doboz-cim">ReactorGuard: hazard, hazardous event, harm</div><div class="doboz-tartalom">
+<ul>
+<li><strong>Equipment under control:</strong> the 6 m³ semi-batch stirred reactor with its cooling jacket, dosing system and cooling water circuit.</li>
+<li><strong>Hazard:</strong> the heat generated by the exothermic reaction and the unreacted reactant accumulating in the reactor.</li>
+<li><strong>Hazardous situation:</strong> in the reaction phase the cooling of the reactor depends solely on the cooling water circuit, and operators are working near the reactor.</li>
+<li><strong>Hazardous event:</strong> after the loss of cooling the temperature runs away, the pressure rises above the design pressure and the reactor ruptures.</li>
+<li><strong>Harm:</strong> fatal injury to people nearby, release of toxic material, destruction of the equipment.</li>
+<li><strong>Safety function:</strong> “If any of the temperature transmitters exceeds the 95 °C limit, the safety system shall close both shut-off valves in the feed line within 10 seconds.”</li>
+</ul>
+<p>Note the parallel with Fukushima: stopping the feed halts the source of further heat generation, but the unreacted material already inside can go on reacting. The design of ReactorGuard must therefore also examine how much reactant may have accumulated at the moment of shutdown.</p>
+</div></div>
+<div class="doboz doboz-esetB"><div class="doboz-cim">AutoBrake: one function, two hazards</div><div class="doboz-tartalom">
+<p>The emergency braking assistant can cause harm in two ways. If it <strong>brakes without reason</strong> (for example, it perceives the shadow of a bridge as an obstacle), a vehicle coming from behind may run into it. If it <strong>does not brake when it should</strong>, it fails to prevent the frontal collision. The first is typically the consequence of a failure or of false detection, the second is often due to the performance limits of perception (in fog, for example). The two hazards can be handled with the concepts of different standards: the former is mainly the subject of ISO 26262 (functional safety), the latter of ISO 21448 (safety of the intended functionality) (Section <a href="17-safety-case.html#sec-sotif" class="quarto-xref"><span>17.5</span></a>). With this function, then, the “safe failure” (unintended braking) can itself be dangerous, so there is no safe state here as simple as shutting down the reactor.</p>
+</div></div>
+<div class="doboz doboz-esetC"><div class="doboz-cim">CobotCell: the hazard arises from collaboration</div><div class="doboz-tartalom">
+<p>In the collaborative robot cell the main hazard is the kinetic energy and clamping force of the robot arm. The hazardous situation is the very purpose of the work: the assembly worker and the robot work in a shared workspace. The hazardous event is the collision or the trapping, and the harm is injury to the worker. The cell’s safety functions (speed and separation monitoring, power and force limiting) do not eliminate the hazardous situation but keep the severity and probability of harm at an acceptable level. On the risk map this means that they push the point of the event to the left (less force, less injury) and down (rarer collisions) at the same time.</p>
+</div></div>
+<div class="doboz doboz-eszkoz"><div class="doboz-cim">Where can you try it?</div><div class="doboz-tartalom">
+<ul>
+<li><strong>Risk matrix:</strong> in the browser-based <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/apps/risk-matrix.html" target="_blank" rel="noopener">risk matrix app</a> of <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/labs/02-risk-matrix.html">Exercise 2</a> you can construct your own matrix and place the undesired events on it.</li>
+<li><strong>Failure classes:</strong> the <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/blob/gh-pages/en/practice/notebooks/04_fmeda.ipynb" target="_blank" rel="noopener">04_fmeda</a> Colab notebook splits the failure rate of a temperature transmitter into the four partial rates and calculates the diagnostic coverage.</li>
+<li><strong>States and availability:</strong> in the <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/apps/markov.html" target="_blank" rel="noopener">Markov app</a> you can already try out how availability depends on the MTTF and the MTTR.</li>
+<li><strong>Slide deck and quiz:</strong> <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/teaching/slides/02-concepts.pdf">Slide deck 2 (PDF)</a> and <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/teaching/quizzes/02.html">Self-check quiz 2</a>.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-osszefoglalo"><div class="doboz-cim">Summary</div><div class="doboz-tartalom">
+<ul>
+<li>A hazard is the source of harm; risk is the combination of the frequency of an undesired event and the severity of its consequence; safety is freedom from risk that is not tolerable.</li>
+<li>We plot risk on the frequency–severity plane. Iso-risk curves divide the plane into acceptable, tolerable (ALARP) and intolerable regions; the risk matrix is an approximation of this divided into categories.</li>
+<li>The three points of risk reduction are avoiding the hazard, preventing the hazardous event and mitigating the consequences.</li>
+<li>Functional safety is the safety that depends on the correct functioning of E/E/PE safety-related systems; the safety function must be implemented with a specified integrity.</li>
+<li>The MTTF is the mean of the up periods, the MTTR the mean of the down periods, and the MTBF the sum of the two. Reliability refers to a period of time, availability to an instant.</li>
+<li>The fault–error–failure chain is recursive: a failure at the lower level is a fault at the level above. Detecting the erroneous internal state is the key to fault tolerance.</li>
+<li>Random hardware failures can be handled with probabilistic models, systematic failures (including every software fault) with process requirements.</li>
+<li>Dangerous undetected failure (<span class="math inline">\(\lambda_{DU}\)</span>) and common cause failure are the most important weaknesses of protection systems. Regarded as states, the failure classes provide the basis for Markov models.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-onell"><div class="doboz-cim">Check yourself</div><div class="doboz-tartalom">
+<ol type="1">
+<li>If the ventilation fails in a motorway tunnel, the concentration of carbon monoxide in the air may rise. Name the hazard, the hazardous situation, the hazardous event and the harm.</li>
+<li>Where on the risk matrix does an event go that occurs once a year and causes minor harm, and where does a disaster go that occurs once in ten thousand years? Why can both be in the yellow region?</li>
+<li>Why can the safety integrity of software not be demonstrated with a failure rate?</li>
+<li>The mean operating time of a repairable system between two failures (MTTF) is 2,000 hours, and its mean time to restoration (MTTR) is 10 hours. What are the MTBF and the long-run availability? What does this say about the reliability of the system over a period of 5,000 hours?</li>
+<li>The dangerous failure rate of a pressure transmitter is <span class="math inline">\(\lambda_D = 2\cdot 10^{-6}\,\text{h}^{-1}\)</span>, of which the diagnostics reveal <span class="math inline">\(1.2\cdot 10^{-6}\,\text{h}^{-1}\)</span>. What are the diagnostic coverage and <span class="math inline">\(\lambda_{DU}\)</span>? Which state does the system enter at each of the two partial rates, and how does it get out of it?</li>
+<li>Why did the thirteen emergency generators offer no protection at Fukushima? What would have protected the plant?</li>
+</ol>
+<details class="megoldas"><summary>Solution</summary>
+<ol type="1">
+<li>Hazard: the toxic carbon monoxide (the exhaust gas of the vehicles). Hazardous situation: there are vehicles and passengers in the tunnel, and the ventilation has failed. Hazardous event: the concentration rises above the level harmful to health while people are unable to leave the tunnel (because of congestion, for example). Harm: poisoning, death.</li>
+<li>The first goes into the upper left part of the matrix (frequent, minor), the second into the lower right part (improbable, catastrophic). Both can fall into the middle, yellow band, because the iso-risk curves run diagonally: high frequency can be offset by low severity, and high severity by low frequency.</li>
+<li>Because software faults are systematic: they do not manifest themselves at random times and independently of one another but deterministically, for particular inputs and states, identically in every copy. The concept of failure rate is meaningful for random failures in a population; the integrity of software has to be ensured by the rigour of the development process.</li>
+<li><span class="math inline">\(\text{MTBF} = 2000 + 10 = 2010\)</span> hours, <span class="math inline">\(A = 2000/2010 \approx 0.995\)</span>. This availability is high, but it says nothing about whether the system will last 5,000 hours before its first failure. With an exponential lifetime <span class="math inline">\(R(5000) = e^{-5000/2000} \approx 0.082\)</span>, so the system fails within this time with a probability of 92%; it is just that it is repaired quickly.</li>
+<li><span class="math inline">\(DC = 1.2/2.0 = 60\%\)</span>, <span class="math inline">\(\lambda_{DU} = 2\cdot 10^{-6} - 1.2\cdot 10^{-6} = 8\cdot 10^{-7}\,\text{h}^{-1}\)</span>. At the rate <span class="math inline">\(\lambda_{DD}\)</span> the system enters the detected dangerous state, from which repair (a few hours) brings it out; at the rate <span class="math inline">\(\lambda_{DU}\)</span> it enters the undetected dangerous state, from which only the proof test or a real demand does.</li>
+<li>Because a single common cause, the flooding, reached all but one of them: most stood in the same place, in the basements of the turbine buildings, and the design basis was the same, too low tsunami assumption everywhere. Spatial separation (backup installed higher up, in a different building), diversity (backup cooling based on a different principle) and a review of the design basis would have provided protection.</li>
+</ol>
+</details>
+</div></div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-avizienis2004" class="csl-entry" role="listitem">
+Avižienis, Algirdas, Jean-Claude Laprie, Brian Randell, and Carl Landwehr. 2004. <span>‘Basic Concepts and Taxonomy of Dependable and Secure Computing’</span>. <em>IEEE Transactions on Dependable and Secure Computing</em> 1 (1): 11–33. <a href="https://doi.org/10.1109/TDSC.2004.2">https://doi.org/10.1109/TDSC.2004.2</a>.
+</div>
+<div id="ref-iec61508" class="csl-entry" role="listitem">
+IEC. 2010. <em><span>IEC</span> 61508-1…7: Functional Safety of Electrical/Electronic/Programmable Electronic Safety-Related Systems</em>. 2nd edn. International Electrotechnical Commission.
+</div>
+<div id="ref-iec60050" class="csl-entry" role="listitem">
+IEC. 2015. <em><span>IEC</span> 60050-192: International Electrotechnical Vocabulary – Part 192: Dependability</em>.
+</div>
+<div id="ref-iaea2011" class="csl-entry" role="listitem">
+International Atomic Energy Agency. 2011. <em><span>IAEA</span> International Fact Finding Expert Mission of the <span class="nocase">Fukushima Dai-ichi NPP</span> Accident Following the Great East Japan Earthquake and Tsunami: Mission Report</em>. IAEA.
+</div>
+<div id="ref-iaea2015" class="csl-entry" role="listitem">
+International Atomic Energy Agency. 2015. <em>The <span>Fukushima Daiichi</span> Accident: Report by the Director General</em>. IAEA.
+</div>
+<div id="ref-isoguide51" class="csl-entry" role="listitem">
+ISO/IEC. 2014. <em><span>ISO/IEC Guide</span> 51: Safety Aspects – Guidelines for Their Inclusion in Standards</em>. 3rd edn.
+</div>
+<div id="ref-rausand2014" class="csl-entry" role="listitem">
+Rausand, Marvin. 2014. <em>Reliability of Safety-Critical Systems: Theory and Applications</em>. Wiley. <a href="https://doi.org/10.1002/9781118776353">https://doi.org/10.1002/9781118776353</a>.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/biztonsagkritikus-rendszerek\/en\/handbook\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/01-accidents.html" class="pagination-link" aria-label="Why do systems fail? Accidents and accident models">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Why do systems fail? Accidents and accident models</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/03-risk-assessment.html" class="pagination-link" aria-label="Risk assessment and the acceptability of risk">
+        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Risk assessment and the acceptability of risk</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 János Abonyi · University of Pannonia · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/">Practical guide</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

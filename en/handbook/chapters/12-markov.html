@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Open-access handbook on the design and assurance of safety-critical systems: accident models, risk assessment, HAZOP, FMEA, STPA, fault trees, LOPA, Markov models, SIL verification, safe architectures, software, human factors, the safety case, SOTIF, machine learning and cybersecurity.">
+
+<title>12&nbsp; Markov models and availability – Safety-Critical Systems</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/13-sil.html" rel="next">
+<link href="../chapters/11-event-tree.html" rel="prev">
+<link href="../assets/logo/pe-favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-18038207a4bfd50187eff2b2f0526436.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-b782e8c9483d78fae688a1cc86c2872f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="12&nbsp; Markov models and availability – Safety-Critical Systems">
+<meta property="og:description" content="Open-access handbook on the design and assurance of safety-critical systems: accident models, risk assessment, HAZOP, FMEA, STPA, fault trees, LOPA, Markov models, SIL verification, safe architectures, software, human factors, the safety case, SOTIF, machine learning and cybersecurity.">
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/handbook/abrak/gen/terkep-12.svg">
+<meta property="og:site_name" content="Safety-Critical Systems">
+<link rel="alternate" hreflang="hu" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/12-markov.html"><link rel="alternate" hreflang="en" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/handbook/chapters/12-markov.html"><link rel="alternate" hreflang="x-default" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/handbook/chapters/12-markov.html"></head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/">
+    <span class="navbar-title">Safety-Critical Systems</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Handbook</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/"> 
+<span class="menu-text">Practical guide</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/12-markov.html"> 
+<span class="menu-text">Magyar</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">All textbooks</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/tree/main/en/text/kezikonyv/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../safety-critical-systems.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Download PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../safety-critical-systems.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Download ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/08-reliability.html">Part III – Quantitative reliability and safety</a></li><li class="breadcrumb-item"><a href="../chapters/12-markov.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Markov models and availability</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/" class="sidebar-logo-link">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I – Foundations</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-accidents.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Why do systems fail? Accidents and accident models</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-concepts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Concepts: hazard, risk, safety, reliability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-risk-assessment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Risk assessment and the acceptability of risk</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-lifecycle.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">The safety life cycle and the system of standards</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II – Hazard identification</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-hazard-identification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Hazard identification: from hazard lists to HAZOP</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-fmea.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">FMEA, FMECA and FMEDA</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-stpa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Systems-theoretic hazard analysis: STAMP and STPA</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III – Quantitative reliability and safety</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-reliability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Reliability theory and lifetime data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-rbd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">System reliability: block diagrams and k-out-of-n systems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-fault-tree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Fault tree analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-event-tree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Event trees, layers of protection and the bow-tie model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-markov.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Markov models and availability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-sil.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Verifying safety integrity: PFD, PFH and SIL</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part IV – Designing for safety</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-architectures.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Safe architectures and design principles</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-software.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Software safety</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-human.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">People in safety-critical systems</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Part V – Assurance and artificial intelligence</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-safety-case.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Safety case, intended functionality and cybersecurity</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-artificial-intelligence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Artificial intelligence in safety-critical systems</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/a-probability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Summary of probability theory</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/b-case-studies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">The three case studies</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/c-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">English–Hungarian glossary</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/d-standards.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Standards and legislation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/e-abbreviations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Abbreviations</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-markov-miert" id="toc-sec-markov-miert" class="nav-link active" data-scroll-target="#sec-markov-miert"><span class="header-section-number">12.1</span> Why do we need Markov models?</a></li>
+  <li><a href="#sec-markov-lanc" id="toc-sec-markov-lanc" class="nav-link" data-scroll-target="#sec-markov-lanc"><span class="header-section-number">12.2</span> The continuous-time Markov chain</a>
+  <ul class="collapse">
+  <li><a href="#sec-markov-lepesek" id="toc-sec-markov-lepesek" class="nav-link" data-scroll-target="#sec-markov-lepesek"><span class="header-section-number">12.2.1</span> Step by step: from the graph to the equations</a></li>
+  <li><a href="#sec-kolmogorov" id="toc-sec-kolmogorov" class="nav-link" data-scroll-target="#sec-kolmogorov"><span class="header-section-number">12.2.2</span> The general form of the Kolmogorov equations</a></li>
+  </ul></li>
+  <li><a href="#sec-rendelkezesre-allas" id="toc-sec-rendelkezesre-allas" class="nav-link" data-scroll-target="#sec-rendelkezesre-allas"><span class="header-section-number">12.3</span> Availability</a>
+  <ul class="collapse">
+  <li><a href="#sec-ket-allapot" id="toc-sec-ket-allapot" class="nav-link" data-scroll-target="#sec-ket-allapot"><span class="header-section-number">12.3.1</span> A single repairable component</a></li>
+  </ul></li>
+  <li><a href="#sec-markov-redundancia" id="toc-sec-markov-redundancia" class="nav-link" data-scroll-target="#sec-markov-redundancia"><span class="header-section-number">12.4</span> Redundant repairable systems</a>
+  <ul class="collapse">
+  <li><a href="#sec-markov-tartalek" id="toc-sec-markov-tartalek" class="nav-link" data-scroll-target="#sec-markov-tartalek"><span class="header-section-number">12.4.1</span> A realistic model of cold standby</a></li>
+  </ul></li>
+  <li><a href="#sec-markov-teszteles" id="toc-sec-markov-teszteles" class="nav-link" data-scroll-target="#sec-markov-teszteles"><span class="header-section-number">12.5</span> Safety systems: hidden faults and periodic testing</a>
+  <ul class="collapse">
+  <li><a href="#sec-nem-tokeletes-teszt" id="toc-sec-nem-tokeletes-teszt" class="nav-link" data-scroll-target="#sec-nem-tokeletes-teszt"><span class="header-section-number">12.5.1</span> The imperfect proof test</a></li>
+  </ul></li>
+  <li><a href="#sec-markov-korlatai" id="toc-sec-markov-korlatai" class="nav-link" data-scroll-target="#sec-markov-korlatai"><span class="header-section-number">12.6</span> Solution methods and limitations</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/08-reliability.html">Part III – Quantitative reliability and safety</a></li><li class="breadcrumb-item"><a href="../chapters/12-markov.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Markov models and availability</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-markov" class="quarto-section-identifier"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Markov models and availability</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="../abrak/gen/terkep-12.svg" class="img-fluid" style="width:100.0%"></p>
+<div class="doboz doboz-nyito"><div class="doboz-cim">Deepwater Horizon: two redundant control units, two hidden faults (2010)</div><div class="doboz-tartalom">
+<p>On 20 April 2010, on the Deepwater Horizon rig drilling at the Macondo well in the Gulf of Mexico, gas and oil surged up from the well, and an explosion and fire followed. Eleven people died and seventeen were seriously injured <span class="citation" data-cites="csb2014dwh">(<a href="../references.html#ref-csb2014dwh" role="doc-biblioref">U.S. Chemical Safety and Hazard Investigation Board 2014</a>)</span>. The blowout preventer (BOP) standing on the seabed should have closed off the well as the last line of defence: in an emergency its blind shear ram cuts through the drill pipe and seals the bore.</p>
+<p>The blind shear ram could be actuated by either of two identical control units backing each other up (the “blue” and the “yellow” pod). In its post-accident examinations the US Chemical Safety Board (CSB) found hidden faults in both. In the blue pod a wiring fault had drained the backup battery and disabled the unit; the yellow pod had a different wiring fault and a different battery fault, which by good fortune cancelled each other out, so this unit was probably able to actuate the shear ram. By then, however, the drill pipe had buckled in the bore, and instead of sealing the well the ram punctured the pipe <span class="citation" data-cites="csb2014dwh">(<a href="../references.html#ref-csb2014dwh" role="doc-biblioref">U.S. Chemical Safety and Hazard Investigation Board 2014</a>)</span>. The CSB regarded the multiple wiring and battery faults as evidence that safety-critical elements must be identified, tested and supervised far more rigorously <span class="citation" data-cites="csb2014dwh">(<a href="../references.html#ref-csb2014dwh" role="doc-biblioref">U.S. Chemical Safety and Hazard Investigation Board 2014</a>)</span>.</p>
+</div></div>
+<p>The lesson is the central idea of this chapter. A protection on standby can accumulate hidden faults, and these come to light only on demand or during a thorough test. The probability that the protection will not work on demand depends on how much time has passed since the last effective test, and on what that test covered. Static models cannot describe this; Markov models can.</p>
+<p>The block diagram and the fault tree are static models: they describe <em>which</em> combinations of failures cause trouble, but not <em>when</em> or <em>in what order</em>. This leaves many important questions unanswered. What is the availability of a repairable system? How much is it worth to repair a redundant unit quickly after it fails? How far does a start-up failure erode the advantage of a cold standby? How does the failure probability of a protection prone to hidden faults evolve between tests, and what happens if the test does not reveal all the faults? These are the questions Markov models answer. In this chapter we first look at how to write down a Markov model step by step: states, rates, transition rate matrix, equations. We then discuss the concepts of availability and the models of repairable and standby systems, and finally the multiphase Markov models that describe the periodic testing of safety systems and capture situations like the hidden faults of Deepwater Horizon.</p>
+<div class="doboz doboz-cel"><div class="doboz-cim">Learning outcomes</div><div class="doboz-tartalom">
+<p>By the end of this chapter you will be able to</p>
+<ul>
+<li>describe the behaviour of a system by states and transition rates, and write down the transition rate matrix;</li>
+<li>calculate the instantaneous and steady-state availability of a repairable system, and its mean time to failure;</li>
+<li>use a Markov model to assess the effect of repair, common cause failure, start-up failure and hidden standby failure;</li>
+<li>calculate the PFD of periodically tested safety systems with a multiphase Markov model, and interpret the effect of an imperfect proof test;</li>
+<li>recognise the limitations of Markov models, and know when simulation or another model is needed.</li>
+</ul>
+</div></div>
+<section id="sec-markov-miert" class="level2" data-number="12.1">
+<h2 data-number="12.1" class="anchored" data-anchor-id="sec-markov-miert"><span class="header-section-number">12.1</span> Why do we need Markov models?</h2>
+<p>Static logical models rest on three assumptions: components have two states, they are independent of one another, and the order of failures does not matter (Chapter <a href="09-rbd.html" class="quarto-xref"><span>9</span></a>). In real systems these assumptions are often violated:</p>
+<ul>
+<li><strong>Repair:</strong> the failed component is repaired and the system returns to the working state. The state of the system then switches back and forth over time.</li>
+<li><strong>Order:</strong> a cold standby starts only after the main unit has been lost; a fault in a changeover switch matters only if it occurs before the main unit fails.</li>
+<li><strong>State-dependent load:</strong> if one channel of a two-channel system is lost, the other carries a greater load and may fail at a higher rate.</li>
+<li><strong>Testing:</strong> hidden faults are revealed only at the times of the tests, so the state of the system changes in step with the tests.</li>
+</ul>
+<p>A Markov model represents these directly. The possible states of the system are nodes, and the transitions between states are arrows labelled with rates. Markov models are standardised in IEC 61165 <span class="citation" data-cites="iec61165">(<a href="../references.html#ref-iec61165" role="doc-biblioref">IEC 2006</a>)</span>, and IEC 61508-6 also describes them as an accepted method for calculating the PFD and PFH of safety functions <span class="citation" data-cites="iec61508">(<a href="../references.html#ref-iec61508" role="doc-biblioref">IEC 2010</a>)</span>.</p>
+</section>
+<section id="sec-markov-lanc" class="level2" data-number="12.2">
+<h2 data-number="12.2" class="anchored" data-anchor-id="sec-markov-lanc"><span class="header-section-number">12.2</span> The continuous-time Markov chain</h2>
+<p>The state of the system is described by a random variable <span class="math inline">\(X(t)\)</span>, which takes one of finitely many values. According to the <strong>Markov property</strong>, future behaviour depends only on the present state, not on how the system got there:</p>
+<p><span id="eq-markov-tulajdonsag"><span class="math display">\[
+P\bigl(X(t+s) = j \mid X(t) = i,\; X(u),\, u &lt; t\bigr) = P\bigl(X(t+s) = j \mid X(t) = i\bigr) .
+\tag{12.1}\]</span></span></p>
+<p>What does this mean in practice? Imagine that you watch the system for a long time and note at every moment which state it is in. The <strong>state variable</strong> <span class="math inline">\(X(t)\)</span> is a step function: it stays in one state for a long time and then jumps (Figure <a href="#fig-markov-allapotvaltozo" class="quarto-xref"><span>12.1</span></a>). Between two jumps the system “sojourns” in a state, and in a Markov model the length of this sojourn is random and exponentially distributed. The right side of the figure shows a single possible history of a two-unit repairable system: the system spends a long time in state 0 (both units good), after a failure it is briefly in state 1 (one unit is being repaired), and then it returns. Occasionally the second unit is also lost during the repair: the system then jumps to state 2, system failure. A Markov model does not describe one such history but the probability that the system is in each of its states at a given time.</p>
+<div id="fig-markov-allapotvaltozo" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-markov-allapotvaltozo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/markov-allapotvaltozo.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-markov-allapotvaltozo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12.1: State graph of a two-unit repairable system and one possible path of its state variable. The state graph tells you from where to where the system can jump and at what rate; the state variable is a step function that jumps at the end of each sojourn time.
+</figcaption>
+</figure>
+</div>
+<p>If the transition probabilities do not change over time (a <strong>homogeneous</strong> chain), the time spent in each state is exponentially distributed, and the transition from state <span class="math inline">\(i\)</span> to state <span class="math inline">\(j\)</span> is characterised by a constant rate <span class="math inline">\(q_{ij}\)</span>. This is the natural extension of the exponential lifetime model (Chapter <a href="08-reliability.html" class="quarto-xref"><span>8</span></a>): the memoryless property at the level of lifetimes and the Markov property at the level of system states mean the same thing. The matrix formed from the rates is the <strong>transition rate matrix</strong> (generator matrix) <span class="math inline">\(\mathbf{Q}\)</span>: its off-diagonal elements are the transition rates, and its diagonal contains <span class="math inline">\(q_{ii} = -\sum_{j \ne i} q_{ij}\)</span>, so every row sums to zero.</p>
+<section id="sec-markov-lepesek" class="level3" data-number="12.2.1">
+<h3 data-number="12.2.1" class="anchored" data-anchor-id="sec-markov-lepesek"><span class="header-section-number">12.2.1</span> Step by step: from the graph to the equations</h3>
+<p>Writing down a Markov model always follows the same four steps. Let us go through them for the two-unit repairable system of Figure <a href="#fig-markov-allapotvaltozo" class="quarto-xref"><span>12.1</span></a> (<span class="math inline">\(\lambda\)</span> is the failure rate per unit, <span class="math inline">\(\mu\)</span> the repair rate, with one repair crew).</p>
+<p><strong>1. The states.</strong> Since the two units are identical, it is enough to keep track of <em>how many</em> units are faulty: 0, 1 or 2. That is three states. (Two different units would need four states, because then it also matters <em>which</em> one is faulty.)</p>
+<p><strong>2. The transitions and rates.</strong> From state 0 either unit can fail, so the rate is <span class="math inline">\(2\lambda\)</span>. In state 1 there is only one good unit left, and the rate is <span class="math inline">\(\lambda\)</span>. The repair crew repairs one unit at a time, so the rate of both transitions backwards is <span class="math inline">\(\mu\)</span>.</p>
+<p><strong>3. The transition rate matrix.</strong> Every arrow of the graph is an off-diagonal element of the matrix: the rate of the transition <span class="math inline">\(i \to j\)</span> goes into row <span class="math inline">\(i\)</span>, column <span class="math inline">\(j\)</span>, and where there is no arrow, there is a zero. The diagonal receives minus the sum of the rates pointing out of the row (Figure <a href="#fig-markov-egyenletek" class="quarto-xref"><span>12.2</span></a>, part a):</p>
+<p><span id="eq-q-1oo2"><span class="math display">\[
+\mathbf{Q} =
+\begin{pmatrix}
+-2\lambda &amp; 2\lambda &amp; 0 \\
+\mu &amp; -(\lambda+\mu) &amp; \lambda \\
+0 &amp; \mu &amp; -\mu
+\end{pmatrix} .
+\tag{12.2}\]</span></span></p>
+<p><strong>4. The equations.</strong> You obtain the equations from a “balance” of probability. During a short time <span class="math inline">\(dt\)</span> the system passes along an arrow of rate <span class="math inline">\(\lambda\)</span> with probability <span class="math inline">\(\lambda\,dt\)</span>. The probability of state 1 therefore increases when something enters it from 0 or 2, and decreases when something moves on from it:</p>
+<p><span class="math display">\[
+p_1(t+dt) = p_1(t)\bigl(1 - (\lambda+\mu)\,dt\bigr) + p_0(t)\,2\lambda\,dt + p_2(t)\,\mu\,dt .
+\]</span></p>
+<p>Subtracting <span class="math inline">\(p_1(t)\)</span>, dividing by <span class="math inline">\(dt\)</span> and taking the limit <span class="math inline">\(dt \to 0\)</span> gives you the equation of state 1: the rate of change is the difference between inflow and outflow (Figure <a href="#fig-markov-egyenletek" class="quarto-xref"><span>12.2</span></a>, part b). The other two states follow in the same way:</p>
+<p><span id="eq-kolmogorov-1oo2"><span class="math display">\[
+\begin{aligned}
+\frac{dp_0}{dt} &amp;= -2\lambda\,p_0 + \mu\,p_1 ,\\
+\frac{dp_1}{dt} &amp;= 2\lambda\,p_0 - (\lambda+\mu)\,p_1 + \mu\,p_2 ,\\
+\frac{dp_2}{dt} &amp;= \lambda\,p_1 - \mu\,p_2 .
+\end{aligned}
+\tag{12.3}\]</span></span></p>
+<p>If you look closely, the right-hand sides of the equations contain exactly the <em>columns</em> of the matrix <span class="math inline">\(\mathbf{Q}\)</span>: the coefficients of the equation for <span class="math inline">\(dp_j/dt\)</span> are the elements of column <span class="math inline">\(j\)</span>. This is why the whole system of equations can be written in a single matrix form.</p>
+<div id="fig-markov-egyenletek" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-markov-egyenletek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/markov-egyenletek.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-markov-egyenletek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12.2: How the equations of a Markov model are built up. The transition rate matrix arranges the arrows of the graph in a table, and the equations of the individual states follow from the balance of probability flowing in and out.
+</figcaption>
+</figure>
+</div>
+<div class="doboz doboz-pelda"><div class="doboz-cim">The transition rate matrix of the two-pump system in numbers</div><div class="doboz-tartalom">
+<p>Let <span class="math inline">\(\lambda = 10^{-4}\,\text{h}^{-1}\)</span> (the MTTF, or mean time to failure, of the pumps is 10,000 hours) and <span class="math inline">\(\text{MTTR} = 8\)</span> hours, so <span class="math inline">\(\mu = 1/8 = 0.125\,\text{h}^{-1}\)</span>. Then</p>
+<p><span class="math display">\[
+\mathbf{Q} =
+\begin{pmatrix}
+-0.0002 &amp; 0.0002 &amp; 0 \\
+0.125 &amp; -0.1251 &amp; 0.0001 \\
+0 &amp; 0.125 &amp; -0.125
+\end{pmatrix} \text{h}^{-1} .
+\]</span></p>
+<p>The matrix immediately shows the “time scales” of the system: failures take place on a scale of thousands to tens of thousands of hours, repairs on a scale of a few hours. <em>In the steady state</em> the probabilities no longer change, the derivatives are zero, and in every state the inflow equals the outflow. At the boundary of states 0 and 1 this means <span class="math inline">\(2\lambda\,\pi_0 = \mu\,\pi_1\)</span>, and at the boundary of 1 and 2, <span class="math inline">\(\lambda\,\pi_1 = \mu\,\pi_2\)</span>. Hence</p>
+<p><span class="math display">\[
+\pi_1 = \frac{2\lambda}{\mu}\,\pi_0 = 1.6\cdot10^{-3}\,\pi_0, \qquad
+\pi_2 = \frac{2\lambda^2}{\mu^2}\,\pi_0 = 1.28\cdot10^{-6}\,\pi_0 ,
+\]</span></p>
+<p>and from the condition <span class="math inline">\(\pi_0 + \pi_1 + \pi_2 = 1\)</span> we get <span class="math inline">\(\pi_0 = 0.9984\)</span>, while the steady-state unavailability of the system is <span class="math inline">\(\pi_2 = 1.28\cdot10^{-6}\)</span>. That is about 40 seconds of downtime a year. In Section <a href="#sec-markov-redundancia" class="quarto-xref"><span>12.4</span></a> we shall recover the same result and see how much common cause failure spoils it.</p>
+</div></div>
+</section>
+<section id="sec-kolmogorov" class="level3" data-number="12.2.2">
+<h3 data-number="12.2.2" class="anchored" data-anchor-id="sec-kolmogorov"><span class="header-section-number">12.2.2</span> The general form of the Kolmogorov equations</h3>
+<p>For the row vector of state probabilities <span class="math inline">\(\mathbf{p}(t) = [p_0(t), p_1(t), \dots]\)</span>, the general form of the equations above holds, known as the <strong>Kolmogorov equations</strong>:</p>
+<p><span id="eq-kolmogorov"><span class="math display">\[
+\frac{d\mathbf{p}(t)}{dt} = \mathbf{p}(t)\,\mathbf{Q}, \qquad \mathbf{p}(t) = \mathbf{p}(0)\,e^{\mathbf{Q}t} .
+\tag{12.4}\]</span></span></p>
+<p>Three types of question are usually asked (Figure <a href="#fig-markov-lepesek" class="quarto-xref"><span>12.3</span></a>):</p>
+<ul>
+<li><strong>transient behaviour:</strong> the time dependence of the state probabilities, for example the availability <span class="math inline">\(A(t)\)</span> or the probability of failure <span class="math inline">\(\text{PFD}(t)\)</span>;</li>
+<li><strong>steady-state behaviour:</strong> after a long time the state probabilities tend to a limiting distribution <span class="math inline">\(\boldsymbol{\pi}\)</span>, which is the solution of the system of linear equations <span class="math inline">\(\boldsymbol{\pi}\mathbf{Q} = \mathbf{0}\)</span>, <span class="math inline">\(\sum_i \pi_i = 1\)</span>;</li>
+<li><strong>first passage time:</strong> if there is no way back from the system failure state (an <strong>absorbing state</strong>), the expected time to reach it is the MTTF of the system. If <span class="math inline">\(\mathbf{Q}_T\)</span> is the matrix restricted to the non-absorbing states, element <span class="math inline">\((i,j)\)</span> of the <strong>fundamental matrix</strong> <span class="math inline">\(\mathbf{N} = -\mathbf{Q}_T^{-1}\)</span> is the expected time spent in state <span class="math inline">\(j\)</span> when starting from state <span class="math inline">\(i\)</span>, so the MTTF is the sum of the row of <span class="math inline">\(\mathbf{N}\)</span> belonging to the initial state.</li>
+</ul>
+<div id="fig-markov-lepesek" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-markov-lepesek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/markov-lepesek.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-markov-lepesek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12.3: Steps of Markov modelling. Depending on the question, the transient, the steady-state, the absorbing-state or the multiphase solution is needed.
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="sec-rendelkezesre-allas" class="level2" data-number="12.3">
+<h2 data-number="12.3" class="anchored" data-anchor-id="sec-rendelkezesre-allas"><span class="header-section-number">12.3</span> Availability</h2>
+<p>The most important characteristic of repairable systems is <strong>availability</strong>: the ability of the system to perform its function at a given time or over a given period, provided that the necessary external resources are available <span class="citation" data-cites="iec60050">(<a href="../references.html#ref-iec60050" role="doc-biblioref">IEC 2015</a>)</span>. We distinguish three versions:</p>
+<ul>
+<li><strong>instantaneous availability</strong> <span class="math inline">\(A(t)\)</span>: the probability that the system is in working order at time <span class="math inline">\(t\)</span>;</li>
+<li><strong>average availability</strong> over a period <span class="math inline">\([0, T]\)</span>: <span class="math inline">\(\bar{A}(T) = \frac{1}{T}\int_0^T A(t)\,dt\)</span>, the expected proportion of time in working order;</li>
+<li><strong>steady-state availability</strong> <span class="math inline">\(A_\infty = \lim_{t\to\infty} A(t)\)</span>.</li>
+</ul>
+<p>Availability is not the same as reliability. The reliability <span class="math inline">\(R(t)\)</span> is the probability that the system does not fail <em>even once</em> during <span class="math inline">\([0,t]\)</span>; availability allows it to fail in the meantime and be repaired. Hence <span class="math inline">\(A(t) \ge R(t)\)</span> always holds. The unavailability <span class="math inline">\(U = 1 - A\)</span> is often easier to picture, because it can also be expressed as downtime per year (in hours).</p>
+<p>In practice the components of the repair time matter too. <strong>Inherent</strong> availability takes into account only the actual repair time; <strong>operational</strong> availability also includes the time needed to recognise the fault, for the technician to arrive, to obtain the spare part and to complete the administration <span class="citation" data-cites="rausand2020">(<a href="../references.html#ref-rausand2020" role="doc-biblioref">Rausand et al. 2020</a>)</span>. When calculating the PFD of a safety system, the MTTR has to include all the time during which the safety function is not available.</p>
+<section id="sec-ket-allapot" class="level3" data-number="12.3.1">
+<h3 data-number="12.3.1" class="anchored" data-anchor-id="sec-ket-allapot"><span class="header-section-number">12.3.1</span> A single repairable component</h3>
+<p>The simplest Markov model has two states: in state 0 the component works, in state 1 it is being repaired (Figure <a href="#fig-markov-ket-allapot" class="quarto-xref"><span>12.4</span></a>). The failure rate is <span class="math inline">\(\lambda\)</span>, the repair rate <span class="math inline">\(\mu = 1/\text{MTTR}\)</span>. With the initial condition <span class="math inline">\(p_0(0) = 1\)</span>, the solution of the Kolmogorov equations is</p>
+<p><span id="eq-ket-allapot"><span class="math display">\[
+A(t) = \frac{\mu}{\lambda + \mu} + \frac{\lambda}{\lambda + \mu}\, e^{-(\lambda + \mu)t}, \qquad
+A_\infty = \frac{\mu}{\lambda + \mu} = \frac{\text{MTTF}}{\text{MTTF} + \text{MTTR}} .
+\tag{12.5}\]</span></span></p>
+<p>Availability settles exponentially to its steady-state value, with a time constant of <span class="math inline">\(1/(\lambda+\mu)\)</span>. Since repair is usually much faster than failure (<span class="math inline">\(\mu \gg \lambda\)</span>), this time constant is close to the MTTR, so the steady state is reached quickly. For a small product <span class="math inline">\(\lambda\,\text{MTTR}\)</span> the unavailability is <span class="math inline">\(U_\infty \approx \lambda\,\text{MTTR}\)</span>. The quantity <span class="math inline">\(\text{MTBF} = \text{MTTF} + \text{MTTR}\)</span> is the mean time between two successive failures.</p>
+<div id="fig-markov-ket-allapot" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-markov-ket-allapot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/markov-ket-allapot.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-markov-ket-allapot-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12.4: Markov model and availability of a single repairable component. Availability tends to its steady-state value, reliability to zero; the curves were drawn with illustrative rates.
+</figcaption>
+</figure>
+</div>
+<div class="doboz doboz-pelda"><div class="doboz-cim">The availability of a pump</div><div class="doboz-tartalom">
+<p>A cooling water pump has a failure rate of <span class="math inline">\(\lambda = 10^{-4}\,\text{h}^{-1}\)</span> (MTTF = 10,000 hours) and a mean repair time of 8 hours. Its steady-state availability is <span class="math inline">\(A_\infty = 0.125/(0.125 + 0.0001) = 0.99920\)</span> and its unavailability <span class="math inline">\(U_\infty = 7.99\cdot10^{-4}\)</span>, only slightly less than the approximation <span class="math inline">\(\lambda\,\text{MTTR} = 8\cdot10^{-4}\)</span>. The average downtime per year is <span class="math inline">\(7.99\cdot10^{-4}\cdot 8760 \approx 7\)</span> hours. The time constant is <span class="math inline">\(1/(\lambda + \mu) \approx 8\)</span> hours, so the steady-state value is reached within a day or two.</p>
+</div></div>
+</section>
+</section>
+<section id="sec-markov-redundancia" class="level2" data-number="12.4">
+<h2 data-number="12.4" class="anchored" data-anchor-id="sec-markov-redundancia"><span class="header-section-number">12.4</span> Redundant repairable systems</h2>
+<p>The Markov model of two identical units operating in parallel (1oo2) has three states: both units good, one unit good, system failed (Figure <a href="#fig-markov-1oo2" class="quarto-xref"><span>12.5</span></a>). With one repair crew, the system passes from state 0 to state 1 at rate <span class="math inline">\(2\lambda\)</span>, and from there to system failure at rate <span class="math inline">\(\lambda\)</span>, while repair reverses both steps at rate <span class="math inline">\(\mu\)</span>. Following the β-factor model (Section <a href="10-fault-tree.html#sec-ccf-hibafa" class="quarto-xref"><span>10.6</span></a>), common cause failure is described by a direct transition from state 0 to system failure at rate <span class="math inline">\(\beta\lambda\)</span>; the rate of independent failure is then <span class="math inline">\(2(1-\beta)\lambda\)</span>.</p>
+<div id="fig-markov-1oo2" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-markov-1oo2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/markov-1oo2.svg" class="img-fluid figure-img" style="width:88.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-markov-1oo2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12.5: Markov model of a repairable 1oo2 system with common cause failure. The table shows the effect of repair and of common cause failure.
+</figcaption>
+</figure>
+</div>
+<p>If we treat state 2 as absorbing, that is, if we delete the third row and column of the matrix in Equation (<a href="#eq-q-1oo2" class="quarto-xref"><span>12.2</span></a>), the inverse of the remaining <span class="math inline">\(2\times2\)</span> matrix <span class="math inline">\(\mathbf{Q}_T\)</span> gives the MTTF of the system for <span class="math inline">\(\beta = 0\)</span>:</p>
+<p><span id="eq-mttf-1oo2-javitas"><span class="math display">\[
+\text{MTTF}_{1\text{oo}2} = \frac{3\lambda + \mu}{2\lambda^2} .
+\tag{12.6}\]</span></span></p>
+<p>Without repair (<span class="math inline">\(\mu = 0\)</span>) this is the <span class="math inline">\(1.5/\lambda\)</span> familiar from Chapter <a href="09-rbd.html" class="quarto-xref"><span>9</span></a>, but with repair it can be orders of magnitude larger. With the data of the pump (<span class="math inline">\(\lambda = 10^{-4}\,\text{h}^{-1}\)</span>, <span class="math inline">\(\text{MTTR} = 8\)</span> hours), the MTTF of the two-pump system is 15,000 hours without repair and <span class="math inline">\(6.3\cdot10^{6}\)</span> hours, more than seven hundred years, with repair. The real power of redundancy therefore lies in <em>fast repair</em>: the system fails only if the second unit is lost during precisely those few hours of repair.</p>
+<p>Common cause failure reduces this advantage dramatically. Even at <span class="math inline">\(\beta = 5\%\)</span> the MTTF falls to <span class="math inline">\(1.9\cdot10^{5}\)</span> hours (22 years), one thirty-second of its former value, and the steady-state unavailability rises from <span class="math inline">\(1.3\cdot10^{-6}\)</span> to <span class="math inline">\(4.1\cdot10^{-5}\)</span>. The explanation is simple: the rate of independent double failure is about <span class="math inline">\(2\lambda^2\,\text{MTTR} = 1.6\cdot10^{-7}\,\text{h}^{-1}\)</span>, while that of common cause failure is <span class="math inline">\(\beta\lambda = 5\cdot10^{-6}\,\text{h}^{-1}\)</span>, thirty times higher. In repairable redundant systems, common cause failure almost always dominates system failure.</p>
+<div class="doboz doboz-kitekintes"><div class="doboz-cim">One repair crew or two?</div><div class="doboz-tartalom">
+<p>The model also shows how much a second repair crew is worth. If two crews work simultaneously in the system failure state, the system returns from state 2 to state 1 at rate <span class="math inline">\(2\mu\)</span>. This halves the steady-state unavailability but does not change the MTTF, because the MTTF lasts until the first system failure. Availability and reliability are thus sensitive to different measures, and which of them governs depends on how the question is put.</p>
+</div></div>
+<section id="sec-markov-tartalek" class="level3" data-number="12.4.1">
+<h3 data-number="12.4.1" class="anchored" data-anchor-id="sec-markov-tartalek"><span class="header-section-number">12.4.1</span> A realistic model of cold standby</h3>
+<p>According to Section <a href="09-rbd.html#sec-tartalekolas" class="quarto-xref"><span>9.6</span></a>, the MTTF of an ideal cold standby is <span class="math inline">\(2/\lambda\)</span>, better than that of a hot one (<span class="math inline">\(1.5/\lambda\)</span>). In reality, however, the standby unit does not always start when it is switched on, and it can also fail while waiting, in a way that is revealed only on demand. The Markov model of Figure <a href="#fig-markov-hideg-tartalek" class="quarto-xref"><span>12.6</span></a> includes both effects: the start-up failure <span class="math inline">\(p_s\)</span> leads directly to system failure, while the dormant (hidden) failure <span class="math inline">\(\lambda_d\)</span> leads to a state in which the main unit still works but no longer has a standby behind it.</p>
+<div id="fig-markov-hideg-tartalek" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-markov-hideg-tartalek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/markov-hideg-tartalek.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-markov-hideg-tartalek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12.6: Markov model of a cold standby with start-up failure and hidden standby failure (without repair). Even a start-up failure probability of a few per cent and a small dormant failure rate considerably reduce the advantage of the cold standby.
+</figcaption>
+</figure>
+</div>
+<p>A two per cent start-up failure probability hardly reduces the MTTF (<span class="math inline">\(1.98/\lambda\)</span>), but if the standby also fails while waiting at a tenth of the rate of the main unit, the MTTF is already down to <span class="math inline">\(1.89/\lambda\)</span>, and with a five per cent start-up failure probability and a dormant rate of one fifth it is <span class="math inline">\(1.79/\lambda\)</span>. The advantage of the cold standby over the hot one thus shrinks to about half. If the standby is tried out regularly, the hidden faults are revealed in time; the multiphase models of the next section serve to model this.</p>
+</section>
+</section>
+<section id="sec-markov-teszteles" class="level2" data-number="12.5">
+<h2 data-number="12.5" class="anchored" data-anchor-id="sec-markov-teszteles"><span class="header-section-number">12.5</span> Safety systems: hidden faults and periodic testing</h2>
+<p>Most safety systems are dormant and have to operate only on demand. Some of their dangerous failures are revealed immediately by the diagnostics (DD, <em>dangerous detected</em>); others remain hidden (DU, <em>dangerous undetected</em>) until a <strong>proof test</strong> or a real demand reveals them (Section <a href="06-fmea.html#sec-fmeda" class="quarto-xref"><span>6.5</span></a>). The state of the system thus changes on two different time scales: failures occur randomly, in continuous time, while tests take place deterministically, at fixed times.</p>
+<p>The two control pods of Deepwater Horizon were in exactly this situation: the hidden wiring faults caused no symptoms on standby. This is what a <strong>multiphase Markov model</strong> describes. In the period between tests the system evolves as an ordinary Markov chain in which there is no repair from the DU states. At the moment of the test a rearrangement matrix maps the states with hidden faults to the under-repair or the fault-free state, and the next period starts from this distribution. The probability of failure on demand, <span class="math inline">\(\text{PFD}(t)\)</span>, is the sum of the probabilities of the dangerous states; it has a characteristic <strong>sawtooth</strong> curve, which drops back to zero (or close to zero) after every test and grows until the next one. The safety function is characterised by the time average of this curve, <span class="math inline">\(\text{PFD}_{\text{avg}}\)</span> <span class="citation" data-cites="rausand2014 iec61508">(<a href="../references.html#ref-rausand2014" role="doc-biblioref">Rausand 2014</a>; <a href="../references.html#ref-iec61508" role="doc-biblioref">IEC 2010</a>)</span>.</p>
+<div class="doboz doboz-esetA"><div class="doboz-cim">ReactorGuard: multiphase Markov model of the shut-off valves</div><div class="doboz-tartalom">
+<p>The two quick-closing shut-off valves (1oo2, <span class="math inline">\(\lambda_{DU} = 2.5\cdot10^{-6}\,\text{h}^{-1}\)</span>, <span class="math inline">\(\beta = 10\%\)</span>, annual proof test) can be described by three states: both valves good; one valve with a hidden fault; both faulty (dangerous). From state 0 the system passes to state 1 at rate <span class="math inline">\(2(1-\beta)\lambda_{DU}\)</span> and to state 2 at rate <span class="math inline">\(\beta\lambda_{DU}\)</span>; from state 1 it passes to state 2 at rate <span class="math inline">\(\lambda_{DU}\)</span>. The test resets the system to state 0.</p>
+<p>According to the Markov model, <span class="math inline">\(\text{PFD}(t)\)</span> rises to <span class="math inline">\(2.57\cdot10^{-3}\)</span> just before the test, and its time average is <span class="math inline">\(1.22\cdot10^{-3}\)</span>. The simplified formulas of IEC 61508-6 (Chapter <a href="13-sil.html" class="quarto-xref"><span>13</span></a>) give <span class="math inline">\(1.23\cdot10^{-3}\)</span>; the difference is below half a per cent, and the formula is on the safe side. The advantage of the Markov model shows not in this simple case but where the assumptions of the formulas are violated: with staggered tests, an imperfect test, bypassing during the test, state-dependent repair, or several interdependent subsystems.</p>
+</div></div>
+<section id="sec-nem-tokeletes-teszt" class="level3" data-number="12.5.1">
+<h3 data-number="12.5.1" class="anchored" data-anchor-id="sec-nem-tokeletes-teszt"><span class="header-section-number">12.5.1</span> The imperfect proof test</h3>
+<p>A proof test rarely reveals every hidden fault. The annual test of a shut-off valve, for example, may check that the valve closes, but not necessarily that it closes tightly under the real operating pressure difference. The <strong>proof test coverage</strong> (PTC) is the fraction of dangerous undetected failures that the test reveals. The faults it misses come to light only during a more thorough examination, such as an overhaul or replacement at intervals of <span class="math inline">\(T_M\)</span>. For a single-channel component the average PFD is then approximately</p>
+<p><span id="eq-ptc"><span class="math display">\[
+\text{PFD}_{\text{avg}} \approx \text{PTC}\cdot\lambda_{DU}\left(\frac{T_1}{2} + \text{MTTR}\right) + (1 - \text{PTC})\cdot\lambda_{DU}\,\frac{T_M}{2} .
+\tag{12.7}\]</span></span></p>
+<p>The second term is the “slowly accumulating” contribution of the untested faults, which because of the long <span class="math inline">\(T_M\)</span> can be significant even when <span class="math inline">\(1 - \text{PTC}\)</span> is small <span class="citation" data-cites="rausand2014 iec61508">(<a href="../references.html#ref-rausand2014" role="doc-biblioref">Rausand 2014</a>; <a href="../references.html#ref-iec61508" role="doc-biblioref">IEC 2010</a>)</span>.</p>
+<div id="fig-pfd-fureszfog" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pfd-fureszfog-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/pfd-fureszfog.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pfd-fureszfog-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12.7: Probability of failure of a single-channel shut-off valve with a perfect annual proof test and with one of 90% coverage, with an overhaul every ten years. Because of the unrevealed faults the baseline of the sawtooth rises steadily, and the average PFD nearly doubles.
+</figcaption>
+</figure>
+</div>
+<p>For a single-channel ReactorGuard valve (<span class="math inline">\(\lambda_{DU} = 2.5\cdot10^{-6}\,\text{h}^{-1}\)</span>, <span class="math inline">\(T_1 = 1\)</span> year, <span class="math inline">\(T_M = 10\)</span> years), <span class="math inline">\(\text{PFD}_{\text{avg}} = 1.10\cdot10^{-2}\)</span> with a perfect test, <span class="math inline">\(2.08\cdot10^{-2}\)</span> at 90% coverage and <span class="math inline">\(4.05\cdot10^{-2}\)</span> at 70% (Figure <a href="#fig-pfd-fureszfog" class="quarto-xref"><span>12.7</span></a>). A seemingly minor detail, the way the test is carried out, can thus increase the PFD by a factor of up to four. IEC 61511 therefore requires the proof test procedures to state in writing which failures they reveal, and the PFD calculation to use the actual coverage <span class="citation" data-cites="iec61511">(<a href="../references.html#ref-iec61511" role="doc-biblioref">IEC 2016</a>)</span>.</p>
+</section>
+</section>
+<section id="sec-markov-korlatai" class="level2" data-number="12.6">
+<h2 data-number="12.6" class="anchored" data-anchor-id="sec-markov-korlatai"><span class="header-section-number">12.6</span> Solution methods and limitations</h2>
+<p>Small models (two or three states) can be solved in closed form, as we did by hand in Section <a href="#sec-markov-lepesek" class="quarto-xref"><span>12.2.1</span></a> and as in Equations (<a href="#eq-ket-allapot" class="quarto-xref"><span>12.5</span></a>) and (<a href="#eq-mttf-1oo2-javitas" class="quarto-xref"><span>12.6</span></a>). For larger models we use numerical methods: direct computation of the matrix exponential, uniformisation, or numerical integration of the system of differential equations; for the steady-state distribution we solve a system of linear equations <span class="citation" data-cites="trivedi2017">(<a href="../references.html#ref-trivedi2017" role="doc-biblioref">Trivedi and Bobbio 2017</a>)</span>.</p>
+<p>The main limitation of Markov models is <strong>state explosion</strong>: <span class="math inline">\(n\)</span> two-state components give <span class="math inline">\(2^n\)</span> states, so ten components already give 1024 and twenty more than a million. This can be handled by exploiting symmetries (merging identical components), by dividing the model into modules (static parts with fault trees, dynamic parts with Markov models), or by dropping states of low probability. The second limitation is the assumption of exponential sojourn times. Deterministic durations (such as a fixed repair time or the periodic test) can be handled with multiphase models, and general distributions with phase-type approximations or semi-Markov models. For the most complicated behaviours (state-dependent strategies, limited repair resources, ageing), stochastic Petri nets and Monte Carlo simulation are the more flexible tools <span class="citation" data-cites="trivedi2017 rausand2014">(<a href="../references.html#ref-trivedi2017" role="doc-biblioref">Trivedi and Bobbio 2017</a>; <a href="../references.html#ref-rausand2014" role="doc-biblioref">Rausand 2014</a>)</span>.</p>
+<div class="doboz doboz-esetC"><div class="doboz-cim">CobotCell: safety versus availability</div><div class="doboz-tartalom">
+<p>In the collaborative cell the safety functions not only prevent injuries but also affect production. If the laser scanner triggers a <em>safety stop</em> at every entry, the assembly worker enters six times an hour and the robot stops for 20 seconds each time, then according to a simple two-state model the availability is <span class="math inline">\(1/(1 + 6\cdot 20/3600) = 0.968\)</span>, so more than 3% of the shift is lost. Speed and separation monitoring, by contrast, only slows the robot down while the worker is nearby, so the loss is smaller <span class="citation" data-cites="isots15066">(<a href="../references.html#ref-isots15066" role="doc-biblioref">ISO 2016</a>)</span>. What is more, false or too frequent interventions by the safety functions can encourage workers to bypass the protection. Modelling safety and availability together is therefore part of good safety design, not merely an economic question.</p>
+</div></div>
+<div class="doboz doboz-eszkoz"><div class="doboz-cim">Where can you try it?</div><div class="doboz-tartalom">
+<ul>
+<li><strong>Exercise and app:</strong> in the browser-based <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/apps/markov.html" target="_blank" rel="noopener">Markov editor</a> of <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/labs/10-markov.html">Exercise 10: Markov models</a> you can draw a state graph; the app writes down the transition rate matrix and calculates the instantaneous and steady-state availability and the MTTF. Try entering the two-pump example of this chapter and checking the value <span class="math inline">\(\pi_2 = 1.28\cdot10^{-6}\)</span>.</li>
+<li><strong>Colab notebook:</strong> the <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/blob/gh-pages/en/practice/notebooks/10_markov.ipynb" target="_blank" rel="noopener">Markov models notebook</a> implements the repairable 1oo2 system, the cold standby and the multiphase model of the shut-off valves, and shows the effect of an imperfect proof test on the sawtooth curve of the PFD.</li>
+<li><strong>Slide deck and quiz:</strong> <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/teaching/slides/12-markov.pdf">Slide deck 12 (PDF)</a> and <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/teaching/quizzes/12.html">Self-check quiz 12</a>.</li>
+<li><strong>Going further:</strong> Markov models of safety systems, multiphase models and the imperfect proof test are covered in Rausand’s book <span class="citation" data-cites="rausand2014">(<a href="../references.html#ref-rausand2014" role="doc-biblioref">Rausand 2014</a>)</span>; the theory of Markov chains, semi-Markov models and Petri nets by Trivedi and Bobbio <span class="citation" data-cites="trivedi2017">(<a href="../references.html#ref-trivedi2017" role="doc-biblioref">Trivedi and Bobbio 2017</a>)</span>; and the standard description of the method in IEC 61165 <span class="citation" data-cites="iec61165">(<a href="../references.html#ref-iec61165" role="doc-biblioref">IEC 2006</a>)</span>; Chapters 11–12 of the book by Rausand, Barros and Høyland give a textbook summary <span class="citation" data-cites="rausand2020">(<a href="../references.html#ref-rausand2020" role="doc-biblioref">Rausand et al. 2020</a>)</span>.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-osszefoglalo"><div class="doboz-cim">Summary</div><div class="doboz-tartalom">
+<ul>
+<li>A Markov model describes the system by states and transition rates; the homogeneous chain extends the exponential lifetime model to system level.</li>
+<li>The four steps of writing it down: the states, the transitions and rates, the transition rate matrix (the arrows of the graph, with minus the sum of the outgoing rates in the diagonal), and finally the equations from the balance of inflow and outflow.</li>
+<li>The state probabilities can be calculated from the Kolmogorov equations; the steady-state distribution follows from the system of equations <span class="math inline">\(\boldsymbol{\pi}\mathbf{Q} = \mathbf{0}\)</span>, and the MTTF from the fundamental matrix of the absorbing-state model.</li>
+<li>Availability allows for failure and repair, so it is always at least as large as reliability; for a single component <span class="math inline">\(A_\infty = \text{MTTF}/(\text{MTTF}+\text{MTTR})\)</span>, and <span class="math inline">\(U_\infty \approx \lambda\,\text{MTTR}\)</span>.</li>
+<li>The MTTF of repairable redundant systems is orders of magnitude larger than without repair, but common cause failure greatly reduces this advantage.</li>
+<li>Start-up failure and hidden standby failure can largely cancel out the advantage of a cold standby.</li>
+<li>The PFD of periodically tested safety systems has a sawtooth shape; the multiphase Markov model describes it exactly and also shows the effect of an imperfect proof test.</li>
+<li>The main limitations are state explosion and the assumption of exponential sojourn times; in complicated cases Petri nets and Monte Carlo simulation help.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-onell"><div class="doboz-cim">Check yourself</div><div class="doboz-tartalom">
+<ol type="1">
+<li>A piece of equipment has a failure rate of <span class="math inline">\(2\cdot10^{-4}\,\text{h}^{-1}\)</span> and a mean repair time of 12 hours. What are its steady-state availability and its downtime per year?</li>
+<li>Two identical repairable units operate in parallel, with <span class="math inline">\(\lambda = 10^{-3}\,\text{h}^{-1}\)</span>, <span class="math inline">\(\mu = 0.1\,\text{h}^{-1}\)</span> and one repair crew. What is the MTTF of the system with and without repair?</li>
+<li>Why does a second repair crew not change the MTTF of a 1oo2 system, although it improves its availability?</li>
+<li>The proof test of a valve has a coverage of 80%, <span class="math inline">\(\lambda_{DU} = 2.5\cdot10^{-6}\,\text{h}^{-1}\)</span>, the test is annual, the overhaul takes place every ten years, and the MTTR is 8 hours. What is the average PFD? Which term is larger?</li>
+<li>Write down the transition rate matrix of a three-unit 2oo3 voting system (rate per unit <span class="math inline">\(\lambda\)</span>, one repair crew, repair rate <span class="math inline">\(\mu\)</span>), where the state is the number of faulty units and the system fails when two units are faulty. What is the first balance equation of the steady state?</li>
+<li>The two control pods of the Deepwater Horizon blowout preventer contained hidden wiring and battery faults. What states would you add to the Markov model of a two-channel protection to describe these, and what determines when the model returns to the fault-free state?</li>
+<li>How many states does the Markov model of a system of six different two-state components have? Why are there fewer if the components are identical?</li>
+</ol>
+<details class="megoldas"><summary>Solution</summary>
+<ol type="1">
+<li><span class="math inline">\(\lambda\,\text{MTTR} = 2.4\cdot10^{-3}\)</span>, <span class="math inline">\(U_\infty = 2.4\cdot10^{-3}/1.0024 = 2.39\cdot10^{-3}\)</span>, <span class="math inline">\(A_\infty = 0.99761\)</span>. The downtime per year is <span class="math inline">\(2.39\cdot10^{-3}\cdot 8760 \approx 21\)</span> hours.</li>
+<li>With repair <span class="math inline">\(\text{MTTF} = (3\cdot10^{-3} + 0.1)/(2\cdot10^{-6}) = 51{,}500\)</span> hours; without repair <span class="math inline">\(1.5/\lambda = 1500\)</span> hours.</li>
+<li>Because the MTTF is the time to the first system failure; the second crew works only once the system has already failed (both units are down), so it does not influence the time of the first system failure. It does affect availability, however, because it shortens the time spent in the system failure state.</li>
+<li><span class="math inline">\(0.8\cdot 2.5\cdot10^{-6}\cdot(4380 + 8) + 0.2\cdot 2.5\cdot10^{-6}\cdot 43{,}800 = 8.78\cdot10^{-3} + 2.19\cdot10^{-2} = 3.07\cdot10^{-2}\)</span>. The term for the untested faults is the larger one, although these make up only a fifth of the faults: because of the ten-year overhaul interval they stay hidden ten times longer.</li>
+<li>The states are 0, 1, 2 and 3 faulty units. The system moves on from 0 at rate <span class="math inline">\(3\lambda\)</span>, from 1 at rate <span class="math inline">\(2\lambda\)</span> and from 2 at rate <span class="math inline">\(\lambda\)</span>, and every transition backwards has rate <span class="math inline">\(\mu\)</span>: <span class="math display">\[\mathbf{Q} = \begin{pmatrix} -3\lambda &amp; 3\lambda &amp; 0 &amp; 0\\ \mu &amp; -(2\lambda+\mu) &amp; 2\lambda &amp; 0\\ 0 &amp; \mu &amp; -(\lambda+\mu) &amp; \lambda\\ 0 &amp; 0 &amp; \mu &amp; -\mu \end{pmatrix}.\]</span> At the boundary of states 0 and 1 the balance is <span class="math inline">\(3\lambda\,\pi_0 = \mu\,\pi_1\)</span>. The system is failed in states 2 and 3, so the unavailability is <span class="math inline">\(\pi_2 + \pi_3\)</span>.</li>
+<li>Every channel needs a “hidden fault” state from which there is no continuous-time repair, because the fault causes no symptoms; and the common cause failure of the channels needs a direct transition to the “both have hidden faults” state. The model returns to the fault-free state only at the moment of the test (at the rearrangement of the multiphase model) or on a real demand, and only if the test covers the fault. Wiring faults are not covered by a test that does not check the complete signal path, including backup operation on battery.</li>
+<li><span class="math inline">\(2^6 = 64\)</span> states. With identical components we need not know <em>which</em> component is faulty, only <em>how many</em>; this reduces the model to <span class="math inline">\(n + 1 = 7\)</span> states.</li>
+</ol>
+</details>
+</div></div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-iec61165" class="csl-entry" role="listitem">
+IEC. 2006. <em><span>IEC</span> 61165: Application of <span>Markov</span> Techniques</em>. 2nd edn.
+</div>
+<div id="ref-iec61508" class="csl-entry" role="listitem">
+IEC. 2010. <em><span>IEC</span> 61508-1…7: Functional Safety of Electrical/Electronic/Programmable Electronic Safety-Related Systems</em>. 2nd edn. International Electrotechnical Commission.
+</div>
+<div id="ref-iec60050" class="csl-entry" role="listitem">
+IEC. 2015. <em><span>IEC</span> 60050-192: International Electrotechnical Vocabulary – Part 192: Dependability</em>.
+</div>
+<div id="ref-iec61511" class="csl-entry" role="listitem">
+IEC. 2016. <em><span>IEC</span> 61511-1: Functional Safety – Safety Instrumented Systems for the Process Industry Sector – Part 1: Framework, Definitions, System, Hardware and Application Programming Requirements</em>. 2nd edn.
+</div>
+<div id="ref-isots15066" class="csl-entry" role="listitem">
+ISO. 2016. <em><span>ISO/TS</span> 15066: Robots and Robotic Devices – Collaborative Robots</em>.
+</div>
+<div id="ref-rausand2014" class="csl-entry" role="listitem">
+Rausand, Marvin. 2014. <em>Reliability of Safety-Critical Systems: Theory and Applications</em>. Wiley. <a href="https://doi.org/10.1002/9781118776353">https://doi.org/10.1002/9781118776353</a>.
+</div>
+<div id="ref-rausand2020" class="csl-entry" role="listitem">
+Rausand, Marvin, Anne Barros, and Arnljot Høyland. 2020. <em>System Reliability Theory: Models, Statistical Methods, and Applications</em>. 3rd edn. Wiley. <a href="https://doi.org/10.1002/9781119373940">https://doi.org/10.1002/9781119373940</a>.
+</div>
+<div id="ref-trivedi2017" class="csl-entry" role="listitem">
+Trivedi, Kishor S., and Andrea Bobbio. 2017. <em>Reliability and Availability Engineering: Modeling, Analysis, and Applications</em>. Cambridge University Press. <a href="https://doi.org/10.1017/9781316163047">https://doi.org/10.1017/9781316163047</a>.
+</div>
+<div id="ref-csb2014dwh" class="csl-entry" role="listitem">
+U.S. Chemical Safety and Hazard Investigation Board. 2014. <em>Investigation Report Volume 2: Explosion and Fire at the <span>Macondo</span> Well – Technical Findings on the <span>Deepwater Horizon</span> Blowout Preventer</em>. 2010-10-I-OS. CSB.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/biztonsagkritikus-rendszerek\/en\/handbook\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/11-event-tree.html" class="pagination-link" aria-label="Event trees, layers of protection and the bow-tie model">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Event trees, layers of protection and the bow-tie model</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/13-sil.html" class="pagination-link" aria-label="Verifying safety integrity: PFD, PFH and SIL">
+        <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Verifying safety integrity: PFD, PFH and SIL</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 János Abonyi · University of Pannonia · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/">Practical guide</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

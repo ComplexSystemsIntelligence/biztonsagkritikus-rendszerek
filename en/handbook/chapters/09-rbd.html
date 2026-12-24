@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Open-access handbook on the design and assurance of safety-critical systems: accident models, risk assessment, HAZOP, FMEA, STPA, fault trees, LOPA, Markov models, SIL verification, safe architectures, software, human factors, the safety case, SOTIF, machine learning and cybersecurity.">
+
+<title>9&nbsp; System reliability: block diagrams and k-out-of-n systems – Safety-Critical Systems</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/10-fault-tree.html" rel="next">
+<link href="../chapters/08-reliability.html" rel="prev">
+<link href="../assets/logo/pe-favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-18038207a4bfd50187eff2b2f0526436.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-b782e8c9483d78fae688a1cc86c2872f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="9&nbsp; System reliability: block diagrams and k-out-of-n systems – Safety-Critical Systems">
+<meta property="og:description" content="Open-access handbook on the design and assurance of safety-critical systems: accident models, risk assessment, HAZOP, FMEA, STPA, fault trees, LOPA, Markov models, SIL verification, safe architectures, software, human factors, the safety case, SOTIF, machine learning and cybersecurity.">
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/handbook/abrak/gen/terkep-09.svg">
+<meta property="og:site_name" content="Safety-Critical Systems">
+<link rel="alternate" hreflang="hu" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/09-rbd.html"><link rel="alternate" hreflang="en" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/handbook/chapters/09-rbd.html"><link rel="alternate" hreflang="x-default" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/handbook/chapters/09-rbd.html"></head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/">
+    <span class="navbar-title">Safety-Critical Systems</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Handbook</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/"> 
+<span class="menu-text">Practical guide</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/09-rbd.html"> 
+<span class="menu-text">Magyar</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">All textbooks</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/tree/main/en/text/kezikonyv/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../safety-critical-systems.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Download PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../safety-critical-systems.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Download ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/08-reliability.html">Part III – Quantitative reliability and safety</a></li><li class="breadcrumb-item"><a href="../chapters/09-rbd.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">System reliability: block diagrams and k-out-of-n systems</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/" class="sidebar-logo-link">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I – Foundations</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-accidents.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Why do systems fail? Accidents and accident models</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-concepts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Concepts: hazard, risk, safety, reliability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-risk-assessment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Risk assessment and the acceptability of risk</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-lifecycle.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">The safety life cycle and the system of standards</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II – Hazard identification</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-hazard-identification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Hazard identification: from hazard lists to HAZOP</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-fmea.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">FMEA, FMECA and FMEDA</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-stpa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Systems-theoretic hazard analysis: STAMP and STPA</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III – Quantitative reliability and safety</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-reliability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Reliability theory and lifetime data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-rbd.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">System reliability: block diagrams and k-out-of-n systems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-fault-tree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Fault tree analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-event-tree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Event trees, layers of protection and the bow-tie model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-markov.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Markov models and availability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-sil.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Verifying safety integrity: PFD, PFH and SIL</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part IV – Designing for safety</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-architectures.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Safe architectures and design principles</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-software.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Software safety</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-human.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">People in safety-critical systems</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Part V – Assurance and artificial intelligence</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-safety-case.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Safety case, intended functionality and cybersecurity</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-artificial-intelligence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Artificial intelligence in safety-critical systems</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/a-probability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Summary of probability theory</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/b-case-studies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">The three case studies</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/c-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">English–Hungarian glossary</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/d-standards.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Standards and legislation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/e-abbreviations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Abbreviations</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-rbd-alapok" id="toc-sec-rbd-alapok" class="nav-link active" data-scroll-target="#sec-rbd-alapok"><span class="header-section-number">9.1</span> The reliability block diagram</a>
+  <ul class="collapse">
+  <li><a href="#sec-strukturafuggveny" id="toc-sec-strukturafuggveny" class="nav-link" data-scroll-target="#sec-strukturafuggveny"><span class="header-section-number">9.1.1</span> The structure function</a></li>
+  </ul></li>
+  <li><a href="#sec-soros-parhuzamos" id="toc-sec-soros-parhuzamos" class="nav-link" data-scroll-target="#sec-soros-parhuzamos"><span class="header-section-number">9.2</span> Series and parallel systems</a>
+  <ul class="collapse">
+  <li><a href="#sec-exp-rendszerek" id="toc-sec-exp-rendszerek" class="nav-link" data-scroll-target="#sec-exp-rendszerek"><span class="header-section-number">9.2.1</span> Systems of exponential items</a></li>
+  <li><a href="#sec-osszetett" id="toc-sec-osszetett" class="nav-link" data-scroll-target="#sec-osszetett"><span class="header-section-number">9.2.2</span> Combined systems</a></li>
+  </ul></li>
+  <li><a href="#sec-koon" id="toc-sec-koon" class="nav-link" data-scroll-target="#sec-koon"><span class="header-section-number">9.3</span> k-out-of-n systems</a>
+  <ul class="collapse">
+  <li><a href="#sec-szavazo" id="toc-sec-szavazo" class="nav-link" data-scroll-target="#sec-szavazo"><span class="header-section-number">9.3.1</span> Voting architectures in safety systems</a></li>
+  </ul></li>
+  <li><a href="#sec-nem-sp" id="toc-sec-nem-sp" class="nav-link" data-scroll-target="#sec-nem-sp"><span class="header-section-number">9.4</span> Systems that are not series-parallel</a></li>
+  <li><a href="#sec-rbd-kozos-ok" id="toc-sec-rbd-kozos-ok" class="nav-link" data-scroll-target="#sec-rbd-kozos-ok"><span class="header-section-number">9.5</span> Common cause failure in the block diagram</a></li>
+  <li><a href="#sec-tartalekolas" id="toc-sec-tartalekolas" class="nav-link" data-scroll-target="#sec-tartalekolas"><span class="header-section-number">9.6</span> Hot and cold standby</a></li>
+  <li><a href="#sec-bizonytalan-adatok" id="toc-sec-bizonytalan-adatok" class="nav-link" data-scroll-target="#sec-bizonytalan-adatok"><span class="header-section-number">9.7</span> Uncertain component data</a></li>
+  <li><a href="#sec-rbd-korlatai" id="toc-sec-rbd-korlatai" class="nav-link" data-scroll-target="#sec-rbd-korlatai"><span class="header-section-number">9.8</span> Strengths and limitations</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/08-reliability.html">Part III – Quantitative reliability and safety</a></li><li class="breadcrumb-item"><a href="../chapters/09-rbd.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">System reliability: block diagrams and k-out-of-n systems</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-rbd" class="quarto-section-identifier"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">System reliability: block diagrams and k-out-of-n systems</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="../abrak/gen/terkep-09.svg" class="img-fluid" style="width:100.0%"></p>
+<div class="doboz doboz-nyito"><div class="doboz-cim">United 232: three independent systems, one single cause (1989)</div><div class="doboz-tartalom">
+<p>On 19 July 1989, at cruising altitude, the fan disc of the No.&nbsp;2 engine, built into the tail of the DC-10 flying as United Airlines Flight 232, broke into pieces. The flying fragments cut through all three of the hydraulic systems that moved the aircraft’s control surfaces <span class="citation" data-cites="ntsb1990">(<a href="../references.html#ref-ntsb1990" role="doc-biblioref">National Transportation Safety Board 1990</a>)</span>. The DC-10 had been designed to remain controllable after the loss of one or two hydraulic systems; for the loss of all three there was neither a procedure nor a backup <span class="citation" data-cites="ntsb1990">(<a href="../references.html#ref-ntsb1990" role="doc-biblioref">National Transportation Safety Board 1990</a>)</span>.</p>
+<p>The crew, joined by a training pilot who was travelling as a passenger, steered the aircraft with the difference in thrust between the two remaining engines, and made it to the airport at Sioux City. On landing the aircraft broke up and caught fire. Of the 296 people on board, 184 survived the accident <span class="citation" data-cites="ntsb1990">(<a href="../references.html#ref-ntsb1990" role="doc-biblioref">National Transportation Safety Board 1990</a>)</span>. According to the investigation, a hidden material defect in the fan disc, dating from its manufacture, had started a fatigue crack.</p>
+</div></div>
+<p>To the eye of a reliability engineer, the hydraulics of the DC-10 were exemplary: three independent, parallel systems, any one of which was enough to control the aircraft. If one system fails during a flight with a probability of <span class="math inline">\(10^{-2}\)</span>, all three fail together with a probability of <span class="math inline">\(10^{-6}\)</span>. But the calculation rested on an assumption: that the three systems fail <strong>independently</strong>. In the tail, where the lines of all three systems ran close to one another, a single event reached all three. In this chapter you will learn how a reliability block diagram describes redundancy, and also how to build into the model what happened above Sioux City.</p>
+<p>The previous chapter described the lifetime of a single item. Real systems consist of many items, and the reliability of the system depends on how the items are connected <em>according to the logic of operation</em>. The reliability block diagram (RBD) is the clearest description of this logic. In this chapter you will meet the concepts of the block diagram and the structure function, the relationships for series and parallel systems, the most important family of redundant systems, the k-out-of-n (koon) systems, the treatment of systems that are not series-parallel, the modelling of common cause failure, cold and hot standby, and finally the effect of uncertain component data on the reliability of the system.</p>
+<div class="doboz doboz-cel"><div class="doboz-cim">Learning outcomes</div><div class="doboz-tartalom">
+<p>By the end of this chapter you will be able to</p>
+<ul>
+<li>write down the reliability block diagram and the structure function of a system;</li>
+<li>calculate the reliability and MTTF of series and parallel systems and of their combinations;</li>
+<li>calculate the reliability of k-out-of-n systems with the binomial model, and interpret the 1oo2, 2oo2 and 2oo3 architectures of safety systems;</li>
+<li>handle systems that are not series-parallel by state enumeration, decomposition and minimal path sets;</li>
+<li>compare hot and cold standby;</li>
+<li>carry the uncertainty of component data over to system level by interval estimation and Monte Carlo simulation.</li>
+</ul>
+</div></div>
+<section id="sec-rbd-alapok" class="level2" data-number="9.1">
+<h2 data-number="9.1" class="anchored" data-anchor-id="sec-rbd-alapok"><span class="header-section-number">9.1</span> The reliability block diagram</h2>
+<p>A reliability block diagram is a graphical, logical model of the <em>correct operation</em> of the system (IEC 61078 <span class="citation" data-cites="iec61078">(<a href="../references.html#ref-iec61078" role="doc-biblioref">IEC 2016</a>)</span>). Every block represents an item or a function that either works or does not. The diagram has one input and one output; the system works if there is a path from the input to the output on which every block works.</p>
+<p>The RBD is easy to grasp, but it rests on three important assumptions:</p>
+<ol type="1">
+<li><strong>Two states:</strong> every item either works or has failed; partial operation or degradation cannot be represented.</li>
+<li><strong>Independence:</strong> the failures of the items are independent of each other, and the failure of one item does not change the reliability characteristics of the others. Common cause failures have to be modelled separately (Chapters <a href="10-fault-tree.html" class="quarto-xref"><span>10</span></a> and <a href="13-sil.html" class="quarto-xref"><span>13</span></a>).</li>
+<li><strong>Static logic:</strong> the order of the failures does not matter. Order-dependent behaviour (for example, a standby that starts only after the main item has failed) requires a Markov model (Chapter <a href="12-markov.html" class="quarto-xref"><span>12</span></a>).</li>
+</ol>
+<div class="doboz doboz-hiba"><div class="doboz-cim">A block diagram is not a circuit diagram</div><div class="doboz-tartalom">
+<p>A reliability block diagram shows the <em>logical</em> connection, not the physical one. Two resistors connected electrically in parallel may be in series from a reliability point of view (if an open circuit in either of them causes loss of the function), and two valves connected in series may be in parallel from a reliability point of view (if closing either of them is enough to stop the flow). What is more, the same system may have different block diagrams for different functions or failure modes: valves connected in series are in parallel for the function “close” and in series for the function “open”.</p>
+</div></div>
+<section id="sec-strukturafuggveny" class="level3" data-number="9.1.1">
+<h3 data-number="9.1.1" class="anchored" data-anchor-id="sec-strukturafuggveny"><span class="header-section-number">9.1.1</span> The structure function</h3>
+<p>The mathematical counterpart of the block diagram is the <strong>structure function</strong>. Let <span class="math inline">\(x_i\)</span> denote the state of item <span class="math inline">\(i\)</span> (<span class="math inline">\(x_i = 1\)</span> if it works, <span class="math inline">\(x_i = 0\)</span> if it does not), and <span class="math inline">\(\phi(\mathbf{x})\)</span> the state of the system. For series and parallel systems:</p>
+<p><span id="eq-struktura"><span class="math display">\[
+\phi_{\text{series}}(\mathbf{x}) = \prod_{i=1}^{n} x_i , \qquad
+\phi_{\text{parallel}}(\mathbf{x}) = 1 - \prod_{i=1}^{n} (1 - x_i) .
+\tag{9.1}\]</span></span></p>
+<p>If the items are independent and the reliability of item <span class="math inline">\(i\)</span> is <span class="math inline">\(p_i = P(x_i = 1)\)</span>, then the reliability of the system is the expected value of the structure function: <span class="math inline">\(R = E[\phi(\mathbf{x})]\)</span>. Systems that make sense in practice are <strong>coherent</strong>: every item matters (there is a state in which the state of the item decides that of the system), and the improvement of an item cannot make the system worse.</p>
+</section>
+</section>
+<section id="sec-soros-parhuzamos" class="level2" data-number="9.2">
+<h2 data-number="9.2" class="anchored" data-anchor-id="sec-soros-parhuzamos"><span class="header-section-number">9.2</span> Series and parallel systems</h2>
+<p>Figure <a href="#fig-rbd-alapok" class="quarto-xref"><span>9.1</span></a> shows the basic structures and their reliability.</p>
+<div id="fig-rbd-alapok" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rbd-alapok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/rbd-alapok.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rbd-alapok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9.1: The basic block diagram structures and their reliability for independent items. In the series structure every block has to work, in the parallel structure one is enough, and in the k-out-of-n structure at least <span class="math inline">\(k\)</span> must work.
+</figcaption>
+</figure>
+</div>
+<p>A <strong>series system</strong> works if all its items work; its reliability is the product of the reliabilities of the items, so it decreases as the number of items grows. A <strong>parallel system</strong> fails if all its items have failed; its probability of failure is the product of the failure probabilities of the items, so its reliability grows with the number of items.</p>
+<section id="sec-exp-rendszerek" class="level3" data-number="9.2.1">
+<h3 data-number="9.2.1" class="anchored" data-anchor-id="sec-exp-rendszerek"><span class="header-section-number">9.2.1</span> Systems of exponential items</h3>
+<p>If the lifetimes of the items are exponential, the lifetime of the series system is also exponential, with the sum of the rates:</p>
+<p><span id="eq-soros-exp"><span class="math display">\[
+R_s(t) = \prod_{i=1}^n e^{-\lambda_i t} = e^{-\left(\sum_i \lambda_i\right) t}, \qquad \text{MTTF}_s = \frac{1}{\sum_i \lambda_i} .
+\tag{9.2}\]</span></span></p>
+<p>This “adding of rates” is the basis of parts count reliability prediction: the failure rate of an electronic module is approximately the sum of the rates of its components.</p>
+<p>The lifetime of a parallel system is no longer exponential. For <span class="math inline">\(n\)</span> identical items with rate <span class="math inline">\(\lambda\)</span></p>
+<p><span id="eq-parhuzamos-exp"><span class="math display">\[
+R_p(t) = 1 - \left(1 - e^{-\lambda t}\right)^n , \qquad \text{MTTF}_p = \frac{1}{\lambda} \sum_{k=1}^{n} \frac{1}{k} .
+\tag{9.3}\]</span></span></p>
+<p>For two items <span class="math inline">\(\text{MTTF}_p = 1.5/\lambda\)</span>, for three <span class="math inline">\(1.83/\lambda\)</span>. Redundancy thus increases the MTTF only moderately. Its real advantage is the gain in reliability at the beginning of the mission, when <span class="math inline">\(\lambda t \ll 1\)</span>: then <span class="math inline">\(1 - R_p \approx (\lambda t)^n\)</span>, that is, the probability of failure falls to the <span class="math inline">\(n\)</span>-th power of the single-channel value.</p>
+</section>
+<section id="sec-osszetett" class="level3" data-number="9.2.2">
+<h3 data-number="9.2.2" class="anchored" data-anchor-id="sec-osszetett"><span class="header-section-number">9.2.2</span> Combined systems</h3>
+<p>A system made up of series and parallel parts is simplified step by step: we calculate the reliability of the simplest series or parallel parts, replace each of them by a single block, and continue until only one block is left.</p>
+<div class="doboz doboz-pelda"><div class="doboz-cim">A series-parallel system</div><div class="doboz-tartalom">
+<p>A system works if, in addition to an item with reliability <span class="math inline">\(R_3 = 0.95\)</span>, at least one of two items with reliabilities <span class="math inline">\(R_1 = 0.8\)</span> and <span class="math inline">\(R_2 = 0.9\)</span> works. The reliability of the parallel part is <span class="math inline">\(1 - 0.2 \cdot 0.1 = 0.98\)</span>, and that of the system is</p>
+<p><span class="math display">\[
+R = 0.95 \cdot 0.98 = 0.931 .
+\]</span></p>
+<p>The same result can be obtained by <strong>state enumeration</strong> (a truth table): from the 2³ = 8 possible states we select those in which the system works, and add up their probabilities.</p>
+<div id="tbl-allapotfelsorolas" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-allapotfelsorolas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;9.1: State enumeration: the working states of the system
+</figcaption>
+<div aria-describedby="tbl-allapotfelsorolas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(x_1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(x_2\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(x_3\)</span></th>
+<th style="text-align: center;">system</th>
+<th style="text-align: right;">probability of the state</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">works</td>
+<td style="text-align: right;"><span class="math inline">\(0.8\cdot 0.1\cdot 0.95 = 0.076\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">works</td>
+<td style="text-align: right;"><span class="math inline">\(0.2\cdot 0.9\cdot 0.95 = 0.171\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">works</td>
+<td style="text-align: right;"><span class="math inline">\(0.8\cdot 0.9\cdot 0.95 = 0.684\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"><strong>total</strong></td>
+<td style="text-align: right;"><strong>0.931</strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>State enumeration can be applied to any system of independent two-state items, but for <span class="math inline">\(n\)</span> items <span class="math inline">\(2^n\)</span> states have to be examined, so for large systems it can be used only with a computer.</p>
+</div></div>
+</section>
+</section>
+<section id="sec-koon" class="level2" data-number="9.3">
+<h2 data-number="9.3" class="anchored" data-anchor-id="sec-koon"><span class="header-section-number">9.3</span> k-out-of-n systems</h2>
+<p>The most important family of redundant systems is the <strong>k-out-of-n system</strong> (koon): of <span class="math inline">\(n\)</span> channels with the same function, at least <span class="math inline">\(k\)</span> must work for the system to work. The series system is the special case n-out-of-n, the parallel system the special case 1-out-of-n.&nbsp;If the channels are independent and have the same reliability <span class="math inline">\(p\)</span>, the number of working channels follows a binomial distribution, and</p>
+<p><span id="eq-koon"><span class="math display">\[
+R_{k\text{oo}n} = \sum_{j=k}^{n} \binom{n}{j} p^j (1-p)^{n-j} .
+\tag{9.4}\]</span></span></p>
+<p>The most common cases:</p>
+<p><span id="eq-koon-esetek"><span class="math display">\[
+R_{1\text{oo}2} = 2p - p^2, \qquad R_{2\text{oo}2} = p^2, \qquad R_{2\text{oo}3} = 3p^2 - 2p^3 .
+\tag{9.5}\]</span></span></p>
+<p>Figure <a href="#fig-koon" class="quarto-xref"><span>9.2</span></a> compares them. One surprising lesson is that the 2oo3 system is better than a single channel only if <span class="math inline">\(p &gt; 0.5\)</span>. Over a long time (when <span class="math inline">\(p\)</span> is small) it can even be worse. For exponential channels, the mean time to failure of the 2oo3 system is <span class="math inline">\(\text{MTTF}_{2\text{oo}3} = 5/(6\lambda)\)</span>, <em>less</em> than that of a single channel. The advantage of 2oo3 is therefore not a long lifetime. It is that it provides high reliability over a short period (such as the time between proof tests), and at the same time tolerates spurious operation.</p>
+<div id="fig-koon" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-koon-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/koon-gorbek.svg" class="img-fluid figure-img" style="width:82.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-koon-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9.2: Reliability of k-out-of-n systems as a function of channel reliability. The 2oo3 curve crosses that of the single-channel system at the point <span class="math inline">\(p = 0.5\)</span>: above it voting improves reliability, below it voting makes it worse, so 2oo3 is advantageous only with good channels. 1oo2 is always better, and 2oo2 always worse, than a single channel.
+</figcaption>
+</figure>
+</div>
+<div class="doboz doboz-kitekintes"><div class="doboz-cim">What does the “number of fault combinations” mean?</div><div class="doboz-tartalom">
+<p>The 2014 lecture notes discussed redundant systems by counting the possible fault combinations (in how many ways a 1oo3 system can have faults and still work). The counting is a good exercise in combinatorics, but in itself it does not give a reliability: the combinations have different probabilities, and the reliability of the system requires precisely the sum weighted by the probabilities. This is what the binomial model gives (Equation <a href="#eq-koon" class="quarto-xref"><span>9.4</span></a>), and the number of combinations appears in the binomial coefficients.</p>
+</div></div>
+<section id="sec-szavazo" class="level3" data-number="9.3.1">
+<h3 data-number="9.3.1" class="anchored" data-anchor-id="sec-szavazo"><span class="header-section-number">9.3.1</span> Voting architectures in safety systems</h3>
+<p>In safety systems the koon notation has a special meaning: an <strong>MooN</strong> architecture means that at least <span class="math inline">\(M\)</span> of <span class="math inline">\(N\)</span> channels must <em>signal</em> (demand a trip) for the safety function to be carried out. A safety system can fail in two ways (Section <a href="02-concepts.html#sec-biztonsagos-veszelyes" class="quarto-xref"><span>2.6.2</span></a>): <strong>dangerously</strong> (it does not trip on demand) and <strong>safely</strong> (it trips without a demand, that is, it causes a spurious trip). The voting logic strikes a balance between the two (Table <a href="#tbl-szavazo" class="quarto-xref"><span>9.2</span></a>).</p>
+<div id="tbl-szavazo" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-szavazo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;9.2: Properties of voting architectures in safety systems
+</figcaption>
+<div aria-describedby="tbl-szavazo-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 23%">
+<col style="width: 23%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Architecture</th>
+<th style="text-align: left;">To carry out the function</th>
+<th style="text-align: center;">Dangerous faults tolerated (HFT)</th>
+<th style="text-align: center;">Spurious trips tolerated</th>
+<th style="text-align: left;">Characteristic</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1oo1</td>
+<td style="text-align: left;">the single channel signals</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: left;">simple, no redundancy</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">1oo2</td>
+<td style="text-align: left;">either channel signals</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: left;">safe, but twice the spurious trip rate</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2oo2</td>
+<td style="text-align: left;">both channels signal</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">few spurious trips, but poorer safety</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2oo3</td>
+<td style="text-align: left;">at least two channels signal</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">balance between safety and availability</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">1oo3</td>
+<td style="text-align: left;">any channel signals</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: left;">very high safety, many spurious trips</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>In the process industries, 1oo2 and 2oo3 are the most common for sensors and final elements. 1oo2 is excellent for safety, but since a false signal from either channel causes a shutdown, the spurious trip rate is doubled. Where a spurious trip is expensive or dangerous in itself (for example the shutdown of a large power station or a delicate chemical process), 2oo3 has become widespread.</p>
+<div class="doboz doboz-esetA"><div class="doboz-cim">ReactorGuard: block diagram of the safety function</div><div class="doboz-tartalom">
+<p>The safety function of ReactorGuard succeeds if the feed stops on demand (Figure <a href="#fig-reaktorved-rbd" class="quarto-xref"><span>9.3</span></a>). For this, at least one temperature transmitter must signal (1oo2), the safety PLC must work (1oo1), and at least one of the quick-closing shut-off valves must close (1oo2, because the two valves are in series on the line).</p>
+<div id="fig-reaktorved-rbd" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-reaktorved-rbd-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/reaktorved-rbd.svg" class="img-fluid figure-img" style="width:92.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-reaktorved-rbd-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9.3: Reliability block diagram of the ReactorGuard safety function for the function “stop the feed on demand”.
+</figcaption>
+</figure>
+</div>
+<p>If we characterise the blocks by their probability of failure on demand (<span class="math inline">\(q = 1 - p\)</span>), the failure probability of the function with independent items is</p>
+<p><span class="math display">\[
+q_{\text{SIF}} \approx q_{TT}^2 + q_{L} + q_{V}^2 ,
+\]</span></p>
+<p>where the products of small terms have been neglected. With <span class="math inline">\(q_{TT} = 1.76\cdot 10^{-3}\)</span> for the transmitters, <span class="math inline">\(q_L = 5\cdot10^{-5}\)</span> for the logic and <span class="math inline">\(q_V = 1.10\cdot10^{-2}\)</span> for the valves (these are the single-channel average PFD values, Chapter <a href="13-sil.html" class="quarto-xref"><span>13</span></a>) we obtain</p>
+<p><span class="math display">\[
+q_{\text{SIF}} \approx 3.1\cdot 10^{-6} + 5\cdot 10^{-5} + 1.2\cdot 10^{-4} = 1.7\cdot 10^{-4} .
+\]</span></p>
+<p>This result is <em>far too optimistic</em>, for two reasons. The block diagram assumes that the two valves and the two transmitters fail independently of each other, although they may also have common cause failures. Furthermore, the product of the average failure probabilities is not the same as the time average of the product if the channels are tested at the same time. Chapter <a href="13-sil.html" class="quarto-xref"><span>13</span></a> takes both effects into account and obtains a value roughly eight times greater (<span class="math inline">\(1.37\cdot10^{-3}\)</span>). The block diagram is thus good for understanding the structure, but on its own it is not sufficient for verifying safety functions.</p>
+</div></div>
+</section>
+</section>
+<section id="sec-nem-sp" class="level2" data-number="9.4">
+<h2 data-number="9.4" class="anchored" data-anchor-id="sec-nem-sp"><span class="header-section-number">9.4</span> Systems that are not series-parallel</h2>
+<p>Not every system can be broken down into series and parallel parts. The classic example is the <strong>bridge network</strong> (Figure <a href="#fig-hid" class="quarto-xref"><span>9.4</span></a>): item E connects the two branches, so the paths A–E–D and C–E–B are also possible. The failure of E does not make operation impossible, but it changes the possible paths. The 2014 lecture notes presented a similar, “not truly parallel” arrangement. Such systems can be handled by three methods.</p>
+<div id="fig-hid" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hid-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/hid-halozat.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hid-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9.4: The bridge network and its decomposition with respect to item E.
+</figcaption>
+</figure>
+</div>
+<p><strong>State enumeration.</strong> We examine all <span class="math inline">\(2^5 = 32\)</span> states; simple, but unmanageable for large systems.</p>
+<p><strong>Decomposition (conditional probability).</strong> We select a key item (here E) and apply the law of total probability:</p>
+<p><span id="eq-dekompozicio"><span class="math display">\[
+R = p_E \cdot R(\text{system} \mid E \text{ works}) + (1 - p_E) \cdot R(\text{system} \mid E \text{ failed}) .
+\tag{9.6}\]</span></span></p>
+<p>If E works, the system is a series connection of two parallel pairs: <span class="math inline">\([1-(1-p_A)(1-p_C)]\,[1-(1-p_B)(1-p_D)]\)</span>. If E has failed, it is a parallel connection of two series branches: <span class="math inline">\(1-(1-p_A p_B)(1-p_C p_D)\)</span>. This step is also called Shannon expansion; the binary decision diagrams of fault trees (Chapter <a href="10-fault-tree.html" class="quarto-xref"><span>10</span></a>) are built on the same idea.</p>
+<div class="doboz doboz-pelda"><div class="doboz-cim">Reliability of the bridge network</div><div class="doboz-tartalom">
+<p>If the reliability of every item is <span class="math inline">\(p = 0.9\)</span>:</p>
+<p><span class="math display">\[
+R(\text{E works}) = (1 - 0.1^2)^2 = 0.9801, \qquad R(\text{E failed}) = 1 - (1 - 0.81)^2 = 0.9639,
+\]</span></p>
+<p><span class="math display">\[
+R = 0.9 \cdot 0.9801 + 0.1 \cdot 0.9639 = 0.97848 .
+\]</span></p>
+<p>For identical items the closed form is <span class="math inline">\(R = 2p^2 + 2p^3 - 5p^4 + 2p^5\)</span>, which gives the same result.</p>
+</div></div>
+<p><strong>Minimal path sets and cut sets.</strong> A <strong>path set</strong> is a set of items whose operation ensures the operation of the system; it is <strong>minimal</strong> if none of its items can be left out. A <strong>cut set</strong> is a set of items whose failure causes the failure of the system; it is <strong>minimal</strong> if none of its items can be left out. The minimal path sets of the bridge are {A,B}, {C,D}, {A,E,D}, {C,E,B}; its minimal cut sets are {A,C}, {B,D}, {A,E,D}, {C,E,B}. The reliability of the system is the probability of the union of the minimal path sets, which can be calculated exactly with the inclusion–exclusion formula, or approximately with bounds. Minimal cut sets are the central concept of fault tree analysis; Chapter <a href="10-fault-tree.html" class="quarto-xref"><span>10</span></a> discusses them in detail.</p>
+</section>
+<section id="sec-rbd-kozos-ok" class="level2" data-number="9.5">
+<h2 data-number="9.5" class="anchored" data-anchor-id="sec-rbd-kozos-ok"><span class="header-section-number">9.5</span> Common cause failure in the block diagram</h2>
+<p>The second assumption of the block diagram, independence, is the one that is violated most often in redundant systems, and with the most serious consequences. The hydraulics of United 232, the two inertial units of Ariane 5 and the flooded generators of Fukushima all show the same thing: the parallel branches drop out together because of a common cause (Section <a href="02-concepts.html#sec-kozos-ok" class="quarto-xref"><span>2.6.3</span></a>).</p>
+<p>The simplest model, also used in the standards (IEC 61508-6), is the <strong>beta-factor model</strong>. It says that a fraction <span class="math inline">\(\beta\)</span> of the failure probability (or failure rate) of a channel is due to common cause, in which case all channels fail together; the remaining fraction <span class="math inline">\((1-\beta)\)</span> is independent. In the block diagram this appears as a “common cause” block in series after the parallel branches (Figure <a href="#fig-rbd-kozos-ok" class="quarto-xref"><span>9.5</span></a>).</p>
+<div id="fig-rbd-kozos-ok" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rbd-kozos-ok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/rbd-kozos-ok.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rbd-kozos-ok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9.5: Common cause failure in the block diagram, for the hydraulics of United 232. a) The assumption of independent parallel branches. b) The beta-factor model: the independent part of the channels is in parallel, and the common cause part is a single series block that takes out all three branches at once. The failure probability of the system is dominated by the series block.
+</figcaption>
+</figure>
+</div>
+<p>If the failure probability of a channel is <span class="math inline">\(Q\)</span>, then for <span class="math inline">\(n\)</span> parallel channels</p>
+<p><span id="eq-beta-rbd"><span class="math display">\[
+Q_{\text{system}} \approx \big((1-\beta)\,Q\big)^{n} + \beta\, Q .
+\tag{9.7}\]</span></span></p>
+<p>In numbers, with <span class="math inline">\(Q = 10^{-2}\)</span> and <span class="math inline">\(\beta = 10\%\)</span>, for two channels <span class="math inline">\(Q_{\text{system}} \approx 1.1\cdot10^{-3}\)</span> instead of the naive <span class="math inline">\(10^{-4}\)</span>, almost eleven times as much. For three channels <span class="math inline">\(Q_{\text{system}} \approx 1.0\cdot10^{-3}\)</span> instead of the naive <span class="math inline">\(10^{-6}\)</span>, a thousand times as much. The third channel brings almost no improvement, because the reliability of the system is now determined by the common cause and no longer by the independent failures.</p>
+<p>An important design rule follows: beyond a certain point it is not worth adding redundancy, and attention must turn to reducing <span class="math inline">\(\beta\)</span>. The means for this are <strong>physical separation</strong> (the lines and equipment of the redundant branches should run on different routes, far from each other), <strong>diversity</strong> (channels with different technology, from different manufacturers) and <strong>elimination of common causes</strong> (common supply, common maintenance procedure, common software). For estimating <span class="math inline">\(\beta\)</span>, IEC 61508-6 gives a scoring procedure, which is discussed in Chapter <a href="13-sil.html" class="quarto-xref"><span>13</span></a>.</p>
+</section>
+<section id="sec-tartalekolas" class="level2" data-number="9.6">
+<h2 data-number="9.6" class="anchored" data-anchor-id="sec-tartalekolas"><span class="header-section-number">9.6</span> Hot and cold standby</h2>
+<p>Parallel redundancy can be implemented in two ways:</p>
+<ul>
+<li><strong>Hot (active) standby:</strong> the standby item operates continuously together with the main item, so it ages and can fail in the same way. This is the parallel system.</li>
+<li><strong>Cold (passive) standby:</strong> the standby item waits switched off, and comes into operation only when the main item fails. In the meantime (ideally) it does not fail.</li>
+</ul>
+<p>A cold standby system of two identical items with rate <span class="math inline">\(\lambda\)</span> and an ideal (fault-free) changeover switch works until both items have failed one after the other; its lifetime is the sum of the two exponential lifetimes, that is, it has a gamma (Erlang) distribution:</p>
+<p><span id="eq-hideg-tartalek"><span class="math display">\[
+R_{\text{cold}}(t) = e^{-\lambda t}(1 + \lambda t), \qquad \text{MTTF}_{\text{cold}} = \frac{2}{\lambda} .
+\tag{9.8}\]</span></span></p>
+<p>This is better than the <span class="math inline">\(1.5/\lambda\)</span> of hot standby (Figure <a href="#fig-tartalek" class="quarto-xref"><span>9.6</span></a>). In reality, however, the changeover switch itself can fail, the cold standby can age while it waits (its insulation or lubricant, for example), and it may not start when switched on (failure to start). The diesel generators of Fukushima were cold standbys: they started, but the water, as a common cause, reached all but one of them. These effects often cancel out the advantage of cold standby. The Markov model is suitable for modelling them accurately (Chapter <a href="12-markov.html" class="quarto-xref"><span>12</span></a>).</p>
+<div id="fig-tartalek" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-tartalek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/meleg-hideg-tartalek.svg" class="img-fluid figure-img" style="width:84.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tartalek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9.6: Reliability of a single item, a hot standby system and an ideal cold standby system (<span class="math inline">\(\lambda = 10^{-4}\,\text{h}^{-1}\)</span>).
+</figcaption>
+</figure>
+</div>
+<div class="doboz doboz-esetC"><div class="doboz-cim">CobotCell: a two-channel safety function</div><div class="doboz-tartalom">
+<p>Because of the requirement PL<sub>r</sub> = e, the speed monitoring of CobotCell has to be implemented with a two-channel architecture (Category 4 of ISO 13849-1): two independent speed measurements and two independent shutdown paths, either of which stops the robot (1oo2). In terms of the block diagram, this is parallel for the function “safe stop” but series for the function “continue production”. A false signal from either channel stops the cell, so the designers must also check the spurious trip rate (hazard H4, Section <a href="07-stpa.html#sec-stpa-kobocella" class="quarto-xref"><span>7.4</span></a>).</p>
+</div></div>
+</section>
+<section id="sec-bizonytalan-adatok" class="level2" data-number="9.7">
+<h2 data-number="9.7" class="anchored" data-anchor-id="sec-bizonytalan-adatok"><span class="header-section-number">9.7</span> Uncertain component data</h2>
+<p>The reliability of components is rarely known exactly. The 2014 lecture notes used an illustrative example to show how the uncertainty can be carried over to system level by <strong>interval estimation</strong>: we give a lower and an upper bound for every item, and since the reliability of a coherent system increases monotonically in every item, we calculate the lower bound of the system from the lower component bounds and its upper bound from the upper ones.</p>
+<div class="doboz doboz-pelda"><div class="doboz-cim">Interval estimation and Monte Carlo simulation</div><div class="doboz-tartalom">
+<p>A system consists of two subsystems. <span class="math inline">\(S_2\)</span> is the standby of <span class="math inline">\(S_1\)</span> (the two are in parallel). In <span class="math inline">\(S_1\)</span> at least one of three components (A, B, C) must work (parallel); in <span class="math inline">\(S_2\)</span> all three components (D, E, F) must work (series). From ten years of field data, the reliabilities of the components are known as ranges:</p>
+<div id="tbl-intervallum" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-intervallum-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;9.3: Reliability ranges of the components
+</figcaption>
+<div aria-describedby="tbl-intervallum-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Component</th>
+<th style="text-align: center;">A</th>
+<th style="text-align: center;">B</th>
+<th style="text-align: center;">C</th>
+<th style="text-align: center;">D</th>
+<th style="text-align: center;">E</th>
+<th style="text-align: center;">F</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">lower bound</td>
+<td style="text-align: center;">0.70</td>
+<td style="text-align: center;">0.80</td>
+<td style="text-align: center;">0.60</td>
+<td style="text-align: center;">0.98</td>
+<td style="text-align: center;">0.96</td>
+<td style="text-align: center;">0.98</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">upper bound</td>
+<td style="text-align: center;">0.72</td>
+<td style="text-align: center;">0.84</td>
+<td style="text-align: center;">0.62</td>
+<td style="text-align: center;">0.99</td>
+<td style="text-align: center;">0.97</td>
+<td style="text-align: center;">0.99</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Lower bounds: <span class="math inline">\(S_1 = 1 - 0.30\cdot0.20\cdot0.40 = 0.976\)</span>, <span class="math inline">\(S_2 = 0.98\cdot0.96\cdot0.98 = 0.922\)</span>, the system <span class="math inline">\(1-(1-0.976)(1-0.922) = 0.9981\)</span>. Upper bounds: <span class="math inline">\(S_1 = 0.983\)</span>, <span class="math inline">\(S_2 = 0.951\)</span>, the system <span class="math inline">\(0.9992\)</span>. The reliability of the system thus falls in the interval <span class="math inline">\([0.998,\ 0.999]\)</span>.</p>
+<p>Interval estimation is conservative, because it assumes that all components take their worst (or best) value at the same time. <strong>Monte Carlo simulation</strong> gives a more realistic picture: we choose the reliability of every component at random within its range (for example from a uniform distribution), calculate the reliability of the system, and repeat this many times. After 200,000 repetitions, the mean of the system reliability is 0.99870, and its 5% and 95% quantiles are 0.99848 and 0.99891. This interval is much narrower than the one given by the conservative bounds, because the extreme values are unlikely to occur together.</p>
+</div></div>
+<p>The advantage of the Monte Carlo method is that it can be applied to systems of any complexity and to any input distribution. Its disadvantage is that the choice of the input distributions is itself uncertain, and that many repetitions are needed to study rare events.</p>
+</section>
+<section id="sec-rbd-korlatai" class="level2" data-number="9.8">
+<h2 data-number="9.8" class="anchored" data-anchor-id="sec-rbd-korlatai"><span class="header-section-number">9.8</span> Strengths and limitations</h2>
+<p>The block diagram is the first tool worth reaching for when you estimate the reliability of a system, but you need to know where its scope ends.</p>
+<p><strong>Advantages:</strong> a reliability block diagram allows design concepts to be compared early; it is easier to take in than most other logical models; the arrangement of the items can reflect their role in the system; it is easily converted into a fault tree and an event tree (Chapter <a href="11-event-tree.html" class="quarto-xref"><span>11</span></a>).</p>
+<p><strong>Limitations:</strong> the system has to be broken down into its parts and the reliability of every part estimated, which takes considerable resources for large systems; component data are often incomplete, subjective and of varying confidence; not every system can be modelled with a series-parallel structure; the assumptions of independence and two states are often violated, and common cause has to be built in separately, for example with the beta-factor model; order-dependent and repairable behaviour cannot be represented.</p>
+<div class="doboz doboz-eszkoz"><div class="doboz-cim">Where can you try it?</div><div class="doboz-tartalom">
+<ul>
+<li><strong>Exercise and app:</strong> with the browser-based <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/apps/rbd.html" target="_blank" rel="noopener">block diagram editor</a> of <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/labs/07-rbd.html">Exercise 7: Block diagrams</a> you can build series, parallel and k-out-of-n structures, and see how the reliability and MTTF of the system change over time.</li>
+<li><strong>Notebook:</strong> the Colab notebook <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/blob/gh-pages/en/practice/notebooks/07_rbd_bridge_mc.ipynb" target="_blank" rel="noopener">07_rbd_hid_mc</a> calculates the bridge network by state enumeration, decomposition and Monte Carlo simulation, and shows the effect of common cause failure on the 1oo2 structure.</li>
+<li><strong>Slide deck and quiz:</strong> <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/teaching/slides/09-rbd.pdf">Slide deck 9 (PDF)</a> and <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/teaching/quizzes/09.html">self-check quiz 9</a>.</li>
+<li><strong>Further reading:</strong> the theory of structure functions and coherent systems is covered in Chapters 4–6 of Rausand, Barros and Høyland <span class="citation" data-cites="rausand2020">(<a href="../references.html#ref-rausand2020" role="doc-biblioref">Rausand et al. 2020</a>)</span>, the standard notation of block diagrams in IEC 61078 <span class="citation" data-cites="iec61078">(<a href="../references.html#ref-iec61078" role="doc-biblioref">IEC 2016</a>)</span>, and a wide range of reliability and availability models in the book by Trivedi and Bobbio <span class="citation" data-cites="trivedi2017">(<a href="../references.html#ref-trivedi2017" role="doc-biblioref">Trivedi and Bobbio 2017</a>)</span>.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-osszefoglalo"><div class="doboz-cim">Summary</div><div class="doboz-tartalom">
+<ul>
+<li>The block diagram is a logical model of correct operation; its assumptions are two-state items, independence and static logic. A block diagram is not a circuit diagram.</li>
+<li>In a series system the reliabilities are multiplied, in a parallel system the failure probabilities; for exponential items, the rate of the series system is the sum of the rates.</li>
+<li>The reliability of a k-out-of-n system is a binomial sum; 2oo3 is better than a single channel only above <span class="math inline">\(p &gt; 0.5\)</span>, and its MTTF is smaller.</li>
+<li>The voting architectures of safety systems strike a balance between tolerance of dangerous failures and tolerance of safe failures.</li>
+<li>Systems that are not series-parallel can be handled by state enumeration, by decomposition, or with minimal path sets and cut sets.</li>
+<li>With the beta-factor model, common cause failure can be built in as a block in series with the parallel branches; with a high degree of redundancy, the common cause dominates the failure probability of the system.</li>
+<li>Cold standby is better than hot standby in principle, but failures of the changeover switch and failures to start reduce this advantage.</li>
+<li>The uncertainty of component data can be carried over to system level by interval estimation (conservative) or Monte Carlo simulation (more realistic).</li>
+</ul>
+</div></div>
+<div class="doboz doboz-onell"><div class="doboz-cim">Check yourself</div><div class="doboz-tartalom">
+<ol type="1">
+<li>A series system consists of 50 items, each with a reliability of 0.999. What is the reliability of the system? What would the reliability of one item have to be for the system to reach 0.99?</li>
+<li>Two identical items with rate <span class="math inline">\(\lambda = 10^{-4}\,\text{h}^{-1}\)</span> are connected in parallel. What is the MTTF of the system, and what is its reliability after 1000 hours?</li>
+<li>Calculate the reliability of a 2oo3 system for <span class="math inline">\(p = 0.95\)</span>. Compare it with the 1oo2 and 1oo1 systems.</li>
+<li>Why do we say that two quick-closing shut-off valves connected in series are in parallel from a reliability point of view? When would they be in series?</li>
+<li>Why does Monte Carlo simulation give a narrower interval than interval estimation based on bounds?</li>
+</ol>
+<details class="megoldas"><summary>Solution</summary>
+<ol type="1">
+<li><span class="math inline">\(R = 0.999^{50} \approx 0.951\)</span>. For the target, <span class="math inline">\(p^{50} = 0.99\)</span>, that is, <span class="math inline">\(p = 0.99^{1/50} \approx 0.9998\)</span>.</li>
+<li><span class="math inline">\(\text{MTTF} = 1.5/\lambda = 15{,}000\)</span> hours. <span class="math inline">\(R(1000) = 1 - (1 - e^{-0.1})^2 = 1 - 0.0952^2 \approx 0.9909\)</span>.</li>
+<li><span class="math inline">\(R_{2\text{oo}3} = 3\cdot0.9025 - 2\cdot0.857 = 0.99275\)</span>; <span class="math inline">\(R_{1\text{oo}2} = 1 - 0.05^2 = 0.9975\)</span>; <span class="math inline">\(R_{1\text{oo}1} = 0.95\)</span>. The 2oo3 system is much better than a single channel, but somewhat worse than 1oo2 (in exchange, it tolerates false signals).</li>
+<li>For the function “close” (stopping the flow), closing either valve is enough, so they are in parallel. For the function “open” (maintaining the flow), both valves must be open, so for this function they are in series; this matters for spurious trips.</li>
+<li>Because estimation based on bounds assumes that all components are at their extreme value at the same time, which is very unlikely. Monte Carlo simulation takes account of the simultaneous, mutually independent variation of the components, and so gives the likely range of the system reliability.</li>
+</ol>
+</details>
+</div></div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-iec61078" class="csl-entry" role="listitem">
+IEC. 2016. <em><span>IEC</span> 61078: Reliability Block Diagrams</em>. 3rd edn.
+</div>
+<div id="ref-ntsb1990" class="csl-entry" role="listitem">
+National Transportation Safety Board. 1990. <em>Aircraft Accident Report: <span>United Airlines Flight 232</span>, <span>McDonnell Douglas DC-10-10</span>, <span>Sioux Gateway Airport</span>, <span>Sioux City, Iowa</span>, <span>July 19, 1989</span></em>. NTSB/AAR-90/06. NTSB.
+</div>
+<div id="ref-rausand2020" class="csl-entry" role="listitem">
+Rausand, Marvin, Anne Barros, and Arnljot Høyland. 2020. <em>System Reliability Theory: Models, Statistical Methods, and Applications</em>. 3rd edn. Wiley. <a href="https://doi.org/10.1002/9781119373940">https://doi.org/10.1002/9781119373940</a>.
+</div>
+<div id="ref-trivedi2017" class="csl-entry" role="listitem">
+Trivedi, Kishor S., and Andrea Bobbio. 2017. <em>Reliability and Availability Engineering: Modeling, Analysis, and Applications</em>. Cambridge University Press. <a href="https://doi.org/10.1017/9781316163047">https://doi.org/10.1017/9781316163047</a>.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/biztonsagkritikus-rendszerek\/en\/handbook\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/08-reliability.html" class="pagination-link" aria-label="Reliability theory and lifetime data">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Reliability theory and lifetime data</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/10-fault-tree.html" class="pagination-link" aria-label="Fault tree analysis">
+        <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Fault tree analysis</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 János Abonyi · University of Pannonia · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/">Practical guide</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

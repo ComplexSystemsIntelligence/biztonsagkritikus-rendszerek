@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Open-access handbook on the design and assurance of safety-critical systems: accident models, risk assessment, HAZOP, FMEA, STPA, fault trees, LOPA, Markov models, SIL verification, safe architectures, software, human factors, the safety case, SOTIF, machine learning and cybersecurity.">
+
+<title>14&nbsp; Safe architectures and design principles – Safety-Critical Systems</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/15-software.html" rel="next">
+<link href="../chapters/13-sil.html" rel="prev">
+<link href="../assets/logo/pe-favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-18038207a4bfd50187eff2b2f0526436.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-b782e8c9483d78fae688a1cc86c2872f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="14&nbsp; Safe architectures and design principles – Safety-Critical Systems">
+<meta property="og:description" content="Open-access handbook on the design and assurance of safety-critical systems: accident models, risk assessment, HAZOP, FMEA, STPA, fault trees, LOPA, Markov models, SIL verification, safe architectures, software, human factors, the safety case, SOTIF, machine learning and cybersecurity.">
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/handbook/abrak/gen/terkep-14.svg">
+<meta property="og:site_name" content="Safety-Critical Systems">
+<link rel="alternate" hreflang="hu" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/14-architekturak.html"><link rel="alternate" hreflang="en" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/handbook/chapters/14-architectures.html"><link rel="alternate" hreflang="x-default" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/handbook/chapters/14-architectures.html"></head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/">
+    <span class="navbar-title">Safety-Critical Systems</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Handbook</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/"> 
+<span class="menu-text">Practical guide</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/14-architekturak.html"> 
+<span class="menu-text">Magyar</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">All textbooks</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/tree/main/en/text/kezikonyv/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../safety-critical-systems.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Download PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../safety-critical-systems.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Download ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/14-architectures.html">Part IV – Designing for safety</a></li><li class="breadcrumb-item"><a href="../chapters/14-architectures.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Safe architectures and design principles</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/" class="sidebar-logo-link">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I – Foundations</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-accidents.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Why do systems fail? Accidents and accident models</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-concepts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Concepts: hazard, risk, safety, reliability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-risk-assessment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Risk assessment and the acceptability of risk</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-lifecycle.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">The safety life cycle and the system of standards</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II – Hazard identification</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-hazard-identification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Hazard identification: from hazard lists to HAZOP</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-fmea.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">FMEA, FMECA and FMEDA</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-stpa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Systems-theoretic hazard analysis: STAMP and STPA</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III – Quantitative reliability and safety</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-reliability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Reliability theory and lifetime data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-rbd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">System reliability: block diagrams and k-out-of-n systems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-fault-tree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Fault tree analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-event-tree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Event trees, layers of protection and the bow-tie model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-markov.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Markov models and availability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-sil.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Verifying safety integrity: PFD, PFH and SIL</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part IV – Designing for safety</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-architectures.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Safe architectures and design principles</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-software.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Software safety</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-human.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">People in safety-critical systems</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Part V – Assurance and artificial intelligence</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-safety-case.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Safety case, intended functionality and cybersecurity</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-artificial-intelligence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Artificial intelligence in safety-critical systems</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/a-probability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Summary of probability theory</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/b-case-studies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">The three case studies</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/c-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">English–Hungarian glossary</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/d-standards.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Standards and legislation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/e-abbreviations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Abbreviations</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-inherens-biztonsag" id="toc-sec-inherens-biztonsag" class="nav-link active" data-scroll-target="#sec-inherens-biztonsag"><span class="header-section-number">14.1</span> The hierarchy of risk reduction and inherent safety</a></li>
+  <li><a href="#sec-hibaviselkedes" id="toc-sec-hibaviselkedes" class="nav-link" data-scroll-target="#sec-hibaviselkedes"><span class="header-section-number">14.2</span> Failure behaviour: what should happen when a fault occurs?</a></li>
+  <li><a href="#sec-redundancia" id="toc-sec-redundancia" class="nav-link" data-scroll-target="#sec-redundancia"><span class="header-section-number">14.3</span> Redundancy</a></li>
+  <li><a href="#sec-diagnosztika" id="toc-sec-diagnosztika" class="nav-link" data-scroll-target="#sec-diagnosztika"><span class="header-section-number">14.4</span> Diagnostics and timing</a></li>
+  <li><a href="#sec-ccf-vedekezes" id="toc-sec-ccf-vedekezes" class="nav-link" data-scroll-target="#sec-ccf-vedekezes"><span class="header-section-number">14.5</span> Defence against common cause failures</a></li>
+  <li><a href="#sec-egas" id="toc-sec-egas" class="nav-link" data-scroll-target="#sec-egas"><span class="header-section-number">14.6</span> Multi-level monitoring concepts: the example of E-Gas</a></li>
+  <li><a href="#sec-fekrendszer" id="toc-sec-fekrendszer" class="nav-link" data-scroll-target="#sec-fekrendszer"><span class="header-section-number">14.7</span> Case study: commercial vehicle braking systems</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/14-architectures.html">Part IV – Designing for safety</a></li><li class="breadcrumb-item"><a href="../chapters/14-architectures.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Safe architectures and design principles</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-architekturak" class="quarto-section-identifier"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Safe architectures and design principles</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="../abrak/gen/terkep-14.svg" class="img-fluid" style="width:100.0%"></p>
+<div class="doboz doboz-nyito"><div class="doboz-cim">Qantas 72: when one of the three is lying (2008)</div><div class="doboz-tartalom">
+<p>On 7 October 2008, Qantas flight 72, an Airbus A330, was on its way from Singapore to Perth. At cruising altitude, one of the aircraft’s three air data inertial reference units (ADIRUs) began to send intermittently faulty data, short “spikes” in several parameters including the angle of attack. The flight control computers compared the data of the three units and filtered out most of the faulty values. The algorithm, however, had a design limitation: in one very rare and particular situation, when a single unit sent several angle-of-attack spikes in succession, the computers issued a nose-down command <span class="citation" data-cites="atsb2011qf72">(<a href="../references.html#ref-atsb2011qf72" role="doc-biblioref">Australian Transport Safety Bureau 2011</a>)</span>. Twice the aircraft suddenly pitched down. One crew member and eleven passengers were seriously injured, more than a hundred others suffered minor injuries, and the crew made an emergency landing at Learmonth <span class="citation" data-cites="atsb2011qf72">(<a href="../references.html#ref-atsb2011qf72" role="doc-biblioref">Australian Transport Safety Bureau 2011</a>)</span>.</p>
+<p>According to the investigation, this was the only known occasion in the tens of millions of hours flown by the type on which this design limitation had led to a nose-down command, and the manufacturer subsequently redesigned the processing of angle-of-attack data <span class="citation" data-cites="atsb2011qf72">(<a href="../references.html#ref-atsb2011qf72" role="doc-biblioref">Australian Transport Safety Bureau 2011</a>)</span>. The redundancy, then, worked: two units supplied good data throughout. The trouble lay in the logic that should have picked the good channels out of the three.</p>
+</div></div>
+<p>The Qantas case illustrates one of the main ideas of this chapter: redundancy is not simply a matter of having more channels. Deciding between the channels (voting, filtering, comparison) is a design task in its own right, with its own failure modes, and a fault-tolerant architecture is only as good as the assumptions it makes about faults.</p>
+<p>The chapters so far have shown how to identify hazards and how to assess the risk and reliability of a given design. This chapter belongs to the designer: which principles and architectures lead to systems that are safe from the outset? The order matters. The most effective approach is to eliminate or reduce the hazard itself (inherent safety); next come passive protections, which protect without having to operate, and then active ones. For active protections, we have to decide what should happen when a fault occurs: should the system stop safely, should a function switch off, should the system carry on with reduced performance, or should it remain fully operational? These decisions determine how much redundancy, diagnostics and defence against common cause failures is needed. The chapter works through examples from the process industry, machinery, road vehicles and aviation, among them an updated analysis of the commercial vehicle braking system presented in the 2014 lecture notes.</p>
+<div class="doboz doboz-cel"><div class="doboz-cim">Learning outcomes</div><div class="doboz-tartalom">
+<p>By the end of this chapter you will be able to</p>
+<ul>
+<li>apply the hierarchy of risk reduction measures and the principles of inherent safety;</li>
+<li>distinguish fail-safe, fail-silent, fail-degraded and fail-operational systems, and select the failure behaviour that a given function requires;</li>
+<li>characterise the forms of hardware, information, time and software redundancy, and evaluate homogeneous and diverse redundancy;</li>
+<li>choose diagnostic solutions, and match diagnostic times to the fault tolerant time interval;</li>
+<li>recognise the sources of common cause failures and propose design measures against them;</li>
+<li>analyse multi-level monitoring concepts and redundant braking system architectures.</li>
+</ul>
+</div></div>
+<section id="sec-inherens-biztonsag" class="level2" data-number="14.1">
+<h2 data-number="14.1" class="anchored" data-anchor-id="sec-inherens-biztonsag"><span class="header-section-number">14.1</span> The hierarchy of risk reduction and inherent safety</h2>
+<p>In Chapter <a href="03-risk-assessment.html" class="quarto-xref"><span>3</span></a> we saw that the three-step method of ISO 12100 begins risk reduction with inherently safe design, and only then turns to safeguards and information for use <span class="citation" data-cites="iso12100">(<a href="../references.html#ref-iso12100" role="doc-biblioref">ISO 2010</a>)</span>. The process industry expresses the same idea in four levels (Figure <a href="#fig-vedelmi-strategia-hierarchia" class="quarto-xref"><span>14.1</span></a>): <strong>inherent</strong> measures (eliminating or reducing the hazard), <strong>passive</strong> measures (devices that protect without having to operate, such as barriers and containment bunds), <strong>active</strong> measures (protections that sense, decide and act) and <strong>procedural</strong> measures (actions by people) <span class="citation" data-cites="kletz2010">(<a href="../references.html#ref-kletz2010" role="doc-biblioref">Kletz and Amyotte 2010</a>)</span>. As we move down the list, protection depends on the correct operation of more and more elements, and increasingly on people, so it becomes less and less reliable.</p>
+<div id="fig-vedelmi-strategia-hierarchia" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-vedelmi-strategia-hierarchia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/vedelmi-strategia-hierarchia.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-vedelmi-strategia-hierarchia-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.1: The hierarchy of risk reduction strategies with examples from ReactorGuard. The upper levels depend on the correct operation of fewer elements and are therefore more reliable.
+</figcaption>
+</figure>
+</div>
+<p>The concept of <strong>inherent safety</strong> was introduced by Trevor Kletz in the 1970s, with the thought, still quoted today, that what you don’t have can’t leak. Its main principles are <span class="citation" data-cites="kletz2010">(<a href="../references.html#ref-kletz2010" role="doc-biblioref">Kletz and Amyotte 2010</a>)</span>:</p>
+<ul>
+<li><strong>minimisation (intensification):</strong> less hazardous material, smaller equipment, smaller inventories;</li>
+<li><strong>substitution:</strong> a less hazardous material or process (for example, a water-based solvent instead of a flammable one);</li>
+<li><strong>moderation (attenuation):</strong> milder conditions (lower temperature and pressure, dilution), or an arrangement that limits the available energy;</li>
+<li><strong>limitation of effects:</strong> a design that confines the consequences of a failure to a small area (for example through spacing, walls, or a physical limit on the feed);</li>
+<li><strong>simplification:</strong> fewer opportunities for error, states that are easy to understand and check, and making incorrect assembly impossible.</li>
+</ul>
+<p>Inherent safety has the greatest effect, but it can be achieved cheaply only in the early phase of design (Chapter <a href="04-lifecycle.html" class="quarto-xref"><span>4</span></a>). Later, changes become ever more expensive, and the designers are forced to compensate with active protections for what they missed in the concept. In terms of the energy–barrier model (Section <a href="01-accidents.html#sec-energia-gat" class="quarto-xref"><span>1.4.2</span></a>), inherent safety means reducing the energy source, whereas every further measure builds barriers between the source and the asset to be protected.</p>
+<div class="doboz doboz-esetA"><div class="doboz-cim">ReactorGuard: examining inherent solutions</div><div class="doboz-tartalom">
+<p>ReactorGuard is a semi-batch reactor: reactant B is fed continuously. After the HAZOP, the design team also examined inherent solutions. The most important one is a restriction orifice that physically limits the maximum feed flow, so that the amount of unreacted B accumulating in the reactor is not enough for a runaway even if cooling is lost (limitation of effects). Another possibility is a solvent whose boiling point lies below the decomposition temperature, so that boiling removes the heat (moderation); this, however, would impair product quality. If the inherent solutions eliminate the scenario or reduce the severity of its consequence, the risk reduction requirement from the LOPA (Section <a href="11-event-tree.html#sec-lopa" class="quarto-xref"><span>11.2</span></a>), and with it the SIL of the safety function, also decreases. The safety function is still needed, but the larger safety margin and the simpler justification are the result of a decision made at the start of the design.</p>
+</div></div>
+</section>
+<section id="sec-hibaviselkedes" class="level2" data-number="14.2">
+<h2 data-number="14.2" class="anchored" data-anchor-id="sec-hibaviselkedes"><span class="header-section-number">14.2</span> Failure behaviour: what should happen when a fault occurs?</h2>
+<p>The key question in the design of every active safety system is how the system should behave when a fault arises in one of its elements. We distinguish four basic strategies (Figure <a href="#fig-hibaviselkedes-osztalyok" class="quarto-xref"><span>14.2</span></a>). The 2014 lecture notes presented them using the electronic braking systems of commercial vehicles.</p>
+<div id="fig-hibaviselkedes-osztalyok" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-hibaviselkedes-osztalyok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/hibaviselkedes-osztalyok.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-hibaviselkedes-osztalyok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.2: The four basic strategies of failure behaviour. The redundancy, diagnostics and cost required increase from left to right.
+</figcaption>
+</figure>
+</div>
+<p>A <strong>fail-safe</strong> system enters a predefined safe state when a fault occurs. The classic examples are the railway signal, which is moved to danger by gravity or a spring when power is lost, and the de-energise-to-trip principle, in which current keeps the protection in its ready state and any break in the circuit causes a shutdown. ReactorGuard’s valves, which close when de-energised, are also fail-safe (Section <a href="10-fault-tree.html#sec-ccf-hibafa" class="quarto-xref"><span>10.6</span></a>). The fail-safe strategy presupposes that a safe state <em>exists</em> and can be reached quickly and reliably. In a chemical reactor this is stopping the feed. An aircraft has no such state: an aircraft “shut down” in flight is not safe.</p>
+<p>A <strong>fail-silent</strong> system switches off the faulty function when a fault occurs and signals that it has done so; the basic function is retained through another, simpler system. If the anti-lock braking system (ABS) fails, the brakes still work, only without anti-lock control; if the emergency braking assistant fails, the driver receives a warning, and the conventional brakes remain available exactly as before. The essence of the fail-silent strategy is that the faulty system should not intervene wrongly: “silence” is safer than an erroneous intervention.</p>
+<p>A <strong>fail-degraded</strong> (<em>fail-soft</em>) system continues to operate with limited performance when a fault occurs. In limp-home mode, engine control lets the vehicle reach the garage with limited torque; a collaborative robot works at reduced speed after a sensor fault; and a two-channel process control system carries on with a single channel, but under stricter supervision, when the other channel is lost.</p>
+<p>A <strong>fail-operational</strong> (fault-tolerant) system performs its function in full despite the fault. This is needed where there is no safe state, or where the safe state can be reached only if the function continues to operate: in flight control; in the steering and braking systems of highly automated vehicles, where the system must bring the vehicle to a safe place even after the fault (<em>minimal risk manoeuvre</em>); or in those parts of railway signalling systems that require availability <span class="citation" data-cites="unr157">(<a href="../references.html#ref-unr157" role="doc-biblioref">UNECE 2021</a>)</span>.</p>
+<p>The choice depends on the function and on whether a safe state exists, not on engineering taste. The SAE J3016 levels of driving automation (Chapter <a href="16-human.html" class="quarto-xref"><span>16</span></a>) mark a boundary in this respect too: as long as the driver is the continuously attentive fallback (up to Level 2), the automated function may be fail-silent; at Level 3 the driver is still the fallback, but the function has to keep working for a short time until the driver takes over; if the system itself is the fallback (from Level 4), it must be fail-operational until it has brought the vehicle to a minimal risk condition <span class="citation" data-cites="sae3016">(<a href="../references.html#ref-sae3016" role="doc-biblioref">SAE International 2021</a>)</span>.</p>
+</section>
+<section id="sec-redundancia" class="level2" data-number="14.3">
+<h2 data-number="14.3" class="anchored" data-anchor-id="sec-redundancia"><span class="header-section-number">14.3</span> Redundancy</h2>
+<p>Redundancy is the surplus that is not needed for the function itself, but makes it possible to maintain the function or detect the fault when a fault occurs <span class="citation" data-cites="avizienis2004">(<a href="../references.html#ref-avizienis2004" role="doc-biblioref">Avižienis et al. 2004</a>)</span>. It has four forms:</p>
+<ul>
+<li><strong>hardware redundancy:</strong> several physical channels (sensors, computing units, actuators);</li>
+<li><strong>information redundancy:</strong> additional information in the data (parity, checksum, error-correcting code, a safety communication protocol with sequence numbers and time stamps);</li>
+<li><strong>time redundancy:</strong> repeating an operation (for example performing a calculation twice, or sending a message repeatedly), which protects against transient faults;</li>
+<li><strong>software redundancy:</strong> different implementations of the same function (N-version programming, recovery blocks).</li>
+</ul>
+<p>Hardware redundancy may be <strong>static</strong> (the channels operate simultaneously and voting decides the output) or <strong>dynamic</strong> (the fault is detected and the system switches over to the standby). The best-known static architecture is <strong>triple modular redundancy</strong> (TMR): three channels and a majority voter that “votes out” one faulty channel (Figure <a href="#fig-redundancia-architekturak" class="quarto-xref"><span>14.3</span></a>). TMR is the computing counterpart of the 2oo3 structure (Section <a href="09-rbd.html#sec-koon" class="quarto-xref"><span>9.3</span></a>). Its weak point is the voter, which can be a single point of failure; the voter is therefore either designed to be very simple and easy to verify, or is itself redundant. In the <strong>1oo2D</strong> architecture, widespread in the process industry, two channels diagnose each other; when a fault is detected, the output of the faulty channel is disconnected, and the system continues to operate with a single channel but under stricter supervision. Common in motor vehicles is the <strong>dual lockstep</strong> microcontroller, in which two processor cores run the same program with a small time offset, and a comparator circuit signals a fault at the first discrepancy: this is a fail-silent computing unit.</p>
+<div id="fig-redundancia-architekturak" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-redundancia-architekturak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/redundancia-architekturak.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-redundancia-architekturak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.3: Three characteristic redundant architectures: TMR with majority voting, 1oo2D with mutual diagnostics, and the dual lockstep processor.
+</figcaption>
+</figure>
+</div>
+<p>A peculiar hazard of multichannel systems is the <strong>Byzantine fault</strong>: a faulty channel reports <em>different</em> values to the other channels, so that they cannot reach agreement. According to the classic result of Lamport, Shostak and Pease, tolerating <span class="math inline">\(f\)</span> such faults requires at least <span class="math inline">\(3f + 1\)</span> channels and a suitable communication protocol if the messages are not authenticated <span class="citation" data-cites="lamport1982">(<a href="../references.html#ref-lamport1982" role="doc-biblioref">Lamport et al. 1982</a>)</span>. This is why high-integrity flight control and space systems have four or more channels, or a carefully designed, authenticated exchange of data.</p>
+<p><strong>Homogeneous and diverse redundancy.</strong> <strong>Homogeneous</strong> redundancy uses identical channels. It is effective against random hardware failures, but not against common cause failures, and especially not against systematic faults (design and software faults): if the fault is in the design, it is in every channel. <strong>Diverse</strong> redundancy uses channels of different technology, different design or a different operating principle, so that a design fault is less likely to affect them all.</p>
+<p>Diversity is most highly developed in aviation. The Airbus flight control system uses two different types of computer, with different processors and with software developed by different teams using different tools <span class="citation" data-cites="traverse2004">(<a href="../references.html#ref-traverse2004" role="doc-biblioref">Traverse et al. 2004</a>)</span>. The primary flight computer of the Boeing 777 has “triple-triple” redundancy: three channels, each with three computing lanes based on different processor families <span class="citation" data-cites="yeh1996">(<a href="../references.html#ref-yeh1996" role="doc-biblioref">Yeh 1996</a>)</span>. The effectiveness of software diversity, however, is limited. In the experiment by Knight and Leveson, independently developed program versions failed on the same inputs far more often than would have been expected had they been independent <span class="citation" data-cites="knight1986">(<a href="../references.html#ref-knight1986" role="doc-biblioref">Knight and Leveson 1986</a>)</span>; programmers tend to get the same difficult cases wrong. N-version programming is therefore no substitute for careful development <span class="citation" data-cites="avizienis1985">(<a href="../references.html#ref-avizienis1985" role="doc-biblioref">Avižienis 1985</a>)</span>, and diversity is most effective when it rests on different <em>principles</em> (for example, a complex controller accompanied by a simple monitor that watches a physical limit).</p>
+</section>
+<section id="sec-diagnosztika" class="level2" data-number="14.4">
+<h2 data-number="14.4" class="anchored" data-anchor-id="sec-diagnosztika"><span class="header-section-number">14.4</span> Diagnostics and timing</h2>
+<p>Diagnostics turns undetected failures into detected ones: it reduces <span class="math inline">\(\lambda_{DU}\)</span> and thereby the PFD or the PFH (Chapter <a href="13-sil.html" class="quarto-xref"><span>13</span></a>). Common diagnostic solutions are:</p>
+<ul>
+<li><strong>plausibility checks:</strong> whether the measured value is physically possible (range, rate of change) and consistent with other measurements;</li>
+<li><strong>comparison of channels:</strong> whether the discrepancy between two sensors exceeds a limit (mutual diagnostics);</li>
+<li><strong>live zero and line monitoring:</strong> in a 4–20 mA loop, a current below 3.6 mA indicates an open circuit, and one above 21 mA a short circuit;</li>
+<li><strong>test pulses:</strong> the outputs are checked with short pulses to see whether they are able to switch off;</li>
+<li><strong>memory and processor tests:</strong> checksum of the program memory, RAM tests, instruction set tests;</li>
+<li><strong>program sequence monitoring:</strong> a simple watchdog checks only that the program reports in on time, a windowed watchdog also that it does not do so too early, and logical program sequence monitoring that the program passes through the checkpoints in the correct order.</li>
+</ul>
+<p>Annex A of IEC 61508-2 gives the achievable diagnostic coverage for every solution (low: 60%, medium: 90%, high: 99%) <span class="citation" data-cites="iec61508">(<a href="../references.html#ref-iec61508" role="doc-biblioref">IEC 2010</a>)</span>. A simple watchdog, for example, provides only low coverage, whereas logical program sequence monitoring provides medium or high.</p>
+<p>Diagnostics is worth something only if it detects the fault <em>in time</em> and the system reaches the safe state in time. ISO 26262 expresses this through the <strong>fault tolerant time interval</strong> (FTTI): the time that may elapse between the occurrence of a fault and the occurrence of the hazardous event if the safety mechanisms do not intervene. The fault detection time interval (FDTI) and the fault reaction time interval (FRTI) together must not exceed the FTTI <span class="citation" data-cites="iso26262">(<a href="../references.html#ref-iso26262" role="doc-biblioref">ISO 2018</a>)</span> (Figure <a href="#fig-ftti-idovonal" class="quarto-xref"><span>14.4</span></a>). How often the diagnostic test runs also counts towards the detection time: in the worst case, a test that runs every ten milliseconds notices the fault with a delay of almost ten milliseconds. In the process industry the same idea is expressed by the <strong>process safety time</strong>, within which the safety function must stop the process; ReactorGuard’s response time of 10 seconds (Chapter <a href="04-lifecycle.html" class="quarto-xref"><span>4</span></a>) follows from this. If a diagnostic test runs only once an hour but the fault can create a hazardous situation within a few seconds, the test cannot be regarded as diagnostics in the PFD calculation.</p>
+<div id="fig-ftti-idovonal" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ftti-idovonal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/ftti-idovonal.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ftti-idovonal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.4: The timing of diagnostics in ISO 26262 terms. The time from the occurrence of the fault to its detection and to reaching the safe state must stay within the fault tolerant time interval; if it does not, the fault can lead to a hazardous event before the safety mechanism intervenes.
+</figcaption>
+</figure>
+</div>
+<p>The Qantas case illuminates this idea from the opposite direction as well. The filter in the flight control computers held suspicious values for a while precisely so that a brief disturbance would not cause a false alarm; the timing of the filter and the repetition interval of the spikes together created the rare situation in which the faulty data got through <span class="citation" data-cites="atsb2011qf72">(<a href="../references.html#ref-atsb2011qf72" role="doc-biblioref">Australian Transport Safety Bureau 2011</a>)</span>. The time constants of diagnostics and filtering must therefore be matched not only to the fault tolerant time interval, but also to the temporal patterns of the possible failure modes.</p>
+</section>
+<section id="sec-ccf-vedekezes" class="level2" data-number="14.5">
+<h2 data-number="14.5" class="anchored" data-anchor-id="sec-ccf-vedekezes"><span class="header-section-number">14.5</span> Defence against common cause failures</h2>
+<p>The calculations in Chapters <a href="10-fault-tree.html" class="quarto-xref"><span>10</span></a>–<a href="13-sil.html" class="quarto-xref"><span>13</span></a> made it clear that common cause failure often dominates the risk in redundant systems. Table <a href="#tbl-ccf-forrasok" class="quarto-xref"><span>14.1</span></a> summarises the main sources of common causes and the measures that have proved effective against them <span class="citation" data-cites="mosleh1988 iec61508">(<a href="../references.html#ref-mosleh1988" role="doc-biblioref">Mosleh et al. 1988</a>; <a href="../references.html#ref-iec61508" role="doc-biblioref">IEC 2010</a>)</span>.</p>
+<div id="tbl-ccf-forrasok" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[22,42,36]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ccf-forrasok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;14.1: Sources of common cause failures and the measures that can be applied against them
+</figcaption>
+<div aria-describedby="tbl-ccf-forrasok-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 22%">
+<col style="width: 42%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Source</th>
+<th style="text-align: left;">Example</th>
+<th style="text-align: left;">Measure</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">environment</td>
+<td style="text-align: left;">temperature, vibration, humidity, electromagnetic interference, fire, flooding</td>
+<td style="text-align: left;">physical separation, environmental qualification, protective enclosure</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">shared support systems</td>
+<td style="text-align: left;">power supply, instrument air, cooling, communication network</td>
+<td style="text-align: left;">independent supplies, fail-safe design</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">design</td>
+<td style="text-align: left;">identical design or software fault, identical component weakness</td>
+<td style="text-align: left;">diversity (technology, manufacturer, operating principle)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">manufacture and installation</td>
+<td style="text-align: left;">same production batch, same installation error</td>
+<td style="text-align: left;">different batches, independent acceptance test</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">operation and maintenance</td>
+<td style="text-align: left;">the same incorrect calibration on every channel, the same person</td>
+<td style="text-align: left;">staggered maintenance by different people, independent checking</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>The measures that can be applied fall into three groups: <strong>separation</strong> (physical segregation, separate cable routes, separate power supplies, separate cabinets), <strong>diversity</strong> (different technology, manufacturer, principle or development team) and <strong>independence in the processes</strong> (staggered maintenance by different people, independent checking, careful management of change). The scoring procedure in Annex D of IEC 61508-6 evaluates exactly these measures and derives the β-factor from the score (Section <a href="10-fault-tree.html#sec-ccf-hibafa" class="quarto-xref"><span>10.6</span></a>). In the machinery sector, ISO 13849-1 uses a similar list, on which at least 65 points must be achieved <span class="citation" data-cites="iso13849">(<a href="../references.html#ref-iso13849" role="doc-biblioref">ISO 2023</a>)</span>. Defence against common cause failures is therefore not only a matter of calculation: every point stands for a specific design or organisational decision.</p>
+</section>
+<section id="sec-egas" class="level2" data-number="14.6">
+<h2 data-number="14.6" class="anchored" data-anchor-id="sec-egas"><span class="header-section-number">14.6</span> Multi-level monitoring concepts: the example of E-Gas</h2>
+<p>With the introduction of the electronic accelerator pedal (<em>drive-by-wire</em>), the engine torque is calculated by software, and a software fault can cause unintended acceleration. The German automotive industry therefore developed a standardised three-level monitoring concept, which predates ISO 26262 but remains to this day one of the model examples of safe vehicle electronics (Figure <a href="#fig-egas-harom-szint" class="quarto-xref"><span>14.5</span></a>) <span class="citation" data-cites="egas2015">(<a href="../references.html#ref-egas2015" role="doc-biblioref">EGAS Workgroup 2015</a>)</span>.</p>
+<div id="fig-egas-harom-szint" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-egas-harom-szint-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/egas-harom-szint.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-egas-harom-szint-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.5: The three-level E-Gas monitoring concept. The function is checked by diverse function monitoring and by independent hardware monitoring, and both can bring the engine to a safe state by a path independent of the function.
+</figcaption>
+</figure>
+</div>
+<ul>
+<li><strong>Level 1 (function):</strong> the full functionality of engine control, calculating torque and injection from the driver’s request and the many other inputs. This is the complex, frequently changing software.</li>
+<li><strong>Level 2 (function monitoring):</strong> a simplified <em>permissible</em> torque, calculated in a different way from the function, which is compared with the actual torque (the torque requested by Level 1). A discrepancy leads to torque limitation or to the inhibition of injection. Level 2 runs on the same processor, but in a separate memory area with protected data.</li>
+<li><strong>Level 3 (controller monitoring):</strong> an independent monitoring module (separate hardware) uses question-and-answer communication to check whether the main processor is working correctly: whether it executes the instructions correctly and whether the Level 2 program runs. If a fault occurs, the monitoring module switches off the actuators independently of the main processor.</li>
+</ul>
+<p>The concept embodies three general design principles: the complex function is checked by a simpler, <em>diverse</em> monitor; the monitor is supervised by <em>independent</em> hardware; and the path to the safe state is <em>independent</em> of the monitored function. ReactorGuard follows the same pattern, with a simple, independent safety function supervising the complex BPCS, and so do the safety controls of machines, in which a safety controller alongside the functional controller ensures a safe stop.</p>
+</section>
+<section id="sec-fekrendszer" class="level2" data-number="14.7">
+<h2 data-number="14.7" class="anchored" data-anchor-id="sec-fekrendszer"><span class="header-section-number">14.7</span> Case study: commercial vehicle braking systems</h2>
+<p>The chapters written by Tímea Fülep in the 2014 lecture notes used the electronic braking systems of commercial vehicles to present the strategies of failure behaviour. The example is still instructive today; indeed, automated driving has made it more topical than ever.</p>
+<p>The main element of the <strong>electronic braking system</strong> (EBS), widespread in Europe since the second half of the 1990s, is the central control unit, which controls the brake modulators of the axles and the trailer control module over a dedicated brake CAN network (Figure <a href="#fig-fekrendszer-1e2p" class="quarto-xref"><span>14.6</span></a>). In normal operation, the foot brake module transmits the driver’s braking demand as an electrical signal, and the electronics calculates the brake force distribution and the ABS and stability interventions. In terms of redundancy, the system has a <strong>1E+2P</strong> structure: one electronic circuit and two pneumatic backup circuits. If a fault occurs in the electronic circuit, the system switches to partial or full pneumatic backup operation, depending on the severity of the fault. Basic braking is then fully effective, but the electronic functions (ABS, brake force distribution, stability control) are not available. This braking system is <strong>fail-safe</strong>: it delivers the braking performance prescribed by regulation even with a single fault <span class="citation" data-cites="unr13">(<a href="../references.html#ref-unr13" role="doc-biblioref">UNECE 2016</a>)</span>. ABS and stability control on their own are <strong>fail-silent</strong>: they switch off when a fault occurs, and the basic brakes remain.</p>
+<div id="fig-fekrendszer-1e2p" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-fekrendszer-1e2p-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/fekrendszer-1e2p.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fekrendszer-1e2p-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.6: Outline of the 1E+2P electronic braking system of commercial vehicles. The pneumatic backup circuits transmit the driver’s braking demand, but not an external (automated) braking demand.
+</figcaption>
+</figure>
+</div>
+<p>The 2014 lecture notes already pointed out that, for reasons of cost, there was a debate about omitting one of the pneumatic circuits (1E+1P), a solution that still satisfies the regulations and retains the fail-safe property. From the point of view of automated driving, however, both versions have the same weakness: the pneumatic backup circuit transmits only the command from the driver’s foot, not an external, electronic braking demand. If the driver is not paying attention (because the system is driving), there is nobody to brake after a fault in the electronic circuit. In a highly automated vehicle the braking system must therefore be <strong>fail-operational</strong>: a second, independent electronic control circuit is needed, with its own power supply and communication, which carries out the external braking demand even after the first circuit has been lost, at least until the vehicle has come safely to a stop by means of a minimal risk manoeuvre <span class="citation" data-cites="unr157">(<a href="../references.html#ref-unr157" role="doc-biblioref">UNECE 2021</a>)</span>. The strategy of failure behaviour is thus a property not of the system, but of the <em>function and the division of responsibility</em>: the same brake may be fail-safe with a driver, but must be fail-operational without one.</p>
+<div class="doboz doboz-esetB"><div class="doboz-cim">AutoBrake: fail-silent assistant, fail-operational brakes</div><div class="doboz-tartalom">
+<p>The emergency braking assistant supplements the driver (up to Level 2), so it is fail-silent: if the radar or the camera is faulty, or if perception is unreliable (for example in heavy rain), the function switches off, a warning appears on the dashboard, and the driver brakes with the conventional brakes. Protection against erroneous braking is critical at the same time (Chapter <a href="10-fault-tree.html" class="quarto-xref"><span>10</span></a>): the system must also fall silent when it is not sure of itself. The braking system itself (the brake booster, the hydraulics of the stability controller) is fail-safe together with the driver. If the same function is performed by a highly automated vehicle in which the driver is not the fallback, both the braking system and the perception of the environment must be fail-operational: redundant sensing, a redundant computing unit and redundant brake actuation.</p>
+</div></div>
+<div class="doboz doboz-esetC"><div class="doboz-cim">CobotCell: inherent safety and monitored motion</div><div class="doboz-tartalom">
+<p>The safety of the collaborative robot is primarily inherent: thanks to the light arm with rounded edges and the limited mass and speed, the force of a collision is lower from the outset (Chapter <a href="04-lifecycle.html" class="quarto-xref"><span>4</span></a>). The active functions build on this: power and force limiting, speed and separation monitoring, and the safety-rated monitored stop, which the safety-related part of the robot controller implements in two channels with mutual diagnostics <span class="citation" data-cites="iso10218 isots15066">(<a href="../references.html#ref-iso10218" role="doc-biblioref">ISO 2025</a>, <a href="../references.html#ref-isots15066" role="doc-biblioref">2016</a>)</span>. When a fault occurs, the robot stops in a fail-safe manner (safe torque off of the drives, STO). The main question in designing the cell is how to keep the safety functions from stopping work unnecessarily (Section <a href="12-markov.html#sec-markov-korlatai" class="quarto-xref"><span>12.6</span></a>), because frequent stops encourage people to bypass the protection.</p>
+</div></div>
+<div class="doboz doboz-osszefoglalo"><div class="doboz-cim">Summary</div><div class="doboz-tartalom">
+<ul>
+<li>The hierarchy of risk reduction is inherent, passive, active, procedural; the upper levels depend on the operation of fewer elements and are therefore more reliable. Inherent safety is cheapest at the start of the design.</li>
+<li>The four strategies of failure behaviour are fail-safe (safe state), fail-silent (the faulty function switches off), fail-degraded and fail-operational (the function is retained). The choice depends on whether a safe state exists and on who is the fallback.</li>
+<li>Redundancy may be hardware, information, time or software redundancy, static or dynamic; homogeneous redundancy does not protect against systematic faults, diverse redundancy does, but the effectiveness of software diversity is limited.</li>
+<li>Diagnostics turns undetected failures into detected ones; the detection and reaction times must stay within the fault tolerant time interval or the process safety time.</li>
+<li>Separation, diversity and the independence of processes protect against common cause failures.</li>
+<li>The pattern of multi-level monitoring (E-Gas): diverse monitoring, an independent hardware monitor, an independent switch-off path.</li>
+<li>Automated driving requires a fail-operational braking system with dual electronic control instead of the fail-safe 1E+2P system.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-onell"><div class="doboz-cim">Check yourself</div><div class="doboz-tartalom">
+<ol type="1">
+<li>Give one example each of a fail-safe, a fail-silent, a fail-degraded and a fail-operational system from your own field. Why is that particular strategy the right one?</li>
+<li>Why can the flight control system of an aircraft not be fail-safe?</li>
+<li>The channels of a TMR system run identical software. Which faults does it protect against, and which not?</li>
+<li>A fault in a temperature transmitter is detected by a test that runs once an hour. The process safety time is 2 minutes. Can this test be regarded as diagnostics in the PFD calculation?</li>
+<li>List five specific measures against the common cause failure of ReactorGuard’s two shut-off valves, and assign them to the groups of separation, diversity and independence of processes.</li>
+</ol>
+<details class="megoldas"><summary>Solution</summary>
+<ol type="1">
+<li>For example: the brake of a lift is fail-safe (a spring applies it when power is lost); the electric assistance of a bicycle is fail-silent (it switches off when a fault occurs, and you can still pedal); the RAID array of a server is fail-degraded (after the loss of a disk it works, only more slowly); the uninterruptible power supply of a hospital is fail-operational. The choice always depends on what happens when the function is lost and whether there is a safe state.</li>
+<li>Because in flight there is no safe state in which the system could simply “stop”; the aircraft must remain controllable after the fault until it has landed. Flight control is therefore fail-operational, with multiple and diverse redundancy.</li>
+<li>It protects against independent random hardware failures (it votes out the failure of one channel) and against transient faults that are not common to the channels. It does not protect against design faults in the software (all three channels fail in the same way), against common cause hardware failures (for example a shared power supply or overheating), or against failure of the voter.</li>
+<li>No.&nbsp;The time to detect the fault (up to one hour) is much longer than the process safety time, so a demand occurring before the fault is detected can lead to a hazardous event. In the calculation this failure must be treated as undetected, or much more frequent diagnostics is needed.</li>
+<li>Separation: a separate solenoid valve and a separate air supply for the two actuators; separate cable routes and power supplies. Diversity: valves of different types or from different manufacturers (for example a ball valve and a butterfly valve). Independence of processes: staggered maintenance and proof testing, carried out by different technicians; a functional test after maintenance with independent checking.</li>
+</ol>
+</details>
+</div></div>
+<div class="doboz doboz-eszkoz"><div class="doboz-cim">Where can you try it?</div><div class="doboz-tartalom">
+<ul>
+<li><strong>Exercise and apps:</strong> you can try out the reliability of redundant architectures with the <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/apps/rbd.html" target="_blank" rel="noopener">block diagram app</a> of <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/labs/07-rbd.html">Exercise 7: reliability block diagram</a>, the effect of repair, diagnostics and standby with the <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/apps/markov.html" target="_blank" rel="noopener">Markov editor</a>, and the PFD of voting architectures with the <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/apps/sil.html" target="_blank" rel="noopener">SIL calculator</a>.</li>
+<li><strong>Colab notebook:</strong> the <a href="https://colab.research.google.com/github/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/blob/gh-pages/en/practice/notebooks/07_rbd_bridge_mc.ipynb" target="_blank" rel="noopener">block diagram notebook</a> uses Monte Carlo simulation to show the effect of common cause failures on redundant channels.</li>
+<li><strong>Slide deck and quiz:</strong> <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/teaching/slides/14-architectures.pdf">Slide deck 14 (PDF)</a> and <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/teaching/quizzes/14.html">Self-check quiz 14</a>.</li>
+<li><strong>Further reading:</strong> the handbook of inherent safety is the work of Kletz and Amyotte <span class="citation" data-cites="kletz2010">(<a href="../references.html#ref-kletz2010" role="doc-biblioref">Kletz and Amyotte 2010</a>)</span>, and the conceptual framework of fault tolerance is set out in the paper by Avižienis and co-authors <span class="citation" data-cites="avizienis2004">(<a href="../references.html#ref-avizienis2004" role="doc-biblioref">Avižienis et al. 2004</a>)</span>; the reference for multi-level monitoring is the E-Gas concept <span class="citation" data-cites="egas2015">(<a href="../references.html#ref-egas2015" role="doc-biblioref">EGAS Workgroup 2015</a>)</span>, for the diversity of flight control systems the studies by Traverse <span class="citation" data-cites="traverse2004">(<a href="../references.html#ref-traverse2004" role="doc-biblioref">Traverse et al. 2004</a>)</span> and Yeh <span class="citation" data-cites="yeh1996">(<a href="../references.html#ref-yeh1996" role="doc-biblioref">Yeh 1996</a>)</span>, and for the limits of software diversity the experiment by Knight and Leveson <span class="citation" data-cites="knight1986">(<a href="../references.html#ref-knight1986" role="doc-biblioref">Knight and Leveson 1986</a>)</span>.</li>
+</ul>
+</div></div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-atsb2011qf72" class="csl-entry" role="listitem">
+Australian Transport Safety Bureau. 2011. <em>In-Flight Upset, 154 Km West of <span>Learmonth</span>, <span>WA</span>, 7 October 2008, <span>VH-QPA</span>, <span>Airbus A330-303</span></em>. AO-2008-070. ATSB.
+</div>
+<div id="ref-avizienis1985" class="csl-entry" role="listitem">
+Avižienis, Algirdas. 1985. <span>‘The <span>N</span>-Version Approach to Fault-Tolerant Software’</span>. <em>IEEE Transactions on Software Engineering</em> SE-11 (12): 1491–501.
+</div>
+<div id="ref-avizienis2004" class="csl-entry" role="listitem">
+Avižienis, Algirdas, Jean-Claude Laprie, Brian Randell, and Carl Landwehr. 2004. <span>‘Basic Concepts and Taxonomy of Dependable and Secure Computing’</span>. <em>IEEE Transactions on Dependable and Secure Computing</em> 1 (1): 11–33. <a href="https://doi.org/10.1109/TDSC.2004.2">https://doi.org/10.1109/TDSC.2004.2</a>.
+</div>
+<div id="ref-egas2015" class="csl-entry" role="listitem">
+EGAS Workgroup. 2015. <em>Standardized <span>E-Gas</span> Monitoring Concept for Gasoline and Diesel Engine Control Units</em>. Version 6.0. Verband der Automobilindustrie (VDA) – Arbeitskreis EGAS.
+</div>
+<div id="ref-iec61508" class="csl-entry" role="listitem">
+IEC. 2010. <em><span>IEC</span> 61508-1…7: Functional Safety of Electrical/Electronic/Programmable Electronic Safety-Related Systems</em>. 2nd edn. International Electrotechnical Commission.
+</div>
+<div id="ref-iso12100" class="csl-entry" role="listitem">
+ISO. 2010. <em><span>ISO</span> 12100: Safety of Machinery – General Principles for Design – Risk Assessment and Risk Reduction</em>.
+</div>
+<div id="ref-isots15066" class="csl-entry" role="listitem">
+ISO. 2016. <em><span>ISO/TS</span> 15066: Robots and Robotic Devices – Collaborative Robots</em>.
+</div>
+<div id="ref-iso26262" class="csl-entry" role="listitem">
+ISO. 2018. <em><span>ISO</span> 26262-1…12: Road Vehicles – Functional Safety</em>. 2nd edn.
+</div>
+<div id="ref-iso13849" class="csl-entry" role="listitem">
+ISO. 2023. <em><span>ISO</span> 13849-1: Safety of Machinery – Safety-Related Parts of Control Systems – Part 1: General Principles for Design</em>. 4th edn.
+</div>
+<div id="ref-iso10218" class="csl-entry" role="listitem">
+ISO. 2025. <em><span>ISO</span> 10218-1/-2: Robotics – Safety Requirements</em>.
+</div>
+<div id="ref-kletz2010" class="csl-entry" role="listitem">
+Kletz, Trevor, and Paul Amyotte. 2010. <em>Process Plants: A Handbook for Inherently Safer Design</em>. 2nd edn. CRC Press.
+</div>
+<div id="ref-knight1986" class="csl-entry" role="listitem">
+Knight, John C., and Nancy G. Leveson. 1986. <span>‘An Experimental Evaluation of the Assumption of Independence in Multiversion Programming’</span>. <em>IEEE Transactions on Software Engineering</em> SE-12 (1): 96–109.
+</div>
+<div id="ref-lamport1982" class="csl-entry" role="listitem">
+Lamport, Leslie, Robert Shostak, and Marshall Pease. 1982. <span>‘The <span>B</span>yzantine Generals Problem’</span>. <em>ACM Transactions on Programming Languages and Systems</em> 4 (3): 382–401. <a href="https://doi.org/10.1145/357172.357176">https://doi.org/10.1145/357172.357176</a>.
+</div>
+<div id="ref-mosleh1988" class="csl-entry" role="listitem">
+Mosleh, Ali, Karl N. Fleming, Gareth W. Parry, Henrique M. Paula, David H. Worledge, and Dale M. Rasmuson. 1988. <em>Procedures for Treating Common Cause Failures in Safety and Reliability Studies</em>. NUREG/CR-4780. U.S. Nuclear Regulatory Commission.
+</div>
+<div id="ref-sae3016" class="csl-entry" role="listitem">
+SAE International. 2021. <em><span>J3016</span>: Taxonomy and Definitions for Terms Related to Driving Automation Systems for on-Road Motor Vehicles</em>.
+</div>
+<div id="ref-traverse2004" class="csl-entry" role="listitem">
+Traverse, Pascal, Isabelle Lacaze, and Jean Souyris. 2004. <span>‘Airbus Fly-by-Wire: A Total Approach to Dependability’</span>. In <em>Building the Information Society (IFIP 18th World Computer Congress)</em>. Springer.
+</div>
+<div id="ref-unr13" class="csl-entry" role="listitem">
+UNECE. 2016. <em><span>UN</span> Regulation No. 13: Uniform Provisions Concerning the Approval of Vehicles of Categories <span>M</span>, <span>N</span> and <span>O</span> with Regard to Braking</em>.
+</div>
+<div id="ref-unr157" class="csl-entry" role="listitem">
+UNECE. 2021. <em><span>UN</span> Regulation No. 157: Automated Lane Keeping Systems (<span>ALKS</span>)</em>.
+</div>
+<div id="ref-yeh1996" class="csl-entry" role="listitem">
+Yeh, Y. C. 1996. <span>‘Triple-Triple Redundant 777 Primary Flight Computer’</span>. <em>Proceedings of the IEEE Aerospace Applications Conference</em> 1: 293–307.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/biztonsagkritikus-rendszerek\/en\/handbook\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/13-sil.html" class="pagination-link" aria-label="Verifying safety integrity: PFD, PFH and SIL">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Verifying safety integrity: PFD, PFH and SIL</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/15-software.html" class="pagination-link" aria-label="Software safety">
+        <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Software safety</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 János Abonyi · University of Pannonia · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/">Practical guide</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

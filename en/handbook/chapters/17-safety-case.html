@@ -1,0 +1,1270 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Open-access handbook on the design and assurance of safety-critical systems: accident models, risk assessment, HAZOP, FMEA, STPA, fault trees, LOPA, Markov models, SIL verification, safe architectures, software, human factors, the safety case, SOTIF, machine learning and cybersecurity.">
+
+<title>17&nbsp; Safety case, intended functionality and cybersecurity – Safety-Critical Systems</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/18-artificial-intelligence.html" rel="next">
+<link href="../chapters/16-human.html" rel="prev">
+<link href="../assets/logo/pe-favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-18038207a4bfd50187eff2b2f0526436.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-b782e8c9483d78fae688a1cc86c2872f.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script data-goatcounter="https://complexsystemsintelligence.goatcounter.com/count" async="" src="//gc.zgo.at/count.js"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<meta property="og:title" content="17&nbsp; Safety case, intended functionality and cybersecurity – Safety-Critical Systems">
+<meta property="og:description" content="Open-access handbook on the design and assurance of safety-critical systems: accident models, risk assessment, HAZOP, FMEA, STPA, fault trees, LOPA, Markov models, SIL verification, safe architectures, software, human factors, the safety case, SOTIF, machine learning and cybersecurity.">
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/handbook/abrak/gen/terkep-17.svg">
+<meta property="og:site_name" content="Safety-Critical Systems">
+<link rel="alternate" hreflang="hu" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/17-biztonsagi-erveles.html"><link rel="alternate" hreflang="en" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/handbook/chapters/17-safety-case.html"><link rel="alternate" hreflang="x-default" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/handbook/chapters/17-safety-case.html"></head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/">
+    <span class="navbar-title">Safety-Critical Systems</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../index.html" aria-current="page"> 
+<span class="menu-text">Handbook</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/"> 
+<span class="menu-text">Practical guide</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/kezikonyv/fejezetek/17-biztonsagi-erveles.html"> 
+<span class="menu-text">Magyar</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://complexsystemsintelligence.github.io/#textbooks"> 
+<span class="menu-text">All textbooks</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+    <a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/tree/main/en/text/kezikonyv/" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+    <div class="dropdown">
+      <a href="" title="Download" id="quarto-navigation-tool-dropdown-0" class="quarto-navigation-tool dropdown-toggle px-1" data-bs-toggle="dropdown" aria-expanded="false" role="link" aria-label="Download"><i class="bi bi-download"></i></a>
+      <ul class="dropdown-menu" aria-labelledby="quarto-navigation-tool-dropdown-0">
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../safety-critical-systems.pdf">
+              <i class="bi bi-file-pdf pe-1"></i>
+            Download PDF
+            </a>
+          </li>
+          <li>
+            <a class="dropdown-item quarto-navbar-tools-item" href="../safety-critical-systems.epub">
+              <i class="bi bi-journal pe-1"></i>
+            Download ePub
+            </a>
+          </li>
+      </ul>
+    </div>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/17-safety-case.html">Part V – Assurance and artificial intelligence</a></li><li class="breadcrumb-item"><a href="../chapters/17-safety-case.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Safety case, intended functionality and cybersecurity</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header sidebar-header-stacked">
+      <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/" class="sidebar-logo-link">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo light-content py-0 d-lg-inline d-none">
+      <img src="../assets/logo/pe-cimer-nevjel-fekvo-kek.svg" alt="University of Pannonia" class="sidebar-logo dark-content py-0 d-lg-inline d-none">
+      </a>
+      </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Part I – Foundations</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/01-accidents.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Why do systems fail? Accidents and accident models</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/02-concepts.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Concepts: hazard, risk, safety, reliability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/03-risk-assessment.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Risk assessment and the acceptability of risk</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/04-lifecycle.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">The safety life cycle and the system of standards</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Part II – Hazard identification</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/05-hazard-identification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Hazard identification: from hazard lists to HAZOP</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/06-fmea.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">FMEA, FMECA and FMEDA</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/07-stpa.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Systems-theoretic hazard analysis: STAMP and STPA</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Part III – Quantitative reliability and safety</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/08-reliability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Reliability theory and lifetime data</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/09-rbd.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">System reliability: block diagrams and k-out-of-n systems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/10-fault-tree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Fault tree analysis</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/11-event-tree.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Event trees, layers of protection and the bow-tie model</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/12-markov.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Markov models and availability</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/13-sil.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Verifying safety integrity: PFD, PFH and SIL</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Part IV – Designing for safety</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/14-architectures.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Safe architectures and design principles</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/15-software.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Software safety</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/16-human.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">People in safety-critical systems</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Part V – Assurance and artificial intelligence</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/17-safety-case.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Safety case, intended functionality and cybersecurity</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/18-artificial-intelligence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Artificial intelligence in safety-critical systems</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/a-probability.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Summary of probability theory</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/b-case-studies.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">The three case studies</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/c-glossary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">English–Hungarian glossary</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/d-standards.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">D</span>&nbsp; <span class="chapter-title">Standards and legislation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../appendices/e-abbreviations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">E</span>&nbsp; <span class="chapter-title">Abbreviations</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-erveles-eredet" id="toc-sec-erveles-eredet" class="nav-link active" data-scroll-target="#sec-erveles-eredet"><span class="header-section-number">17.1</span> The origin and purpose of the safety case</a></li>
+  <li><a href="#sec-gsn" id="toc-sec-gsn" class="nav-link" data-scroll-target="#sec-gsn"><span class="header-section-number">17.2</span> The goal structuring notation (GSN)</a></li>
+  <li><a href="#sec-erveles-gyengesegei" id="toc-sec-erveles-gyengesegei" class="nav-link" data-scroll-target="#sec-erveles-gyengesegei"><span class="header-section-number">17.3</span> Weaknesses of the safety case and independent assessment</a>
+  <ul class="collapse">
+  <li><a href="#sec-fuggetlen-ertekeles" id="toc-sec-fuggetlen-ertekeles" class="nav-link" data-scroll-target="#sec-fuggetlen-ertekeles"><span class="header-section-number">17.3.1</span> Independent assessment</a></li>
+  </ul></li>
+  <li><a href="#sec-elo-erveles" id="toc-sec-elo-erveles" class="nav-link" data-scroll-target="#sec-elo-erveles"><span class="header-section-number">17.4</span> The living safety case</a></li>
+  <li><a href="#sec-sotif" id="toc-sec-sotif" class="nav-link" data-scroll-target="#sec-sotif"><span class="header-section-number">17.5</span> When nothing fails: safety of the intended functionality</a>
+  <ul class="collapse">
+  <li><a href="#sec-mennyi-teszt" id="toc-sec-mennyi-teszt" class="nav-link" data-scroll-target="#sec-mennyi-teszt"><span class="header-section-number">17.5.1</span> How much testing is needed?</a></li>
+  </ul></li>
+  <li><a href="#sec-kiberbiztonsag" id="toc-sec-kiberbiztonsag" class="nav-link" data-scroll-target="#sec-kiberbiztonsag"><span class="header-section-number">17.6</span> When someone intends harm: cybersecurity and functional safety</a></li>
+  <li><a href="#sec-integralt-erveles" id="toc-sec-integralt-erveles" class="nav-link" data-scroll-target="#sec-integralt-erveles"><span class="header-section-number">17.7</span> One system, one safety case</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/17-safety-case.html">Part V – Assurance and artificial intelligence</a></li><li class="breadcrumb-item"><a href="../chapters/17-safety-case.html"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Safety case, intended functionality and cybersecurity</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-biztonsagi-erveles" class="quarto-section-identifier"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Safety case, intended functionality and cybersecurity</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><img src="../abrak/gen/terkep-17.svg" class="img-fluid" style="width:100.0%"></p>
+<div class="doboz doboz-nyito"><div class="doboz-cim">Nimrod XV230: the safety case that did not see the hazard (2006)</div><div class="doboz-tartalom">
+<p>On 2 September 2006, a Nimrod MR2 reconnaissance aircraft of the British Royal Air Force, registration XV230, caught fire over Afghanistan shortly after air-to-air refuelling, and crashed. All fourteen service personnel on board died <span class="citation" data-cites="haddoncave2009">(<a href="../references.html#ref-haddoncave2009" role="doc-biblioref">Haddon-Cave 2009</a>)</span>. According to the review, the most probable cause was that fuel which had overflowed during refuelling, or had leaked at a coupling, reached a hot air duct and ignited there <span class="citation" data-cites="haddoncave2009">(<a href="../references.html#ref-haddoncave2009" role="doc-biblioref">Haddon-Cave 2009</a>)</span>.</p>
+<p>A safety case had been prepared for the aircraft a few years earlier: it was compiled by the manufacturer, BAE Systems, and the ministry’s Nimrod project team, with QinetiQ involved as independent adviser. According to Charles Haddon-Cave’s independent review of 2009, this safety case was a poor piece of work from beginning to end: it was full of errors, and it missed precisely the key hazards <span class="citation" data-cites="haddoncave2009">(<a href="../references.html#ref-haddoncave2009" role="doc-biblioref">Haddon-Cave 2009</a>)</span>. The report described its production as a story of incompetence, complacency and cynicism, and concluded that the best opportunity to prevent the accident had been lost with it <span class="citation" data-cites="haddoncave2009">(<a href="../references.html#ref-haddoncave2009" role="doc-biblioref">Haddon-Cave 2009</a>)</span>. The safety case had become paperwork, a matter of ticking off compliance.</p>
+</div></div>
+<p>What Nimrod proves is not that the safety case is a bad tool, but what happens when we forget what it is for. The job of a safety case is to enable someone to <em>become convinced</em> of the safety of the system, and this requires it to be about the real hazards, not about the quantity of documents. The previous chapters presented many kinds of analysis, calculation and design decision. When a safety-critical system is put into service, however, it is not enough that each of these has been completed: someone (the authority, an independent assessor, the management of the company, ultimately society) must be convinced that <em>together</em> they are sufficient to support the safety of the system. This is the purpose of the <strong>safety case</strong>: a structured argument, supported by evidence, which shows convincingly and verifiably that the system is acceptably safe in a given application and environment.</p>
+<p>The chapter consists of two parts. In the first, we discuss the origin and the elements of the safety case, the goal structuring notation (GSN), the outline of the ReactorGuard safety case, typical weaknesses, independent assessment and the idea of the living safety case. In the second, we extend the safety case to two sources of hazard for which the failure-based methods presented in the book so far offer no answer: the <em>insufficiency of the intended functionality</em>, when nothing fails and yet harm occurs, and <em>deliberate attack</em>, when someone is looking for precisely the weakest point. At the end of the chapter we show how a single safety case brings all three together; the fourth new source of hazard, learning components, is discussed in Chapter <a href="18-artificial-intelligence.html" class="quarto-xref"><span>18</span></a>.</p>
+<div class="doboz doboz-cel"><div class="doboz-cim">Learning outcomes</div><div class="doboz-tartalom">
+<p>By the end of this chapter you will be able to</p>
+<ul>
+<li>explain the purpose and elements of the safety case and its role in the regulation of different sectors;</li>
+<li>build the outline of a safety case in GSN, and identify the claims, strategies, evidence, context and assumptions in it;</li>
+<li>recognise the typical weaknesses of safety cases, and plan how a safety case remains valid through operation and change;</li>
+<li>distinguish the scope of functional safety from that of the safety of the intended functionality (SOTIF), and estimate how much operating experience is needed for the statistical justification of an automated system;</li>
+<li>analyse the relationship between cybersecurity and functional safety, and apply the zone and conduit model of IEC 62443;</li>
+<li>organise the evidence concerning failures, functional insufficiencies and attacks into a single safety case.</li>
+</ul>
+</div></div>
+<section id="sec-erveles-eredet" class="level2" data-number="17.1">
+<h2 data-number="17.1" class="anchored" data-anchor-id="sec-erveles-eredet"><span class="header-section-number">17.1</span> The origin and purpose of the safety case</h2>
+<p>As a regulatory instrument, the safety case was born from the lessons of another major accident, long before Nimrod. On 6 July 1988, the explosion and fire on the Piper Alpha oil production platform in the North Sea claimed the lives of 167 people. The Cullen inquiry found that prescriptive regulation (which checks compliance with detailed technical rules) had been unable to manage the risks of a complex installation, and recommended that the operator should have to demonstrate that it had identified the major accident hazards and reduced the risks as low as reasonably practicable <span class="citation" data-cites="cullen1990">(<a href="../references.html#ref-cullen1990" role="doc-biblioref">Cullen 1990</a>)</span>. This <strong>goal-based regulation</strong> came into force in the British offshore industry in 1992, and has since spread to many sectors.</p>
+<p>Today the safety case is a mandatory or recommended work product in numerous regulations and standards: in the United Kingdom in the offshore and nuclear industries, for railway safety signalling systems under EN 50129 <span class="citation" data-cites="en50129">(<a href="../references.html#ref-en50129" role="doc-biblioref">CENELEC 2018</a>)</span>, and for road vehicles under ISO 26262 <span class="citation" data-cites="iso26262">(<a href="../references.html#ref-iso26262" role="doc-biblioref">ISO 2018</a>)</span>, while for autonomous products the whole of the UL 4600 standard is built on the safety case <span class="citation" data-cites="ul4600">(<a href="../references.html#ref-ul4600" role="doc-biblioref">UL Standards &amp; Engagement 2023</a>)</span>. In the process industry, IEC 61511 does not use the term, but functional safety assessment and the documentation requirements serve essentially the same purpose <span class="citation" data-cites="iec61511">(<a href="../references.html#ref-iec61511" role="doc-biblioref">IEC 2016</a>)</span>.</p>
+<p>A safety case connects three things: the <strong>claims</strong> (what we assert about the safety of the system), the <strong>evidence</strong> (analyses, tests, certificates, operating experience) and the <strong>argument</strong>, which shows <em>why</em> the evidence supports the claims <span class="citation" data-cites="kelly1998">(<a href="../references.html#ref-kelly1998" role="doc-biblioref">Kelly 1998</a>)</span>. The third element is the most important and the one most often missing: a pile of documents is not in itself an argument. To be convinced of the safety of the system, an assessor must see how the individual pieces of evidence are related, what assumptions they rest on, and what is missing.</p>
+</section>
+<section id="sec-gsn" class="level2" data-number="17.2">
+<h2 data-number="17.2" class="anchored" data-anchor-id="sec-gsn"><span class="header-section-number">17.2</span> The goal structuring notation (GSN)</h2>
+<p>The most widely used graphical language for describing safety cases is the <strong>goal structuring notation</strong> (GSN), developed by Tim Kelly at the University of York <span class="citation" data-cites="kelly1998 kelly2004">(<a href="../references.html#ref-kelly1998" role="doc-biblioref">Kelly 1998</a>; <a href="../references.html#ref-kelly2004" role="doc-biblioref">Kelly and Weaver 2004</a>)</span>, for which version 3 of the community standard is in force today <span class="citation" data-cites="gsn2021">(<a href="../references.html#ref-gsn2021" role="doc-biblioref">Assurance Case Working Group 2021</a>)</span>. The elements of GSN are (Figure <a href="#fig-gsn-jelolesek" class="quarto-xref"><span>17.1</span></a>):</p>
+<ul>
+<li><strong>goal (claim):</strong> a statement about the system that has to be justified (“the PFD of the function is at most <span class="math inline">\(2\cdot10^{-3}\)</span>”);</li>
+<li><strong>strategy:</strong> the method of argument by which a claim is broken down into sub-claims (“argument over the three pillars of SIL”);</li>
+<li><strong>solution (evidence):</strong> an analysis, test, certificate or set of operating data that directly supports a claim;</li>
+<li><strong>context:</strong> the scope, the definitions and the operating environment to which the claim applies;</li>
+<li><strong>assumption and justification:</strong> a statement that is accepted but not demonstrated, and the rationale for a strategy or decision, respectively;</li>
+<li><strong>undeveloped goal:</strong> a claim whose support is still missing (a useful notation during development).</li>
+</ul>
+<div id="fig-gsn-jelolesek" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-gsn-jelolesek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/gsn-jelolesek.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-gsn-jelolesek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;17.1: The main elements and relationships of GSN. The “supported by” relationship connects claims, strategies and evidence; the “in context of” relationship connects context and assumptions.
+</figcaption>
+</figure>
+</div>
+<p>A GSN argument is built from the top down: the top claim (usually “the system is acceptably safe in the given environment”) is broken down through strategies into sub-claims, and every branch ends in one or more pieces of evidence. In a well-constructed argument, every claim is an unambiguous, verifiable sentence, every strategy states why the set of sub-claims is sufficient, and the context and the assumptions define exactly the scope of validity of the argument. The GSN standard also supports recurring argument <em>patterns</em> and modular safety cases, which are indispensable for large systems with several suppliers <span class="citation" data-cites="gsn2021">(<a href="../references.html#ref-gsn2021" role="doc-biblioref">Assurance Case Working Group 2021</a>)</span>. A good example of a pattern is “argument over hazards”: the top claim is broken down into one sub-claim for each item of the hazard list, and completeness is supported by a separate claim about the quality of hazard identification. In Section <a href="#sec-integralt-erveles" class="quarto-xref"><span>17.7</span></a> we apply the same pattern over <em>sources of hazard</em>.</p>
+<div class="doboz doboz-esetA"><div class="doboz-cim">ReactorGuard: outline of the safety case</div><div class="doboz-tartalom">
+<p>The safety case for ReactorGuard’s safety function (Figure <a href="#fig-gsn-reaktorved" class="quarto-xref"><span>17.2</span></a>) starts from claim G1: in the specified operating environment, the function reduces the risk of a runaway reaction to the tolerable level. The context (C1) is the safety requirements specification. Strategy S1 breaks the argument down into five sub-claims:</p>
+<ul>
+<li><strong>G2:</strong> all relevant hazardous scenarios have been identified and assessed; the evidence is the HAZOP report and the LOPA table (Chapters <a href="05-hazard-identification.html" class="quarto-xref"><span>5</span></a> and <a href="11-event-tree.html" class="quarto-xref"><span>11</span></a>);</li>
+<li><strong>G3:</strong> the PFD<sub>avg</sub> of the function is at most <span class="math inline">\(2\cdot10^{-3}\)</span>; the evidence is the comparison of the SIL calculation, the fault tree and the Markov model (Chapters <a href="10-fault-tree.html" class="quarto-xref"><span>10</span></a>–<a href="13-sil.html" class="quarto-xref"><span>13</span></a>); the calculation rests on assumption A1 (the failure data are valid, and the coverage of the tests is consistent with the calculation);</li>
+<li><strong>G4:</strong> the architectural constraints are satisfied; the evidence is the HFT/SFF table and the certificates;</li>
+<li><strong>G5:</strong> the systematic capability is adequate; the evidence is the certificate of the PLC and the verification and validation of the application program (Chapter <a href="15-software.html" class="quarto-xref"><span>15</span></a>);</li>
+<li><strong>G6:</strong> the assumptions of the calculation hold during operation; the evidence is the proof test procedure, the bypass log and the performance indicators.</li>
+</ul>
+<div id="fig-gsn-reaktorved" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-gsn-reaktorved-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/gsn-reaktorved.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-gsn-reaktorved-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;17.2: The top level of the safety case for ReactorGuard’s safety function in GSN. Branch G6 is what makes the safety case “living”: the assumptions of the calculation must be demonstrated during operation as well.
+</figcaption>
+</figure>
+</div>
+<p>Two shortcomings came to light while the safety case was being built, which shows one of the main benefits of the method. The first version of assumption A1 was simply “the failure data are valid”; after the analysis in Section <a href="13-sil.html#sec-pst-ptc" class="quarto-xref"><span>13.5</span></a>, the team recognised that the coverage of the tests is a critical part of the assumption, and made this explicit. Claim G6 was originally missing; the team thought that operation was “no longer part of the project”. A safety case, however, is about the system being safe <em>throughout its life cycle</em>, and this cannot be demonstrated without the conditions of operation.</p>
+</div></div>
+</section>
+<section id="sec-erveles-gyengesegei" class="level2" data-number="17.3">
+<h2 data-number="17.3" class="anchored" data-anchor-id="sec-erveles-gyengesegei"><span class="header-section-number">17.3</span> Weaknesses of the safety case and independent assessment</h2>
+<p>The safety case is an effective tool, but it can be abused or become hollow. The Nimrod disaster (the opening case of this chapter) is the best-known example: the safety case was completed, compliance was ticked off, and yet the real hazard remained hidden. According to Haddon-Cave’s report, everyone in the organisation assumed that someone else was taking care of the real risks, and the quantity of documentation was mistaken for the demonstration of safety <span class="citation" data-cites="haddoncave2009">(<a href="../references.html#ref-haddoncave2009" role="doc-biblioref">Haddon-Cave 2009</a>)</span>.</p>
+<p>The typical weaknesses are:</p>
+<ul>
+<li><strong>confirmation bias:</strong> by its nature, the safety case encourages us to look for evidence that supports safety, not evidence that refutes it; a good safety case therefore deals explicitly with counter-arguments and doubts;</li>
+<li><strong>the gap between evidence and claim:</strong> the evidence supports only a narrower claim than the one it is used for (for example, a test covered only normal conditions);</li>
+<li><strong>hidden assumptions:</strong> the argument depends on an assumption that has not been stated anywhere (for example, that the tests reveal every fault);</li>
+<li><strong>obsolescence:</strong> the system, the environment or the use has changed, but the safety case has not;</li>
+<li><strong>quantity as quality:</strong> thousands of pages of documentation from which nobody can see what the essence of the argument is.</li>
+</ul>
+<p>For this reason, version 3 of GSN makes it possible to attach <em>assurance claim points</em> to the relationships of the argument, where a separate argument shows how much confidence we can have in the given step <span class="citation" data-cites="gsn2021">(<a href="../references.html#ref-gsn2021" role="doc-biblioref">Assurance Case Working Group 2021</a>)</span>. UL 4600, for its part, provides lists of characteristic pitfalls for each of its chapters, which the assessor has to check <span class="citation" data-cites="ul4600">(<a href="../references.html#ref-ul4600" role="doc-biblioref">UL Standards &amp; Engagement 2023</a>)</span>.</p>
+<section id="sec-fuggetlen-ertekeles" class="level3" data-number="17.3.1">
+<h3 data-number="17.3.1" class="anchored" data-anchor-id="sec-fuggetlen-ertekeles"><span class="header-section-number">17.3.1</span> Independent assessment</h3>
+<p>The value of a safety case depends on how thorough and impartial its review is. The standards therefore prescribe a degree of <strong>independence</strong> in verification and assessment that depends on the integrity level. IEC 61511 requires or recommends <strong>functional safety assessment</strong> (FSA) at five points: after the hazard and risk analysis and the requirements specification; after design; after installation, commissioning and validation (before hazardous materials are introduced); after operating experience has been gained; and after modifications <span class="citation" data-cites="iec61511">(<a href="../references.html#ref-iec61511" role="doc-biblioref">IEC 2016</a>)</span>. ISO 26262 prescribes <em>confirmation measures</em>: confirmation reviews of the work products, the functional safety audit and the functional safety assessment, with a level of independence that depends on the ASIL <span class="citation" data-cites="iso26262">(<a href="../references.html#ref-iso26262" role="doc-biblioref">ISO 2018</a>)</span>.</p>
+<p>The independent assessor is important not for the sake of hunting for errors, but because the development team is inevitably a captive of its own assumptions. An outsider more easily notices missing hazards, unjustified assumptions and the weak points of the argument.</p>
+<p>The degrees of independence are matched to the severity of the consequences. For functional safety assessment, IEC 61508 calls for an independent person at the lower integrity levels, an independent department at the higher ones, and an independent organisation at the highest <span class="citation" data-cites="iec61508">(<a href="../references.html#ref-iec61508" role="doc-biblioref">IEC 2010</a>)</span>. The assessor’s work is not to check documents but to attack the argument: where is the chain weakest, which assumption is false, which hazard is nobody talking about? The Nimrod report held the independent adviser responsible too for the failure of the safety case <span class="citation" data-cites="haddoncave2009">(<a href="../references.html#ref-haddoncave2009" role="doc-biblioref">Haddon-Cave 2009</a>)</span>. Independence, then, is decided not on the organisation chart, but by whether the assessor really attacks the argument.</p>
+</section>
+</section>
+<section id="sec-elo-erveles" class="level2" data-number="17.4">
+<h2 data-number="17.4" class="anchored" data-anchor-id="sec-elo-erveles"><span class="header-section-number">17.4</span> The living safety case</h2>
+<p>Traditionally, the safety case is prepared before commissioning, and is then taken out again at most when there are major modifications. This practice is inadequate for two reasons. First, the assumptions of the safety case (failure rates, coverage of the tests, reaction time of the operators, frequency of demands) change during operation, and can be checked only from the data of the operating system. Second, the behaviour of learning, adaptive systems (for example machine learning components) may also change during operation (Chapter <a href="18-artificial-intelligence.html" class="quarto-xref"><span>18</span></a>). Denney, Pai and Habli therefore propose a <strong>dynamic safety case</strong>, whose validity is checked continuously while the system is in operation, and which is updated on the basis of the observed data <span class="citation" data-cites="denney2015">(<a href="../references.html#ref-denney2015" role="doc-biblioref">Denney et al. 2015</a>)</span>. On a similar principle, UL 4600 requires <strong>safety performance indicators</strong> (SPIs), which measure the validity of the assumptions of the safety case during operation <span class="citation" data-cites="ul4600">(<a href="../references.html#ref-ul4600" role="doc-biblioref">UL Standards &amp; Engagement 2023</a>)</span>.</p>
+<p>The cycle of the living safety case (Figure <a href="#fig-elo-biztonsagi-erveles" class="quarto-xref"><span>17.3</span></a>) turns the assumptions into measurable indicators; continuously compares the data on tests, demands, events and changes with them; and if an assumption is violated, reviews the claims affected, collects new evidence or takes action. This idea generalises the monitoring of barrier status that we saw in Section <a href="11-event-tree.html#sec-csokornyakkendo" class="quarto-xref"><span>11.3</span></a>, and links the safety case to change management (Chapter <a href="04-lifecycle.html" class="quarto-xref"><span>4</span></a>).</p>
+<div id="fig-elo-biztonsagi-erveles" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-elo-biztonsagi-erveles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/elo-biztonsagi-erveles.svg" class="img-fluid figure-img" style="width:92.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-elo-biztonsagi-erveles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;17.3: The cycle of the living safety case. The assumptions are turned into indicators, and if an indicator signals that an assumption has been violated, the claims affected must be reviewed.
+</figcaption>
+</figure>
+</div>
+<div class="doboz doboz-esetA"><div class="doboz-cim">ReactorGuard: indicators for the assumptions</div><div class="doboz-tartalom">
+<p>The indicators under claim G6 are: completion of the proof tests and partial stroke tests of the shut-off valves according to schedule; the number and nature of the faults found during the tests (to check the assumed failure rate); the frequency of real demands (to check the initiating event frequency in the LOPA); the number and duration of bypasses; the frequency of spurious trips of the safety function; activation of the TAH-103 alarm and the operator’s reaction time; and the performance indicators of the alarm system. If, for example, the tests reveal more valve faults than expected, or the total duration of the bypasses exceeds the assumed value, the safety case must be reviewed and, if necessary, the maintenance strategy or the design modified. In this way the safety case becomes an everyday tool for maintenance and operating decisions.</p>
+</div></div>
+</section>
+<section id="sec-sotif" class="level2" data-number="17.5">
+<h2 data-number="17.5" class="anchored" data-anchor-id="sec-sotif"><span class="header-section-number">17.5</span> When nothing fails: safety of the intended functionality</h2>
+<p>The branches of the safety case so far have all been about failures. The 2018 Tempe accident (Chapter <a href="01-accidents.html" class="quarto-xref"><span>1</span></a>), however, shows that this is not enough: the sensors of the automated vehicle were working and the software ran according to its specification, and yet a fatal accident occurred, because the system could not correctly classify in time a pedestrian pushing a bicycle <span class="citation" data-cites="ntsb2019">(<a href="../references.html#ref-ntsb2019" role="doc-biblioref">National Transportation Safety Board 2019</a>)</span>. ISO 26262 deals with hazards caused by faults and failures, so it offers no answer in such cases. This gap is filled by ISO 21448, the <strong>safety of the intended functionality</strong> (SOTIF) <span class="citation" data-cites="iso21448">(<a href="../references.html#ref-iso21448" role="doc-biblioref">ISO 2022</a>)</span>.</p>
+<p>According to SOTIF, hazards may be caused by <strong>functional insufficiencies</strong>: insufficiencies of the specification (the designers did not think of a situation) and performance limitations (the sensor or the algorithm is not accurate enough in a situation). These are brought to the surface by <strong>triggering conditions</strong>: low sun, fog, heavy rain, a reflective surface, an object of unusual shape, unexpected human behaviour. The aim of SOTIF is to divide the possible scenarios into four areas (Figure <a href="#fig-sotif-teruletek" class="quarto-xref"><span>17.4</span></a>) and to reduce the <strong>known unsafe</strong> area (2) and especially the <strong>unknown unsafe</strong> area (3) to an acceptably small size. Known hazardous scenarios are handled by functional modification (better sensing, sensor fusion, restriction of the operational domain, warning the driver); the unknown area is “explored”, that is, made known, by analysis, simulation, targeted testing and the collection of field data.</p>
+<div id="fig-sotif-teruletek" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sotif-teruletek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/sotif-teruletek.svg" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sotif-teruletek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;17.4: The four areas of SOTIF. The aim is to reduce the proportion of unsafe scenarios, especially the undiscovered ones, to an acceptably small size.
+</figcaption>
+</figure>
+</div>
+<p>The key concept of SOTIF is the <strong>operational design domain</strong> (ODD): the range of conditions (road type, speed, weather, time of day, traffic situations) for which the system was designed. The safety justification is valid only within the ODD, and the system must recognise when it leaves it. For the design, verification and validation of automated driving systems, ISO/TS 5083 provides a comprehensive framework that combines functional safety, SOTIF and cybersecurity in a single safety case <span class="citation" data-cites="isots5083">(<a href="../references.html#ref-isots5083" role="doc-biblioref">ISO 2025</a>)</span>; UN Regulation No.&nbsp;157 lays down the approval requirements for automated lane keeping systems <span class="citation" data-cites="unr157">(<a href="../references.html#ref-unr157" role="doc-biblioref">UNECE 2021b</a>)</span>.</p>
+<div class="doboz doboz-esetB"><div class="doboz-cim">AutoBrake: triggering conditions and phantom braking</div><div class="doboz-tartalom">
+<p>The SOTIF analysis of the emergency braking assistant looks for triggering conditions in two directions. Characteristic triggers of <strong>erroneous braking</strong> (phantom braking) are bridges and overpasses that the radar perceives as an obstacle; strong radar reflections from metal covers and plates set in the road surface; low sun that blinds the camera; and shadows and road markings that image processing takes for an object. The triggers of <strong>missed braking</strong> are a pedestrian in dark clothing at night, an object of unusual shape (for example a person pushing a bicycle, or an overturned vehicle), fog and heavy rain. The functional modifications are the comparison of the radar and camera results (confirmation by both, against erroneous braking; a warning on the signal of even a single sensor, against missed braking), restriction of operation in poor visibility, and informing the driver. To reduce the unknown area, the manufacturer analyses a large amount of field data and simulated scenarios, and continuously searches the data of the vehicles released for new triggering conditions.</p>
+</div></div>
+<section id="sec-mennyi-teszt" class="level3" data-number="17.5.1">
+<h3 data-number="17.5.1" class="anchored" data-anchor-id="sec-mennyi-teszt"><span class="header-section-number">17.5.1</span> How much testing is needed?</h3>
+<p>One obvious way to demonstrate the safety of automated vehicles would be to drive them long enough without an accident. The reliability estimates of Chapter <a href="08-reliability.html" class="quarto-xref"><span>8</span></a> show why this route is not feasible. If a system has operated without failure for a time (or distance) <span class="math inline">\(t\)</span>, then at confidence level <span class="math inline">\(C\)</span> the upper bound of the failure frequency is <span class="math inline">\(\lambda_C = -\ln(1 - C)/t\)</span>. Kalra and Paddock applied this to the fatality rate on American roads, which in 2013 was about 1.09 deaths per hundred million miles <span class="citation" data-cites="kalra2016">(<a href="../references.html#ref-kalra2016" role="doc-biblioref">Kalra and Paddock 2016</a>)</span>. To demonstrate with 95% confidence that a fleet of automated vehicles is <em>at least as good as this</em>, without a fatal accident</p>
+<p><span class="math display">\[
+t = \frac{-\ln(1 - 0.95)}{1.09\cdot10^{-8}\ \text{mile}^{-1}} = \frac{3.0}{1.09\cdot10^{-8}} \approx 2.75\cdot10^{8}\ \text{miles}
+\]</span></p>
+<p>of driving would be needed, and orders of magnitude more to demonstrate that it is also <em>substantially better</em>. This is the same line of thought that Butler and Finelli applied to software (Section <a href="15-software.html#sec-szoftver-mas" class="quarto-xref"><span>15.1</span></a>): a safety claim about very rare events cannot be demonstrated by operating experience alone. The solution is <strong>scenario-based validation</strong>, which systematically identifies the relevant and critical situations, examines them in simulation and on the test track, and uses road experience to supplement this <span class="citation" data-cites="koopman2016">(<a href="../references.html#ref-koopman2016" role="doc-biblioref">Koopman and Wagner 2016</a>)</span>; together with the safety case, which brings these pieces of evidence together and is updated continuously during operation (Section <a href="#sec-elo-erveles" class="quarto-xref"><span>17.4</span></a>) <span class="citation" data-cites="ul4600">(<a href="../references.html#ref-ul4600" role="doc-biblioref">UL Standards &amp; Engagement 2023</a>)</span>.</p>
+<div class="doboz doboz-esetB"><div class="doboz-cim">AutoBrake: a safety case for hazards without faults too</div><div class="doboz-tartalom">
+<p>The safety case of the emergency braking assistant consists of two large branches. One is that of functional safety (ISO 26262): protection against hardware and software faults, and fulfilment of the ASIL requirements. The other is that of the safety of the intended functionality (ISO 21448): demonstrating that performance limitations (for example in perception in fog, or in recognising obstacles of unusual shape) do not cause unacceptable risk, and that the probability of the remaining unknown hazardous situations is sufficiently low. The evidence of the second branch is largely of a statistical and simulation-based nature, and updating the safety case during operation (from data collected in the field) is especially important here.</p>
+</div></div>
+</section>
+</section>
+<section id="sec-kiberbiztonsag" class="level2" data-number="17.6">
+<h2 data-number="17.6" class="anchored" data-anchor-id="sec-kiberbiztonsag"><span class="header-section-number">17.6</span> When someone intends harm: cybersecurity and functional safety</h2>
+<p>Safety analyses traditionally reckon with random failures and unintentional errors. An attacker, however, does not behave randomly: attackers look for the weakest point, can induce several “failures” at once, and exploit precisely the rare, untested states. Against them, the independence assumptions of probabilistic models are meaningless. <em>Security</em> therefore cannot simply be inserted into reliability calculations; it requires separate analysis and separate measures, which must be coordinated with functional <em>safety</em> <span class="citation" data-cites="iec63069 young2014">(<a href="../references.html#ref-iec63069" role="doc-biblioref">IEC 2019</a>; <a href="../references.html#ref-young2014" role="doc-biblioref">Young and Leveson 2014</a>)</span>.</p>
+<p>Among the attacks on industrial control systems, the most instructive for the safety engineer is the malware discovered in 2017 at a petrochemical plant in the Middle East, described by the US authorities as HatMan and by researchers as Triton or Trisis: the attackers targeted the controllers of the safety instrumented system and tried to reprogram them. The attack came to light because the controllers detected a fault and brought the plant to a safe state, a shutdown <span class="citation" data-cites="cisa2019">(<a href="../references.html#ref-cisa2019" role="doc-biblioref">Cybersecurity and Infrastructure Security Agency 2019</a>)</span>. The lesson is a serious one: the safety function, the last technical protection layer, can itself be a target, and a successful attack can at the same time disable the protection and bring about the hazardous situation.</p>
+<p>In the process industry, the 2016 edition of IEC 61511 requires a security risk assessment to be carried out for the safety instrumented system <span class="citation" data-cites="iec61511">(<a href="../references.html#ref-iec61511" role="doc-biblioref">IEC 2016</a>)</span>, and the series of standards for the cybersecurity of industrial automation is IEC 62443. Its basic idea is the model of <strong>zones and conduits</strong> (Figure <a href="#fig-zonak-csatornak" class="quarto-xref"><span>17.5</span></a>): the system is divided into zones with the same security requirements, communication between zones is restricted to controlled conduits, and each zone is assigned a target security level <span class="citation" data-cites="iec62443">(<a href="../references.html#ref-iec62443" role="doc-biblioref">IEC 2009--2024</a>)</span>. For road vehicles, ISO/SAE 21434 governs the cybersecurity engineering process, including threat analysis and risk assessment (TARA) <span class="citation" data-cites="iso21434">(<a href="../references.html#ref-iso21434" role="doc-biblioref">ISO/SAE 2021</a>)</span>, and under UN Regulation No.&nbsp;155, a certified cybersecurity management system has been a condition for placing any new vehicle on the market since July 2024 <span class="citation" data-cites="unr155">(<a href="../references.html#ref-unr155" role="doc-biblioref">UNECE 2021a</a>)</span>. In the European Union, the cybersecurity requirements for products with digital elements are laid down by the Cyber Resilience Act (Section <a href="18-artificial-intelligence.html#sec-uj-szabalyozas" class="quarto-xref"><span>18.4</span></a>).</p>
+<div id="fig-zonak-csatornak" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-zonak-csatornak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/zonak-csatornak.svg" class="img-fluid figure-img" style="width:95.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-zonak-csatornak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;17.5: The zones and conduits of ReactorGuard’s control system according to IEC 62443. The safety function is in a separate zone, from which only status data leave; there is no write path inwards.
+</figcaption>
+</figure>
+</div>
+<p>Safety and security not only complement each other; they can also affect each other. A security measure may endanger safety: if the operator station locks after a few wrong passwords, operators may lock themselves out in an emergency; if a security update modifies the software of the safety PLC, it requires revalidation. Conversely, a safety function may create a security risk: the possibility of resetting a trip remotely may be an attack path. It is therefore worth analysing the two areas in a common framework; the systems-theoretic approach of STPA (Chapter <a href="07-stpa.html" class="quarto-xref"><span>7</span></a>), for example, can be extended to the deliberate inducement of unsafe control actions (STPA-Sec) <span class="citation" data-cites="young2014">(<a href="../references.html#ref-young2014" role="doc-biblioref">Young and Leveson 2014</a>)</span>.</p>
+<div class="doboz doboz-esetA"><div class="doboz-cim">ReactorGuard: cybersecurity of the safety function</div><div class="doboz-tartalom">
+<p>The security risk assessment of ReactorGuard found that the maintenance staff would like to see the diagnostic data of the safety PLC from the corporate network too, and that in the original design the engineering station was permanently connected to the safety network. In the modified architecture, the safety function is a zone of its own; only status data go out to the BPCS, through a one-way data diode; the engineering station can be connected only for an authorised modification, with a physical key; and program changes on the safety PLC can be enabled only on site, with a key switch. Branch G5 of the safety case (Figure <a href="#fig-gsn-reaktorved" class="quarto-xref"><span>17.2</span></a>) is supplemented with a claim: the integrity of the safety function is protected by security measures, and change management and audits verify that the assumptions hold (for example that the engineering station is connected only with authorisation).</p>
+</div></div>
+</section>
+<section id="sec-integralt-erveles" class="level2" data-number="17.7">
+<h2 data-number="17.7" class="anchored" data-anchor-id="sec-integralt-erveles"><span class="header-section-number">17.7</span> One system, one safety case</h2>
+<p>This chapter has discussed three sources of hazard: failures, functional insufficiencies and deliberate attacks. For each of the three, a separate family of standards, a separate method of analysis and a separate community of experts has developed: functional safety (IEC 61508, ISO 26262, ISO 13849), SOTIF (ISO 21448) and cybersecurity (IEC 62443, ISO/SAE 21434). The system, however, does not care where the hazard comes from. A vehicle with an emergency braking assistant can hit the pedestrian just the same if its radar fails, if its image processing does not recognise the unusual shape, or if an attacker injects a false signal into the on-board network.</p>
+<p>At the top level of the safety case, therefore, there is a single claim, and the GSN pattern “argument over sources of hazard” divides it into branches (Figure <a href="#fig-integralt-erveles" class="quarto-xref"><span>17.6</span></a>). Each branch has its own type of evidence: for failures, the PFD and PFH calculation, the FMEDA and the architectural constraints; for functional insufficiencies, the analysis of triggering conditions, scenario-based validation and field data; for attacks, the threat analysis, the zone and conduit model and penetration tests. Learning components are given a separate branch, because none of the three traditional branches fits them exactly (Chapter <a href="18-artificial-intelligence.html" class="quarto-xref"><span>18</span></a>). Two common elements connect the branches: the operational domain as a shared context, and the branch of the living safety case, which checks the assumptions of all three during operation as well.</p>
+<div id="fig-integralt-erveles" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-integralt-erveles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../abrak/gen/integralt-erveles.svg" class="img-fluid figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-integralt-erveles-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;17.6: An integrated safety case organised by source of hazard. The top claim is supported by four branches, each with the evidence of its own family of standards; the shared context is the operational domain, and the shared closing branch is verification during operation.
+</figcaption>
+</figure>
+</div>
+<p>The most important benefit of the integrated safety case is that it also makes the <em>interactions</em> of the three branches visible. If the security branch introduces password locking, the functional safety branch must examine whether it hinders intervention in an emergency. If the SOTIF branch proposes narrowing the operational domain, the functional safety branch must demonstrate that the system reliably recognises when it leaves the domain. In separate safety cases these questions get lost; in a single one they end up side by side. For road vehicles, ISO/TS 5083 prescribes precisely this approach <span class="citation" data-cites="isots5083">(<a href="../references.html#ref-isots5083" role="doc-biblioref">ISO 2025</a>)</span>, and UL 4600 provides a similar framework for autonomous products <span class="citation" data-cites="ul4600">(<a href="../references.html#ref-ul4600" role="doc-biblioref">UL Standards &amp; Engagement 2023</a>)</span>.</p>
+<div class="doboz doboz-esetC"><div class="doboz-cim">CobotCell: technical documentation as a safety case</div><div class="doboz-tartalom">
+<p>Under Regulation (EU) 2023/1230 on machinery, the manufacturer must compile technical documentation containing the risk assessment, the standards applied, the justification of the safety functions and the test results, and issues the EU declaration of conformity on this basis <span class="citation" data-cites="eu2023machinery">(<a href="../references.html#ref-eu2023machinery" role="doc-biblioref">European Parliament and Council 2023</a>)</span>. Although the regulation does not use the term safety case, well-constructed technical documentation is in fact just that: claims (the cell satisfies the essential health and safety requirements), evidence (PL calculations, measurements, collision force measurements) and argument (why these are sufficient). Here too, the GSN structure helps to make the documentation not merely a folder of papers but a verifiable argument.</p>
+</div></div>
+<div class="doboz doboz-eszkoz"><div class="doboz-cim">Where can you try it?</div><div class="doboz-tartalom">
+<ul>
+<li><strong>Exercise:</strong> the last step of <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/labs/12-project.html">Exercise 12: project assignment</a> is the outline of the safety case of a system of your choice in GSN; the sample prompts in the guide help you to track down hidden assumptions and to “attack” the argument.</li>
+<li><strong>Slide deck and quiz:</strong> <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/teaching/slides/17-safety-case.pdf">Slide deck 17 (PDF)</a> and <a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/teaching/quizzes/17.html">Self-check quiz 17</a>.</li>
+<li><strong>Further reading:</strong> the fundamental work on safety case methodology is Kelly’s thesis <span class="citation" data-cites="kelly1998">(<a href="../references.html#ref-kelly1998" role="doc-biblioref">Kelly 1998</a>)</span>, and the standard for the notation is version 3 of the GSN community standard <span class="citation" data-cites="gsn2021">(<a href="../references.html#ref-gsn2021" role="doc-biblioref">Assurance Case Working Group 2021</a>)</span>; the lessons of the hollowed-out safety case are discussed in the Nimrod report <span class="citation" data-cites="haddoncave2009">(<a href="../references.html#ref-haddoncave2009" role="doc-biblioref">Haddon-Cave 2009</a>)</span>, and the idea of the dynamic safety case by Denney, Pai and Habli <span class="citation" data-cites="denney2015">(<a href="../references.html#ref-denney2015" role="doc-biblioref">Denney et al. 2015</a>)</span>. SOTIF is described in ISO 21448 <span class="citation" data-cites="iso21448">(<a href="../references.html#ref-iso21448" role="doc-biblioref">ISO 2022</a>)</span>, the integrated justification of automated driving systems in ISO/TS 5083 <span class="citation" data-cites="isots5083">(<a href="../references.html#ref-isots5083" role="doc-biblioref">ISO 2025</a>)</span>, the statistical limits of the amount of testing required by Kalra and Paddock <span class="citation" data-cites="kalra2016">(<a href="../references.html#ref-kalra2016" role="doc-biblioref">Kalra and Paddock 2016</a>)</span>, and the coordination of cybersecurity and functional safety in IEC 62443 and IEC TR 63069 <span class="citation" data-cites="iec62443 iec63069">(<a href="../references.html#ref-iec62443" role="doc-biblioref">IEC 2009--2024</a>, <a href="../references.html#ref-iec63069" role="doc-biblioref">2019</a>)</span>.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-osszefoglalo"><div class="doboz-cim">Summary</div><div class="doboz-tartalom">
+<ul>
+<li>A safety case is a structured argument which, supported by evidence, shows that the system is acceptably safe in a given application and environment; it is an instrument of goal-based regulation, born from the lessons of the Piper Alpha disaster.</li>
+<li>Its elements are the claims, the argument (strategies), the evidence, the context and the assumptions; the argument is the element most often missing. GSN is a standard graphical notation that breaks the claims down from the top, and supports patterns and modularity as well.</li>
+<li>The typical weaknesses are confirmation bias, the gap between evidence and claim, hidden assumptions, obsolescence and the sheer quantity of documentation; the Nimrod disaster showed the danger of a hollowed-out safety case. Independent assessment is needed, with a degree of independence that depends on the integrity level.</li>
+<li>The living safety case turns the assumptions into indicators and checks them continuously during operation.</li>
+<li>SOTIF (ISO 21448) deals with hazards that arise without failure, from functional insufficiencies and triggering conditions; a claim about rare events cannot be demonstrated by operating experience alone (demonstrating with 95% confidence a fatality rate equivalent to that of human drivers would take some 275 million miles), so scenario-based validation is needed.</li>
+<li>An attacker is not random; cybersecurity must be managed separately from functional safety but in coordination with it (IEC 62443, ISO/SAE 21434, IEC 61511). The Triton attack targeted the safety function.</li>
+<li>The three sources of hazard can be combined in a single safety case organised by source of hazard; this is how their interactions become visible.</li>
+</ul>
+</div></div>
+<div class="doboz doboz-onell"><div class="doboz-cim">Check yourself</div><div class="doboz-tartalom">
+<ol type="1">
+<li>How does goal-based regulation differ from prescriptive regulation? What are its advantages and risks?</li>
+<li>A safety case contains this claim: “The software has been thoroughly tested.” What is wrong with it? Reword it so that it is better.</li>
+<li>Which GSN element would you use to represent (a) the operating temperature range of ReactorGuard; (b) the fact that the failure rate of the transmitters corresponds to the manufacturer’s data; (c) the HAZOP report?</li>
+<li>Why is it not enough to prepare the safety case before commissioning?</li>
+<li>What lessons did the Nimrod review draw about safety cases?</li>
+<li>How does the cause of phantom braking differ from that of erroneous braking due to a faulty radar sensor? Which standard deals with which?</li>
+<li>We want to demonstrate an upper bound of <span class="math inline">\(10^{-7}\)</span> per hour for the failure frequency of an automated system with 90% confidence, from failure-free operating experience. How many operating hours are needed?</li>
+<li>Give one example of a security measure that impairs functional safety, and one of the reverse. Where would this interaction appear in an integrated safety case?</li>
+</ol>
+<details class="megoldas"><summary>Solution</summary>
+<ol type="1">
+<li>Prescriptive regulation checks compliance with detailed technical requirements; goal-based regulation requires the operator to demonstrate that it has identified the hazards and reduced the risks to an acceptable level. Its advantage is that it can also be applied to one-off and novel systems, and that it focuses on the risks; its risk is that its quality depends on competence and honesty, and it can easily turn into formal paperwork.</li>
+<li>It is not verifiable: it does not say what was tested, against what and by what criterion. Better: “Every safety requirement of the software is verified by a requirements-based test, the tests achieve 100% MC/DC coverage of the code, and every test has passed.” This is a claim that is directly supported by the test report and the coverage report.</li>
+<li><ol type="a">
+<li>context; (b) an assumption (if we do not demonstrate it) or a sub-claim that we support with operating data; (c) a solution (evidence).</li>
+</ol></li>
+<li>Because the assumptions of the safety case (failure rates, tests, demand frequency, operator performance) may change during operation and can be checked only from the data of the operating system; and modifications and changes in the environment may invalidate parts of the safety case.</li>
+<li>That a safety case easily turns into paperwork if it is prepared to prove compliance and not to uncover the real hazards; that the quantity of documentation is no substitute for the quality of the argument; that, because responsibility is fragmented, everyone counts on someone else; and that the safety case must be maintained throughout the life cycle of the system.</li>
+<li>In phantom braking nothing fails: the performance of perception is insufficient under a triggering condition (for example a bridge or a metal plate), which is the subject of SOTIF (ISO 21448). Erroneous braking due to a faulty radar is the consequence of a failure, which is the subject of ISO 26262.</li>
+<li><span class="math inline">\(t = -\ln(1 - 0.9)/10^{-7} = 2.30\cdot10^{7}\)</span> hours, that is, more than 2,600 years for a single system, or for example 2.6 years of failure-free operation of a thousand systems.</li>
+<li>Security impairs safety: locking the operator station after wrong passwords may shut the operator out in an emergency; a mandatory update without revalidation may change the behaviour of the safety function. Safety impairs security: a remote trip reset, or a permanently connected maintenance access, built in for the sake of quick restoration, opens an attack path. In the integrated safety case (Figure <a href="#fig-integralt-erveles" class="quarto-xref"><span>17.6</span></a>), the measure of the security branch violates an assumption of the functional safety branch (the operator can intervene at any time), so the relationship between the two branches must be settled by a separate claim.</li>
+</ol>
+</details>
+</div></div>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-gsn2021" class="csl-entry" role="listitem">
+Assurance Case Working Group. 2021. <em>Goal Structuring Notation Community Standard, Version 3</em>. SCSC-141C. Safety-Critical Systems Club.
+</div>
+<div id="ref-en50129" class="csl-entry" role="listitem">
+CENELEC. 2018. <em><span>EN</span> 50129: Railway Applications – Communication, Signalling and Processing Systems – Safety Related Electronic Systems for Signalling</em>.
+</div>
+<div id="ref-cullen1990" class="csl-entry" role="listitem">
+Cullen, W. Douglas. 1990. <em>The Public Inquiry into the <span>Piper Alpha</span> Disaster</em>. Cm 1310. HMSO.
+</div>
+<div id="ref-cisa2019" class="csl-entry" role="listitem">
+Cybersecurity and Infrastructure Security Agency. 2019. <em><span>MAR-17-352-01</span> <span>HatMan</span> – Safety System Targeted Malware (Update <span>B</span>)</em>. CISA.
+</div>
+<div id="ref-denney2015" class="csl-entry" role="listitem">
+Denney, Ewen, Ganesh Pai, and Ibrahim Habli. 2015. <span>‘Dynamic Safety Cases for Through-Life Safety Assurance’</span>. <em>Proceedings of the 37th IEEE/ACM International Conference on Software Engineering (ICSE)</em> 2: 587–90. <a href="https://doi.org/10.1109/ICSE.2015.199">https://doi.org/10.1109/ICSE.2015.199</a>.
+</div>
+<div id="ref-eu2023machinery" class="csl-entry" role="listitem">
+European Parliament and Council. 2023. <em>Regulation (EU) 2023/1230 on Machinery</em>.
+</div>
+<div id="ref-haddoncave2009" class="csl-entry" role="listitem">
+Haddon-Cave, Charles. 2009. <em>The <span>Nimrod</span> Review: An Independent Review into the Broader Issues Surrounding the Loss of the <span>RAF Nimrod MR2</span> Aircraft <span>XV230</span> in <span>Afghanistan</span> in 2006</em>. HC 1025. The Stationery Office.
+</div>
+<div id="ref-iec62443" class="csl-entry" role="listitem">
+IEC. 2009--2024. <em><span>IEC</span> 62443: Security for Industrial Automation and Control Systems (Series of Standards)</em>.
+</div>
+<div id="ref-iec61508" class="csl-entry" role="listitem">
+IEC. 2010. <em><span>IEC</span> 61508-1…7: Functional Safety of Electrical/Electronic/Programmable Electronic Safety-Related Systems</em>. 2nd edn. International Electrotechnical Commission.
+</div>
+<div id="ref-iec61511" class="csl-entry" role="listitem">
+IEC. 2016. <em><span>IEC</span> 61511-1: Functional Safety – Safety Instrumented Systems for the Process Industry Sector – Part 1: Framework, Definitions, System, Hardware and Application Programming Requirements</em>. 2nd edn.
+</div>
+<div id="ref-iec63069" class="csl-entry" role="listitem">
+IEC. 2019. <em><span>IEC TR</span> 63069: Industrial-Process Measurement, Control and Automation – Framework for Functional Safety and Security</em>.
+</div>
+<div id="ref-iso26262" class="csl-entry" role="listitem">
+ISO. 2018. <em><span>ISO</span> 26262-1…12: Road Vehicles – Functional Safety</em>. 2nd edn.
+</div>
+<div id="ref-iso21448" class="csl-entry" role="listitem">
+ISO. 2022. <em><span>ISO</span> 21448: Road Vehicles – Safety of the Intended Functionality</em>.
+</div>
+<div id="ref-isots5083" class="csl-entry" role="listitem">
+ISO. 2025. <em><span>ISO/TS</span> 5083: Road Vehicles – Safety for Automated Driving Systems – Design, Verification and Validation</em>.
+</div>
+<div id="ref-iso21434" class="csl-entry" role="listitem">
+ISO/SAE. 2021. <em><span>ISO/SAE</span> 21434: Road Vehicles – Cybersecurity Engineering</em>.
+</div>
+<div id="ref-kalra2016" class="csl-entry" role="listitem">
+Kalra, Nidhi, and Susan M. Paddock. 2016. <span>‘Driving to Safety: How Many Miles of Driving Would It Take to Demonstrate Autonomous Vehicle Reliability?’</span> <em>Transportation Research Part A: Policy and Practice</em> 94: 182–93. <a href="https://doi.org/10.1016/j.tra.2016.09.010">https://doi.org/10.1016/j.tra.2016.09.010</a>.
+</div>
+<div id="ref-kelly1998" class="csl-entry" role="listitem">
+Kelly, Timothy P. 1998. <span>‘Arguing Safety – a Systematic Approach to Managing Safety Cases’</span>. PhD thesis, University of York.
+</div>
+<div id="ref-kelly2004" class="csl-entry" role="listitem">
+Kelly, Tim, and Rob Weaver. 2004. <span>‘The Goal Structuring Notation – a Safety Argument Notation’</span>. <em>Proceedings of the Dependable Systems and Networks 2004 Workshop on Assurance Cases</em>.
+</div>
+<div id="ref-koopman2016" class="csl-entry" role="listitem">
+Koopman, Philip, and Michael Wagner. 2016. <span>‘Challenges in Autonomous Vehicle Testing and Validation’</span>. <em>SAE International Journal of Transportation Safety</em> 4 (1): 15–24. <a href="https://doi.org/10.4271/2016-01-0128">https://doi.org/10.4271/2016-01-0128</a>.
+</div>
+<div id="ref-ntsb2019" class="csl-entry" role="listitem">
+National Transportation Safety Board. 2019. <em>Collision Between Vehicle Controlled by Developmental Automated Driving System and Pedestrian, <span>Tempe</span>, <span>Arizona</span>, March 18, 2018</em>. NTSB/HAR-19/03. NTSB.
+</div>
+<div id="ref-ul4600" class="csl-entry" role="listitem">
+UL Standards &amp; Engagement. 2023. <em><span>UL</span> 4600: Standard for Evaluation of Autonomous Products</em>. 3rd edn.
+</div>
+<div id="ref-unr155" class="csl-entry" role="listitem">
+UNECE. 2021a. <em><span>UN</span> Regulation No. 155: Cyber Security and Cyber Security Management System</em>.
+</div>
+<div id="ref-unr157" class="csl-entry" role="listitem">
+UNECE. 2021b. <em><span>UN</span> Regulation No. 157: Automated Lane Keeping Systems (<span>ALKS</span>)</em>.
+</div>
+<div id="ref-young2014" class="csl-entry" role="listitem">
+Young, William, and Nancy G. Leveson. 2014. <span>‘An Integrated Approach to Safety and Security Based on Systems Theory’</span>. <em>Communications of the ACM</em> 57 (2): 31–35. <a href="https://doi.org/10.1145/2556938">https://doi.org/10.1145/2556938</a>.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/complexsystemsintelligence\.github\.io\/biztonsagkritikus-rendszerek\/en\/handbook\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/16-human.html" class="pagination-link" aria-label="People in safety-critical systems">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">People in safety-critical systems</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/18-artificial-intelligence.html" class="pagination-link" aria-label="Artificial intelligence in safety-critical systems">
+        <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Artificial intelligence in safety-critical systems</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© 2026 János Abonyi · University of Pannonia · CC BY-NC-SA 4.0</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek/issues/new" class="toc-action"><i class="bi bi-github"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+<p><a href="https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/practice/">Practical guide</a></p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
