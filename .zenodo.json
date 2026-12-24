@@ -2,7 +2,7 @@
   "title": "Biztonságkritikus rendszerek: kockázat, megbízhatóság és funkcionális biztonság a veszélyazonosítástól a biztonsági érvelésig",
   "upload_type": "publication",
   "publication_type": "book",
-  "description": "<p>Nyílt hozzáférésű magyar nyelvű kézikönyv és gyakorlati útmutató a biztonságkritikus rendszerek tervezéséről és igazolásáról. A kézikönyv tizennyolc fejezete egy-egy valós balesettel indul, és tárgyalja a balesetmodelleket, a kockázatértékelést, a veszélyazonosítást (HAZOP, FMEA, FMEDA, STPA), a kvantitatív megbízhatósági és biztonsági modelleket (blokkdiagram, hibafa, eseményfa, LOPA, Markov-modellek, PFD/PFH, SIL), a biztonságos architektúrákat, a szoftver és az ember szerepét, a biztonsági érvelést, a rendeltetésszerű funkció biztonságát és a kiberbiztonságot, végül a mesterséges intelligenciát a biztonságkritikus rendszerekben, az ISO/IEC 42001 szabvány, az EU mesterséges intelligenciáról szóló rendelete és a funkcionális biztonsági szabványok összefüggésében. A gyakorlati útmutató tizenkét gyakorlatot tartalmaz mintamegoldásokkal, kilenc böngészős alkalmazással, hét Google Colab-notebookkal és mintapromptokkal; fejezetenként órai diasor és önellenőrző teszt is tartozik hozzá.</p><p>An open-access Hungarian textbook and practice guide on the design and assurance of safety-critical systems, from accident models and hazard analysis through quantitative reliability and SIL verification to safety cases, SOTIF, cybersecurity and artificial intelligence (ISO/IEC 42001, EU AI Act) alongside functional safety standards.</p>",
+  "description": "<p>Nyílt hozzáférésű magyar nyelvű kézikönyv és gyakorlati útmutató a biztonságkritikus rendszerek tervezéséről és igazolásáról. A kézikönyv tizennyolc fejezete egy-egy valós balesettel indul, és tárgyalja a balesetmodelleket, a kockázatértékelést, a veszélyazonosítást (HAZOP, FMEA, FMEDA, STPA), a kvantitatív megbízhatósági és biztonsági modelleket (blokkdiagram, hibafa, eseményfa, LOPA, Markov-modellek, PFD/PFH, SIL), a biztonságos architektúrákat, a szoftver és az ember szerepét, a biztonsági érvelést, a rendeltetésszerű funkció biztonságát és a kiberbiztonságot, végül a mesterséges intelligenciát a biztonságkritikus rendszerekben, az ISO/IEC 42001 szabvány, az EU mesterséges intelligenciáról szóló rendelete és a funkcionális biztonsági szabványok összefüggésében. A gyakorlati útmutató tizenkét gyakorlatot tartalmaz mintamegoldásokkal, kilenc böngészős alkalmazással, hét Google Colab-notebookkal és mintapromptokkal; fejezetenként órai diasor és önellenőrző teszt is tartozik hozzá.</p><p>An open-access Hungarian textbook and practice guide on the design and assurance of safety-critical systems, from accident models and hazard analysis through quantitative reliability and SIL verification to safety cases, SOTIF, cybersecurity and artificial intelligence (ISO/IEC 42001, EU AI Act) alongside functional safety standards.</p><p>A kiadás a teljes angol nyelvű változatot is tartalmazza (<a href=\"https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/\">https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/</a>).</p><p>The complete English edition, <em>Safety-Critical Systems: Risk, reliability and functional safety, from hazard identification to the safety case</em>, is part of this release: handbook (PDF, EPUB), practical guide (PDF), browser applications, notebooks, slide decks and self-assessment tests, published at <a href=\"https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/\">https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/</a>. The PDF and EPUB files of both editions are in the <code>kiadas/</code> folder of the archive. Version 1.2.0 also corrects technical, numerical and figure errors in the Hungarian edition.</p>",
   "creators": [
     {
       "name": "Abonyi, János",
@@ -25,7 +25,9 @@
     "funkcionális biztonság",
     "tankönyv",
     "artificial intelligence",
-    "ISO/IEC 42001"
+    "ISO/IEC 42001",
+    "open textbook",
+    "English edition"
   ],
   "related_identifiers": [
     {
@@ -35,6 +37,12 @@
     {
       "identifier": "https://github.com/ComplexSystemsIntelligence/biztonsagkritikus-rendszerek",
       "relation": "isSupplementTo"
+    },
+    {
+      "identifier": "https://complexsystemsintelligence.github.io/biztonsagkritikus-rendszerek/en/",
+      "relation": "isSupplementTo"
     }
-  ]
+  ],
+  "version": "1.2.0",
+  "publication_date": "2026-12-24"
 }
